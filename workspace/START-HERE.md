@@ -85,7 +85,7 @@ How:
 ## 5. Standing rules (the owner's own words; nothing else is a rule)
 1. Nothing is uploaded without her "go". She uploads to Hostinger herself.
 2. Her originals (Word files, PDFs, images) are never edited; work on copies.
-3. Page text comes from her Word documents word for word. Typos are corrected without asking and listed ("correct all typos on every page. do not ask about this again").
+3. Page text comes from her Word documents word for word. Typos are corrected without asking and listed ("correct all typos on every page. do not ask about this again"). The names of published books are never changed: her words, 21 Dec 2026 - "typos are corrected, but the name of published books aren't typos, they're deliberate choices using alternative varieties of English, so they are never changed". This covers the spellings a published work itself uses, titles and the names written inside them, even where they differ from her spelling rules (the first instance: "Froebel" in the description of Barbara Ruth Peltzman's reference book on The History of Education, left as it is).
 4. Uploads replace, they never merge: a page folder sent is complete. For a change to a live page only, send index.html only.
 5. Copy protection is added to every page just before it is published.
 6. Say "image", never "photo".
