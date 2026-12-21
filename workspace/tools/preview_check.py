@@ -7,6 +7,10 @@ Her words, 21 Dec 2026, after a preview went to her with the captions missing an
 drawn 654 px wide: "this can't happen again". A written rule would not have stopped it; this does.
 It opens the page at 1440, 1024, 768, 641 and 390 and fails on what she would see:
 
+  0. it writes a picture of the whole page at 1440 and at 390 into /home/claude/preview-check/
+     and names them at the end. The page is NOT sent until those pictures have been opened and
+     looked at: measurements do not catch everything (21 Dec: a caption measured right but sat
+     to the right of its row instead of under it).
   1. script errors on the page
   2. the page scrolls sideways
   3. an image wider than the column it stands in
@@ -40,6 +44,10 @@ for(const w of [1440,1024,768,641,390]){
  p.on('pageerror',e=>errs.push(String(e.message).slice(0,120)));
  await p.goto('file://'+process.argv[2],{waitUntil:'load'});
  await p.waitForTimeout(2600);
+ await p.evaluate(async()=>{for(const i of document.querySelectorAll('img')) i.loading='eager';
+   window.scrollTo(0,document.body.scrollHeight); await new Promise(r=>setTimeout(r,1200)); window.scrollTo(0,0);});
+ await p.waitForTimeout(1200);
+ if(w===1440||w===390) await p.screenshot({path:process.argv[3]+'/page-'+w+'.png',fullPage:true});
  const r=await p.evaluate(()=>{
   const rows=[];
   document.querySelectorAll('main .mm-row, main .photo-row, main .mm-imgs').forEach(row=>{
@@ -63,7 +71,9 @@ for(const w of [1440,1024,768,641,390]){
 console.log(JSON.stringify(out));await b.close();})();
 '''
 js = tempfile.NamedTemporaryFile('w', suffix='.js', delete=False); js.write(JS); js.close()
-r = subprocess.run(['node', js.name, os.path.abspath(page)], capture_output=True, text=True, timeout=900)
+shots = '/home/claude/preview-check'
+os.makedirs(shots, exist_ok=True)
+r = subprocess.run(['node', js.name, os.path.abspath(page), shots], capture_output=True, text=True, timeout=1800)
 os.unlink(js.name)
 if r.returncode: sys.exit('the page could not be opened:\n' + r.stdout + r.stderr)
 data = json.loads(r.stdout.strip().splitlines()[-1])
@@ -102,5 +112,8 @@ for f in faults:
     if k not in seen: seen.add(k); keep.append(f)
 print(f'Preview check {page}: 5 widths, {sum(len(d["rows"]) for d in data)} rows read, {len(data[0]["caps"])} captions.')
 for f in keep: print('  FAULT ' + f)
+for f in sorted(os.listdir(shots)):
+    if f.startswith('page-'): print('  LOOK AT ' + os.path.join(shots, f))
+print('The page is not sent until those pictures have been opened and looked at.')
 print('PREVIEW CHECK PASSED' if not keep else f'PREVIEW CHECK FAILED ({len(keep)})')
 sys.exit(1 if keep else 0)

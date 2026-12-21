@@ -1,0 +1,25 @@
+# Biography - lines on the page that the Essay Code Template does not have, with her words (21 Dec 2026)
+
+1. <script id="mm-one-spacing"> ... </script>
+   The one spacing rule, on every page built by the method (START-HERE section 2 step 4).
+
+2. <div class="mm-rowcap"> around the India row, with one caption under it
+   Her edit, 10:16: "The row of india photos: use one caption for that set, and have the caption
+   read: 1939 - 1940 (69/70), India." The two captions on single images in that row were removed.
+
+3. <style id="mm-rowcap-css"> ... </style>
+   Centres that caption under the whole row in the page's caption lettering and holds the row's
+   bottom margin at 0.
+
+4. <script id="mm-rowcap-js"> ... </script>
+   The template's own spacing scripts rewrite margins for about 9 seconds after the page opens and
+   pushed that caption 36 below the images. Every other caption on this page sits 6 below its
+   image, so this one is held at 6.
+
+5. <p class="mm-gl"></p> before "This biography of Maria Montessori is"
+   Her edit, 10:16: "Insert a divider before \"This biography of Maria Montessori is\""
+
+6. data-gaps="0.5" on the last row of images
+   Her edit, 10:16: "The last row of photos (\"50km north is Amsterdam,\")  - reduce the space
+   between the photos by 50%". Measured at 1440: 92 before, 46 after. On phones that row is a
+   swipe row and keeps its own 10.
