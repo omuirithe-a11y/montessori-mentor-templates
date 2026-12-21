@@ -99,3 +99,4 @@ file	pages/biography.build.sh	-	the Biography build command, as START-HERE names
 file	pages/biography.py	-	Biography page settings, as START-HERE names it
 file	records/biography-EDITS.md	-	her edits on Biography, in her words
 file	records/checks/biography-gate-21dec.txt	-	the Biography gate, GATE PASSED
+file	workspace/tools/preview_looked.py	-	the second half of the preview gate (section 2 step 2)

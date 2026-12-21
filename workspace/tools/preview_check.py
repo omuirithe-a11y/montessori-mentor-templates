@@ -21,7 +21,7 @@ It opens the page at 1440, 1024, 768, 641 and 390 and fails on what she would se
   7. a caption the build says it placed that is not on the page (with the build log)
   8. no hero, no menu panel, or a footer without "(c) 2026 Montessori Mentor"
 
-Ends with PREVIEW CHECK PASSED or PREVIEW CHECK FAILED.
+Ends with PREVIEW CHECK FAILED, or PREVIEW CHECK NOT YET PASSED and the pieces to open; preview_looked.py then gives PREVIEW CHECK PASSED (21 Dec 2026).
 """
 import json, os, re, subprocess, sys, tempfile
 
@@ -115,5 +115,27 @@ for f in keep: print('  FAULT ' + f)
 for f in sorted(os.listdir(shots)):
     if f.startswith('page-'): print('  LOOK AT ' + os.path.join(shots, f))
 print('The page is not sent until those pictures have been opened and looked at.')
-print('PREVIEW CHECK PASSED' if not keep else f'PREVIEW CHECK FAILED ({len(keep)})')
-sys.exit(1 if keep else 0)
+# 21 Dec 2026 (owner, after Resources 2 went to her half looked at: "why the fuck do i have to fucking ask you again and again to
+# fucking check it"): measuring is not looking. The whole page at 1440 and 390 is cut into numbered pieces, and the check passes
+# only once looked.txt names every piece, each with a line on what it shows, and the page has not changed since the pieces were cut.
+import hashlib, json
+from PIL import Image
+pdir = os.path.join(shots, 'pieces'); os.makedirs(pdir, exist_ok=True)
+for f in os.listdir(pdir): os.remove(os.path.join(pdir, f))
+pieces = []
+for wdt, step, scale in ((1440, 2400, 0.5), (390, 3300, 2 / 3)):
+    im = Image.open(os.path.join(shots, 'page-%d.png' % wdt)); W, H = im.size
+    for k, y in enumerate(range(0, H, step)):
+        c = im.crop((0, y, W, min(H, y + step))); c = c.resize((int(c.width * scale), int(c.height * scale)))
+        nm = '%d-%02d.png' % (wdt, k + 1); c.save(os.path.join(pdir, nm)); pieces.append(nm)
+pg_sha = hashlib.sha256(open(page, 'rb').read()).hexdigest()
+json.dump({'page': page, 'sha256': pg_sha, 'pieces': pieces}, open(os.path.join(pdir, 'manifest.json'), 'w'), indent=1)
+looked = os.path.join(pdir, 'looked.txt')
+if keep:
+    print(f'PREVIEW CHECK FAILED ({len(keep)})'); sys.exit(1)
+print('Measured: no faults. Now open every piece and write ' + looked + ':')
+print('  one line per piece - "<piece name>: <what it shows, top to bottom, and any fault seen>" - then run:')
+print('  python3 ' + os.path.abspath(__file__).replace('preview_check.py', 'preview_looked.py') + ' ' + page)
+for nm in pieces: print('  OPEN ' + os.path.join(pdir, nm))
+print('PREVIEW CHECK NOT YET PASSED - the pieces have not been looked at')
+sys.exit(2)
