@@ -23,6 +23,8 @@ The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The mos
 
 1. **Faces first**, for any image with children (section 4).
 2. **Build once** from the Word file and the Essay or Resources Code Template: `python3 tools/build_page.py` (each page's command goes in workspace/pages/<page>.build.sh). Put the one spacing rule (workspace/pages/pe-final/mm-one-spacing.js) in the page. Take the copy protection out (handover-2026-10-29-evening/tools-v5-fixA/strip_protect.py) and publish the page as a preview artifact. That preview is the working copy. Don't build again for edits.
+
+   **Never send her a preview without looking at it first.** 21 Dec 2026, after a Biography preview went to her with every caption missing and a signature strip drawn 654 px wide that pushed a photo off the edge of its row: "this can't happen again". So before the link goes to her, `python3 workspace/tools/preview_check.py <preview folder> <build log>` must print PREVIEW CHECK PASSED. It opens the page at 1440, 1024, 768, 641 and 390 and fails on script errors, a page that scrolls sideways, an image wider than its column or past the edge of a row that is not a swipe row, a row whose images are not all one height, an image over her height figures (120 beside text, 150 in a row on computers; 180 from 641 to 830), one image in a row more than three times the width of the smallest, a caption the build placed that is not on the page, and a missing hero, menu panel or copyright line. Run it again after every set of her edits, before the new link goes to her. It is a gate, not a rule: if it fails, the preview does not go.
 3. **She edits on the live preview.**
    - Queue each edit as she sends it (one line back: what is queued, for which page). Make them all together when she says (12 Nov: "no. i don't want to wait a few minutes between edits"; "make those changes now", "finished. go"). If she says an edit is also for the template, queue it for the template too; otherwise it is for the page only (12 Nov: "when I want them to be included as changes to the essay template I'll say so").
    - Every question about something visible comes with the preview open.
@@ -149,6 +151,11 @@ Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
 8. The layout script fix from The English Curriculum (page jumping, first images about 3 s): tools/allowed/the-english-curriculum-code.txt.
 9. Five faults at 390 from The Prepared Environment (Shelf Length images, Mats image, 38 gap above the Windows dots, chairs table wrapping, swipe strips at 641-768) - check them again on the new live page; some may be gone.
 10. Make make_final.py, onecheck.js and the gate work for any page.
+
+**Lessons from the 21 Dec chat:**
+- A preview went to her straight from the build, unlooked at. Both faults in it would have been caught by opening the page: every caption missing, and the signature strip filling a row. The preview check in section 2 step 2 now stands in the way; it was tested on that very build and fails it.
+- Captions: her Word files keep them in text boxes (style "Caption"), which the converter has not read since 29 Sept 2026 (her answer 12b). A page may now ask for them in its settings file (CAPTIONS_FROM_WORD = True, or CAPTION = {...} by Word image name) and every one is checked against the PDF: a caption is used only where the PDF draws that exact line directly under that photo. Nothing is automatic, so no page built before today changes. The builder now passes those two settings, and only those two, to the converter.
+- A Word picture is no longer paired with a place in the PDF whose shape differs by more than 1.6 times. The Biography signature (5.8:1) had been matched into a photo's place inside a row.
 
 **Lessons from the 12 Nov chat:**
 - Set-up failed at first: tools/v8/FINGERPRINTS.txt was not updated when strip_compare_nolive.py changed (11 Nov). Fixed and pushed. After changing any listed file, renew both FINGERPRINTS lists.

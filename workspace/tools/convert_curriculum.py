@@ -313,12 +313,73 @@ for pn, page in enumerate(pdf):
                 if j - cursor > 4000: j = -1
             if j < 0: continue
             cursor = j + len(nt); lines_all.append((pn, l['bbox'], owner[min(j, len(owner) - 1)]))
-pairs = sorted((float(np.mean((msig[n] - s) ** 2)), ci, n) for ci, (_, _, s) in enumerate(cands) for n in msig)
+# 21 Dec 2026 (Biography: the signature strip, 5.8:1, was matched to a photo's place inside a row and drawn 654 px wide at 1440):
+# a Word picture is never paired with a place in the PDF whose shape differs by more than 1.6 times. Word's crop can change a
+# shape a little; nothing it does turns a wide strip into an upright photo, so only plainly wrong pairings are refused.
+_mar = {}
+for _n in msig:
+    try:
+        _im = open_media(_n, 96); _mar[_n] = _im.width / _im.height
+    except Exception: _mar[_n] = None
+def _shape_ok(_n, _bb):
+    _a = _mar.get(_n)
+    if not _a: return True
+    _b = (_bb[2] - _bb[0]) / (_bb[3] - _bb[1]) if _bb[3] > _bb[1] else None
+    if not _b: return True
+    return max(_a / _b, _b / _a) <= 1.6
+pairs = sorted((float(np.mean((msig[n] - s) ** 2)), ci, n) for ci, (_, bb_, s) in enumerate(cands) for n in msig if _shape_ok(n, bb_))
 used = set()
 for err, ci, n in pairs:
     if n in placed or ci in used: continue
     placed[n] = dict(page=cands[ci][0], bbox=cands[ci][1], err=err); used.add(ci)
-CAPTION = {}   # captions from Word text boxes: removed 29 Sept (sixth chat, your answer 12b)
+CAPTION = dict(S.get('CAPTION', {}))   # captions: taken from Word text boxes automatically was removed 29 Sept (sixth chat, your answer 12b).
+# 21 Dec 2026 (Biography, owner: "what happened to the captions?"): a page may name its own captions in its settings file
+# (CAPTION = {'image1.jpg': '1884, aged 14.'}), or ask for them to be read from the Word text boxes and checked against the PDF
+# with CAPTIONS_FROM_WORD = True: a caption is used only where the PDF draws that exact Word caption line directly under that
+# photo. Nothing is automatic: a page without either setting gets no captions, as since 29 Sept.
+if S.get('CAPTIONS_FROM_WORD'):
+    _capx = Z.read('word/document.xml').decode('utf-8')
+    _capw = []                      # caption lines from Word's text boxes, in document order, each once
+    for _part in _capx.split('<w:p ')[1:]:
+        _p = _part.split('</w:p>')[0]
+        if 'w:val="Caption"' not in _p: continue
+        _t = H.unescape(''.join(re.findall(r'<w:t[^>]*>(.*?)</w:t>', _p, re.S))).strip()
+        if _t and _t not in _capw: _capw.append(_t)
+    _capn = {norm(_t): _t for _t in _capw if norm(_t)}
+    _bypage = {}
+    for _n, _pl in placed.items(): _bypage.setdefault(_pl['page'], []).append((_n, _pl['bbox']))
+    _found, _used, _shared = {}, set(), []
+    for _pn in sorted(_bypage):
+        _lines = []                 # every caption line the PDF draws on this page
+        for _b in pdf[_pn].get_text('dict')['blocks']:
+            for _l in _b.get('lines', []):
+                _k = norm(''.join(_s['text'] for _s in _l['spans']))
+                if _k in _capn: _lines.append((_l['bbox'][1], _l['bbox'], _k))
+        _lines.sort()
+        _blocks, _free = [], list(_lines)   # lines stacked right under each other are one caption
+        while _free:                        # (a caption in another column may sort between them)
+            _blk = [_free.pop(0)]
+            while True:
+                _nxt = next((_l for _l in _free if _l[1][1] <= _blk[-1][1][3] + 8 and _l[1][1] >= _blk[-1][1][1]
+                             and min(_l[1][2], _blk[-1][1][2]) - max(_l[1][0], _blk[-1][1][0]) > 1), None)
+                if _nxt is None: break
+                _free.remove(_nxt); _blk.append(_nxt)
+            _blocks.append(_blk)
+        for _blk in _blocks:
+            _bx0 = min(_l[1][0] for _l in _blk); _bx1 = max(_l[1][2] for _l in _blk); _by = _blk[0][1][1]
+            _over = [(min(_bb[2], _bx1) - max(_bb[0], _bx0), _n) for _n, _bb in _bypage[_pn]
+                     if 0 <= _by - _bb[3] <= 46 and min(_bb[2], _bx1) - max(_bb[0], _bx0) > 1 and _n not in _found]
+            if not _over: continue
+            _over.sort(reverse=True)
+            _found[_over[0][1]] = ' '.join(_capn[_l[2]] for _l in _blk)
+            _used.update(_l[2] for _l in _blk)
+            if len(_over) > 1: _shared.append(_found[_over[0][1]])
+    for _n, _t in _found.items(): CAPTION.setdefault(_n, _t)
+    _left = sorted(_capn[_k] for _k in _capn if _k not in _used)
+    log.append('captions - from the Word text boxes, each checked against the PDF - %d lines on %d photos, of %d caption lines in Word%s%s'
+               % (len(_used), len(_found), len(_capw),
+                  ('; the PDF draws over two or more photos, put on the one it covers most: ' + '; '.join(_shared)) if _shared else '',
+                  ('; not drawn under any photo in the PDF: ' + '; '.join(_left)) if _left else ''))
 for n in REMOVED: placed.pop(n, None)       # 29 Sept (--settings): matched in the PDF, then left out
 missing = [n for n in order if n not in placed and n not in REMOVED]
 bad = [n for n in placed if placed[n]['err'] > 0.35]

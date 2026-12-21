@@ -271,6 +271,14 @@ def main():
     cmd = [sys.executable, os.path.join(T, 'convert_curriculum.py'), a.docx, pdf, os.path.join(T, 'pages', 'frame.html'), src,
            '/' + a.folder + '/', a.title]
     if a.photos: cmd.append('--photos=' + a.photos)
+    # 21 Dec 2026 (Biography, owner: "what happened to the captions?"): the builder never passed --settings to the converter,
+    # so a page could not name its captions. Only the two caption keys are passed, in a file of their own, so that no other
+    # converter setting (WORD_COLOURS, REMOVED, EXTRA_PHOTOS, NO_CROP, WORD_PICTURE, COLUMNS, UPRIGHT) changes for any page
+    # that already has a settings file and is live.
+    if S.get('CAPTION') or S.get('CAPTIONS_FROM_WORD'):
+        cs_ = os.path.join(work, 'conv-settings.py')
+        open(cs_, 'w', encoding='utf-8').write('CAPTION = %r\nCAPTIONS_FROM_WORD = %r\n' % (dict(S.get('CAPTION', {})), bool(S.get('CAPTIONS_FROM_WORD'))))
+        cmd.append('--settings=' + cs_)
     cmd.append('--preview')   # 24 Oct 2026 (2.2.0: 214 pictures, 1.1 GB): the converter's own copies small (900px); step 6 re-reads every original at full size from the Word file
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
     if r.returncode: sys.exit('converter failed:\n' + r.stdout + r.stderr)

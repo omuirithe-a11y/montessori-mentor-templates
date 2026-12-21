@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Preview check (21 Dec 2026). A built page is never sent to the owner before this passes.
+
+  python3 workspace/tools/preview_check.py <preview folder or index.html> [build log]
+
+Her words, 21 Dec 2026, after a preview went to her with the captions missing and the signature
+drawn 654 px wide: "this can't happen again". A written rule would not have stopped it; this does.
+It opens the page at 1440, 1024, 768, 641 and 390 and fails on what she would see:
+
+  1. script errors on the page
+  2. the page scrolls sideways
+  3. an image wider than the column it stands in
+  4. images in one row not all the same height (her rule: a row's images share one height)
+  5. an image in a row taller than 150, or beside text taller than 120 (1 Nov 2026)
+  6. one image in a row more than three times the width of the row's smallest - the fault she
+     saw on Biography, where a signature strip filled the row and pushed a photo off the edge
+  7. a caption the build says it placed that is not on the page (with the build log)
+  8. no hero, no menu panel, or a footer without "(c) 2026 Montessori Mentor"
+
+Ends with PREVIEW CHECK PASSED or PREVIEW CHECK FAILED.
+"""
+import json, os, re, subprocess, sys, tempfile
+
+page = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
+if os.path.isdir(page): page = os.path.join(page, 'index.html')
+if not os.path.isfile(page): sys.exit('no page at ' + page)
+log = open(sys.argv[2], encoding='utf-8', errors='replace').read() if len(sys.argv) > 2 and os.path.isfile(sys.argv[2]) else ''
+
+want_caps = 0
+m = re.search(r'captions - .*? on (\d+) photos', log)
+if m: want_caps = int(m.group(1))
+
+JS = r'''
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const out=[];
+for(const w of [1440,1024,768,641,390]){
+ const c=await b.newContext({viewport:{width:w,height:1000}});
+ await c.route(/^https?:/,r=>r.abort());
+ const p=await c.newPage();const errs=[];
+ p.on('pageerror',e=>errs.push(String(e.message).slice(0,120)));
+ await p.goto('file://'+process.argv[2],{waitUntil:'load'});
+ await p.waitForTimeout(2600);
+ const r=await p.evaluate(()=>{
+  const rows=[];
+  document.querySelectorAll('main .mm-row, main .photo-row, main .mm-imgs').forEach(row=>{
+   const rr=row.getBoundingClientRect(); if(rr.width<2) return;        // the phone swipe copy
+   const ims=[...row.querySelectorAll('img')].map(i=>{const b=i.getBoundingClientRect();
+     return {name:i.getAttribute('data-name')||(i.getAttribute('src')||'').split('/').pop(),
+             w:Math.round(b.width),h:Math.round(b.height),right:Math.round(b.right)};}).filter(i=>i.w>0);
+   if(ims.length) rows.push({w:Math.round(rr.width),right:Math.round(rr.right),
+                             beside:!!row.closest('.mm-float'),
+                             swipe:row.scrollWidth>row.clientWidth+1,ims});
+  });
+  const foot=document.querySelector('.site-foot .site-foot-in span');
+  return {scrollW:document.documentElement.scrollWidth,clientW:document.documentElement.clientWidth,
+          rows,caps:[...document.querySelectorAll('figcaption')].map(f=>f.textContent.trim()).filter(Boolean),
+          hero:!!document.querySelector('.hero'),panel:!!document.getElementById('p-curriculum'),
+          foot:foot?foot.textContent.trim():null};
+ });
+ r.width=w; r.errs=errs; out.push(r);
+ await c.close();
+}
+console.log(JSON.stringify(out));await b.close();})();
+'''
+js = tempfile.NamedTemporaryFile('w', suffix='.js', delete=False); js.write(JS); js.close()
+r = subprocess.run(['node', js.name, os.path.abspath(page)], capture_output=True, text=True, timeout=900)
+os.unlink(js.name)
+if r.returncode: sys.exit('the page could not be opened:\n' + r.stdout + r.stderr)
+data = json.loads(r.stdout.strip().splitlines()[-1])
+
+faults = []
+for d in data:
+    w = d['width']
+    for e in d['errs']: faults.append(f'{w}: script error - {e}')
+    if d['scrollW'] > d['clientW'] + 1: faults.append(f'{w}: the page scrolls sideways ({d["scrollW"]} wide on a {d["clientW"]} screen)')
+    if not d['hero']: faults.append(f'{w}: no hero')
+    if not d['panel']: faults.append(f'{w}: no menu panel')
+    if d['foot'] != '\u00a9 2026 Montessori Mentor': faults.append(f'{w}: the footer reads "{d["foot"]}"')
+    for row in d['rows']:
+        # her figures are for computers (831 and wider). From 641 to 830 the template sets 180 (31 Oct 2026),
+        # and on phones the images fill the swipe row.
+        ims = row['ims']
+        lim = (120 if row['beside'] else 150) if w >= 831 else 180 if w >= 641 else None
+        for i in ims:
+            # a swipe row on phones is meant to run past its edge (16 Oct 2026); the page itself must still not scroll sideways
+            if not row['swipe'] and i['right'] > row['right'] + 1: faults.append(f'{w}: {i["name"]} stands {i["right"] - row["right"]} past the right edge of its row')
+            if not row['swipe'] and i['w'] > row['w'] + 1: faults.append(f'{w}: {i["name"]} is {i["w"]} wide in a column of {row["w"]}')
+            if lim and i['h'] > lim + 1: faults.append(f'{w}: {i["name"]} is {i["h"]} high ({"beside text" if row["beside"] else "in a row"}, at most {lim})')
+        if len(ims) > 1:
+            hs = {i['h'] for i in ims}
+            if max(hs) - min(hs) > 1: faults.append(f'{w}: a row\'s images are not all the same height ({sorted(hs)}): ' + ', '.join(i['name'] for i in ims))
+            ws = [i['w'] for i in ims]
+            if min(ws) and max(ws) > 3 * min(ws):
+                big = max(ims, key=lambda i: i['w'])
+                faults.append(f'{w}: {big["name"]} is {big["w"]} wide, more than three times the smallest in its row ({min(ws)})')
+    if want_caps and len(d['caps']) != want_caps:
+        faults.append(f'{w}: {len(d["caps"])} captions on the page, the build placed {want_caps}')
+
+seen, keep = set(), []
+for f in faults:
+    k = re.sub(r'^\d+: ', '', f)
+    if k not in seen: seen.add(k); keep.append(f)
+print(f'Preview check {page}: 5 widths, {sum(len(d["rows"]) for d in data)} rows read, {len(data[0]["caps"])} captions.')
+for f in keep: print('  FAULT ' + f)
+print('PREVIEW CHECK PASSED' if not keep else f'PREVIEW CHECK FAILED ({len(keep)})')
+sys.exit(1 if keep else 0)
