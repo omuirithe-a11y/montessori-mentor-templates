@@ -73,7 +73,8 @@ note	tools/allowed/<page>-code.txt	-	one per page
 note	workspace/pages/<page>.build.sh	-	one per page
 note	workspace/records/<page>-EDITS.md	-	one per page
 folder	1mETDphMO7MkqIgyLcn3IoT5M-c6elxgs	2 Hero + Audience Card	Essential Elements heroes
-folder	1jOxo0ut3LxZynTjA71_1DBaetLW9EtTm	pages updated	Biography Word file
+folder	1bHiRCNMxS-yLY-C7iG6uL4l0FavwqT2G	1. Home Page	new and updated Word docs, Home Page section
+dfile	1rzgboBbxZjAE5Ln-9TLCpS7su_5IsWIE	1.5 Biography.docx	the Biography update, 20 Dec 2026
 url	https://montessorimentor.co.uk/the-history-of-education/	200	fixes job
 url	https://montessorimentor.co.uk/practical-life-resources/	200	fixes job
 url	https://montessorimentor.co.uk/essential-elements-resources/	200	fixes job
