@@ -1,0 +1,64 @@
+Screenshot review, 21 December 2026, by an independent agent.
+
+What I did: I compared the approved page and the final page at all five widths
+(1440, 1024, 768, 641 and 390 px) using the supplied full-page screenshots. I cut
+each tall image into strips with PIL and looked at them with my own eyes, approved
+beside final, top to bottom: seven strips at 1440 and whole-page overviews at the
+other four widths, plus magnified crops (1.6x to 4x) of every photo row, every
+caption, the signature block and the footer. To make sure my eyes had not skipped
+anything, I also ran a row-by-row pixel comparison at a very sensitive threshold
+(any pixel differing by more than 8 grey levels) to list every band of the page
+where the two differ, and then went and LOOKED at each band listed. Nothing was
+judged from the pixel figures alone; every difference below was seen.
+
+Differences seen:
+
+1. Every caption on the page is now italic, at all five widths. Wording, line
+   breaks and position of each existing caption are unchanged (checked one by one:
+   1884 aged 14 / 1886 (16) / 1896 (26) / 1898 (28) / 1910 (40) / 1913 (43), Rome
+   Training Course / 1915 (45), San Francisco. Adelia Pyle translating /
+   1923 (53), Rome / 1925, London / 1931 (61) / 1939 (69), London /
+   1939 - 1940 (69/70), India / 1950 (80), Sweden / 1951 (81) / 1951 (81)).
+   ON THE AGREED LIST (change 1).
+
+2. New caption "1916 (46) Barcelona, with Mario." under the fifth photo of the
+   1913-1923 row - the photograph of two figures under a tree. Correct photo.
+   ON THE AGREED LIST (change 2).
+
+3. New caption "1929 (59), with grandchildren." under the second photo of the
+   1925-1939 row - the family group portrait. Correct photo.
+   ON THE AGREED LIST (change 2).
+
+4. The signature image at the foot of the page is drawn smaller. Measured on the
+   screenshots: 866 x 150 px in the approved page, 571 x 99 px in the final page
+   at both 1440 and 1024. At 768 it goes from 688 x 119 (shrunk to fit the column)
+   to 571 x 99 (its own size). At 641 and 390 it is identical in both pages,
+   because at those widths it is scaled to fit the column and the two images have
+   the same proportions. It is sharper and no longer stretched.
+   ON THE AGREED LIST (change 3).
+
+5. The page is shorter: 5860 -> 5809 px at 1440, 6480 -> 6429 at 1024,
+   7938 -> 7918 at 768, unchanged at 641 and 390. Exactly the amount the signature
+   lost. A direct consequence of change 3.
+
+6. At 768 the smaller signature sits flush with the left edge of the text column,
+   leaving about 117 px of empty space to its right, whereas at 1024 and 1440 it
+   is centred in the column. Its left edge has not moved from where it was in the
+   approved page - only its right edge has come in - so this is a direct
+   consequence of change 3 and of alignment rules the page already had. Not a new
+   fault, but worth knowing: the owner may want it centred at that width too.
+
+7. At 768 the footer line "(c) 2026 Montessori Mentor / Back to top" lands one
+   pixel higher relative to the shortened page. Same words, same places, same
+   sizes; a rounding effect of the page being 20 px shorter. A direct consequence
+   of change 3.
+
+Nothing else differs anywhere. Outside the caption lines and the signature block,
+every pixel of the two pages is the same at 641 and 390 (whole page), and the same
+at 1440, 1024 and 768 once the shorter signature is allowed for. No image has
+moved, changed size or gone missing; no body text has changed; no row wraps
+differently; no caption sits under the wrong picture; nothing overlaps; the
+navigation bar, headings, links, carousel dots (six in both), the blue quotation
+panel and the footer are all unchanged.
+
+NO UNLISTED FAULTS SEEN

@@ -110,7 +110,7 @@ text = open(start, encoding='utf-8').read()
 tokens = set(re.findall(r'(?<![A-Za-z0-9_-])1[A-Za-z0-9_-]{24,43}(?![A-Za-z0-9_-])', text))
 tokens |= {h for h in re.findall(r'(?<![0-9a-fA-F])[0-9a-f]{8}(?![0-9a-fA-F])', text) if re.search(r'[a-f]', h) and re.search(r'[0-9]', h)}
 tokens |= {'https://claude.ai/artifact/' + a for a in re.findall(r'claude\.ai/artifact/([A-Za-z0-9]+)', text)}
-tokens |= set(re.findall(r'(?<![\w/.-])((?:[\w.-]+/)+[\w.<>-]+\.(?:py|sh|js|md|txt|html|zip|json))', text))
+tokens |= set(re.findall(r'(?<![\w/.-])((?:[\w.-]+/)+[\w.<>-]+\.(?:py|sh|json|js|md|txt|html|zip))', text))
 for tok in sorted(tokens):
     if tok not in known: fail(f'START-HERE names {tok}', 'not in workspace/refs.txt')
 

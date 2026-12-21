@@ -6,6 +6,16 @@ file	workspace/tools/refs_check.py	-	this check
 file	workspace/tools/setup_workspace.sh	-	set-up
 file	workspace/tools/preview_check.py	-	the preview gate (section 2 step 2)
 file	workspace/tools/compare_pages.py	-	the final page against the approved preview, element by element
+file	tools/compare_pages.py	-	as START-HERE names it in section 2
+file	tools/allowed/biography-code.txt	-	as START-HERE names it in section 2
+file	workspace/pages/biography.build.sh	-	the Biography build command
+file	workspace/pages/biography.py	-	Biography page settings (captions from the Word text boxes)
+file	workspace/pages/biography-edits.py	-	her edits on the Biography preview, re-appliable
+file	workspace/pages/biography-noblur.json	-	her words: no image on Biography is blurred
+file	workspace/pages/biography-compare-allowed.txt	-	what may differ from the approved Biography preview
+file	workspace/tools/allowed/biography-code.txt	-	Biography's own code beyond the template
+file	workspace/records/biography-EDITS.md	-	her edits on Biography, in her words
+file	workspace/records/checks/biography-gate-21dec.txt	-	the Biography gate, GATE PASSED
 note	files/org-rule.html	-	Drive "Claude December 2026/files/org-rule.html"; in the working copy at the top as org-rule.html
 file	org-rule.html	-	top of the working copy
 file	tools/build_page.py	-	build
@@ -81,3 +91,11 @@ url	https://montessorimentor.co.uk/the-history-of-education/	200	fixes job
 url	https://montessorimentor.co.uk/practical-life-resources/	200	fixes job
 url	https://montessorimentor.co.uk/essential-elements-resources/	200	fixes job
 url	https://montessorimentor.co.uk/the-history-of-montessori-education/	200	fixes job
+note	d9adef43	-	the Biography upload zip sha256; the zip went to her and is not kept in the working copy
+file	pages/biography-compare-allowed.txt	-	what may differ from the approved Biography preview
+file	pages/biography-edits.py	-	her edits on the Biography preview, as START-HERE names it
+file	pages/biography-noblur.json	-	her words: no image on Biography is blurred
+file	pages/biography.build.sh	-	the Biography build command, as START-HERE names it
+file	pages/biography.py	-	Biography page settings, as START-HERE names it
+file	records/biography-EDITS.md	-	her edits on Biography, in her words
+file	records/checks/biography-gate-21dec.txt	-	the Biography gate, GATE PASSED

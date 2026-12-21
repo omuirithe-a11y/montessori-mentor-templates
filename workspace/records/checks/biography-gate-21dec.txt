@@ -1,0 +1,32 @@
+  3. The signature is drawn at its own size, 571 by 99, instead of being stretched to 865 wide.
+     It still spans about three quarters of the column, as in your PDF.
+  4. Nothing else. Your four edits are unchanged, and the caption your PDF does not draw
+     ("1951 (81), Switzerland.") is left off, on your word.
+owner's confirmation:
+  The owner, 21 December 2026, 13:34 (Asia/Ho_Chi_Minh), after the list of changes above was put to her at 11:32:
+    "Go"
+  Her earlier words on the same page, the same day:
+    10:44  "Finished. Looks good."
+    10:58  "Italics are right. 1951 (81), Switzerland." - ignore this"
+    11:47  "Turn on an agent to do the review, for this page and for every page"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: 122 widths
+height 1440: {"1s": 5032, "4s": 5032, "scrolled": 5032, "largest margin": [30, "P.mm-gl "]}
+  ok
+height 390: {"1s": 11926, "4s": 11926, "scrolled": 11926, "largest margin": [22, "P.mm-pdfline This biography of Maria Montes"]}
+  ok
+image sizes: 34 large images; 10 under 1600 px long side, 22 under 2900 px; smallest 260 px; missing 0
+  under 1600: 006.jpg 1536x1024, 008.jpg 197x260, 009.jpg 188x260, 014.jpg 1200x1500, 019.jpg 258x260, 025.jpg 380x260, 027.jpg 425x260, 028.jpg 183x260, 029.jpg 398x260, 034.jpg 571x99
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.77, "014.jpg": 0.73, "021.jpg": 0.73, "028.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.78, "014.jpg": 0.77, "021.jpg": 0.75, "028.jpg": 0.73} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: PLACE OK
+lines through text: 0 at 8 widths
+format: RESULT: 54 differences (words and italic/bold/underline); 4 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screenshot review: NO UNLISTED FAULTS SEEN
+one spacing rule against the approved preview: ALL OK (52 widths)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/bio/send/biography-UPLOAD.zip (d9adef43) | review only: /home/claude/bio/send/biography-NO-COPY-PROTECTION-REVIEW-ONLY.zip
+
+[exited with code 0]

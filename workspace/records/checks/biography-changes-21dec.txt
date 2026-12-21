@@ -1,0 +1,8 @@
+Biography - what changed from the page you approved at 10:44
+1. Two captions that were missing are now on the page: "1916 (46) Barcelona, with Mario." and
+   "1929 (59), with grandchildren." Both are in your Word file and your PDF draws them under those images.
+2. Every caption is italic, as in your Word file and your PDF.
+3. The signature is drawn at its own size, 571 by 99, instead of being stretched to 865 wide.
+   It still spans about three quarters of the column, as in your PDF.
+4. Nothing else. Your four edits are unchanged, and the caption your PDF does not draw
+   ("1951 (81), Switzerland.") is left off, on your word.

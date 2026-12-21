@@ -109,7 +109,7 @@ How:
 - **Build guard:** retired 20 Dec 2026 (her words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
+Last updated: 21 Dec 2026 afternoon (the working copy moved back to GitHub; the fixes job live; Biography built and sent).
 
 **21 Dec 2026:** the working copy moved back to the GitHub repository and the zip bundle was retired (sections 1, 6 and 8). Yesterday's work was pushed to the repository, which had been left at 12 Nov. Start of a chat is now: attach the repository, clone, set up - no search, no download, no unzip. End of a chat is one push. The references check moved to the end of a chat.
 
@@ -118,6 +118,8 @@ Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
 - Her answer, 21 Dec 2026: the third spelling on The History of Education stays as it is - "Froebel" inside the description of Barbara Ruth Peltzman's reference book ("no leave it"). The rule Fröbel is for her own text. Don't correct this one in a later chat.
 
 **Site, checked 20 Dec 2026 in the live menu:** 43 pages live; 68 menu entries have no page yet (Essential Elements 11, Curriculum 8, Play 11, Administration 10, Parents 7, Education 21). Counted from the home page's menu. Checked on all 42 linked pages 20 Dec: the 12 Nov menu fix is live on 40; on essential-elements-resources and the-history-of-montessori-education "The English Curriculum" is still plain text. The 7 Nov fixes are not live: History of Education still has "Froëbel" once ("Friedrich Froëbel"; rule: Fröbel), and Practical Life Resources' footer has no "© 2026".
+
+**The first task of the next chat** (her question, 21 Dec): check whether Biography is live at https://montessorimentor.co.uk/biography/ (byte-compare it with the zip that was sent, sha256 d9adef43, as was done for the fixes job), then ask her which English Curriculum Resources page to build and build that one, by section 2. One page per chat.
 
 **The plan:**
 1. Work left: the 68 pages; the 10 queued Essay template changes below (each needs a preview and her written yes); menu changes as their own job (section 3).
@@ -134,7 +136,14 @@ Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
 - The build guard is retired (section 6).
 - The claude.ai data export of 16 Nov was not kept; she may download a new one (Settings > Privacy > Export data). Not needed for the plan.
 
-**Next job after the fixes and Biography (her words, 12 Nov: "tomorrow english resources will be built"): build the English Curriculum Resources pages** (menu entries Resources 1-7 under The English Curriculum), from the Word files in the Drive folder in section 6, with the Resources Code Template, by section 2. One page per chat (rule 11): start with the first page she names. Faces first for any image with children. Note the menu names (Resources 1 - Montessori ... Resources 7 - Articles, Books and Research) differ a little from the Drive folder names; ask her which name the page takes if the Word file does not settle it.
+**Next job (her words, 12 Nov: "tomorrow english resources will be built"; the fixes job is live and Biography is sent): build the English Curriculum Resources pages** (menu entries Resources 1-7 under The English Curriculum), from the Word files in the Drive folder in section 6, with the Resources Code Template, by section 2. One page per chat (rule 11): start with the first page she names. Faces first for any image with children. Note the menu names (Resources 1 - Montessori ... Resources 7 - Articles, Books and Research) differ a little from the Drive folder names; ask her which name the page takes if the Word file does not settle it.
+
+**Biography: built, approved and sent, 21 Dec 2026. Not yet confirmed uploaded.** Upload zip sha256 d9adef43, GATE PASSED (gate output: records/checks/biography-gate-21dec.txt). Her approval: "Finished. Looks good." (10:44), "Italics are right." (10:58), "Go" (13:34) to the list of changes made after her approval.
+- Built from Drive "Montessori Mentor/1. Home Page/1.5 Biography.docx" (1rzgboBbxZjAE5Ln-9TLCpS7su_5IsWIE, changed 20 Dec 2026), with the Essay Code Template, the live Home-section hero and images shown at 960. Build command: pages/biography.build.sh; page settings: pages/biography.py; her edits re-applied by pages/biography-edits.py, so a rebuild gives the approved page again without hand work.
+- Faces: none blurred. Her words, 21 Dec: "no photos on this document need to be blurred." (record pages/biography-noblur.json.)
+- 34 images (23 on the old live page), 18 captions. Her edits, in her words: records/biography-EDITS.md - one caption for the India row, a divider before the AMI line, the last row's gaps halved, the San Francisco caption on four lines, captions italic.
+- Her word on image sizes, 21 Dec: "There are no bigger file sizes freely available, so I have no choice but to use those." Ten of the 34 are under 1600 px on the long side (smallest 260). Don't raise it again.
+- The page's own code beyond the template: tools/allowed/biography-code.txt. What may differ from the approved preview: pages/biography-compare-allowed.txt.
 
 **The Prepared Environment: live 12 Nov 2026** (she uploaded it). Approved preview version 8, https://claude.ai/artifact/H4KWYZ1yfhrk5wPTbN5yTD. Upload zip sha256 8612affd, GATE PASSED (record: workspace/records/the-prepared-environment-gate-12nov.txt). Live check: the live index.html equals the sent page; all 431 images load; spacing ok at 1440, 768, 390. Her edits, in her words: workspace/records/essay-template-and-prepared-environment-EDITS-12nov.md. Made on this page only: all dividers removed and two added back (above "Preparing environments" and "But I digress ..."); rows of images 40/40; 20 under Before/After (blue); gap between quotation lines 20; no line under Table of contents entries; gaps of 50 in six rows (narrowing on narrower screens before the images shrink); Mats image moved into the row below; quotation wrapping the Madonna circle; text edits. The unblurred full-size originals (215, from the Word file, named by their number on the page) were sent to her as four downloads (001-057, 058-145, 146-165, 166-216; the upload limit is 400 MiB per file).
 
@@ -153,6 +162,10 @@ Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
 10. Make make_final.py, onecheck.js and the gate work for any page.
 
 **Lessons from the 21 Dec chat:**
+- Answer her question in the reply she asks it in (21 Dec: "Try and answer questions when they're asked in future"). She is working while Claude works; a question left for later costs her a message.
+- Edits are not held for a "go" (21 Dec: that was "an offhand comment yesterday", not a rule). Each edit is made on the preview as it arrives; the check and the republish are done once when they stop. She can send more at any time.
+- The format check against the Word file earned its place: it found two captions the page was missing and the upright captions. Read its categories, not only its count.
+- A caption in Word may be a plain paragraph in a text box, not a "Caption" paragraph. The PDF decides where a caption belongs.
 - A preview went to her straight from the build, unlooked at. Both faults in it would have been caught by opening the page: every caption missing, and the signature strip filling a row. The preview check in section 2 step 2 now stands in the way; it was tested on that very build and fails it.
 - Captions: her Word files keep them in text boxes (style "Caption"), which the converter has not read since 29 Sept 2026 (her answer 12b). A page may now ask for them in its settings file (CAPTIONS_FROM_WORD = True, or CAPTION = {...} by Word image name) and every one is checked against the PDF: a caption is used only where the PDF draws that exact line directly under that photo. Nothing is automatic, so no page built before today changes. The builder now passes those two settings, and only those two, to the converter.
 - A Word picture is no longer paired with a place in the PDF whose shape differs by more than 1.6 times. The Biography signature (5.8:1) had been matched into a photo's place inside a row.
