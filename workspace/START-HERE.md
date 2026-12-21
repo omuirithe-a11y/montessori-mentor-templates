@@ -111,6 +111,10 @@ Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
 
 **21 Dec 2026:** the working copy moved back to the GitHub repository and the zip bundle was retired (sections 1, 6 and 8). Yesterday's work was pushed to the repository, which had been left at 12 Nov. Start of a chat is now: attach the repository, clone, set up - no search, no download, no unzip. End of a chat is one push. The references check moved to the end of a chat.
 
+**The fixes job: done and sent, 21 Dec 2026** (fixes-21dec.zip, index.html only, one folder per page: the-history-of-education, practical-life-resources, essential-elements-resources, the-history-of-montessori-education). Each page is the live page of 21 Dec with one substitution and nothing else (proved by rebuilding it from the live copy); after the menu change both menu pages' menus equal a page that already had the link, apart from the aria-current marks; checked at 1440 and 390 with the panel opened. Not yet confirmed uploaded.
+
+- Her answer, 21 Dec 2026: the third spelling on The History of Education stays as it is - "Froebel" inside the description of Barbara Ruth Peltzman's reference book ("no leave it"). The rule Fröbel is for her own text. Don't correct this one in a later chat.
+
 **Site, checked 20 Dec 2026 in the live menu:** 43 pages live; 68 menu entries have no page yet (Essential Elements 11, Curriculum 8, Play 11, Administration 10, Parents 7, Education 21). Counted from the home page's menu. Checked on all 42 linked pages 20 Dec: the 12 Nov menu fix is live on 40; on essential-elements-resources and the-history-of-montessori-education "The English Curriculum" is still plain text. The 7 Nov fixes are not live: History of Education still has "Froëbel" once ("Friedrich Froëbel"; rule: Fröbel), and Practical Life Resources' footer has no "© 2026".
 
 **The plan:**
