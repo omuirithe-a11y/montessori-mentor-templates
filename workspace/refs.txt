@@ -1,0 +1,80 @@
+# References named in START-HERE (workspace/START-HERE.md). kind<TAB>target<TAB>expected<TAB>note. See tools/refs_check.py.
+# --- bundle files
+file	workspace/START-HERE.md	-	master copy of START-HERE
+file	workspace/refs.txt	-	this list
+file	workspace/tools/refs_check.py	-	this check
+file	workspace/tools/setup_workspace.sh	-	set-up
+note	files/org-rule.html	-	Drive "Claude December 2026/files/org-rule.html"; in the bundle at the top as org-rule.html
+file	org-rule.html	-	top of the bundle
+file	tools/build_page.py	-	build
+file	tools/build_guard.sh	-	build guard
+file	tools/fetch_drive.py	-	Drive files over 10 MB
+file	tools/faces.py	-	faces
+file	tools/blur/setup_blur.py	-	faces set-up
+file	tools/blur/method.py	-	faces method tool
+file	tools/blur/method_sheet.py	-	faces
+file	tools/blur/method_check.py	-	faces
+file	tools/blur/changed.py	-	faces
+file	tools/blur/grid.py	-	faces
+file	faces/yunet.onnx	-	faces model
+file	tools/lines_v2.py	-	check
+file	tools/menu-9-nov/mcheck.js	-	menu check
+file	tools/v8/FINGERPRINTS.txt	-	fingerprints
+file	tools/v8/format_check_word.py	-	check
+file	tools/v8/place_check.py	-	check
+file	tools/v8/send_gate_pe12.sh	-	gate
+file	tools/v8/strip_compare_nolive.py	-	check
+file	tools/allowed/the-english-curriculum-code.txt	-	template queue item 8
+file	pages/pe-final/onecheck.js	-	check
+file	pages/pe-final/onecheck-pe12.js	-	check
+file	workspace/pages/pe-final/make_final.py	-	finish
+file	workspace/pages/pe-final/mm-one-spacing.js	-	spacing rule
+file	workspace/pages/pe-final/approved-preview-index.html	-	approved look
+file	workspace/pages/ec-final/approved-preview-index.html	-	approved look
+file	workspace/records/essay-template-and-prepared-environment-EDITS-12nov.md	-	her words 12 Nov
+file	handover-2026-10-29-evening/tools-v5-fixA/strip_protect.py	-	strip copy protection
+file	handover-2026-10-29-evening/tools-v5-fixA/speed_check.py	-	check
+file	handover-2026-10-29-evening/tools-v5-fixA-200/vfast.py	-	check
+file	handover-2026-10-29-evening/tools-v5-fixA-200/stable.py	-	check
+contains	workspace/records/the-prepared-environment-gate-12nov.txt	8612affd	PE upload zip fingerprint
+# --- fingerprints
+sha	Essay Code Template.html	31c43e91	current Essay template
+sha	Resources Code Template.html	7f9458c9	current Resources template
+sha	workspace/templates/Essay Code Template.html	9c8448c3	older copy, not to use
+sha	workspace/templates/Resources Code Template.html	f14174ee	older copy, not to use
+sha	workspace/faces/BLUR-METHOD-26-oct-v22.md	1dc672e9	faces method v22
+# --- site
+url	https://montessorimentor.co.uk/	200	live site
+# --- Drive (checked by the chat with the Drive connector)
+folder	1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu	Montessori Mentor	her Word files, heroes, bundle
+folder	17toIh1tVzYxG8UaOiT2_ZNbPm1qM4eUY	workspace	Claude December 2026/workspace
+folder	1VrNJxt8FpPRmyNaYvZI5XJ1i-bksyujs	Templates	Claude December 2026/Templates
+folder	1VZL3oTMC8eNapw1MpPymusl76fAVuoX0	English	English Resources
+folder	1eeUf8nlSQVmwdHpHbolyRmXl3LUa0gXn	3.5.1 Resources 1 - Curriculum, Scope and Sequence, Montessori	
+folder	1yJ8fYyx9ATPYdMBMWTBt_VqETbULHjS7	3.5.2 Resources 2 - Oral Language	
+folder	1EIKZ6-ZifxRkiWpzjBzX9dd8kNf-tt3c	3.5.3 Resources 3 - Keys to Literacy	
+folder	1SnQMiNrx3AzJN6UHWAV96wPD-AYI2aVk	3.5.4 Resources 4 - Reading	
+folder	18HcrdvDFW8IJZK7Y2h8WUsSZVTSkH9nh	3.5.5 Resources 5 - The Pink, Blue and Green Series	
+folder	1IOUkYdZIUIcFv9EX07zAV95CCjD_6qdD	3.5.6 Resources 6 - Handwriting	
+folder	1gWcPFmMGzYAdSqTbEz6ECe0IoispEmTQ	3.5.7 Resources 7 - Research	
+note	1e4C3pZMYVQ5A0CjFls6f4feLVWespwm0	-	her older Word folder, not visible to the connector (START-HERE says so)
+note	Mentor/mm-bundle.zip	-	the bundle: checked as bundle below
+folder	mm-bundle.zip	exactly one in 1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu	search_files in the Montessori Mentor folder, title mm-bundle.zip, not trashed
+# --- artifacts
+note	https://claude.ai/artifact/BnnZQ8r4hibfzj53cfLkCs	-	not found by the Artifact tool 20 Dec 2026; heroes are in Drive hero folders
+note	https://claude.ai/artifact/H4KWYZ1yfhrk5wPTbN5yTD	-	not found by the Artifact tool 20 Dec 2026; page in workspace/pages/pe-final/approved-preview-index.html
+# --- Project docs (Projects tool)
+projectdoc	claude/START-HERE.md	-	
+projectdoc	claude/BLUR-METHOD-26-oct.md	-	
+projectdoc	claude/preferences.md	-	
+projectdoc	claude/site-facts.md	-	
+# --- named with a placeholder, not a real file
+note	tools/allowed/<page>-code.txt	-	one per page
+note	workspace/pages/<page>.build.sh	-	one per page
+note	workspace/records/<page>-EDITS.md	-	one per page
+folder	1mETDphMO7MkqIgyLcn3IoT5M-c6elxgs	2 Hero + Audience Card	Essential Elements heroes
+folder	1jOxo0ut3LxZynTjA71_1DBaetLW9EtTm	pages updated	Biography Word file
+url	https://montessorimentor.co.uk/the-history-of-education/	200	fixes job
+url	https://montessorimentor.co.uk/practical-life-resources/	200	fixes job
+url	https://montessorimentor.co.uk/essential-elements-resources/	200	fixes job
+url	https://montessorimentor.co.uk/the-history-of-montessori-education/	200	fixes job

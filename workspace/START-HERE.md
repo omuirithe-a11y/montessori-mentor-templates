@@ -1,0 +1,162 @@
+# Montessori Mentor website - start here
+
+The only instructions file. Updated 9 Nov 2026 (sections 2, 6 and 7 updated 12 Nov evening; sections 1, 3, 3b, 4, 6, 7 and 8 updated 20 Dec 2026 because GitHub can no longer be reached from new chats). It replaces every earlier START-HERE, HANDOVER, DECISIONS-LOG, BUILD-ORDER, check list, lessons file and agent instruction (owner, 9 Nov: "Remove old outdated unhelpful commands orders etc from start-here. I want each new chat to open with this plan, this way of building a page"). Those files have been removed from the Project; copies are kept in workspace/records/ for history only. Never follow them. Where two decisions conflict, the most recent one is followed.
+
+**At the start of every chat, follow section 1 of claude/START-HERE.md. One page per chat.**
+
+The website is montessorimentor.co.uk. The pages are built from the owner's Word essays and hosted on Hostinger.
+
+## 1. Start of each chat
+1. Set up the workspace. GitHub cannot be reached from new chats (20 Dec 2026), so the working copy is the bundle on Google Drive: "Montessori Mentor/mm-bundle.zip" (find it with the Drive connector: search_files with `parentId = '1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu' and title = 'mm-bundle.zip' and trashed = false` (there must be exactly one); its id changes each chat) (templates, workspace with every tool, and the handover check tools). Download it with the Google Drive connector (download_file_content), then:
+   ```
+   unzip -q mm-bundle.zip -d /home/claude/montessori-mentor-templates
+   cd /home/claude/montessori-mentor-templates && git init -q && git add -A && git -c user.email=mm -c user.name=mm commit -qm bundle
+   bash workspace/tools/setup_workspace.sh
+   ```
+   It ends with SET-UP SUCCEEDED or SET-UP FAILED (tested 20 Dec 2026: SUCCEEDED; references check PASSED). If it fails, tell the owner before doing anything else. For faces work also run `python3 /home/claude/mm/tools/blur/setup_blur.py` (installs mediapipe and downloads the two Google face models, checking their fingerprints; the sources were reachable on 20 Dec).
+2. References check: `python3 /home/claude/montessori-mentor-templates/workspace/tools/refs_check.py`. It checks everything this file names (list: workspace/refs.txt) against the bundle, Drive and the site, and writes /home/claude/refs-check/connector-checks.txt: check each line with the Drive connector (get_file_metadata: exists, not trashed, title as given), the Artifact tool (get_artifact) or the Projects tool (project_info lists the doc), write `<target> OK` or `<target> FAIL <reason>` lines to /home/claude/refs-check/connector-results.txt, and run it again. It must end REFS CHECK PASSED. If it fails, tell the owner before doing anything else.
+3. Read this file (the master copy is workspace/START-HERE.md in the bundle; the Project copy is uploaded from it), claude/preferences.md and claude/site-facts.md.
+4. First reply: one line saying whether set-up and the references check passed, then the answer to her message. Don't send a list of files read, and don't send a report.
+
+## 2. How a page is built
+The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The most important thing to do now is to preserve this way of building pages". First used for The Prepared Environment: it was finished in one evening of edits on a live preview, after 8 builds by the old way.
+
+1. **Faces first**, for any image with children (section 4).
+2. **Build once** from the Word file and the Essay or Resources Code Template: `python3 tools/build_page.py` (each page's command goes in workspace/pages/<page>.build.sh). Put the one spacing rule (workspace/pages/pe-final/mm-one-spacing.js) in the page. Take the copy protection out (handover-2026-10-29-evening/tools-v5-fixA/strip_protect.py) and publish the page as a preview artifact. That preview is the working copy. Don't build again for edits.
+3. **She edits on the live preview.**
+   - Queue each edit as she sends it (one line back: what is queued, for which page). Make them all together when she says (12 Nov: "no. i don't want to wait a few minutes between edits"; "make those changes now", "finished. go"). If she says an edit is also for the template, queue it for the template too; otherwise it is for the page only (12 Nov: "when I want them to be included as changes to the essay template I'll say so").
+   - Every question about something visible comes with the preview open.
+   - Answers are bare numbers: "The space between those two paragraphs is 29". One number only (12 Nov: "stop with thr two cunitn mesaurements"). A gap between lines of text is from the bottom of the letters to the top of the next line's capitals (lines 36 apart in 18 px text is a gap of 24). Don't explain measuring methods, and don't quote phone figures.
+   - Write her words for each edit in workspace/records/<page>-EDITS.md.
+4. **The one spacing rule** (mm-one-spacing.js) sets all vertical spacing:
+   - 30 between blocks, measured from the bottom of the text (its baseline) or image above to the top of the capitals or image below;
+   - 40 above and below quotations;
+   - 40 from the hero to "Table of contents";
+   - 40 from the last line to the blue footer;
+   - a red heading's line 16 below its letters;
+   - side images level with the top of the capitals of the first line beside them.
+
+   (12 Nov figures in mm-one-spacing.js: red headings 50 above; 18 after a blue heading before text; quotations 40/40. See section 7.)
+
+   The template's spacing scripts may not change those blocks: they rewrite margins about 29,000 times in the 9 seconds after the page opens, which is why the old spacing was never consistent. Never add spacing fixes to those scripts.
+5. **"Finished" means the preview is the page.** There is no new build. Run `python3 workspace/pages/pe-final/make_final.py <last build zip> <approved preview index.html> <out zip>`. It puts copy protection back, keeps the full-size images, leaves out deleted images, and proves that the page equals the approved preview. If the last build zip is gone (new session) and the page is already live, make a base zip from the live page folder: its index.html and every image it uses, downloaded from montessorimentor.co.uk (these are the blurred copies; done for The Prepared Environment, 12 Nov). The Word file comes from Drive with `python3 tools/fetch_drive.py <file id> <out>` (any size).
+6. **The checks, once, one at a time, with nothing else running.** The machine has two processors, and a second browser job made the speed check fail on 9 Nov. Put the results next to the zip.
+   - Code check (tools/v8/strip_compare_nolive.py). Add the preview's new lines to tools/allowed/<page>-code.txt, with her words.
+   - Format check against the Word file (tools/v8/format_check_word.py). Her edits should be the only new differences.
+   - 122 widths (vfast.py), height (stable.py at 1440 and 390), placement (tools/v8/place_check.py) and speed (speed_check.py). The first three are in handover-2026-10-29-evening/tools-v5-fixA-200, speed_check.py in tools-v5-fixA.
+   - The spacing check at all 122 widths (pages/pe-final/onecheck.js; for her 12 Nov figures, images 40/40 and 20 under Before/After, pages/pe-final/onecheck-pe12.js).
+   - Lines through text (tools/lines_v2.py, 8 widths).
+   - Screenshots of the final page compared with the approved preview at 1440, 1024, 768, 641 and 390 (a fixed pixel comparison; an agent judges only the differences, if agents are on).
+
+   Fix any fault in the page, then run the checks again.
+7. **Gate:** tools/v8/send_gate_pe12.sh (send_gate_pe.sh plus her 12 Nov "photos 40/40" in the placement check) must print GATE PASSED. Then send the UPLOAD zip with one line of context.
+
+## 3. Menu changes on every page
+This is a separate job with no page build:
+1. Download every live page's index.html (the links in the home page's menu).
+2. Replace only the panel that changed. Byte-compare each page with live outside that panel: 0 differences.
+3. Check the panel on every page at 1440 and 390 (tools/menu-9-nov/mcheck.js; open the panel with a script click).
+4. Zip index.html only, one folder per page, with the home page at the root.
+5. Make the same change in both Code Templates (the copies at the top of the bundle), and re-pin tools/v8/strip_compare_nolive.py to the new template sha256.
+
+## 3b. Template work
+Before changing either Code Template, read these, and nothing else:
+1. This file: section 2, and the "Next job" list in section 7.
+2. The Project's saved preferences, "Site style" part. It holds her figures: fonts, spacing, dividers, image heights, lists, menu, footer.
+3. The template itself, at the top of the bundle (Essay Code Template.html or Resources Code Template.html).
+4. The approved look: workspace/pages/pe-final/approved-preview-index.html (The Prepared Environment, approved by her 8 Nov), workspace/pages/ec-final/approved-preview-index.html (The English Curriculum, approved 12 Nov), and workspace/pages/pe-final/mm-one-spacing.js (the spacing rule).
+
+How:
+1. Show the change on a live preview of a real page. Use The Prepared Environment's approved page unless the change is about something that page doesn't have.
+2. She agrees in writing to one sentence stating the change itself: what changes, at which widths, on which pages. Never edit a template before that.
+3. Change the template only in the bundle copy, one change at a time.
+4. Check the test page before and after at every width (onecheck.js plus a position comparison): only the agreed change may differ.
+5. Re-pin tools/v8/strip_compare_nolive.py to the new template sha256, renew both FINGERPRINTS lists, and update section 7.
+6. Live pages change only when they are rebuilt.
+
+## 4. Faces (images with children)
+- The blur-faces skill is not installed (20 Dec 2026); the method file below is the instruction.
+- The method is claude/BLUR-METHOD-26-oct.md in the Project, version 22, agreed by her on 26 Oct (sha256 1dc672e9; its first line says "FOR AGREEMENT, not yet agreed" - the file is dated 26 Oct 10:1x, and her agreement is recorded as 26 Oct 13:47 in the blur-faces skill). Read it in full before any faces work. Copies: workspace/faces/BLUR-METHOD-26-oct-v22.md in the bundle; Drive "Claude December 2026/faces-tools".
+- Where the method names Project locations, the bundle replaces them (20 Dec 2026): item 1 set-up = section 1 of this file plus `python3 /home/claude/mm/tools/blur/setup_blur.py`; items 2 and 25 faces data = workspace/faces-data/ in the bundle; item 23 check reports = workspace/records/checks/ in the bundle. Its references to claude/checks/... are history only. The tools: tools/faces.py, tools/blur/ (method.py, method_sheet.py, method_check.py, changed.py, grid.py), blur2/.
+- The order: round 1 sheet, her answer, blur, round 2 sheet, her answer, a separate agent's pixel check.
+- The preview can start from the round 1 blurred images while the rounds go on. The upload zip comes only after the last round.
+- When a new Word file arrives, compare its images with the old one by sha256, because Word renames images (8 Nov).
+
+## 5. Standing rules (the owner's own words; nothing else is a rule)
+1. Nothing is uploaded without her "go". She uploads to Hostinger herself.
+2. Her originals (Word files, PDFs, images) are never edited; work on copies.
+3. Page text comes from her Word documents word for word. Typos are corrected without asking and listed ("correct all typos on every page. do not ask about this again").
+4. Uploads replace, they never merge: a page folder sent is complete. For a change to a live page only, send index.html only.
+5. Copy protection is added to every page just before it is published.
+6. Say "image", never "photo".
+7. Plain English. She never runs commands. When you send her somewhere, give the full link on its own line first, then the steps.
+8. Questions: decide wherever the evidence settles it. Otherwise ask one simple question, with the live preview open.
+9. Answers are short. Give bare numbers, no phone figures and no measuring methods. An independent agent checks and corrects every answer before it is sent (8 Nov; 9 Nov: "Agents look at and correct all answers"). The agent is given the exact final text. What it passes or corrects is sent word for word. If any word is changed after the check, the changed text goes back to an agent before it is sent. (11 Nov she said "stop all agents now". 12 Nov: "start the agents again", then "stop the agents"; at the end of 12 Nov agents are OFF. She sometimes asks for one answer to be agent-checked ("have an agent check that answer"); do that one. Ask her before turning checks back on for every reply.)
+10. If a fault, mistake or typo is found, correct it at once.
+11. One page per chat.
+12. Don't refer to The English Curriculum build or its decisions (8 Nov: "Whatever was done with that build was wrong"). This means the old builds before 8 Nov; the page finished on 12 Nov by section 2 is a valid reference.
+13. "save this" means a download link, never GitHub.
+
+## 6. Where things are
+- **Working copy (templates and every tool):** Google Drive "Montessori Mentor/mm-bundle.zip" (section 1; its id changes each chat). The same files are also loose in Drive "Claude December 2026": workspace (17toIh1tVzYxG8UaOiT2_ZNbPm1qM4eUY), Templates (1VrNJxt8FpPRmyNaYvZI5XJ1i-bksyujs), handover-2026-10-29, files/org-rule.html. The GitHub repository omuirithe-a11y/montessori-mentor-templates held the master copies until 12 Nov; new chats cannot reach it.
+- **Current templates (12 Nov evening):** Essay sha256 31c43e91, Resources 7f9458c9. Drive's Templates folder has these; workspace/templates/ holds older copies (9c8448c3, f14174ee) - don't use them.
+- **Her Word files, PDFs, heroes and audience cards (shared 20 Dec 2026):** Drive folder "Montessori Mentor", https://drive.google.com/drive/folders/1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu. It holds: hero folders 1-8 ("2 Hero + Audience Card", "4. Hero + Audience Card", "7. Hero + Audience Card", the others "N. Hero"), with the audience-card Word files for Essential Elements, Curriculum and Play, and 8.0 Resources; the folder "English" (below); and the Essential Elements Word files and PDFs 2.2.0 The Prepared Environment (live), 2.2.1 The Prepared Environment Resources, 2.2.2 Essential Characteristics, 2.2.3 The Prepared Outdoor Environment, 2.2.4 Anji Play (2.2.1-2.2.4 dated 13-16 Nov, not yet built). 2.2.0 docx is 1.16 GB and 2.2.3 docx 226 MB: use tools/fetch_drive.py.
+- **English Curriculum Resources Word files:** "Montessori Mentor/English" (1VZL3oTMC8eNapw1MpPymusl76fAVuoX0), one subfolder per page: 3.5.1 (1eeUf8nlSQVmwdHpHbolyRmXl3LUa0gXn), 3.5.2 (1yJ8fYyx9ATPYdMBMWTBt_VqETbULHjS7), 3.5.3 (1EIKZ6-ZifxRkiWpzjBzX9dd8kNf-tt3c), 3.5.4 (1SnQMiNrx3AzJN6UHWAV96wPD-AYI2aVk), 3.5.5 (18HcrdvDFW8IJZK7Y2h8WUsSZVTSkH9nh), 3.5.6 (1IOUkYdZIUIcFv9EX07zAV95CCjD_6qdD), 3.5.7 (1gWcPFmMGzYAdSqTbEz6ECe0IoispEmTQ). Files over 10 MB: tools/fetch_drive.py (tested 20 Dec 2026: 13 MB Resources 3 Word file fetched whole). It works only for files shared by link, as everything in "Montessori Mentor" is. The site montessorimentor.co.uk can be reached from the workspace (allowed 20 Dec 2026).
+- **Word files for the other sections:** her older Drive folder https://drive.google.com/drive/folders/1e4C3pZMYVQ5A0CjFls6f4feLVWespwm0 is not visible to the Drive connector; the "Montessori Mentor" folder above has no page Word files for Curriculum (other than English), Play, Administration, Parents or Education (20 Dec 2026).
+- **Hero images:** Drive "Montessori Mentor", one folder per section ("1. Hero", "2 Hero + Audience Card" (Essential Elements, id 1mETDphMO7MkqIgyLcn3IoT5M-c6elxgs), "3. Hero", "4. Hero + Audience Card", "5. Hero", "6. Hero", "7. Hero + Audience Card", "8. Hero" (Resources)). The older link https://claude.ai/artifact/BnnZQ8r4hibfzj53cfLkCs could not be opened with the Artifact tool on 20 Dec 2026, nor could The Prepared Environment's approved preview artifact named in section 7; the approved preview's page is in the bundle (workspace/pages/pe-final/approved-preview-index.html).
+- **Build guard:** retired 20 Dec 2026 (her words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
+
+## 7. Current state (update this section at the end of every chat; no new handover files)
+Last updated: 20 Dec 2026 evening (preparation chat; no page work since 12 Nov).
+
+**Site, checked 20 Dec 2026 in the live menu:** 43 pages live; 68 menu entries have no page yet (Essential Elements 11, Curriculum 8, Play 11, Administration 10, Parents 7, Education 21). Counted from the home page's menu. Checked on all 42 linked pages 20 Dec: the 12 Nov menu fix is live on 40; on essential-elements-resources and the-history-of-montessori-education "The English Curriculum" is still plain text. The 7 Nov fixes are not live: History of Education still has "Froëbel" once ("Friedrich Froëbel"; rule: Fröbel), and Practical Life Resources' footer has no "© 2026".
+
+**The plan:**
+1. Work left: the 68 pages; the 10 queued Essay template changes below (each needs a preview and her written yes); menu changes as their own job (section 3).
+2. Order (her answers, 20 Dec 2026): first the fixes job (below); then Biography, once she has put her updated file in Drive; then English Resources 1-7, starting with the page she names, one page per chat. After that, the order is hers.
+3. Each page is finished by section 2, and the original images go to her as a download after publishing.
+4. Finished means live and linked from every page's menu.
+5. Progress is recorded here at the end of each chat.
+
+**Her answers, 20 Dec 2026:**
+- The missing fixes are redone as their own job before the English Resources pages, by section 3 (index.html only, byte-compared with live outside the change): "Fröbel" for "Froëbel" on https://montessorimentor.co.uk/the-history-of-education/ ; "© 2026 Montessori Mentor" in the footer of https://montessorimentor.co.uk/practical-life-resources/ ; The English Curriculum linked in the menu of https://montessorimentor.co.uk/essential-elements-resources/ and https://montessorimentor.co.uk/the-history-of-montessori-education/ . The 7 Nov zip of these fixes is not on Drive: make them again from the live pages.
+- Biography is rebuilt from her updated Word file, which she is putting in Drive "Claude December 2026/pages updated" (https://drive.google.com/drive/folders/1jOxo0ut3LxZynTjA71_1DBaetLW9EtTm). The live page lacks the opening sentence on the AMI source, several captions and some wording of the 28 Oct file. She had made further changes after 28 Oct: use the newest file there.
+- The changes made to the Essay template during the English Curriculum build (4-7 Nov) stay in the template.
+- When a template changes, only the page being worked on is rebuilt ("the template is still being refined ... At that point, I want to double back and use that final template"): once the template is final, every page is rebuilt with it.
+- The build guard is retired (section 6).
+- The claude.ai data export of 16 Nov was not kept; she may download a new one (Settings > Privacy > Export data). Not needed for the plan.
+
+**Next job after the fixes and Biography (her words, 12 Nov: "tomorrow english resources will be built"): build the English Curriculum Resources pages** (menu entries Resources 1-7 under The English Curriculum), from the Word files in the Drive folder in section 6, with the Resources Code Template, by section 2. One page per chat (rule 11): start with the first page she names. Faces first for any image with children. Note the menu names (Resources 1 - Montessori ... Resources 7 - Articles, Books and Research) differ a little from the Drive folder names; ask her which name the page takes if the Word file does not settle it.
+
+**The Prepared Environment: live 12 Nov 2026** (she uploaded it). Approved preview version 8, https://claude.ai/artifact/H4KWYZ1yfhrk5wPTbN5yTD. Upload zip sha256 8612affd, GATE PASSED (record: workspace/records/the-prepared-environment-gate-12nov.txt). Live check: the live index.html equals the sent page; all 431 images load; spacing ok at 1440, 768, 390. Her edits, in her words: workspace/records/essay-template-and-prepared-environment-EDITS-12nov.md. Made on this page only: all dividers removed and two added back (above "Preparing environments" and "But I digress ..."); rows of images 40/40; 20 under Before/After (blue); gap between quotation lines 20; no line under Table of contents entries; gaps of 50 in six rows (narrowing on narrower screens before the images shrink); Mats image moved into the row below; quotation wrapping the Madonna circle; text edits. The unblurred full-size originals (215, from the Word file, named by their number on the page) were sent to her as four downloads (001-057, 058-145, 146-165, 166-216; the upload limit is 400 MiB per file).
+
+**Menu (12 Nov):** both templates now link The English Curriculum (her "make it"; on GitHub, re-pinned). Sent to her, not yet confirmed uploaded: menu-fix-12nov.zip - 42 live pages, index.html only: The English Curriculum linked in the menu on every page; A Montessori Journey's out-of-date Resources panel replaced (Books by Montessori, Books of Interest, Picture Books, Websites); The Montessori Curriculum page's "Language" link now goes to /the-english-curriculum/ (was a dead address). Byte-compared with live (only those changes), menu checked on every page at 1440 and 390. Checked 20 Dec 2026: live on 40 of the 42 pages; the other 2 are in the fixes job above.
+
+**Essay Code Template - queued, not yet in the template** (each needs a live preview and her written yes to one sentence, section 3b):
+1. Template change 1: the one spacing rule with her current figures (30 between blocks, 50 above red headings, 18 after a blue sub-heading before text, 40/40 quotations, 40 hero to "Table of contents", 40 last line to footer, red heading line 16, side images level at 641 and wider). Shown 12 Nov on the preview above; she has not said yes.
+2. 40 above and 40 below image rows, every page (agreed 11 Nov). Note: the template's own scripts already set 40 next to text; the one spacing rule sets 30, so 40 must be added to the rule.
+3. At 641-830, rows of images shrink to fit instead of swiping (agreed 11 Nov).
+4. 40 above a blue heading after text or a quotation: given for The English Curriculum and The Prepared Environment; ask before making it general.
+5. No line under a Table of contents entry on hover, and no invisible line under the entries (12 Nov: "should NOT appear", "In the template and on this page").
+6. No beige lines directly above red headings (12 Nov: "no beige lines directly above red headings - this page and on the template"). The template's own invisible line under the Table of contents also breaks her rule against invisible lines.
+7. Gap between lines of quotations 20 (12 Nov: "make the gap between lines of quotations 20 on this page and in the template"); now 24 (lines 36 apart).
+8. The layout script fix from The English Curriculum (page jumping, first images about 3 s): tools/allowed/the-english-curriculum-code.txt.
+9. Five faults at 390 from The Prepared Environment (Shelf Length images, Mats image, 38 gap above the Windows dots, chairs table wrapping, swipe strips at 641-768) - check them again on the new live page; some may be gone.
+10. Make make_final.py, onecheck.js and the gate work for any page.
+
+**Lessons from the 12 Nov chat:**
+- Set-up failed at first: tools/v8/FINGERPRINTS.txt was not updated when strip_compare_nolive.py changed (11 Nov). Fixed and pushed. After changing any listed file, renew both FINGERPRINTS lists.
+- (20 Dec) GitHub is no longer reachable from new chats; see section 1.
+- She asked for edits to be queued; making them straight away was wrong. Queue, then make all together when she says.
+- Answer exactly what she asks, one number; don't add a second measurement.
+
+**Versions:**
+- Essay Code Template sha256 31c43e91, Resources Code Template 7f9458c9 (12 Nov evening: The English Curriculum linked in the menu). Before-copies in workspace/records/template-before-12nov-menu/ and template-before-12nov/.
+- tools/v8/strip_compare_nolive.py is pinned to both.
+- mm-bundle.zip holds these.
+
+## 8. End of each chat
+1. Update section 7 of this file, editing the master copy workspace/START-HERE.md in the bundle. When this file starts or stops naming a file, folder, Drive id, fingerprint or link, change workspace/refs.txt to match.
+2. Renew the fingerprints of changed working files (`sha256sum -c FINGERPRINTS.txt` must pass), then run the references check (section 1 step 2): it must print REFS CHECK PASSED.
+3. Upload workspace/START-HERE.md to the Project as claude/START-HERE.md with project_write local_path (same bytes as the master).
+4. Make a new mm-bundle.zip from /home/claude/montessori-mentor-templates with the changed files (same layout, without .git), test it (unzip to a new folder, git init, setup_workspace.sh must print SET-UP SUCCEEDED), and replace the Drive bundle with it. The Drive connector cannot change a file's content (update_file changes only name and settings), so: upload the new zip into "Montessori Mentor" with create_file (title mm-bundle.zip, contentMimeType application/zip, disableConversionToGoogleType true), download it back and compare its sha256, then trash the old bundle (trash_file; the connector may trash files it made), and check that exactly one mm-bundle.zip remains. Her decision, 20 Dec 2026: the bundle lives in "Montessori Mentor" and each chat replaces it with an updated copy at the end. Don't add new documents to the Project.
