@@ -80,12 +80,20 @@ def POST_MAIN(main, s, report):
     for i, p in enumerate(paras):
         if i <= TOC_END: continue
         if i == 113 and tables:   # Word's table stands between paragraphs 112 and 113
-            close(); out.append(str(tables.pop(0))); report.append(('settings', 'table placed after Word paragraph 112', ''))   # Word's contents list and its line (the template's contents box lists the headings)
+            _tb = BeautifulSoup(str(tables.pop(0)), 'html.parser').table
+            _hd = [th.get_text(' ', strip=True) for th in _tb.select('thead th')]
+            for _tr in _tb.select('tbody tr'):
+                for _k, _td in enumerate(_tr.find_all('td')):
+                    if 0 < _k < len(_hd): _td['data-l'] = _hd[_k]
+            close(); out.append(str(_tb)); report.append(('settings', 'table placed after Word paragraph 112', ''))   # Word's contents list and its line (the template's contents box lists the headings)
         if pending_rule:   # a line picture inside the text paragraph before (Word 92, after "The Little List"): the line after that paragraph
             close(); out.append('<div class="beige-rule mm-org-rule"></div>'); pending_rule = False
         pcs = _runs(p, qn)
         txt = ''.join(x[0] for x in pcs).strip()
         lines, photos = kind_of_images(p)
+        if i == 30: photos = 0   # the language chart Word anchors on the red name line: it goes beside the quotation at 32 (else it lands in the entry above and covers text on phones, b7 at 390)
+        if i == 32 and fi < len(floats):
+            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 32' % (fi + 1), '')); fi += 1
         if i == 160: lines = photos = 0   # Word anchors the phonemes image and the divider under Summary here; the PDF draws the divider above Resources (a beige line above a green heading is left out, owner 2 Nov 15:54) and the image beside the quotation at 162
         if i == 162 and fi < len(floats):
             add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 162, as the PDF' % (fi + 1), '')); fi += 1
@@ -352,5 +360,8 @@ def _src_html(pcs):
 
 # the comparison table scrolls inside its own box on narrow screens, so the page never scrolls sideways (b2 preview check: 442 wide at 390)
 # images beside text 120 high (owner 7 Nov, every page); the Resources template still draws them 150 (b3 preview check)
-CSS = ('main table.mm-table{display:block;overflow-x:auto;max-width:100%}'
+# the comparison table on phones: each row a block - its name, then each column's words under that column's name (b7 at 390: cut off at the right)
+CSS = ('@media (max-width:640px){main table.mm-table thead{display:none}main table.mm-table,main table.mm-table tbody,main table.mm-table tr,main table.mm-table td{display:block;width:auto}'
+       'main table.mm-table tr{padding:12px 0}main table.mm-table td{padding:2px 0}main table.mm-table td:first-child{color:#0432FF}'
+       'main table.mm-table td[data-l]::before{content:attr(data-l) ": ";font-style:italic}}'
        'html body main .mm-float .pim{height:120px !important;width:auto !important}')
