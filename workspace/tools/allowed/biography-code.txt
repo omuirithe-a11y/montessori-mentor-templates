@@ -1,25 +1,109 @@
-# Biography - lines on the page that the Essay Code Template does not have, with her words (21 Dec 2026)
-
-1. <script id="mm-one-spacing"> ... </script>
-   The one spacing rule, on every page built by the method (START-HERE section 2 step 4).
-
-2. <div class="mm-rowcap"> around the India row, with one caption under it
-   Her edit, 10:16: "The row of india photos: use one caption for that set, and have the caption
-   read: 1939 - 1940 (69/70), India." The two captions on single images in that row were removed.
-
-3. <style id="mm-rowcap-css"> ... </style>
-   Centres that caption under the whole row in the page's caption lettering and holds the row's
-   bottom margin at 0.
-
-4. <script id="mm-rowcap-js"> ... </script>
-   The template's own spacing scripts rewrite margins for about 9 seconds after the page opens and
-   pushed that caption 36 below the images. Every other caption on this page sits 6 below its
-   image, so this one is held at 6.
-
-5. <p class="mm-gl"></p> before "This biography of Maria Montessori is"
-   Her edit, 10:16: "Insert a divider before \"This biography of Maria Montessori is\""
-
-6. data-gaps="0.5" on the last row of images
-   Her edit, 10:16: "The last row of photos (\"50km north is Amsterdam,\")  - reduce the space
-   between the photos by 50%". Measured at 1440: 92 before, 46 after. On phones that row is a
-   swipe row and keeps its own 10.
+# tools/allowed/biography-code.txt - this page's own code, kept on the page by the owner, 21 Dec 2026, word for word: "Finished. Looks good."
+# Her words for each edit are in records/biography-EDITS.md, and above each style or script block on the page.
+#   mm-one-spacing      the one spacing rule, on every page built by the method (START-HERE section 2 step 4)
+#   mm-pdfline          the Essay page's PDF badge style, added by the builder for the AMI line
+#   mm-pdf-column-js    the builder's PDF-badge column script
+#   mm-rowcap / -css / -js   her edit, 10:16: "The row of india photos: use one caption for that set, and have the
+#                       caption read: 1939 - 1940 (69/70), India." The caption stands under the whole row, 6 below the
+#                       images like every other caption; the small script holds it there, because the template's own
+#                       spacing scripts rewrite margins for about 9 seconds and pushed it to 36.
+#   p.mm-gl             her edit, 10:16: "Insert a divider before \"This biography of Maria Montessori is\""
+#   data-gaps="0.5"     her edit, 10:16: "The last row of photos (\"50km north is Amsterdam,\")  - reduce the space
+#                       between the photos by 50%". Measured at 1440: 92 before, 46 after.
+#   italic captions    21 Dec, her word: "Italics are right." Her Word file and PDF set captions in Cochin italic.
+#   signature 571 px   the 122-width check found it drawn 865 px wide from a 571 px file; it now stands at its own size.
+1 | +<style id="mm-pdfline">html body main p.mm-pdfline{text-align:left !important}html body main p.mm-pdfline a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;letter-spacing:.06em;line-height:1;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important}html body main p.mm-pdfline a.pdf:hover{background:#0563C1;color:#fff !important}</style>
+1 | +<style id="mm-rowcap-css">/* 21 Dec 2026 (her edit: "use one caption for that set"): one caption under a whole row, centred, 6 below the images like every other caption. Its own class, because the template's spacing scripts set an inline margin on .mm-cap and would push it 34 below. */.mm-rowcap>.mm-row{margin-bottom:0 !important}.mm-rowcap>.mm-rowcaption{margin:6px 0 0 !important;text-align:center;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.3;color:var(--ink)}/* 21 Dec 2026 (format check against the Word file): her captions are italic in Word and in the PDF */html body main .ph figcaption,html body main .mm-rowcap>.mm-rowcaption{font-style:italic !important}/* 21 Dec 2026 (122-width check: "images/034-960.jpg shown 865 of 571"): the signature is a line picture 571 px wide in her Word file. It is never drawn wider than that, so it stays sharp; in her PDF it spans about three quarters of the column, and at 760 and narrower it still does. */html body main figure.ph:has(img[src$='034-960.jpg']){max-width:571px}html body main figure.ph:has(img[src$='034-960.jpg']) .pim{max-width:571px;--mh:99 !important;height:calc(var(--mh) * 1px) !important}</style>
+1 | +<script id="mm-one-spacing">/* 8 Nov 2026 (owner: "yes - this page being built using the preview you just created is the priority"): ONE spacing rule for this page, from the approved One Spacing Preview (version 10).
+1 | +   30 between blocks (bottom of the text or image above to the top of the capitals or image below); 40 where either block is a quotation; 40 hero to "Table of contents"; 40 last line to the blue footer; red heading line 16 below the letters.
+1 | +   The template's own spacing scripts may not change the vertical margin or padding of the blocks this script sets (their writes to those four properties are ignored), so the page does not jump when they run later. */
+1 | +(function(){var G=30,cv=document.createElement('canvas').getContext('2d'),own=new WeakSet(),mine=false;
+1 | +var RX=/^(margin|padding)-(top|bottom)$/,SP=CSSStyleDeclaration.prototype.setProperty,RP=CSSStyleDeclaration.prototype.removeProperty;
+1 | +CSSStyleDeclaration.prototype.setProperty=function(k){if(!mine&&RX.test(k)&&own.has(this))return;return SP.apply(this,arguments);};
+1 | +CSSStyleDeclaration.prototype.removeProperty=function(k){if(!mine&&RX.test(k)&&own.has(this))return '';return RP.apply(this,arguments);};
+1 | +['marginTop','marginBottom','paddingTop','paddingBottom'].forEach(function(p){var o=CSSStyleDeclaration.prototype,d=Object.getOwnPropertyDescriptor(o,p);if(!d||!d.set)return;Object.defineProperty(o,p,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){if(!mine&&own.has(this))return;d.set.call(this,v);}});});
+1 | +function txt(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,r=document.createRange(),out=[];while((n=w.nextNode())){if(!n.nodeValue.trim())continue;var pe=n.parentElement;if(pe.closest('.mm-float')&&!el.matches('.mm-float'))continue;r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width>1)out.push([q,pe]);});}return out;}
+1 | +var MC={};function met(e){var s=getComputedStyle(e),f=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;if(!MC[f]){cv.font=f;MC[f]=cv.measureText('H');}return MC[f];}
+1 | +function base(x){var m=met(x[1]),q=x[0];return q.top+(q.height-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent;}
+1 | +function ims(el){return [].filter.call(el.querySelectorAll('.pim'),function(p){return !p.closest('.mm-float')||el.matches('.mm-float');}).map(function(p){return p.getBoundingClientRect();}).filter(function(r){return r.height>0;});}
+1 | +function bottom(el){if(el.matches('p.mm-gl')||el.matches('h2.mm-hc-EE0000'))return el.getBoundingClientRect().bottom;var t=txt(el),i=ims(el),b=-1e9;t.forEach(function(x){b=Math.max(b,base(x));});i.forEach(function(r){b=Math.max(b,r.bottom);});return b>-1e9?b:null;}
+1 | +function top(el){if(el.matches('p.mm-gl'))return el.getBoundingClientRect().top;var t=txt(el),i=ims(el),v=1e9;t.forEach(function(x){v=Math.min(v,base(x)-met(x[1]).actualBoundingBoxAscent);});i.forEach(function(r){v=Math.min(v,r.top);});return v<1e9?v:null;}
+1 | +function blocks(){var out=[];var tw=document.querySelector('.toc-wrap');if(tw)out.push(tw);[].forEach.call(document.querySelectorAll('main section'),function(s){[].forEach.call(s.children,function(c){if(c.matches('.mm-fspacer,.mm-dots,script,style'))return;if(c.matches('.mm-float')&&getComputedStyle(c).cssFloat!=='none')return;if(!c.textContent.trim()&&!c.querySelector('.pim')&&!c.matches('p.mm-gl'))return;out.push(c);});});return out;}
+1 | +var CH=0;function set(e,k,v){own.add(e.style);if(e.style.getPropertyValue(k)===v&&e.style.getPropertyPriority(k)==='important')return;CH++;SP.call(e.style,k,v,'important');}
+1 | +function capTop(p){var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),n,t=1e9,r=document.createRange();while((n=w.nextNode())){if(!n.nodeValue.trim())continue;r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width)t=Math.min(t,q.top);});}if(t>=1e9)return null;var m=met(p);return t+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent;}
+1 | +/* side photos: top of the photo level with the top of the capitals of the first line beside it (the same rule and method as mm-tablet-topline-8nov), redone after the spacing moves the text */
+1 | +function align(){if(innerWidth<641)return;[].forEach.call(document.querySelectorAll('main .mm-float'),function(f){if(f.closest('blockquote')||getComputedStyle(f).cssFloat==='none')return;var p=f.nextElementSibling;while(p&&(p.classList.contains('mm-float')||p.classList.contains('mm-fspacer')))p=p.nextElementSibling;var pim=f.querySelector('.pim');if(!p||!pim||!p.textContent.trim())return;for(var k=0;k<4;k++){var t=capTop(p);if(t===null)break;var d=t-pim.getBoundingClientRect().top;if(Math.abs(d)<0.5)break;var sp=f.previousElementSibling;if(sp&&sp.classList.contains('mm-fspacer')){var h1=(parseFloat(sp.style.height)||0)+d;if(h1>=0){sp.style.height=h1.toFixed(2)+'px';CH++;continue;}sp.style.height='0px';d=h1;}var mt=(parseFloat(getComputedStyle(f).marginTop)||0)+d;if(mt<0)break;set(f,'margin-top',mt.toFixed(2)+'px');}});}
+1 | +function run(){window.__mmOneRuns=(window.__mmOneRuns||0)+1;mine=true;try{for(var r=0;r<3;r++){CH=0;space();align();if(!CH)break;}}finally{mine=false;}}
+1 | +function space(){var was=mine;mine=true;try{var B=blocks();
+1 | +[].forEach.call(document.querySelectorAll('main h2.mm-hc-EE0000'),function(e){for(var k=0;k<3;k++){var t=txt(e);if(!t.length)break;var bb=Math.max.apply(null,t.map(base));var d=16-(e.getBoundingClientRect().bottom-1-bb);if(Math.abs(d)<0.3)break;set(e,'padding-bottom',((parseFloat(getComputedStyle(e).paddingBottom)||0)+d).toFixed(2)+'px');}});
+1 | +[].forEach.call(document.querySelectorAll('main section'),function(sc){['margin-top','margin-bottom','padding-top','padding-bottom'].forEach(function(k){set(sc,k,'0px');});});
+1 | +[].forEach.call(document.querySelectorAll('main section > ul > li:first-child, main section > ol > li:first-child'),function(li){set(li,'margin-top','0px');});
+1 | +B.forEach(function(b){['padding-top','padding-bottom','margin-bottom'].forEach(function(k){if(k==='padding-bottom'&&b.matches('h2.mm-hc-EE0000'))return;set(b,k,'0px');});if(!own.has(b.style))set(b,'margin-top',getComputedStyle(b).marginTop);});
+1 | +for(var k=0;k<4;k++){var c0=CH;for(var i=1;i<B.length;i++){var a=bottom(B[i-1]),t=top(B[i]);if(a===null||t===null)continue;/* 12 Nov 2026 (owner): 50 above red headings ("make it 50 on this page and in the template"); 18 after a blue sub-heading before lines of text ("make the space after blue sub-headings before lines of text 18 on this page and on the template"); quotations 40/40 ("make it 40/40" - "yes" to the template) */var GG=(function(x,y){function txtCol(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,c=null;while((n=w.nextNode())){if(!n.nodeValue.trim())continue;var k=getComputedStyle(n.parentElement).color;if(c===null)c=k;else if(c!==k)return 'mixed';}return c;}function imgOnly(e){return !!e.querySelector('.pim')&&!e.textContent.trim();}if(y.matches('h1,h2,h3,h4')&&txtCol(y)==='rgb(238, 0, 0)')return 50;if(x.matches('blockquote')||y.matches('blockquote'))return 40;if(x.matches('h1,h2,h3,h4,p')&&x.textContent.trim().length<120&&txtCol(x)==='rgb(4, 50, 255)'&&!y.matches('h1,h2,h3,h4')&&!imgOnly(y))return 18;return G;})(B[i-1],B[i]);var d=GG-(t-a);if(Math.abs(d)<0.3)continue;set(B[i],'margin-top',((parseFloat(getComputedStyle(B[i]).marginTop)||0)+d).toFixed(2)+'px');}if(CH===c0)break;}
+1 | +var hero=document.querySelector('.hero'),tl=document.querySelector('.toc-label'),tw=document.querySelector('.toc-wrap');if(hero&&tl&&tw){for(var j=0;j<3;j++){var t3=top(tl);if(t3===null)break;var d3=40-(t3-hero.getBoundingClientRect().bottom);if(Math.abs(d3)<0.3)break;set(tw,'padding-top',((parseFloat(getComputedStyle(tw).paddingTop)||0)+d3).toFixed(2)+'px');}}
+1 | +var bd=document.querySelector('.mc-band'),LB=B[B.length-1];if(bd&&LB){for(var m=0;m<4;m++){var lb=bottom(LB);if(lb===null)break;var d5=40-(bd.getBoundingClientRect().top-lb);if(Math.abs(d5)<0.3)break;set(bd,'margin-top',((parseFloat(getComputedStyle(bd).marginTop)||0)+d5).toFixed(2)+'px');}}
+1 | +}finally{mine=was;}}
+1 | +function soon(ms){clearTimeout(run.t);run.t=setTimeout(run,ms);}
+1 | +run();window.__mmOneSpacing=run;
+1 | +document.addEventListener('DOMContentLoaded',function(){run();});
+1 | +if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){run();});
+1 | +var pl=window.__mmAfterLayout;window.__mmAfterLayout=function(){if(pl)pl();soon(30);};
+1 | +addEventListener('load',function(){run();soon(400);setTimeout(run,1500);});
+1 | +addEventListener('resize',function(){soon(100);});
+1 | +if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){MC={};soon(30);});
+1 | +/* anything that changes the page's height afterwards (a late font, a template script) runs the rule again; images keep their size while loading, so their loading does not */
+1 | +if(window.ResizeObserver){var m0=document.querySelector('main');if(m0)new ResizeObserver(function(){soon(60);}).observe(m0);}
+1 | +})();
+1 | +</script>
+1 | +<script id="mm-pdf-column-js">/* 20 Oct 2026, every Resources page (your words, 19:1x: "when PDF are close by each other like this. place them in a
+1 | +   column"): PDF badges on neighbouring lines - paragraphs that follow one another with nothing between them - stand in
+1 | +   one column: 24 after the longest text of the group, or further where the PDF puts its links further (data-tabx, the
+1 | +   PDF's place in points, scaled by how much wider the page's text is than the PDF's). Where the column would run past the
+1 | +   right margin (phones), each badge stands 24 after its text, and a badge that drops to a line of its own starts at the
+1 | +   margin. A badge with no neighbour stays 24 after its text. */
+1 | +(function(){
+1 | + function textEnd(a){var p=a.closest('p'),r=document.createRange();r.setStart(p,0);r.setEndBefore(a);
+1 | +  var rs=[].filter.call(r.getClientRects(),function(q){return q.width>0.5;});return rs.length?rs[rs.length-1]:null;}
+1 | + function badge(p){var a=p.lastElementChild;if(a&&a.matches('span.mm-bj'))a=a.lastElementChild;return a&&a.matches('a.pdf')?a:null;}
+1 | + function groups(){var out=[],seen=new Set();
+1 | +  [].forEach.call(document.querySelectorAll('main p > a.pdf, main p > span.mm-bj > a.pdf'),function(a){var p=a.closest('p');if(seen.has(p)||badge(p)!==a)return;
+1 | +   var s=p;while(s.previousElementSibling&&s.previousElementSibling.tagName==='P')s=s.previousElementSibling;
+1 | +   var g=[];for(var x=s;x&&x.tagName==='P';x=x.nextElementSibling){seen.add(x);var b=badge(x);if(b)g.push(b);}
+1 | +   out.push(g);});return out;}
+1 | + function wrapped(bs){bs.forEach(function(a){a.style.setProperty('margin-left','24px','important');var e=textEnd(a);
+1 | +  if(false){   /* 22 Oct 2026: replaced by joinBadges - the 20 Oct "a badge on a line of its own starts at the margin" no longer happens */
+1 | +   var e2=textEnd(a);if(e2&&a.getBoundingClientRect().top<=e2.top+e2.height/2){   /* it fits beside the text only without its 24: it starts the next line, at the margin */
+1 | +    var br=document.createElement('br');br.className='mm-bbr';a.parentNode.insertBefore(br,a);}}});}
+1 | + /* 22 Oct 2026 (the 5.5 rule now in the templates, user: "phones: 24 after each title"): a badge never stands alone at the start of a line -
+1 | +    the space before it is taken out (its 24 is its own margin), so the title's last word goes to the next line with it */
+1 | + function joinBadges(){[].forEach.call(document.querySelectorAll('main p > a.pdf'),function(a){
+1 | +   var t=a.previousSibling;while(t&&t.nodeType===3&&!t.nodeValue.trim()){var q=t.previousSibling;t.parentNode.removeChild(t);t=q;}   /* the space before the badge: its 24 is its own margin */
+1 | +   if(!t)return;var sp=document.createElement('span');sp.className='mm-bj';sp.style.whiteSpace='nowrap';
+1 | +   if(t.nodeType===3){var s=t.nodeValue.replace(/\s+$/,''),m=s.match(/\S+$/);if(!m)return;t.nodeValue=s.slice(0,m.index);sp.appendChild(document.createTextNode(m[0]));}
+1 | +   else{var w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT),n,last=null;while((n=w.nextNode()))if(n.nodeValue.trim())last=n;if(!last||last.parentNode!==t)return;   /* a word inside a coloured span or link: a copy of that element holds it */
+1 | +     var s2=last.nodeValue.replace(/\s+$/,''),m2=s2.match(/\S+$/);if(!m2)return;last.nodeValue=s2.slice(0,m2.index);var c=t.cloneNode(false);c.appendChild(document.createTextNode(m2[0]));sp.appendChild(c);}
+1 | +   a.parentNode.insertBefore(sp,a);sp.appendChild(a);});}   /* the last word and its badge in one unbreakable span */
+1 | + function run(){joinBadges();[].forEach.call(document.querySelectorAll('main br.mm-bbr'),function(b){b.parentNode.removeChild(b);});
+1 | +  var G=groups(),all=[].concat.apply([],G);if(!all.length)return;
+1 | +  all.forEach(function(a){a.style.setProperty('margin-left','24px','important');});
+1 | +  if(window.innerWidth<=640){wrapped(all);return;}
+1 | +  all.forEach(function(a){a.style.setProperty('margin-left','0px','important');});
+1 | +  var ks=all.filter(function(a){return +a.dataset.tw>0;}).map(function(a){var e=textEnd(a);return e?(e.right-a.closest('p').getBoundingClientRect().left)/+a.dataset.tw:null;}).filter(Boolean).sort(function(x,y){return x-y;});
+1 | +  var k=ks.length?ks[Math.floor(ks.length/2)]:0;
+1 | +  G.forEach(function(g){
+1 | +   if(g.length<2){wrapped(g);return;}
+1 | +   var col=0,ok=true,info=g.map(function(a){var e=textEnd(a),p=a.closest('p').getBoundingClientRect();return {a:a,e:e,p:p,w:a.getBoundingClientRect().width};});
+1 | +   info.forEach(function(x){if(!x.e){ok=false;return;}col=Math.max(col,x.e.right-x.p.left+24);if(k&&x.a.dataset.tabx)col=Math.max(col,+x.a.dataset.tabx*k);});
+1 | +   info.forEach(function(x){if(ok&&x.p.left+col+x.w>x.p.right+0.5)ok=false;});
+1 | +   if(!ok){wrapped(g);return;}
+1 | +   info.forEach(function(x){x.a.style.setProperty('margin-left',(x.p.left+col-x.e.right).toFixed(2)+'px','important');});});
+1 | +  document.documentElement.setAttribute('data-pdf-column','done');}
+1 | + var pl=window.__mmAfterLayout;window.__mmAfterLayout=function(){if(pl)pl();run();};
+1 | + window.addEventListener('load',function(){run();setTimeout(run,500);if(document.fonts)document.fonts.ready.then(run);});
+1 | + window.addEventListener('resize',function(){clearTimeout(run.t);run.t=setTimeout(run,120);});run();
+1 | +})();</script>
+1 | +<script id="mm-rowcap-js">/* 21 Dec 2026: the template's own spacing scripts rewrite margins for about 9 seconds after the page opens and push this caption 36 below the images; it is held at 6, like every other caption. */(function(){function fix(){var c=document.querySelector('.mm-rowcap>.mm-rowcaption');if(c)c.style.setProperty('margin-top','6px','important');}var n=0,t=setInterval(function(){fix();if(++n>48)clearInterval(t);},250);addEventListener('resize',function(){fix();setTimeout(fix,300);});fix();})();</script>
+3 | class mm-pdfline
+3 | class mm-rowcap
+3 | class mm-rowcaption
+3 | data-gaps="0.5" on <div class="mm-row">

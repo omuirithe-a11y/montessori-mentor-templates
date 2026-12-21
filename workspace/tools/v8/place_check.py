@@ -39,7 +39,7 @@ for(const f of m.querySelectorAll('.mm-float')){if(f.closest('blockquote')||getC
   let pv=f.previousElementSibling;while(pv&&(pv.classList.contains('mm-fspacer')||(pv.classList.contains('mm-float')&&!pv.textContent.trim())))pv=pv.previousElementSibling;
   if(pv&&/^(P|UL|OL)$/.test(pv.tagName)&&!pv.classList.contains('mm-gl')&&pv.textContent.trim()){const b=base(pv);if(b!==null&&Math.abs(top-b-30)>1)out.gap.push([nm,'above',Math.round((top-b)*10)/10])}
   let nx=f.nextElementSibling;while(nx&&(nx.classList.contains('mm-gl')||nx.classList.contains('mm-fspacer')))nx=nx.nextElementSibling;
-  if(nx&&!nx.querySelector('.pim')&&nx.textContent.trim()){const c=capTop(nx);if(c!==null&&Math.abs(c-bot-30)>1)out.gap.push([nm,'below',Math.round((c-bot)*10)/10])}}
+  /* 21 Dec 2026 (Biography): where the image carries a caption, the 30 is from the caption's own last line, as her rule measures every gap - bottom of the text above to the top of the capitals below - not from the image. */  const fc=f.querySelector('figcaption, .mm-cap, .mm-rowcaption');const from=(fc&&fc.textContent.trim())?base(fc):bot;  if(nx&&!nx.querySelector('.pim')&&nx.textContent.trim()&&from!==null){const c=capTop(nx);if(c!==null&&Math.abs(c-from-30)>1)out.gap.push([nm,'below',Math.round((c-from)*10)/10])}}
 if(rows){const e=[...m.querySelectorAll('.mm-row')].map(r=>{const is=[...r.querySelectorAll('img')].map(i=>i.getBoundingClientRect()).filter(q=>q.width>0);return is.length?[Math.round(is[0].left),Math.round(is[is.length-1].right)]:null}).filter(x=>x);
   const L=e.map(x=>x[0]),R=e.map(x=>x[1]);out.rows=(Math.max(...L)-Math.min(...L)>1||Math.max(...R)-Math.min(...R)>1)?e:[]}
 return out}"""

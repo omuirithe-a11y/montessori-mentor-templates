@@ -1,0 +1,14 @@
+# Biography, 21 December 2026: the only differences allowed between the page she approved at 10:44
+# and the page that goes in the zip. Everything else is a fault.
+# 1. Her word at 10:58: "Italics are right." - her Word file and her PDF set captions in Cochin italic.
+style | figcaption font-style=italic
+style | .mm-rowcaption font-style=italic
+# 2. Two captions that were missing, both in her Word file and drawn under those images in her PDF.
+text | 1916 (46) Barcelona, with Mario.
+text | 1929 (59), with grandchildren.
+# 3. The signature: her file is 571 px wide, so it is drawn at its own size instead of stretched to 865.
+size | src:034-960.jpg
+# 4. The four-line caption she asked for at 10:42 now has a space at the end of each line, so that text copied
+#    from the page reads "Adelia Pyle translating." and not "Adelia Pyletranslating."
+text | 1915 (45), San Francisco. Adelia Pyle translating.
+text | 1915 (45),San Francisco.Adelia Pyletranslating.

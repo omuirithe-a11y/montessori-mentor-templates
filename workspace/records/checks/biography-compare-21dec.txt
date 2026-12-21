@@ -1,0 +1,9 @@
+Compared /home/claude/bio/preview/index.html
+     with /home/claude/bio/final/preview/index.html
+     allowing only what compare-allowed.txt names.
+  390: 212 elements on the approved page, 214 on the final; page height 12675 -> 12675
+  641: 212 elements on the approved page, 214 on the final; page height 9115 -> 9115
+  768: 212 elements on the approved page, 214 on the final; page height 7938 -> 7918
+  1024: 183 elements on the approved page, 185 on the final; page height 6480 -> 6429
+  1440: 183 elements on the approved page, 185 on the final; page height 5860 -> 5809
+PAGES MATCH (allowed differences only)

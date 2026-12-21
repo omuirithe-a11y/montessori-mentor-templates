@@ -5,6 +5,7 @@ file	workspace/refs.txt	-	this list
 file	workspace/tools/refs_check.py	-	this check
 file	workspace/tools/setup_workspace.sh	-	set-up
 file	workspace/tools/preview_check.py	-	the preview gate (section 2 step 2)
+file	workspace/tools/compare_pages.py	-	the final page against the approved preview, element by element
 note	files/org-rule.html	-	Drive "Claude December 2026/files/org-rule.html"; in the working copy at the top as org-rule.html
 file	org-rule.html	-	top of the working copy
 file	tools/build_page.py	-	build

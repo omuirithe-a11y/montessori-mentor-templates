@@ -339,12 +339,16 @@ CAPTION = dict(S.get('CAPTION', {}))   # captions: taken from Word text boxes au
 # photo. Nothing is automatic: a page without either setting gets no captions, as since 29 Sept.
 if S.get('CAPTIONS_FROM_WORD'):
     _capx = Z.read('word/document.xml').decode('utf-8')
-    _capw = []                      # caption lines from Word's text boxes, in document order, each once
-    for _part in _capx.split('<w:p ')[1:]:
-        _p = _part.split('</w:p>')[0]
-        if 'w:val="Caption"' not in _p: continue
-        _t = H.unescape(''.join(re.findall(r'<w:t[^>]*>(.*?)</w:t>', _p, re.S))).strip()
-        if _t and _t not in _capw: _capw.append(_t)
+    # 21 Dec 2026 (Biography format check): a caption in a text box is not always given Word's "Caption" style -
+    # "1916 (46) Barcelona, with Mario." and "1929 (59), with grandchildren." were plain paragraphs and were missed.
+    # Every line inside a text box is now a candidate; the PDF decides, as before: a line becomes a caption only
+    # where the PDF draws it directly under a photo.
+    _capw = []                      # lines from Word's text boxes, in document order, each once
+    for _box in re.findall(r'<w:txbxContent>(.*?)</w:txbxContent>', _capx, re.S):
+        for _part in _box.split('<w:p ')[1:]:
+            _p = _part.split('</w:p>')[0]
+            _t = H.unescape(''.join(re.findall(r'<w:t[^>]*>(.*?)</w:t>', _p, re.S))).strip()
+            if _t and _t not in _capw: _capw.append(_t)
     _capn = {norm(_t): _t for _t in _capw if norm(_t)}
     _bypage = {}
     for _n, _pl in placed.items(): _bypage.setdefault(_pl['page'], []).append((_n, _pl['bbox']))

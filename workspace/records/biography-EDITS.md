@@ -7,3 +7,12 @@
 All three made on the preview 21 Dec 2026, 10:3x. Edit 1 needed a second pass: the caption first
 sat to the right of the row (the row is a flex box); it now stands under the row, centred, 6 below
 the images like every other caption on the page.
+
+4. 10:42 - "1915 (45), San Francisco, with Adelia Pyle translating. change this so it is on four lines, with the text reading like this:
+   1915 (45),
+   San Francisco.
+   Adelia Pyle
+   translating."
+
+5. 10:58 - "Italics are right. 1951 (81), Switzerland." - ignore this"
+   Captions are italic, as in her Word file and PDF. The one caption her PDF does not draw is left off the page.
