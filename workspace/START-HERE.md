@@ -107,7 +107,9 @@ How:
 - **Build guard:** retired 20 Dec 2026 (her words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 20 Dec 2026 evening (preparation chat; no page work since 12 Nov).
+Last updated: 21 Dec 2026 morning (set-up chat; no page work since 12 Nov).
+
+**21 Dec 2026:** the working copy moved back to the GitHub repository and the zip bundle was retired (sections 1, 6 and 8). Yesterday's work was pushed to the repository, which had been left at 12 Nov. Start of a chat is now: attach the repository, clone, set up - no search, no download, no unzip. End of a chat is one push. The references check moved to the end of a chat.
 
 **Site, checked 20 Dec 2026 in the live menu:** 43 pages live; 68 menu entries have no page yet (Essential Elements 11, Curriculum 8, Play 11, Administration 10, Parents 7, Education 21). Counted from the home page's menu. Checked on all 42 linked pages 20 Dec: the 12 Nov menu fix is live on 40; on essential-elements-resources and the-history-of-montessori-education "The English Curriculum" is still plain text. The 7 Nov fixes are not live: History of Education still has "Froëbel" once ("Friedrich Froëbel"; rule: Fröbel), and Practical Life Resources' footer has no "© 2026".
 
@@ -146,6 +148,7 @@ Last updated: 20 Dec 2026 evening (preparation chat; no page work since 12 Nov).
 
 **Lessons from the 12 Nov chat:**
 - Set-up failed at first: tools/v8/FINGERPRINTS.txt was not updated when strip_compare_nolive.py changed (11 Nov). Fixed and pushed. After changing any listed file, renew both FINGERPRINTS lists.
+- (21 Dec) Hostinger's cache (hcdn) answers 429 when the live site is asked for several pages quickly from the workspace; it clears after a minute or two. A job that downloads many live pages (the fixes job, a menu change on 42 pages) must pause between them, a second or so each, and treat a 429 as "wait and ask again", never as a missing page.
 - (20 Dec) GitHub was found unreachable and the work moved to a zip bundle on Drive. (21 Dec) GitHub is reachable again: the repository tool attaches the repository and the clone works. The bundle is retired. It had also quietly stripped the executable mark from 68 scripts, which the repository keeps.
 - She asked for edits to be queued; making them straight away was wrong. Queue, then make all together when she says.
 - Answer exactly what she asks, one number; don't add a second measurement.
