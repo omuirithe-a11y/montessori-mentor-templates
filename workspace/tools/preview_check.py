@@ -115,6 +115,12 @@ for f in keep: print('  FAULT ' + f)
 for f in sorted(os.listdir(shots)):
     if f.startswith('page-'): print('  LOOK AT ' + os.path.join(shots, f))
 print('The page is not sent until those pictures have been opened and looked at.')
+# 21 Dec 2026 (owner 18:28: "all resources page should follow the resources template"; 18:31 "why don't you check?"): a page built
+# from the Resources template may not carry the Essay pages' one spacing rule.
+_html = open(page, encoding='utf-8').read()
+if 'mm-res-extra-js' in _html and 'id="mm-one-spacing"' in _html:
+    keep.append('a Resources page carries the essay spacing rule (mm-one-spacing): Resources pages follow the Resources template')
+    print('  FAULT ' + keep[-1])
 # 21 Dec 2026 (owner, after Resources 2 went to her half looked at: "why the fuck do i have to fucking ask you again and again to
 # fucking check it"): measuring is not looking. The whole page at 1440 and 390 is cut into numbered pieces, and the check passes
 # only once looked.txt names every piece, each with a line on what it shows, and the page has not changed since the pieces were cut.
