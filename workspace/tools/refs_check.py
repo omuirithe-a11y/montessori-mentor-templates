@@ -3,8 +3,8 @@
 
   python3 workspace/tools/refs_check.py [START-HERE.md] [repo root]
 
-Repo root defaults to /home/claude/montessori-mentor-templates (the unzipped bundle).
-START-HERE defaults to workspace/START-HERE.md in the bundle: the master copy. Each chat edits that
+Repo root defaults to /home/claude/montessori-mentor-templates (the clone).
+START-HERE defaults to workspace/START-HERE.md in the repository: the master copy. Each chat edits that
 file and uploads it to the Project with project_write local_path, so the two are the same bytes.
 The list of references is workspace/refs.txt (tab-separated: kind, target, expected, note).
 
@@ -63,14 +63,14 @@ for n, line in enumerate(open(reflist, encoding='utf-8'), 1):
 connector = []
 for kind, target, exp in refs:
     if kind == 'file':
-        if not find(target): fail(target, 'missing from the bundle')
+        if not find(target): fail(target, "missing from the working copy")
     elif kind == 'sha':
         p = find(target)
-        if not p: fail(target, 'missing from the bundle')
+        if not p: fail(target, "missing from the working copy")
         elif sha8(p) != exp: fail(target, f'fingerprint {sha8(p)}, START-HERE says {exp}')
     elif kind == 'contains':
         p = find(target)
-        if not p: fail(target, 'missing from the bundle')
+        if not p: fail(target, "missing from the working copy")
         elif exp not in open(p, encoding='utf-8', errors='replace').read(): fail(target, f'does not contain "{exp}"')
     elif kind == 'drive':
         r = subprocess.run(['curl', '-sSL', '-r', '0-15', '-o', '-', '-w', '\n%{http_code}',

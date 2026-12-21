@@ -1,22 +1,22 @@
 # Montessori Mentor website - start here
 
-The only instructions file. Updated 9 Nov 2026 (sections 2, 6 and 7 updated 12 Nov evening; sections 1, 3, 3b, 4, 6, 7 and 8 updated 20 Dec 2026 because GitHub can no longer be reached from new chats). It replaces every earlier START-HERE, HANDOVER, DECISIONS-LOG, BUILD-ORDER, check list, lessons file and agent instruction (owner, 9 Nov: "Remove old outdated unhelpful commands orders etc from start-here. I want each new chat to open with this plan, this way of building a page"). Those files have been removed from the Project; copies are kept in workspace/records/ for history only. Never follow them. Where two decisions conflict, the most recent one is followed.
+The only instructions file. Updated 9 Nov 2026 (sections 2, 6 and 7 updated 12 Nov evening; sections 1, 3, 3b, 4, 6, 7 and 8 updated 20 Dec 2026 for the Drive bundle; sections 1, 3b, 4, 6, 7 and 8 updated 21 Dec 2026, when GitHub was found to be reachable again and the bundle was retired). It replaces every earlier START-HERE, HANDOVER, DECISIONS-LOG, BUILD-ORDER, check list, lessons file and agent instruction (owner, 9 Nov: "Remove old outdated unhelpful commands orders etc from start-here. I want each new chat to open with this plan, this way of building a page"). Those files have been removed from the Project; copies are kept in workspace/records/ for history only. Never follow them. Where two decisions conflict, the most recent one is followed.
 
 **At the start of every chat, follow section 1 of claude/START-HERE.md. One page per chat.**
 
 The website is montessorimentor.co.uk. The pages are built from the owner's Word essays and hosted on Hostinger.
 
 ## 1. Start of each chat
-1. Set up the workspace. GitHub cannot be reached from new chats (20 Dec 2026), so the working copy is the bundle on Google Drive: "Montessori Mentor/mm-bundle.zip" (find it with the Drive connector: search_files with `parentId = '1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu' and title = 'mm-bundle.zip' and trashed = false` (there must be exactly one); its id changes each chat) (templates, workspace with every tool, and the handover check tools). Download it with the Google Drive connector (download_file_content), then:
+1. Set up the workspace. The working copy is the GitHub repository omuirithe-a11y/montessori-mentor-templates (templates, workspace with every tool, and the handover check tools). Its address never changes, so there is nothing to search for. Attach it to the session with the repository tool (add_repo: owner omuirithe-a11y, repo montessori-mentor-templates, access push), then:
    ```
-   unzip -q mm-bundle.zip -d /home/claude/montessori-mentor-templates
-   cd /home/claude/montessori-mentor-templates && git init -q && git add -A && git -c user.email=mm -c user.name=mm commit -qm bundle
-   bash workspace/tools/setup_workspace.sh
+   git clone --depth 1 https://github.com/omuirithe-a11y/montessori-mentor-templates /home/claude/montessori-mentor-templates
+   cd /home/claude/montessori-mentor-templates && bash workspace/tools/setup_workspace.sh
    ```
-   It ends with SET-UP SUCCEEDED or SET-UP FAILED (tested 20 Dec 2026: SUCCEEDED; references check PASSED). If it fails, tell the owner before doing anything else. For faces work also run `python3 /home/claude/mm/tools/blur/setup_blur.py` (installs mediapipe and downloads the two Google face models, checking their fingerprints; the sources were reachable on 20 Dec).
-2. References check: `python3 /home/claude/montessori-mentor-templates/workspace/tools/refs_check.py`. It checks everything this file names (list: workspace/refs.txt) against the bundle, Drive and the site, and writes /home/claude/refs-check/connector-checks.txt: check each line with the Drive connector (get_file_metadata: exists, not trashed, title as given), the Artifact tool (get_artifact) or the Projects tool (project_info lists the doc), write `<target> OK` or `<target> FAIL <reason>` lines to /home/claude/refs-check/connector-results.txt, and run it again. It must end REFS CHECK PASSED. If it fails, tell the owner before doing anything else.
-3. Read this file (the master copy is workspace/START-HERE.md in the bundle; the Project copy is uploaded from it), claude/preferences.md and claude/site-facts.md.
-4. First reply: one line saying whether set-up and the references check passed, then the answer to her message. Don't send a list of files read, and don't send a report.
+   It ends with SET-UP SUCCEEDED or SET-UP FAILED (tested 21 Dec 2026: SUCCEEDED). If it fails, tell the owner before doing anything else. For faces work also run `python3 /home/claude/mm/tools/blur/setup_blur.py` (installs mediapipe and downloads the two Google face models, checking their fingerprints; the sources were reachable on 20 Dec).
+2. Read this file (the master copy is workspace/START-HERE.md in the repository; the Project copy is uploaded from it), claude/preferences.md and claude/site-facts.md.
+3. First reply: one line saying whether set-up passed, then the answer to her message. Don't send a list of files read, and don't send a report.
+
+The references check belongs at the end of a chat, not here (section 8): it checks this file's own references, which only change when this file changes.
 
 ## 2. How a page is built
 The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The most important thing to do now is to preserve this way of building pages". First used for The Prepared Environment: it was finished in one evening of edits on a live preview, after 8 builds by the old way.
@@ -57,27 +57,27 @@ This is a separate job with no page build:
 2. Replace only the panel that changed. Byte-compare each page with live outside that panel: 0 differences.
 3. Check the panel on every page at 1440 and 390 (tools/menu-9-nov/mcheck.js; open the panel with a script click).
 4. Zip index.html only, one folder per page, with the home page at the root.
-5. Make the same change in both Code Templates (the copies at the top of the bundle), and re-pin tools/v8/strip_compare_nolive.py to the new template sha256.
+5. Make the same change in both Code Templates (the copies at the top of the repository), and re-pin tools/v8/strip_compare_nolive.py to the new template sha256.
 
 ## 3b. Template work
 Before changing either Code Template, read these, and nothing else:
 1. This file: section 2, and the "Next job" list in section 7.
 2. The Project's saved preferences, "Site style" part. It holds her figures: fonts, spacing, dividers, image heights, lists, menu, footer.
-3. The template itself, at the top of the bundle (Essay Code Template.html or Resources Code Template.html).
+3. The template itself, at the top of the repository (Essay Code Template.html or Resources Code Template.html).
 4. The approved look: workspace/pages/pe-final/approved-preview-index.html (The Prepared Environment, approved by her 8 Nov), workspace/pages/ec-final/approved-preview-index.html (The English Curriculum, approved 12 Nov), and workspace/pages/pe-final/mm-one-spacing.js (the spacing rule).
 
 How:
 1. Show the change on a live preview of a real page. Use The Prepared Environment's approved page unless the change is about something that page doesn't have.
 2. She agrees in writing to one sentence stating the change itself: what changes, at which widths, on which pages. Never edit a template before that.
-3. Change the template only in the bundle copy, one change at a time.
+3. Change the template only in the working copy, one change at a time.
 4. Check the test page before and after at every width (onecheck.js plus a position comparison): only the agreed change may differ.
 5. Re-pin tools/v8/strip_compare_nolive.py to the new template sha256, renew both FINGERPRINTS lists, and update section 7.
 6. Live pages change only when they are rebuilt.
 
 ## 4. Faces (images with children)
 - The blur-faces skill is not installed (20 Dec 2026); the method file below is the instruction.
-- The method is claude/BLUR-METHOD-26-oct.md in the Project, version 22, agreed by her on 26 Oct (sha256 1dc672e9; its first line says "FOR AGREEMENT, not yet agreed" - the file is dated 26 Oct 10:1x, and her agreement is recorded as 26 Oct 13:47 in the blur-faces skill). Read it in full before any faces work. Copies: workspace/faces/BLUR-METHOD-26-oct-v22.md in the bundle; Drive "Claude December 2026/faces-tools".
-- Where the method names Project locations, the bundle replaces them (20 Dec 2026): item 1 set-up = section 1 of this file plus `python3 /home/claude/mm/tools/blur/setup_blur.py`; items 2 and 25 faces data = workspace/faces-data/ in the bundle; item 23 check reports = workspace/records/checks/ in the bundle. Its references to claude/checks/... are history only. The tools: tools/faces.py, tools/blur/ (method.py, method_sheet.py, method_check.py, changed.py, grid.py), blur2/.
+- The method is claude/BLUR-METHOD-26-oct.md in the Project, version 22, agreed by her on 26 Oct (sha256 1dc672e9; its first line says "FOR AGREEMENT, not yet agreed" - the file is dated 26 Oct 10:1x, and her agreement is recorded as 26 Oct 13:47 in the blur-faces skill). Read it in full before any faces work. Copies: workspace/faces/BLUR-METHOD-26-oct-v22.md in the repository; Drive "Claude December 2026/faces-tools".
+- Where the method names Project locations, the working copy replaces them (20 Dec 2026): item 1 set-up = section 1 of this file plus `python3 /home/claude/mm/tools/blur/setup_blur.py`; items 2 and 25 faces data = workspace/faces-data/ in the repository; item 23 check reports = workspace/records/checks/ in the repository. Its references to claude/checks/... are history only. The tools: tools/faces.py, tools/blur/ (method.py, method_sheet.py, method_check.py, changed.py, grid.py), blur2/.
 - The order: round 1 sheet, her answer, blur, round 2 sheet, her answer, a separate agent's pixel check.
 - The preview can start from the round 1 blurred images while the rounds go on. The upload zip comes only after the last round.
 - When a new Word file arrives, compare its images with the old one by sha256, because Word renames images (8 Nov).
@@ -98,12 +98,12 @@ How:
 13. "save this" means a download link, never GitHub.
 
 ## 6. Where things are
-- **Working copy (templates and every tool):** Google Drive "Montessori Mentor/mm-bundle.zip" (section 1; its id changes each chat). The same files are also loose in Drive "Claude December 2026": workspace (17toIh1tVzYxG8UaOiT2_ZNbPm1qM4eUY), Templates (1VrNJxt8FpPRmyNaYvZI5XJ1i-bksyujs), handover-2026-10-29, files/org-rule.html. The GitHub repository omuirithe-a11y/montessori-mentor-templates held the master copies until 12 Nov; new chats cannot reach it.
+- **Working copy (templates and every tool):** the GitHub repository omuirithe-a11y/montessori-mentor-templates (section 1), https://github.com/omuirithe-a11y/montessori-mentor-templates . Older copies, history only: Drive "Claude December 2026" holds the same files loose - workspace (17toIh1tVzYxG8UaOiT2_ZNbPm1qM4eUY), Templates (1VrNJxt8FpPRmyNaYvZI5XJ1i-bksyujs), handover-2026-10-29, files/org-rule.html - and the zip bundle in "Montessori Mentor" is retired (21 Dec 2026).
 - **Current templates (12 Nov evening):** Essay sha256 31c43e91, Resources 7f9458c9. Drive's Templates folder has these; workspace/templates/ holds older copies (9c8448c3, f14174ee) - don't use them.
 - **Her Word files, PDFs, heroes and audience cards (shared 20 Dec 2026):** Drive folder "Montessori Mentor", https://drive.google.com/drive/folders/1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu. It holds: hero folders 1-8 ("2 Hero + Audience Card", "4. Hero + Audience Card", "7. Hero + Audience Card", the others "N. Hero"), with the audience-card Word files for Essential Elements, Curriculum and Play, and 8.0 Resources; the folder "English" (below); and the Essential Elements Word files and PDFs 2.2.0 The Prepared Environment (live), 2.2.1 The Prepared Environment Resources, 2.2.2 Essential Characteristics, 2.2.3 The Prepared Outdoor Environment, 2.2.4 Anji Play (2.2.1-2.2.4 dated 13-16 Nov, not yet built). 2.2.0 docx is 1.16 GB and 2.2.3 docx 226 MB: use tools/fetch_drive.py.
 - **English Curriculum Resources Word files:** "Montessori Mentor/English" (1VZL3oTMC8eNapw1MpPymusl76fAVuoX0), one subfolder per page: 3.5.1 (1eeUf8nlSQVmwdHpHbolyRmXl3LUa0gXn), 3.5.2 (1yJ8fYyx9ATPYdMBMWTBt_VqETbULHjS7), 3.5.3 (1EIKZ6-ZifxRkiWpzjBzX9dd8kNf-tt3c), 3.5.4 (1SnQMiNrx3AzJN6UHWAV96wPD-AYI2aVk), 3.5.5 (18HcrdvDFW8IJZK7Y2h8WUsSZVTSkH9nh), 3.5.6 (1IOUkYdZIUIcFv9EX07zAV95CCjD_6qdD), 3.5.7 (1gWcPFmMGzYAdSqTbEz6ECe0IoispEmTQ). Files over 10 MB: tools/fetch_drive.py (tested 20 Dec 2026: 13 MB Resources 3 Word file fetched whole). It works only for files shared by link, as everything in "Montessori Mentor" is. The site montessorimentor.co.uk can be reached from the workspace (allowed 20 Dec 2026).
 - **Word files for the other sections:** her older Drive folder https://drive.google.com/drive/folders/1e4C3pZMYVQ5A0CjFls6f4feLVWespwm0 is not visible to the Drive connector; the "Montessori Mentor" folder above has no page Word files for Curriculum (other than English), Play, Administration, Parents or Education (20 Dec 2026).
-- **Hero images:** Drive "Montessori Mentor", one folder per section ("1. Hero", "2 Hero + Audience Card" (Essential Elements, id 1mETDphMO7MkqIgyLcn3IoT5M-c6elxgs), "3. Hero", "4. Hero + Audience Card", "5. Hero", "6. Hero", "7. Hero + Audience Card", "8. Hero" (Resources)). The older link https://claude.ai/artifact/BnnZQ8r4hibfzj53cfLkCs could not be opened with the Artifact tool on 20 Dec 2026, nor could The Prepared Environment's approved preview artifact named in section 7; the approved preview's page is in the bundle (workspace/pages/pe-final/approved-preview-index.html).
+- **Hero images:** Drive "Montessori Mentor", one folder per section ("1. Hero", "2 Hero + Audience Card" (Essential Elements, id 1mETDphMO7MkqIgyLcn3IoT5M-c6elxgs), "3. Hero", "4. Hero + Audience Card", "5. Hero", "6. Hero", "7. Hero + Audience Card", "8. Hero" (Resources)). The older link https://claude.ai/artifact/BnnZQ8r4hibfzj53cfLkCs could not be opened with the Artifact tool on 20 Dec 2026, nor could The Prepared Environment's approved preview artifact named in section 7; the approved preview's page is in the repository (workspace/pages/pe-final/approved-preview-index.html).
 - **Build guard:** retired 20 Dec 2026 (her words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
@@ -146,17 +146,17 @@ Last updated: 20 Dec 2026 evening (preparation chat; no page work since 12 Nov).
 
 **Lessons from the 12 Nov chat:**
 - Set-up failed at first: tools/v8/FINGERPRINTS.txt was not updated when strip_compare_nolive.py changed (11 Nov). Fixed and pushed. After changing any listed file, renew both FINGERPRINTS lists.
-- (20 Dec) GitHub is no longer reachable from new chats; see section 1.
+- (20 Dec) GitHub was found unreachable and the work moved to a zip bundle on Drive. (21 Dec) GitHub is reachable again: the repository tool attaches the repository and the clone works. The bundle is retired. It had also quietly stripped the executable mark from 68 scripts, which the repository keeps.
 - She asked for edits to be queued; making them straight away was wrong. Queue, then make all together when she says.
 - Answer exactly what she asks, one number; don't add a second measurement.
 
 **Versions:**
 - Essay Code Template sha256 31c43e91, Resources Code Template 7f9458c9 (12 Nov evening: The English Curriculum linked in the menu). Before-copies in workspace/records/template-before-12nov-menu/ and template-before-12nov/.
 - tools/v8/strip_compare_nolive.py is pinned to both.
-- mm-bundle.zip holds these.
+- The repository holds these; a fresh clone proves it (section 8).
 
 ## 8. End of each chat
-1. Update section 7 of this file, editing the master copy workspace/START-HERE.md in the bundle. When this file starts or stops naming a file, folder, Drive id, fingerprint or link, change workspace/refs.txt to match.
-2. Renew the fingerprints of changed working files (`sha256sum -c FINGERPRINTS.txt` must pass), then run the references check (section 1 step 2): it must print REFS CHECK PASSED.
+1. Update section 7 of this file, editing the master copy workspace/START-HERE.md in the repository. When this file starts or stops naming a file, folder, Drive id, fingerprint or link, change workspace/refs.txt to match.
+2. Renew the fingerprints of changed working files (`sha256sum -c FINGERPRINTS.txt` must pass, run from the folder the list sits in), then the references check: `python3 /home/claude/montessori-mentor-templates/workspace/tools/refs_check.py`. It checks everything this file names (list: workspace/refs.txt) against the working copy, Drive and the site, and writes /home/claude/refs-check/connector-checks.txt: check each line with the Drive connector (get_file_metadata: exists, not trashed, title as given), the Artifact tool (get_artifact) or the Projects tool (project_info lists the doc), write `<target> OK` or `<target> FAIL <reason>` lines to /home/claude/refs-check/connector-results.txt, and run it again. It must end REFS CHECK PASSED.
 3. Upload workspace/START-HERE.md to the Project as claude/START-HERE.md with project_write local_path (same bytes as the master).
-4. Make a new mm-bundle.zip from /home/claude/montessori-mentor-templates with the changed files (same layout, without .git), test it (unzip to a new folder, git init, setup_workspace.sh must print SET-UP SUCCEEDED), and replace the Drive bundle with it. The Drive connector cannot change a file's content (update_file changes only name and settings), so: upload the new zip into "Montessori Mentor" with create_file (title mm-bundle.zip, contentMimeType application/zip, disableConversionToGoogleType true), download it back and compare its sha256, then trash the old bundle (trash_file; the connector may trash files it made), and check that exactly one mm-bundle.zip remains. Her decision, 20 Dec 2026: the bundle lives in "Montessori Mentor" and each chat replaces it with an updated copy at the end. Don't add new documents to the Project.
+4. Commit every changed file and push: `git push origin main`. Then a fresh clone must match the working copy: both templates at their current fingerprints (section 7) and both FINGERPRINTS lists passing. Nothing else is uploaded anywhere; the zip, the upload, the download-back comparison and the trashing are gone (21 Dec 2026).
