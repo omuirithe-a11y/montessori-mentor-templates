@@ -94,8 +94,8 @@ def POST_MAIN(main, s, report):
         if i == 31 and fi < len(floats):   # agent review 21 Dec, fault 11: straight after the red name line, as Word anchors it and live /websites/ places it
             add(str(floats[fi])); report.append(('settings', 'image beside text %d placed after the Wasik name line' % (fi + 1), '')); fi += 1
         if i == 160: lines = photos = 0   # Word anchors the phonemes image and the divider under Summary here; the PDF draws the divider above Resources (a beige line above a green heading is left out, owner 2 Nov 15:54) and the image beside the quotation at 162
-        if i == 161 and fi < len(floats):   # agent review fault 11: level with 'What is phonemic awareness?', as the PDF
-            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 161, as the PDF' % (fi + 1), '')); fi += 1
+        if i == 159 and fi < len(floats):   # owner 22 Dec 09:18: "align the top with the top of the line Phonological Awareness, Phonemic Awareness, Phonemes and Phoenicians"
+            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 159 (owner 09:18)' % (fi + 1), '')); fi += 1
         num = p._p.find('.//' + qn('w:numPr')) is not None
         if in_list and not num:
             add('<ol>%s</ol>' % ''.join('<li>%s</li>' % x for x in in_list)); in_list = []
@@ -260,14 +260,6 @@ def POST_MAIN(main, s, report):
         _p.replace_with(_it); report.append(('settings', 'link line under a red name as a title line (owner 2 Nov 18:07)', _t.get_text()[:40]))
     # 4 Nov 11:16 (owner "Yes change the template now and in GitHub"): now a Resources template rule (mm-kind-gaps-js); no page setting
     # 4 Nov 11:16 (owner "Yes change the template now and in GitHub"): now a Resources template rule (mm-kind-gaps-js); no page setting
-    # Word sets "Oral Language & Storytelling Part 1" bold inside its line (the rest of the line plain)
-    _k = 0
-    for _t in list(main.find_all(string=re.compile('Oral Language & Storytelling Part 1'))):
-        if _t.find_parent('strong') is not None: continue
-        _a, _b = str(_t).split('Oral Language & Storytelling Part 1', 1)
-        _st = BeautifulSoup('<strong></strong>', 'html.parser').strong; _st.string = 'Oral Language & Storytelling Part 1'
-        _t.replace_with(_st); _st.insert_before(NavigableString(_a)); _st.insert_after(NavigableString(_b)); _k += 1
-    assert _k == 1, ('bold part line', _k)
     # format check against Word (21 Dec b11): the book title in the Antonacci line is italic in Word; "rhyme" and "rime" in the
     # Rhyme paragraph are underlined in Word
     _bt = [sp for sp in main.select('p.res-desc span.mm-blue') if sp.find_parent('p') is not None and 'A chapter from their book' in sp.find_parent('p').get_text()]
@@ -316,6 +308,43 @@ def POST_MAIN(main, s, report):
         if isinstance(_n, NavigableString) and not _n.strip(): _n.extract()
     _kp.append(_yp[0].extract())
     _yp[0].insert_before(BeautifulSoup('<span class="mm-tsp"> </span>', 'html.parser').span)   # review 5: a real space for copying and screen readers, as the template's mm-tsp (no width)
+    # owner 22 Dec 2026 09:14-09:15, her edits on the preview (page only):
+    #  "Increase the space above Songs, Rhymes and Finger Plays ... and also above A Froebelian Approach - Singing with Young Children."
+    #  "Oral Language & Storytelling Part 1 - What is Oral Language? make this blue and none of it in bold and increase the space above it"
+    #  "The ELAL Curriculum and Oral Language make this blue not bold"
+    #  "Neurological and Developmental Foundations of Speech Acquisition. / Children's Consonant Acquisition in 27 Languages ... Increase the space before these"
+    #  More space = 40 (as her Maitri edit on English Resources 1); blue = #0432FF, the titles' blue.
+    def _blk(start):
+        r = [e for e in main.find_all(['div', 'p']) if e.get_text(' ', strip=True).startswith(start) and e.name in ('div', 'p') and ('res-item' in (e.get('class') or []) or e.name == 'p')]
+        assert len(r) == 1, (start, len(r)); return r[0]
+    for _st in ('Songs, Rhymes and Finger Plays', 'A Froebelian Approach', 'Neurological and Developmental Foundations', 'Children’s Consonant Acquisition in 27',
+                'Oral Language & Storytelling Part 1',
+                'Supporting Phonemic Awareness Development', 'Children’s Speech and Language Therapy'):   # + 09:18 "and this one: Children's Speech and Language Therapy"   # + owner 09:18: "Supporting Phonemic Awareness Development In The Classroom - increase the space above this line"
+        _blk(_st)['data-gap'] = '40'
+    _pt = _blk('Oral Language & Storytelling Part 1')
+    for _b in _pt.find_all(['strong', 'b']): _b.unwrap()
+    _pt.find('span', class_='mm-lab')['class'] = ['mm-lab', 'mm-ownblue']
+    _el = _blk('The ELAL Curriculum and Oral Language')
+    for _b in _el.find_all(['strong', 'b']): _b.unwrap()
+    _el['class'] = (_el.get('class') or []) + ['mm-ownblue']
+    _el['data-gap'] = '40'   # review 8, fault 4: its space above stays 40, as before her edit (she asked only for blue, not bold)
+    # review 8, faults 3 and 7: the Reading Doctor title stays a title (res-item, as before), only its place beside the image changed
+    _rt = [q for q in main.select('p.res-desc') if q.get_text(strip=True).startswith('Phonological Awareness, Phonemic Awareness, Phonemes and Phoenicians')]
+    assert len(_rt) == 1, ('Reading Doctor title', len(_rt))
+    _nd = BeautifulSoup('<div class="res-item"><span class="res-title"></span></div>', 'html.parser').div
+    for _c in list(_rt[0].contents): _nd.span.append(_c.extract())
+    _rt[0].replace_with(_nd)
+    # owner 22 Dec 09:18: the spoon image's top level with the top of the Reading Doctor title line. The template's side-image script
+    # aligns a side image with the first line of text after a title, never the title (20 Oct rule), and redoes it for 9 s after load and
+    # on every resize; so a small page script lifts the image by the measured distance (a negative margin, so the text below is not
+    # narrowed beside an empty space - b37 looked at: Reading Rockets squeezed under a transform-lifted image), 641 and wider.
+    _f = main.select('div.mm-float')
+    assert len(_f) == 2
+    _f[1]['id'] = 'mm-spoon'
+    _js = BeautifulSoup("""<script id="mm-spoon-js">(function(){function cap(el){var cv=document.createElement('canvas').getContext('2d'),s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var m=cv.measureText('H'),r=document.createRange();r.selectNodeContents(el);var q=[].filter.call(r.getClientRects(),function(x){return x.width>1})[0];if(!q)return null;return q.top+(q.height-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent}
+function go(){var f=document.getElementById('mm-spoon');if(!f)return;if(innerWidth<=640){f.style.removeProperty('--lift');return}var t=f.nextElementSibling;var a=t&&t.querySelector('a');if(!a)return;var c=cap(a);if(c===null)return;var d=f.querySelector('.pim').getBoundingClientRect().top-c;var cur=parseFloat(f.style.getPropertyValue('--lift'))||0;if(Math.abs(d)>0.5)f.style.setProperty('--lift',Math.max(0,cur+d).toFixed(1)+'px')}
+var n=0,iv=setInterval(function(){go();if(++n>50)clearInterval(iv)},250);addEventListener('resize',function(){setTimeout(go,50);setTimeout(go,600);setTimeout(go,2000)});addEventListener('load',go)})();</script>""", 'html.parser').script
+    main.append(_js)
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
 
 
@@ -427,7 +456,10 @@ CSS = ('main table.mm-table{display:block;overflow-x:auto;max-width:100%}'
        '@media (min-width:641px) and (max-width:830px){main p.mm-hanglab[data-lab="aplc"]{padding-left:0 !important;text-indent:0 !important}'
        'main p.mm-hanglab[data-lab="aplc"] .mm-lab{min-width:0 !important}main p.mm-hanglab[data-lab="aplc"] .mm-keep{display:block}'
        'main p.mm-hanglab[data-lab="aplc"] .mm-keep > a:first-child{margin-left:0 !important}}'
-       'html body main .mm-float .pim{height:120px !important;width:auto !important}')
+       '@media (min-width:641px){html body main .mm-float .pim{height:clamp(120px,calc((100vw - 300px) * 0.2193),250px) !important;width:auto !important}}'   # owner 09:40: "have the images be dynamic" - 250 on wide screens, shrinking with the column, never under 120; phones as the template
+       'html body main .mm-ownblue{color:#0432FF !important}'   # her 09:14-09:15 blue lines
+       'html body main table.mm-table th{text-align:left !important}'
+       '@media (min-width:641px){html body main #mm-spoon{margin-top:calc(-1 * var(--lift, 0px)) !important}}')   # owner 09:17: "don't centre Phonological Awareness Phonemic Awareness Phonics, align them to the left"   # owner 22 Dec 09:13: "make them each 250 high" (page only)
 
 
 # agent review 21 Dec (b12): Word's blue sub-headings and its tab-column lines

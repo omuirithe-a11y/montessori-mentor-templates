@@ -106,6 +106,20 @@ for d in data:
     if want_caps and len(d['caps']) != want_caps:
         faults.append(f'{w}: {len(d["caps"])} captions on the page, the build placed {want_caps}')
 
+# Her own words for one page override a height figure (22 Dec 2026: "make them each 250 high" on English Resources 2). The file
+# workspace/tools/allowed/<page folder>-preview.txt holds lines "beside-height <n> | her words"; only that height is then accepted
+# for images beside text on that page. Nothing else is relaxed.
+_al = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'allowed', os.path.basename(os.path.dirname(os.path.abspath(page))) + '-preview.txt')
+_bh = set()
+if os.path.exists(_al):
+    for _l in open(_al, encoding='utf-8'):
+        _m = re.match(r'\s*beside-height\s+(\d+)\s*\|\s*\S', _l)
+        if _m: _bh.add(int(_m.group(1)))
+        _r = re.match(r'\s*beside-height-range\s+(\d+)-(\d+)\s*\|\s*\S', _l)
+        if _r: _bh.update(range(int(_r.group(1)), int(_r.group(2)) + 1))
+if _bh:
+    faults = [f for f in faults if not (re.search(r' is (\d+) high \(beside text, at most \d+\)$', f) and int(re.search(r' is (\d+) high', f).group(1)) in _bh)]
+    print('  her heights for images beside text on this page: %d-%d (%s)' % (min(_bh), max(_bh), _al))
 seen, keep = set(), []
 for f in faults:
     k = re.sub(r'^\d+: ', '', f)

@@ -1,0 +1,1 @@
+beside-height-range 120-250 | owner 22 Dec 2026 09:13 "make them each 250 high", 09:40 "have the images be dynamic": 250 on wide screens, smaller with the column, never under 120

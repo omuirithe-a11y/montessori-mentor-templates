@@ -256,6 +256,51 @@ def POST_MAIN(main, s, report):
             _p.append(_st); _nb += 1
     assert _nb == 6, ('Phase lines', _nb)
     report.append(('settings', 'the six Phase lines bold, as Word', str(_nb)))
+    # owner 22 Dec 2026 08:56: "increase the space before each of the three blue headings in maitri section so they are more distinct" -
+    # 40 above each (was 25), the gap her rules give to set-off blocks (quotations 40/40)
+    _mh = [x for x in main.find_all('h3') if 'Maitri' in x.get_text()]
+    assert len(_mh) == 1
+    _n = 0; _e = _mh[0]
+    while True:
+        _e = _e.find_next_sibling()
+        if _e is None or _e.name in ('h2', 'h3'): break
+        _t = _e.get_text(' ', strip=True)
+        if _t.startswith('Setting up the Language Area') or _t.startswith('The Sequence & Order') or _t.startswith('Montessori/'):
+            _e['class'] = (_e.get('class') or []) + ['mm-gap40']; _e['data-gap'] = '40'; _n += 1   # the template's gap script sets each block's gap from data-gap
+    assert _n == 3, ('Maitri blue lines', _n)
+    # agent review 22 Dec (b5), faults 2-7: lines that broke badly on narrow screens
+    def _nowrap(txt, frag):
+        hits = [t for t in main.find_all(string=lambda x: x and frag in x)]
+        assert len(hits) == 1, (frag, len(hits))
+        t = hits[0]; a, b = str(t).split(frag, 1)
+        sp = BeautifulSoup('<span class="mm-nw"></span>', 'html.parser').span; sp.string = frag
+        t.replace_with(sp); sp.insert_before(NavigableString(a)); sp.insert_after(NavigableString(b))
+    _nowrap(None, '-ed).')   # fault 2: "-ed" never split after its own hyphen
+    _nowrap(None, '-ing')   # review 2: its twin
+    _nowrap(None, '3-6+)')   # review 2: the age range whole
+    _nowrap(None, 'E-Book - $6')   # review 2: kept whole
+    # fault 3: "s/he" is one word - no break after its slash (the slash-break is for word lists such as Junk/Adventure)
+    #   (the slash break is added after these settings; white-space:nowrap on the word suppresses it)
+    _nowrap(None, 's/he')
+    # faults 4-6: "Letters and Sounds ... PDF (214 pages)" - the title's last word, the badge and "(214 pages)" kept together, 24 apart
+    _it = [d for d in main.select('div.res-item') if '(214 pages)' in d.get_text()]
+    assert len(_it) == 1
+    _it = _it[0]; _tt = _it.find('span', class_='res-title'); _pd = _it.find('a', class_='pdf'); _mt = _it.find('span', class_='meta')
+    _tx = _tt.get_text(); _i = _tx.rstrip().rfind(' ')
+    _tt.string = _tx[:_i + 1]
+    _kp = BeautifulSoup('<span class="mm-keep mm-kp1">%s<span class="mm-tsp"> </span></span>' % _tx[_i + 1:].strip(), 'html.parser').span
+    _tt.append(_kp); _kp.append(_pd.extract()); _kp.append(BeautifulSoup('<span class="mm-tsp"> </span>', 'html.parser').span); _kp.append(_mt.extract())
+    for _n in list(_tt.next_siblings):
+        if isinstance(_n, NavigableString) and not _n.strip(): _n.extract()
+    # fault 7: "(Ages 3 to 6)." kept whole, and with its badge
+    _it = [d for d in main.select('div.res-item') if '(Ages 3 to 6).' in d.get_text()]
+    assert len(_it) == 1
+    _it = _it[0]; _mt = _it.find('span', class_='meta'); _pd = _it.find('a', class_='pdf'); _tt = _it.find('span', class_='res-title')
+    _kp = BeautifulSoup('<span class="mm-keep mm-kp2"></span>', 'html.parser').span
+    if not _tt.get_text().endswith(' '): _tt.append(NavigableString(' '))   # Word's space before "(Ages" (b7 looked at: "House(Ages")
+    _tt.append(_kp); _kp.append(_mt.extract()); _kp.append(BeautifulSoup('<span class="mm-tsp"> </span>', 'html.parser').span); _kp.append(_pd.extract())
+    for _n in list(_tt.next_siblings):
+        if isinstance(_n, NavigableString) and not _n.strip(): _n.extract()
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
 
 
@@ -347,3 +392,14 @@ def _src_html(pcs):
         html.append((' ' if lead else '') + h + (' ' if tail else '')); i = j
     return re.sub(r' {2,}', ' ', ''.join(html)).strip()
 
+
+
+# owner 22 Dec 08:56: the three blue lines in the Maitri entry 40 above (margin set so the measured gap, letters to letters, is 40)
+
+
+# agent review 22 Dec: kept-together pieces - no break inside, spaces with no width, 24 before each badge and note, and the note black as Word
+CSS = ('html body main .mm-nw,html body main .mm-keep{white-space:nowrap}html body main .mm-nw wbr{display:none}'
+       'html body main .res-title .mm-keep > .mm-tsp{font-size:0 !important}'
+       'html body main .mm-kp1 > a.pdf,html body main .mm-kp1 > span.meta,html body main .mm-kp2 > a.pdf{margin-left:24px !important}'
+       'html body main .mm-kp2 > span.meta{margin-left:0 !important}'
+       'html body main .res-title .mm-keep > span.meta{color:#000}')   # review 2, fault 1: black as Word
