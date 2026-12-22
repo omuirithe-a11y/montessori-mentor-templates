@@ -51,6 +51,7 @@ The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The mos
    - Screenshots of the final page compared with the approved preview at 1440, 1024, 768, 641 and 390: **an agent that did not build the page looks at both and writes the verdict into <zip>.screens.txt** (her words, 21 Dec: "Turn on an agent to do the review, for this page and for every page"). Alongside it, tools/compare_pages.py measures the two pages element by element - tag, classes, text, size, lettering - and fails on any difference not named beforehand in a short allowed list for that page. Position is not compared, because one change moves everything below it.
 
    Fix any fault in the page, then run the checks again.
+   **Link-only changes (22 Dec 2026, her "Yes" at 18:25):** when only a link address changes in a page whose zip already passed the gate, the full checks are not run again. Instead the new zip is compared with the zip that passed, and the link address must be the only difference, byte for byte (every other file identical, index.html differing only inside that one href). Any other change, even a small visible one, goes through all the checks above.
 7. **Gate:** tools/v8/send_gate_pe12.sh (send_gate_pe.sh plus her 12 Nov "photos 40/40" in the placement check) must print GATE PASSED. Then send the UPLOAD zip with one line of context.
 
 ## 3. Menu changes on every page
