@@ -1,0 +1,38 @@
+AGENT REVIEW 5 - Resources 2 - Oral Language (/home/claude/r2/pv/p/english-resources-2/index.html, = build b27)
+Sources: 3.5.2.docx (text, colour, bold/italic/underline, hyperlink runs), 3.5.2.pdf (layout), Resources Code Template.html, live /websites/ copy.
+Method: full-page screenshots at 1440, 1024, 768, 641, 390, 900, 830, 700 and 640, each taken 10 s after load, cut into pieces (/home/claude/r2/rv5/shots/p<w>_NN.png). Yopp entry crops at 320, 360, 390, 444, 460, 480, 496, 500, 640, 641, 768, 1024, 1440 (yopp<w>.png, ys_a.png, ys_b.png, yopp_sheet2.png). DOM ranges per character. Scripts are in /home/claude/r2/rv5/s/.
+
+What changed since review 4 (HTML diff of b24/b25 against b27):
+ - Yopp title: "Children" and the plain "PDF" now sit together in span.mm-keep (nowrap), inside .res-title.
+ - The phone rule "margin-left:20.5px" was replaced by "main span.meta.mm-yopp{margin-left:24px}" at every width.
+ - The space character that stood between "Children" and the PDF span has gone.
+ Nothing else changed.
+ Pixel diff of full-page screenshots, b24 against b27: identical at 1440, 1024, 768, 641, 900, 830 and 700. At 390 and 640 the only changed pixels are one 12 px-high box on the Yopp "PDF" (390: x129-138; 640: x359-464), where it moved by under 1 px.
+
+(1) N1 (Yopp "PDF" alone on its own line at 444-496 px): FIXED
+ - Sweep 320-640 in 4 px steps, plus 641, 768, 1024 and 1440: "PDF" is on the same line as "Children" at every width, and the gap from the end of "Children" to the start of "PDF" is 24.0 px at every width.
+   320-332: 144.8 -> 168.8.  336-376: 128.3 -> 152.3.  380-496: 83.0 -> 107.0 (in this range "Children PDF" wraps together onto the second line).  500-640: 418.1 -> 442.1.  641/768/1024: 457.3 -> 481.3.  1440: 567.3 -> 591.3.
+ - It never passes the column edge. At 320 "PDF" ends at 199.7 and the column ends at 296. There is no horizontal page scroll at any width (scrollWidth = viewport).
+ - The "PDF" is still plain blue rgb(4,50,255), EB Garamond, same size as the title (18 px, or 17 px on phones), with no underline and no link, as in Word.
+ - Looked at it: yopp444/460/480/496 show "Children      PDF" together on the line below "...in Young". Nothing is indented and nothing is left alone.
+ - A drop check of every title badge on the page (320-640 in 8 px steps, plus 641, 700, 768, 830, 900, 1024 and 1440) found no dropped badges.
+
+(2) NEW FAULTS
+N1. [All widths, Hallie Kay Yopp title, "...Young Children PDF"] The text has no space between "Children" and "PDF".
+ - What: the 24 px gap is now drawn by margin alone, and the space character has been removed. The page text reads "ChildrenPDF". On screen it looks right. But anyone who copies the line gets "ChildrenPDF", page search for "Children PDF" fails, and screen readers may read it as one word.
+ - Evidence: innerText of the item is 'A Test for Assessing Phonemic Awareness in Young ChildrenPDF'. The Word-vs-page text compare flags "Young Children PDF" (Word: "Children\t\tPDF") against "Young ChildrenPDF" (page). In b24 the markup had a space ("Children </span> <span class=meta").
+ - What the template does: its keep-together rule keeps a real space between the title and the badge (span.mm-tsp, with font-size 0 so it takes no width). The APLC line on this page does the same (span.mm-lsp).
+ - Severity: minor. It cannot be seen on screen, but it is a change from Word's text.
+
+Checked and correct (no fault):
+ - Text vs Word, word for word: only the known deliberate differences (contents, Charles Sturt, of Northern Iowa, et al., recognise/Recognising, en dashes to hyphens) plus N1 above. The "[and}" line matches Word.
+ - Colour, bold, italic, underline and links word for word: only the hero, the contents and the Three-Period alignment artefact, as in review 4.
+ - 83 links in main, 0 file:// links, no href changes since b24. No console errors or failed requests at any width.
+ - Computed styles (h2, h3, title, PDF badge, description, body) match the live montessorimentor.co.uk/websites/ page at 1440 and 390.
+ - I looked at every piece at 1440 (12) and at 390 (15), at the APLC/table pieces at 641, 640, 700, 768, 830 and 1024, and at all the Yopp crops. Everything else is pixel-identical to b24, which review 4 checked piece by piece.
+ - Owner-agreed template rules were seen and not counted: the APLC spacer, phone badges at the margin, Reading Well spacing, the map image, Yopp plain "PDF", and the table scrolling in its own box on phones.
+ - Seen, not a fault: at 1024 the table cell "Seeing "cat" and knowing sounds / for c, a, t." wraps "sounds" onto its own line, before Word's line break. This is the column width, and it is unchanged from b24.
+
+(3) VERDICT: FAIL (1)
+N1 of review 4 is fixed. The one new fault is minor and cannot be seen on screen: the space between "Children" and "PDF" is missing from the text, so it copies and reads as "ChildrenPDF". Fix: put a space back inside span.mm-keep, as the template's mm-tsp does, and keep the 24 px margin.
+No server or browser left running (both http.server processes I started, on ports 8775 and 8776, were stopped).

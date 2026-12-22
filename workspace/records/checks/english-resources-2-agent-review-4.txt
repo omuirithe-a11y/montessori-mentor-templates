@@ -1,0 +1,42 @@
+INDEPENDENT REVIEW 4 - Resources 2 - Oral Language
+Page: /home/claude/r2/pv/p/english-resources-2/index.html (dated 19:58). Served locally on port 8774 and opened in Playwright Chromium. The server is now stopped and no browser is running.
+Sources: 3.5.2.docx (text, colour, bold/italic/underline, hyperlink runs), 3.5.2.pdf (layout), Resources Code Template.html, live /websites/ copy (rv2/live).
+Method: full-page screenshots at 1440, 1024, 768, 641, 390, 900, 830, 700 and 640, each taken 10 s after load. Each was cut into pieces (/home/claude/r2/rv4/shots/p<w>_NN.png) and I looked at them. I measured with DOM ranges, per-character rects, canvas font metrics and screenshot pixel rows, and swept the Yopp line from 320 to 640 px in 4 px steps. Scripts are in /home/claude/r2/rv4/s/.
+Changes since review 3 (DOM diff of rendered pages):
+ - "Phonological Awareness" h2: margin-top 34.51 -> 33.01.
+ - 14 task lines: the space after </span> of .mm-lab has been removed.
+ - The Yopp .meta now has the class mm-yopp, and a new phone rule gives it margin-left:20.5px.
+ Nothing else changed.
+
+(1) THE 4 FAULTS OF REVIEW 3
+1. "Phonological Awareness" under the table is 40 from the drawn line: FIXED.
+   - Measured from the bottom of the table's line to the top of the capital P: 40.0 at 1440, 1024, 768 and 641, and 40.6 at 390 (DOM and font metrics).
+   - Screenshot rows agree. The line is 1 px and the first ink of "P" is 40 rows below it at every width: 5533/5573 at 1440, 5734/5774 at 1024, 6646/6686 at 768, 7329/7369 at 641. At 390 it is 9292/9333, which is the sub-pixel 40.6.
+2. Yopp "PDF" 3 px after "Children" at 390: FIXED.
+   - At 390, "Children" ends at x=83 and "PDF" starts at x=107, a 24 px gap. It is still plain blue rgb(4,50,255), with no underline and no link, as in Word.
+   - Sweep: the gap is 24 at every width from 320 to 440 and from 500 to 640. It is also 24 at 641 (457->481) and at 1440 (567->591).
+   - The one exception is 444-496 px; see N1 below.
+3. Review-2 NEW 1 (the first line of each task starts 3.6 px right of its wrapped lines): FIXED.
+   - At 768, the first line and the wrapped lines start at the same x: Phonics 337.0 / 337.0 (Decoding, Encoding, Learning rules), Phonemic 238.0, Phonological 283.0.
+   - The first line equals padding-left (--lab) in every row. Screenshot p768_03 shows "Seeing"/"and blending", "Hearing"/"and writing" and "When"/"vowel say" lined up.
+4. Review-3 N1 (label-to-example gap too wide on phones): FIXED.
+   - At 390, the label box's right edge to the first glyph of the example is 9.8-10.4 px for all 14 lines (Isolating 163->172.8, Decoding 153->163.3, Counting 224->234.3). This is the template's 0.6em (10.2 px).
+
+(2) NEW FAULTS
+N1. [444-496 px wide, Hallie Kay Yopp, "A Test for Assessing Phonemic Awareness in Young Children PDF"]
+   - What I see: the plain blue "PDF" drops onto a line of its own. It is not at the margin; it is indented to x=44.5 (margin 24 + the new 20.5 px), so it sits about 21 px in from the title's left edge.
+   - What the template does: no other title line on the page does this at any width from 320 to 640. The template's phone keep-together rule (mm-tkeep, __mmTitleKeep) carries the title's last word down with its badge, so a badge is never alone on a line.
+   - Evidence: sweep from 444 to 496 gives "PDF" at x=45 on the line below "…Young Children", whose last line ends at x=418. At 440 and at 500 it is on the title line, 24 after it. Screenshot: /home/claude/r2/rv4/shots/yopp460.png. A drop check at 460 and 480 finds this as the only dropped badge on the page.
+   - Cause: the template scripts recognise a badge only as a.pdf (bdg()). The Yopp span.meta > span.mm-blue is skipped by the keep-together rule, and the new margin-left:20.5px stays on the wrapped line.
+   - Width range: 444-496 is wider than common phones held upright (360-430), but it is inside the phone range (≤640).
+
+Checked and correct (no fault):
+- Text vs Word, word for word: only the known deliberate differences (contents, Charles Sturt, of Northern Iowa, et al., recognise/Recognising, en dashes to hyphens).
+- Colour, bold, italic, underline and links word for word: only the hero, the contents and the template PDF badges differ. One flag on "Three-Period" is an alignment artefact; the markup is correct (h2 green, Montessori Album link blue/underlined).
+- 83 links in main, 0 file:// links. The hrefs have not changed since review 3.
+- No horizontal page scroll at any width (scrollWidth = viewport). No console errors or failed requests.
+- I looked at every screenshot piece at 1440 and 390, the 768/641 pieces that hold the changed parts, and the middle pieces at 640, 700 and 830. Nothing else is out of place: APLC rows, table, task lines, badges, images (the map is placed as the template rule allows), quote band and footer.
+- The shell and style blocks are unchanged apart from mm-page, so the computed styles match the live /websites/ copy as in review 3.
+
+(3) VERDICT: FAIL (1)
+The 4 faults of review 3 are all fixed. One new fault: N1, the Yopp "PDF" sits alone and indented at 444-496 px.

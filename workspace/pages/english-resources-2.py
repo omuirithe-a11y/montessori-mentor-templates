@@ -59,7 +59,6 @@ def POST_MAIN(main, s, report):
     for f in floats + rows:
         for fig in f.find_all('figure', style=True):   # --h is not read by the template (--hp is)
             fig['style'] = ';'.join(x for x in fig['style'].split(';') if x.strip() and not x.strip().startswith('--h:'))
-            if 'mm-float' in (f.get('class') or []): fig['style'] = re.sub(r'--hp:\s*\d+', '--hp:120', fig['style'])   # images beside text 120 high (owner 7 Nov)
     report.append(('settings', 'images from the converter kept: %d beside text, %d rows' % (len(floats), len(rows)), ''))
     fi = ri = 0
 
@@ -92,11 +91,11 @@ def POST_MAIN(main, s, report):
         txt = ''.join(x[0] for x in pcs).strip()
         lines, photos = kind_of_images(p)
         if i == 30: photos = 0   # the language chart Word anchors on the red name line: it goes beside the quotation at 32 (else it lands in the entry above and covers text on phones, b7 at 390)
-        if i == 32 and fi < len(floats):
-            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 32' % (fi + 1), '')); fi += 1
+        if i == 31 and fi < len(floats):   # agent review 21 Dec, fault 11: straight after the red name line, as Word anchors it and live /websites/ places it
+            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed after the Wasik name line' % (fi + 1), '')); fi += 1
         if i == 160: lines = photos = 0   # Word anchors the phonemes image and the divider under Summary here; the PDF draws the divider above Resources (a beige line above a green heading is left out, owner 2 Nov 15:54) and the image beside the quotation at 162
-        if i == 162 and fi < len(floats):
-            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 162, as the PDF' % (fi + 1), '')); fi += 1
+        if i == 161 and fi < len(floats):   # agent review fault 11: level with 'What is phonemic awareness?', as the PDF
+            add(str(floats[fi])); report.append(('settings', 'image beside text %d placed at Word paragraph 161, as the PDF' % (fi + 1), '')); fi += 1
         num = p._p.find('.//' + qn('w:numPr')) is not None
         if in_list and not num:
             add('<ol>%s</ol>' % ''.join('<li>%s</li>' % x for x in in_list)); in_list = []
@@ -149,6 +148,10 @@ def POST_MAIN(main, s, report):
                 add(item[:-6] + ''.join(' ' + x for x in bd) + '</div>'); report.append(('settings', 'PDF badge moved to the title below its name (owner 2 Nov 16:06)', txt[:40])); continue
         if txt.startswith('A chapter from their book'):   # black words with a blue book title inside: an ordinary line, not a title line (b1: 'A chapter f' / 'rom')
             add('<p class="res-desc">%s</p>' % _pieces_html(pcs)); continue
+        if i in BLUE_HEADS:   # agent review fault 7: Word's blue sub-headings (an empty paragraph before each) are the template's blue headings
+            close(); out.append('<h2>%s</h2>' % _strip_col(_pieces_html(pcs))); continue
+        if i in LAB_LINES:   # agent review faults 2, 3, 6: Word's tab column - the label, then the rest in one column (the template's p.mm-hanglab / span.mm-lab)
+            add(_lab_line(pcs, LAB_LINES[i])); continue
         if blue > 0.5:
             add(re.sub(r'<span class="res-title"><em>(.*?)</em></span>', r'<span class="res-title">\1</span>', _res_item(pcs), count=1)); continue   # titles upright, as Word (8.1's were italic)
         if p.runs and all((r.font.underline or not r.text.strip()) for r in p.runs) and not any(x[3] for x in pcs):
@@ -171,14 +174,14 @@ def POST_MAIN(main, s, report):
     # 8.4 build 9 review A1: each green heading opens a section of its own (as the converter's pages and 8.1), so the template's
     # heading rules (first entry 25 px below the heading; 51 px above a heading with no beige line above) apply to every heading alike
     _sec = main.find('section', class_='section'); _cur = _sec
-    for _h in list(_sec.find_all('h2', recursive=False)):
+    for _h in list(_sec.find_all('h2', class_='mm-hc-00B050', recursive=False)):
         if _h.previous_sibling is None: continue
         _new = BeautifulSoup('<section class="section"></section>', 'html.parser').section
         _cur.insert_after(_new); _cur = _new
         _x = _h
         while _x is not None:
             _n = _x.next_sibling
-            if _x is not _h and getattr(_x, 'name', None) == 'h2': break
+            if _x is not _h and getattr(_x, 'name', None) == 'h2' and 'mm-hc-00B050' in (_x.get('class') or []): break
             _new.append(_x.extract()); _x = _n
     for a in main.find_all('a'):
         if re.sub(r'\s+', ' ', a.get_text()).strip() == 'PDF' and 'pdf' not in (a.get('class') or []): a['class'] = (a.get('class') or []) + ['pdf']
@@ -210,7 +213,7 @@ def POST_MAIN(main, s, report):
             pv.replace_with(NavigableString(txt[:k])); a.insert_before(keep); keep.append(NavigableString(txt[k:] + ' ')); keep.append(a.extract())
     # the green headings get ids, so the template's contents box lists them (8.4 build 2 review N1: the box was empty and hidden)
     seen = set()
-    for h in main.select('h2'):
+    for h in main.select('h2.mm-hc-00B050'):
         sl = re.sub(r'[^a-z0-9]+', '-', h.get_text().lower()).strip('-')
         while sl in seen: sl += '-2'
         seen.add(sl); h['id'] = sl
@@ -265,6 +268,54 @@ def POST_MAIN(main, s, report):
         _st = BeautifulSoup('<strong></strong>', 'html.parser').strong; _st.string = 'Oral Language & Storytelling Part 1'
         _t.replace_with(_st); _st.insert_before(NavigableString(_a)); _st.insert_after(NavigableString(_b)); _k += 1
     assert _k == 1, ('bold part line', _k)
+    # format check against Word (21 Dec b11): the book title in the Antonacci line is italic in Word; "rhyme" and "rime" in the
+    # Rhyme paragraph are underlined in Word
+    _bt = [sp for sp in main.select('p.res-desc span.mm-blue') if sp.find_parent('p') is not None and 'A chapter from their book' in sp.find_parent('p').get_text()]
+    assert _bt, 'book title spans'
+    for sp in _bt:
+        _em = BeautifulSoup('<em></em>', 'html.parser').em; _em.string = sp.get_text(); sp.clear(); sp.append(_em)
+    _k = 0
+    for _p in main.find_all('p'):
+        if 'all rhyme but do not contain the same rime' not in _p.get_text(): continue
+        for _t in list(_p.find_all(string=True)):
+            if 'all rhyme but do not contain the same rime' in _t:
+                _h = str(_t).replace('&', '&amp;').replace('<', '&lt;').replace('all rhyme but do not contain the same rime', 'all <u>rhyme</u> but do not contain the same <u>rime</u>')
+                _f = BeautifulSoup(_h, 'html.parser'); _nodes = list(_f.contents)
+                for _n in _nodes: _t.insert_before(_n)
+                _t.extract(); _k += 1
+    assert _k == 1, ('rhyme/rime underline', _k)
+    # the Yopp line's 'PDF' stays plain blue text, as Word (it has no link there; review 2: a badge that goes nowhere is a fault)
+    # agent review fault 8: two PDF links in Word point to files on the owner's Mac (file:///Users/mac/...); the same documents on their
+    # publishers' sites (found 21 Dec 2026 - owner 19:03: "find them yourself")
+    _fx = {'A Froebelian Approach - Singing with Young Children': 'https://files.froebel.org.uk/production/documents/pamphlets/FT_Singing-with-young-children_pamphlet_Nov25.pdf',
+           'The Alphabetic Principle: Linking Sounds to Letters': 'https://improvingliteracy.org/wp-content/uploads/2025/08/ncil-the-alphabetic-principle_-linking-sounds-to-letters.pdf'}
+    _n = 0
+    for _a in main.select('a[href^="file:"]'):
+        _ln = _a.find_parent(['div', 'p']).get_text(' ', strip=True)
+        for _k, _u in _fx.items():
+            if _k in _ln: _a['href'] = _u; _n += 1
+    assert _n == 2 and not main.select('a[href^="file:"]'), ('file links', _n)
+    # review 2, fault 7: the heading under the table stood 12.8 below the table's bottom line - the template's gap script counts its 40 from
+    # the last text in the table (b18, measured at 1440 and 768: 12.8, 12.7). 40 from the line: the gap the script keeps, 40 + 27.2
+    _tb = main.find('table')
+    _h = _tb.find_next_sibling()
+    assert _h is not None and _h.name == 'h2', ('heading after the table', _h)
+    _h['data-gap'] = '65.7'   # review 3: 67.2 gave 41.5 from the drawn line (the box edge is 2 below it)
+    # review 3: on phones the Yopp line's plain "PDF" stands 24 after its title, as the badges do (Word has two tabs there); 20.5 + the word space = 24, measured
+    _yp = [m for m in main.select('div.res-item > span.meta') if m.get_text(strip=True) == 'PDF' and 'A Test for Assessing Phonemic Awareness' in m.parent.get_text()]
+    assert len(_yp) == 1, ('Yopp PDF', len(_yp))
+    _yp[0]['class'] = _yp[0].get('class', []) + ['mm-yopp']
+    # review 4, N1: the title's last word and its plain "PDF" kept together (as the template's mm-tkeep does for a.pdf badges), so "PDF" never stands alone on a line
+    _it = _yp[0].parent; _tt = _it.find('span', class_='res-title'); _tx = _tt.get_text()
+    _i = _tx.rstrip().rfind(' ')
+    # inside the title span, so the title stays one flex item at 641+ (b26 at 1440: the kept word stood 24 apart, as its own item)
+    _tt.string = _tx[:_i + 1]
+    _kp = BeautifulSoup('<span class="mm-keep">%s</span>' % _tx[_i + 1:].strip(), 'html.parser').span
+    _tt.append(_kp)
+    for _n in list(_tt.next_siblings):
+        if isinstance(_n, NavigableString) and not _n.strip(): _n.extract()
+    _kp.append(_yp[0].extract())
+    _yp[0].insert_before(BeautifulSoup('<span class="mm-tsp"> </span>', 'html.parser').span)   # review 5: a real space for copying and screen readers, as the template's mm-tsp (no width)
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
 
 
@@ -358,10 +409,59 @@ def _src_html(pcs):
 
 
 
-# the comparison table scrolls inside its own box on narrow screens, so the page never scrolls sideways (b2 preview check: 442 wide at 390)
-# images beside text 120 high (owner 7 Nov, every page); the Resources template still draws them 150 (b3 preview check)
-# the comparison table on phones: each row a block - its name, then each column's words under that column's name (b7 at 390: cut off at the right)
-CSS = ('@media (max-width:640px){main table.mm-table thead{display:none}main table.mm-table,main table.mm-table tbody,main table.mm-table tr,main table.mm-table td{display:block;width:auto}'
-       'main table.mm-table tr{padding:12px 0}main table.mm-table td{padding:2px 0}main table.mm-table td:first-child{color:#0432FF}'
-       'main table.mm-table td[data-l]::before{content:attr(data-l) ": ";font-style:italic}}'
+# 21 Dec 2026 (owner 18:33: "rebuild resources 2 so it matches the resources template"): no page CSS - the template's own look
+# the one change to the template's look: the comparison table, wider than a phone screen, scrolls inside its own box so the page
+# does not scroll sideways (b9 preview check: 442 wide at 390; the template has no rule for tables on phones)
+# images beside text 120 high (her rule, 7 Nov 2026, "every page" - newer than the template's 150)
+# the table's header row and first column blue, as Word (0432FF) and the PDF (agent review fault 5)
+CSS = ('main table.mm-table{display:block;overflow-x:auto;max-width:100%}'
+       'main table.mm-table th,main table.mm-table td:first-child{color:#0432FF !important}'
+       # 641 and wider: each group's label column (its widest label + 24) and the hanging indent under it (review 2, new fault 1); phones: the template's own label rule
+       '@media (min-width:641px){main p.mm-hanglab[data-lab]{padding-left:var(--lab) !important;text-indent:calc(-1 * var(--lab)) !important}'
+       'main p.mm-hanglab[data-lab] .mm-lab{min-width:var(--lab) !important}}'
+       'main p.mm-hanglab a.pdf,main p.mm-hanglab .mm-lab{text-indent:0 !important}'
+       'main span.meta.mm-yopp{margin-left:24px !important}main .res-title .mm-keep > .mm-tsp{font-size:0 !important}'   # review 6: the space has no width, as the template's own mm-tsp   # the badge does not take the hanging indent (b15 overlap)
+       # where the line is too narrow for the column - phones, and the APLC lines up to 830 (their labels are long) - the links go on the line
+       # under the label, at the margin (b20: badges 24 in from the margin at 390; the page 646 wide at 641)
+       '@media (max-width:640px){main p.mm-hanglab .mm-keep{display:block}main p.mm-hanglab .mm-keep > a:first-child{margin-left:0 !important}}'
+       '@media (min-width:641px) and (max-width:830px){main p.mm-hanglab[data-lab="aplc"]{padding-left:0 !important;text-indent:0 !important}'
+       'main p.mm-hanglab[data-lab="aplc"] .mm-lab{min-width:0 !important}main p.mm-hanglab[data-lab="aplc"] .mm-keep{display:block}'
+       'main p.mm-hanglab[data-lab="aplc"] .mm-keep > a:first-child{margin-left:0 !important}}'
        'html body main .mm-float .pim{height:120px !important;width:auto !important}')
+
+
+# agent review 21 Dec (b12): Word's blue sub-headings and its tab-column lines
+BLUE_HEADS = (114, 122, 128, 139, 149)
+LAB_LINES = {}
+for _g, _ix in (('tasks', (117, 118, 119, 120, 121)), ('phon', (131, 132, 133, 134, 135)), ('phonics', (143, 144, 145, 146)),
+                ('aplc', (85, 88, 89, 90, 91, 92, 93))):
+    for _i in _ix: LAB_LINES[_i] = _g
+LAB_EM = {'aplc': 26.5, 'tasks': 13.5, 'phon': 11, 'phonics': 16.5}   # widest label of each group at 1440 (b13: 453, 212, 173, 270 px) + 24, in em of 18 px - one column per group, as Word's tab stops
+
+
+def _lab_line(pcs, grp):
+    lab, rest = [], []; seen = False
+    for x in pcs:
+        if x[0] == '\t': seen = True; continue
+        (rest if seen else lab).append(x)
+    while lab and not lab[-1][0].strip(): lab.pop()
+    rh = []   # the rest: words, then each link (PDF badge or Video) apart by the template's 24 px spacer
+    i = 0
+    while i < len(rest):
+        t, col, it, href, sup = rest[i]
+        if href:
+            j = i; acc = ''
+            while j < len(rest) and rest[j][3] == href: acc += rest[j][0]; j += 1
+            core = acc.strip()
+            rh.append('<a class="pdf" href="%s" rel="noopener" target="_blank">PDF</a>' % _esc(href) if core == 'PDF' else '<a href="%s" rel="noopener" target="_blank">%s</a>' % (_esc(href), _esc(core)))
+            i = j; continue
+        j = i
+        while j < len(rest) and not rest[j][3]: j += 1
+        w = _pieces_html(rest[i:j]).strip()
+        if w: rh.append(w)
+        i = j
+    st = (' data-lab="%s" style="--lab:%sem"' % (grp, LAB_EM[grp])) if grp in LAB_EM else ''   # data-lab: scripts rewrite style, so the selectors read data-lab
+    # the rest kept together (span.mm-keep): on phones it moves whole to the next line at the margin, never a spacer or one link alone (review 2, faults 2)
+    rest_h = '<span class="mm-lsp"> </span>'.join(rh)
+    if '<a' in rest_h: rest_h = '<span class="mm-keep">%s</span>' % rest_h
+    return '<p class="mm-hanglab"%s><span class="mm-lab">%s</span>%s</p>' % (st, _pieces_html(lab).strip(), rest_h)

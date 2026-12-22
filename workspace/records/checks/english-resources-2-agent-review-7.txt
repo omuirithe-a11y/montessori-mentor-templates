@@ -1,0 +1,40 @@
+AGENT REVIEW 7 - Resources 2 - Oral Language (/home/claude/r2/pv/p/english-resources-2/index.html)
+Checked against review 5 (/home/claude/r2/rv5/shots/) and review 6 (/home/claude/r2/agent-review-6.txt).
+Method: Python + Playwright (Chromium), page served over http (port 8797). Scripts: /home/claude/r2/rv7/s/. Shots: /home/claude/r2/rv7/shots/.
+
+What changed
+ - Rendered DOM at 1440 and 390 against review 6: the only difference is one added rule in style#mm-page:
+   "main .res-title .mm-keep > .mm-tsp{font-size:0 !important}". Nothing else.
+ - Against review 5: that rule plus the span.mm-tsp space added for review 5's fault. (At 390 one script-set
+   section margin reads 47.97px vs 47.95px - load-to-load script noise; the 390 screenshot is pixel-identical.)
+
+(1) Review 6 fault (Yopp "PDF" 27.4-27.6 px after "Children"): FIXED
+ - span.mm-tsp now computes font-size 0px and is 0 px wide at every width.
+ - Sweep 320-640 in 4 px steps, plus 641, 768, 1024, 1440, measured from the right edge of the last letter of
+   "Children" to the left edge of the "PDF" text: 24.0 px at every width. PDF on the same line as "Children" at
+   every width, inside the column, no sideways scroll (scrollWidth = viewport everywhere).
+ - Positions (Children end -> PDF start): 320-332 144.8 -> 168.8; 336-376 128.3 -> 152.3; 380-496 83.0 -> 107.0;
+   500-640 418.1 -> 442.1; 641/768/1024 457.3 -> 481.3; 1440 567.3 -> 591.3. These are exactly review 5's numbers,
+   including the line-break points (380-496 wraps "Children PDF" together to line 2; 500+ on line 1).
+
+(2) innerText: 'A Test for Assessing Phonemic Awareness in Young Children PDF' (a real space). textContent the same.
+
+(3) Pixel compare with review 5 full-page shots (10 s after load, networkidle, http)
+ - 1024, 768, 641, 390: identical (same height, zero differing pixels).
+ - 1440: same height (11800). 28 pixels differ, max 2 colour levels per channel, all in 2x2 clusters at the
+   rounded corners of PDF-badge outlines near the top of the page (y836-1228; Montessori Institute, Wordworks,
+   Westmorland, Reed/Lee badges). Markup there is unchanged. Two separate loads gave the same 28 pixels and were
+   identical to each other. Review 6 saw the same kind of 2-level corner noise on a different badge (Froebel,
+   y3656), which is now back to review 5's pixels. This is Chromium anti-aliasing noise, not a change; crop:
+   rv7/shots/diff1440_top.png (review 5 left, now right) - no visible difference.
+ - The Yopp "PDF" box that moved in review 6 is back exactly at review 5's pixels at all five widths.
+ - No console errors or failed requests at any of the five widths.
+
+(4) Looked at it (rv7/shots/yopp1440_rv5_vs_now.png, yopp390_rv5_vs_now.png; review 5 on top, now below)
+ - 1440: "...in Young Children      PDF" on one line; same as review 5.
+ - 390: "...Awareness in Young / Children      PDF"; nothing orphaned; same as review 5.
+
+New faults: none.
+
+VERDICT: PASS (0)
+No server or browser left running (my server on port 8797 was stopped).

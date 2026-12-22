@@ -1,0 +1,32 @@
+INDEPENDENT REVIEW 3 - Resources 2 - Oral Language
+Page: /home/claude/r2/pv/p/english-resources-2/index.html (index.html dated 19:32, served locally on a temporary port, Playwright Chromium; the server is now stopped)
+Sources: 3.5.2.docx (text; python-docx dump incl. hyperlink runs = /home/claude/r2/rv3/s/docx.txt, identical to the review-2 dump), 3.5.2.pdf (layout), Resources Code Template.html, live https://montessorimentor.co.uk/websites/ (curled 21 Dec into /home/claude/r2/rv3/live/, byte-identical to rv2/live copy)
+Method: 1440, 1024, 768, 641, 390 (plus probes at 900, 831, 830, 700, 640); 10 s wait after load; full-page screenshots cut into 1300/1500 px pieces (/home/claude/r2/rv3/shots/page-<w>_NN.png), every piece looked at. Measured with DOM ranges, per-character rects, canvas font metrics and screenshot pixel rows. Scripts: /home/claude/r2/rv3/s/.
+What changed since review 2 (DOM diff): the mm-page style block (new hanging-label rules), the 7 APLC part lines rebuilt as p.mm-hanglab[data-lab=aplc], the 14 sample-task lines now use --lab, the "Phonological Awareness" h2 margin (7.31 -> 34.51 px), the Yopp "PDF" changed from span.pdf to span.meta > span.mm-blue. Nothing else.
+
+(1) THE FAULTS OF REVIEW 2
+1. TEMPLATE RULE (not counted). 24 px spacer between "Consortium" and "(APLC)".
+2. FIXED. "Oral Language and EAL Learners Section 2": at 390 its PDF is now at x=24 on the line under the label, Video at x=86, the same as the six sibling lines (all PDF x=24, Video x=86). No spacer at the start of the line any more.
+3. FIXED. APLC part lines: at 1440 all 7 PDF badges at x=655 (Video x=717); at 1024, 900 and 831 all at x=545 (Video x=607). At 830 and narrower PDF and Video sit together on the line under the label: PDF x=40 / Video x=102 at 830, 768, 641; PDF x=24 / Video x=86 at 640 and 390 (24 px between badge and Video). Line pitch stays 37 px (label 4704, badge line 4741, next label 4778 at 768).
+4. TEMPLATE RULE (not counted). Group Reading Instruction badges alone at the margin at 390.
+5. FIXED (still). Table header row and first column rgb(4,50,255) = Word 0432FF; word-by-word colour check finds no table mismatch.
+6. FIXED (still). First lines of the tasks start at one x per group at 641+: 1440 = 393/351.6/450.6, 1024-641 = 286.6/241.6/340.6.
+7. STILL PRESENT (much smaller). "Phonological Awareness" under the table is now 41.5 px from the table's bottom line to the top of its capital P, not 40. DOM + font metrics: rule bottom 5526.48, cap top 5567.98 at 1440 = 41.5; 41.5 at 1024, 768, 641; 42.1 at 390. Screenshot rows agree: rule row 5533 / first ink of "P" 5576 at 1440 (42 rows), 5734/5776 at 1024, 6646/6688 at 768, 7329/7372 at 641, 9292/9335 at 390. Cause: the 40 was measured to the table box's bottom (5528.48), which is 2 px below the drawn line (cap top - table box bottom = 39.5). The other sub-headings measure 40 (e.g. "Vocabulary: Rhyme vs Rime" at 1440: "Producing" baseline row 5918, "V" top 5959).
+8. FIXED (still). 83 links in main = 83 Word hyperlinks; the only differences are the two file:// links replaced by the correct web addresses (Froebel Trust pamphlet, NCIL Alphabetic Principle), as in review 2. No file:// links.
+9. TEMPLATE RULE (not counted). Reading Well link spacing at 390.
+10. STILL PRESENT. At 390 the Yopp "PDF" (now plain blue text, which is correct) is 3 px after "Children": "Children" ends x=83, "PDF" starts x=86 (page-390_09.png, "Children PDF"). At 641 and wider it is 24 px (567 -> 591 at 1440, 457 -> 481 at 641). Word has two tabs between them, and every other title-to-PDF gap on the page is 24 px at 390. Cause: the template's phone rule gives margin-left 24px only to a.pdf in .meta; this .meta holds span.mm-blue, so it gets 0.
+11. Image 2 (spoon) FIXED (still). Image 1 (map): TEMPLATE RULE (not counted).
+NEW 1 (review 2, sample-task wrapped lines). STILL PRESENT in a reduced form. Wrapped lines now start at the column edge (337 Phonics, 238 Phonemic), but the first line of every task starts 3.6 px to the right of that: first-letter x 340.6 vs wrapped 337.0 (Phonics), 241.6 vs 238.0 (Phonemic), at 641, 700 and 768. At 768: Decoding, Encoding, Learning rules; at 641: also Substituting a phoneme and Learning letter-sound correspondences. Visible in /home/claude/r2/rv3/shots/z768tasks.png ("Seeing" sits right of "and blending"; "Hearing" right of "and writing"; "When" right of "vowel say"). Cause: the markup is <span class="mm-lab">Decoding (reading)&nbsp;</span> Seeing... - an extra ordinary space after the label's closing tag, so the first line starts one space after the label box (whose width is --lab) while padding-left is exactly --lab. Live (the-english-curriculum) has the space inside the label and none after it.
+NEW 2 (review 2, Yopp badge with no link). FIXED: now <span class="meta"><span class="mm-blue">PDF</span></span>, rgb(4,50,255), no underline, no link, as Word.
+
+(2) NEW FAULTS
+N1. [640 and narrower, all 14 sample-task lines] The same stray space after each label widens the label-to-example gap: label box right edge 163 -> example text 176.2 = 13.2 px for "Isolating a phoneme:" at 390 (same for all 14; e.g. Decoding 153 -> 166.7), where the template's phone rule (main p.mm-hanglab .mm-lab margin-right .6em) gives 10.2 px. Review-2's markup had no space there. One-character fix together with NEW 1: remove the space after </span>.
+
+Nothing else new found. Checked and correct:
+- Text vs Word word for word: only the known deliberate differences (contents, Charles Sturt, of Northern Iowa, et al., recognise/Recognising, en dashes to hyphens). Colour/bold/italic/underline/link word by word: only hero and contents differ (template-styled).
+- Shell code: every named style block and all 22 scripts identical to the template; the only extra block is mm-page.
+- Computed styles of h2, names, titles, badges, descriptions, body identical to live /websites/ at 1440 and 390.
+- No horizontal page scroll at any width (scrollWidth = viewport); no console errors or failed requests; table scrolls in its own box at 390.
+- APLC rows at 831-1023 keep the one badge column (545) and fit; the bold "Oral Language & Storytelling Part 1" and the APLC areas list are unchanged and correct.
+
+(3) VERDICT: FAIL (4 faults: review-2 faults 7 and 10 and review-2 NEW 1 still present, plus N1)

@@ -1,0 +1,30 @@
+AGENT REVIEW 6 - Resources 2 - Oral Language (/home/claude/r2/pv/p/english-resources-2/index.html)
+Checked against review 5 (/home/claude/r2/agent-review-5.txt, screenshots /home/claude/r2/rv5/shots/) and the b27 build (/home/claude/r2/build/b27/preview/index.html).
+Method: Python + Playwright (Chromium). Scripts: /home/claude/r2/rv6/s/. Shots: /home/claude/r2/rv6/shots/.
+
+What changed (markup)
+ - The only difference from b27 in the whole file (main area and everything else) is one added <span class="mm-tsp"> </span> between "Children" and the PDF span, inside span.mm-keep. With that span removed, the file is byte-for-byte the same as b27.
+ - Rendered DOM at 1440 and 390 against review 5's saved DOM: the same single difference.
+
+(1) Review 5 fault (no space, "ChildrenPDF"): FIXED
+ - innerText of the item: 'A Test for Assessing Phonemic Awareness in Young Children PDF' (a real space). textContent is the same.
+
+(2) NEW FAULT
+N1. [All widths, Yopp title] The gap from "Children" to "PDF" is now 27.4 px (phones, up to 640) and 27.6 px (641 and up), not 24 px.
+ - Why: the new space is not zero width. The template's font-size:0 rule is written for ".mm-tkeep .mm-tsp" ("html body main .mm-tkeep .mm-tsp{font-size:0 !important;...}"). Here the span sits inside .mm-keep, not .mm-tkeep, so the rule does not match. The span has font-size 17 px / 18 px and is 3.41 px / 3.61 px wide, which is added on top of the 24 px margin.
+ - Sweep 320-640 in 4 px steps, plus 641, 768, 1024, 1440: "PDF" is on the same line as "Children" at every width (good), it never passes the column edge, and there is no horizontal page scroll (scrollWidth = viewport) - but the gap is 27.4 or 27.6 at every one of those widths. Positions: 320-332 Children ends 144.8, PDF starts 172.2; 336-376 128.3 -> 155.7; 380-500 83.0 -> 110.4; 504-640 418.1 -> 445.5; 641/768/1024 457.3 -> 484.9; 1440 567.3 -> 594.9. (Review 5: same "Children" ends, PDF at +24.0.)
+ - Pixel evidence: full-page screenshots against review 5 are the same height at every width; the only real change is the Yopp "PDF" moved right by about 3.5 px: 1440 y8572-8584 x591-627; 1024 y8929-8941 x481-517; 768 y10324-10336 x481-517; 641 y11268-11280 x481-517; 390 y14553-14565 x107-140.
+ - Fix: make the space take no width here, e.g. add ".mm-keep .mm-tsp" to the template's font-size:0 rule (or use the template's mm-tkeep), and keep the 24 px margin. Then re-measure 24.0.
+ - Severity: minor (3.4-3.6 px wider than the agreed 24 px; hard to see by eye, but it is not the agreed spacing).
+
+Nothing else changed
+ - Pixel diff of full-page screenshots vs review 5 at 1440, 1024, 768, 641, 390: identical except the Yopp PDF box above, plus at 1440 only, 8 anti-aliasing pixels on the corners of the Froebel "Songs..." PDF badge outline (y3656-3677, x803-804, colour change of 1-2 levels per channel). The markup there is unchanged; this is rendering noise, not a change.
+ - No console errors or failed requests at any of the five widths.
+
+(3) Looked at it (yopp1440_old_vs_new.png, yopp390_old_vs_new.png; review 5 on top, now below)
+ - 1440: "...in Young Children      PDF" on one line; PDF visibly a little further right than before.
+ - 390: "A Test for Assessing Phonemic Awareness in Young / Children      PDF"; nothing dropped or orphaned; PDF a little further right than before.
+
+VERDICT: FAIL (1)
+The review 5 fault is fixed (text now reads "Children PDF"), but the added space is not zero-width here, so the gap is 27.4/27.6 px instead of 24 px at every width.
+No server or browser left running (servers on ports 8785 and 8786 that I started were stopped).

@@ -1,0 +1,46 @@
+INDEPENDENT REVIEW - Resources 2 - Oral Language
+Page: /home/claude/r2/pv/p/english-resources-2/index.html
+Sources: 3.5.2.docx (text authority), 3.5.2.pdf (layout), Resources Code Template.html, live https://montessorimentor.co.uk/websites/
+Method: Playwright Chromium at 1440, 1024, 768, 641 and 390, a 10 s wait after load, then full-page screenshots cut into pieces. I looked at every piece. I also read computed styles and positions in the DOM, compared the text word for word with python-docx (hyperlink runs included), rendered the PDF pages with PyMuPDF, and diffed the code against the template.
+Screenshots: /home/claude/r2/rv/shots/ (page-<w>_NN.png, live-<w>_NN.png). PDF renders: /home/claude/r2/rv/pdf-NN.png
+
+FAULTS
+1. [641, 768, 1024, 1440] Speech and Vocabulary, red line "Alberta Professional Learning Consortium (APLC)": there is a wide gap between "Consortium" and "(APLC)". Measured at 1440: "Consortium" ends at x=447 and "(APLC)" starts at x=474. That is 27 px, made up of a 24 px mm-lsp spacer plus two spaces. Word has a single space there. After the template scripts run, the DOM is "Consortium <span class=mm-keep><span class=mm-lsp> </span></span> <span class=mm-tkeep>(APLC)...PDF". The spacer that belongs before the PDF badge has ended up before "(APLC)". At 390 the line wraps, so the gap is not visible there.
+2. [all widths] APLC list, line "Oral Language and EAL Learners Section 2": the line is built differently from its 5 sibling lines. The 24 px spacer comes before the PDF badge, and only a plain space separates the badge from "Video", so "Video" touches the badge at 1440, 1024, 768 and 641 (see page-1440_03.png). At 390 the badge and Video wrap to a new line that begins with the 24 px spacer, so the line is indented: the PDF badge text starts at x=55, the column starts at x=24 (page-390_07.png). In Word this line has tabs before PDF like the other lines.
+3. [641 and wider] APLC lines "Part 1 ... Oral Show and Share Ideas": the PDF and Video links do not line up. Badge x at 1440: 627, 575, 475, 495, 386, 485, 361. In Word and the PDF (pages 3-4) they sit on one tab stop, in a column. On this page the two other tabbed lists do line up: the 11 APLC "areas" lines (badges all at x=487) and the 5 National Center on Improving Literacy lines.
+4. [390] APLC areas list: in "Group Reading Instruction - Literacy Guide" and "Group Reading Instruction - Planning Guide" the PDF badge drops alone onto the next line, at x=24, one line below the text (page-390_08.png). The template rule (2 Nov, mm-res-2nov) says a PDF badge in running text keeps to the word before it. These 11 lines have no span.mm-keep, but the APLC Part lines do.
+5. [all widths] Comparison table: the header row (Phonological Awareness / Phonemic Awareness / Phonics) and the first column (Focus, Unit of Sound, Key Skill Examples, Is Print Involved?, Taught) are dark grey, rgb(43,43,43). In Word those runs are 0432FF and the PDF (pages 4-5) shows them in blue.
+6. [all widths] "Sample Phonological Awareness tasks", "Sample Phonemic Awareness tasks" and "Sample Phonics tasks" (14 lines): Word uses tabs so the examples form a second column, and the PDF shows them aligned (pages 5-6). On the page each example starts 24 px after its own label, so the second column is ragged, e.g. at 1440 the quotes start at x of about 382, 308, 318, 310 and 298. The template has a label-column mechanism (.mm-lab min-width 8em, p.mm-hanglab) that is not used here.
+7. [all widths] Section "Phonological Awareness, Phonemic Awareness, and Phonics": the blue sub-headings Phonological Awareness, Phonemic Awareness, Phonics and Summary are coded as div.res-item titles and get no extra space above. "Phonological Awareness" starts 4 px below the table's bottom rule (table bottom y=5529, heading box y=5533 at 1440). The others sit 14 px under the previous paragraph, the same gap as the ordinary lines below them, so they do not stand apart. Word has an empty paragraph before each of these four, and the PDF shows a clear gap (pages 5-6). The template styles blue sub-headings as h2 (not green) with 40 above.
+8. [all widths] Two PDF badges link to the owner's own computer, so visitors get a dead link:
+   - Froebel entry, "A Froebelian Approach - Singing with Young Children." links to file:///Users/mac/MEGA/Montessori/.../FT_Singing%20with%20young%20children%20pamphlet_Nov25.pdf
+   - National Center on Improving Literacy, "The Alphabetic Principle: Linking Sounds to Letters" links to file:///Users/mac/Downloads/ncil-the-alphabetic-principle_-linking-sounds-to-letters.pdf
+   Both are copied faithfully from the Word file. The owner has to supply web addresses.
+9. [390] The Reading Well: the links "Phonemic Awareness" and "Phonemes" are only 3 px apart (x 24-162, then 165-232), and both are underlined, so they read as one link (page-390_19.png). At 641 and wider the gap is 24 px.
+10. [390] Hallie Kay Yopp: the plain-text "PDF" after "A Test for Assessing Phonemic Awareness in Young Children" follows "Children" after only a word space. At 641 and wider the gap is 24 px (x 457, then 481 at 641), like every other title and badge.
+11. [641 and wider] Images beside text start lower than in Word and the PDF:
+   - Word anchors image 1 (map) to the "Barbara Wasik and Annemarie Hindman" line. On the page it starts beside the description, 83 px lower (name y=1549, image top y=1632 at 1440).
+   - Word anchors image 2 (spoon) to "A brief but informative history...", and the PDF shows it level with "What is phonemic awareness?". On the page it starts beside the quotation, one line lower (image top 7806, "What is phonemic awareness?" at 7752).
+   For comparison, live /websites/ places its mm-float straight after the red name line.
+
+CHECKED AND FOUND CORRECT
+- Text matches Word word for word. This was a full diff of the Word text, including hyperlink runs, against the page text. The only differences are the deliberate contents list, the 3 agreed corrections (Charles Sturt, of Northern Iowa, et al.) and the UK spellings "recognise" and "Recognising" in her own text. "rigor", "Organizing", "emphasizes" and "pathologies" are unchanged. There are no en or em dashes anywhere (all short dashes).
+- Colours: green headings rgb(0,176,80) 20/19 px, red names rgb(238,0,0), titles rgb(4,50,255). The Westmorland "(UK)" is black. "APLC" in running text is red. "Montessori Album" is a red link with a red underline. The Yopp "PDF" is blue plain text. The book title is blue italic.
+- Bold, italic and underline match Word: 7 bold, 8 black italic plus the italic book title, and the 2 underlines (rhyme, rime).
+- All 58 PDF badges match the live Websites badge style (Helvetica 11 px, rgb(5,99,193)). All link targets except the 2 in fault 8 match Word's hyperlinks.
+- Code is identical to the Resources Code Template except for the title, contents, menu current section, content and one page style block, mm-page: table scroll plus 120 px images. All 22 template scripts are present and unchanged. The menu is identical to live /the-english-curriculum/.
+- Hero image is the same picture as live English Curriculum. Hero title and <title> are correct.
+- Image heights are 120 px at every width (75x120 and 223x120). The lightbox opens the full image (001.jpg, 1816 px wide).
+- The two Word divider images above green headings are correctly omitted, by the template rule "no divider straight above a green heading".
+- No horizontal page scroll at any width (scrollWidth = viewport). The table scrolls inside its own box at 390 (deliberate).
+- No console errors, no failed requests, and all 5 contents anchors resolve.
+- Text alignment: justified at 1024 and 1440. Left at 390 and 641. Also left at 768: see note A.
+- Fonts and sizes match the template and live (EB Garamond 18/17, Vollkorn hero).
+
+NOTES (not counted as faults)
+A. The brief says "justified at 641 px and wider", but the template (mm-res-2nov-h, owner 2 Nov) sets text left-aligned at 641-830 px. The page follows the template, and so does the live Websites page.
+B. In the Phonics section, consecutive one-line paragraphs are 51 px apart, against 37 px inside entries. The template's gap rules cover entries only. Word itself has space-after on these paragraphs.
+C. In "[and}" in the Aydoğan quotation the brackets do not match. This is as Word, inside a quotation, and is left for the owner to decide.
+D. At 641, in "Oral Language & Storytelling Part 1 - What is Oral Language? PDF", the "Video" link wraps alone onto the next line.
+
+VERDICT: FAIL (11 faults)
