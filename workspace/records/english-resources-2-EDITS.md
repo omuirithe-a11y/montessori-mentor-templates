@@ -9,3 +9,6 @@
 7. 09:18 "this image: align the top with the top of the line Phonological Awareness, Phonemic Awareness, Phonemes and Phoenicians" - level (1 above the capitals).
 8. 09:18 "Supporting Phonemic Awareness Development In The Classroom - increase the space above this line"; "and this one: Children's Speech and Language Therapy" - 40 each.
 09:19 "no further edits".
+- 22 Dec 2026 11:20 (screenshot of the world languages image): "centre this image on this space" - asked which space (11:2x), waiting for her answer.
+- 22 Dec 2026 11:20: "What is phonemic awareness? - increase the space above this" - queued: data-gap 40, as her other added spaces.
+- 22 Dec 2026 11:21 (screenshot of the spoon image): "reduce this image to 200 high" - queued: spoon 200 on wide screens, still dynamic, never under 120.

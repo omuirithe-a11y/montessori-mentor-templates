@@ -319,7 +319,7 @@ def POST_MAIN(main, s, report):
         assert len(r) == 1, (start, len(r)); return r[0]
     for _st in ('Songs, Rhymes and Finger Plays', 'A Froebelian Approach', 'Neurological and Developmental Foundations', 'Children’s Consonant Acquisition in 27',
                 'Oral Language & Storytelling Part 1',
-                'Supporting Phonemic Awareness Development', 'Children’s Speech and Language Therapy'):   # + 09:18 "and this one: Children's Speech and Language Therapy"   # + owner 09:18: "Supporting Phonemic Awareness Development In The Classroom - increase the space above this line"
+                'Supporting Phonemic Awareness Development', 'Children’s Speech and Language Therapy', 'What is phonemic awareness?'):   # + 22 Dec 11:20 "What is phonemic awareness? - increase the space above this"   # + 09:18 "and this one: Children's Speech and Language Therapy"   # + owner 09:18: "Supporting Phonemic Awareness Development In The Classroom - increase the space above this line"
         _blk(_st)['data-gap'] = '40'
     _pt = _blk('Oral Language & Storytelling Part 1')
     for _b in _pt.find_all(['strong', 'b']): _b.unwrap()
@@ -341,10 +341,27 @@ def POST_MAIN(main, s, report):
     _f = main.select('div.mm-float')
     assert len(_f) == 2
     _f[1]['id'] = 'mm-spoon'
-    _js = BeautifulSoup("""<script id="mm-spoon-js">(function(){function cap(el){var cv=document.createElement('canvas').getContext('2d'),s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var m=cv.measureText('H'),r=document.createRange();r.selectNodeContents(el);var q=[].filter.call(r.getClientRects(),function(x){return x.width>1})[0];if(!q)return null;return q.top+(q.height-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent}
-function go(){var f=document.getElementById('mm-spoon');if(!f)return;if(innerWidth<=640){f.style.removeProperty('--lift');return}var t=f.nextElementSibling;var a=t&&t.querySelector('a');if(!a)return;var c=cap(a);if(c===null)return;var d=f.querySelector('.pim').getBoundingClientRect().top-c;var cur=parseFloat(f.style.getPropertyValue('--lift'))||0;if(Math.abs(d)>0.5)f.style.setProperty('--lift',Math.max(0,cur+d).toFixed(1)+'px')}
-var n=0,iv=setInterval(function(){go();if(++n>50)clearInterval(iv)},250);addEventListener('resize',function(){setTimeout(go,50);setTimeout(go,600);setTimeout(go,2000)});addEventListener('load',go)})();</script>""", 'html.parser').script
-    main.append(_js)
+    # owner 22 Dec 11:20 (screenshot of the world languages image): "centre this image on this space" - the same space above and below it,
+    # between the last line of the Erica Cartmill text and the Yasemin Aydogan entry. Kept out of the template's first-text-line rule
+    # (mm-fitlines, as the spoon); a small script, run once the template's spacing has settled and again after a resize, sets the offset.
+    _f[0]['id'] = 'mm-world'; _f[0]['class'] = _f[0].get('class', []) + ['mm-fitlines']
+    main.append(BeautifulSoup("""<script id="mm-world-js">(function(){var cv=document.createElement('canvas').getContext('2d');
+function m(el){var s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;return cv.measureText('H')}
+function lines(el){var r=document.createRange();r.selectNodeContents(el);return [].filter.call(r.getClientRects(),function(x){return x.width>1})}
+function capTop(el){var q=lines(el)[0],k=m(el);return q.top+(q.height-(k.fontBoundingBoxAscent+k.fontBoundingBoxDescent))/2+k.fontBoundingBoxAscent-k.actualBoundingBoxAscent}
+function base(el){var l=lines(el),q=l[l.length-1],k=m(el);return q.top+(q.height-(k.fontBoundingBoxAscent+k.fontBoundingBoxDescent))/2+k.fontBoundingBoxAscent}
+function go(){var f=document.getElementById('mm-world');if(!f)return;if(innerWidth<=640){f.style.removeProperty('margin-top');return}
+var e=f.closest('.res-entry'),up=e.previousElementSibling,dn=e.nextElementSibling&&e.nextElementSibling.nextElementSibling;if(!up||!dn)return;
+var a=up.querySelector('p.res-desc:last-of-type')||up.lastElementChild,b=dn.querySelector('h3');var im=f.querySelector('.pim');
+for(var k=0;k<6;k++){var A=base(a),B=capTop(b),r=im.getBoundingClientRect(),want=A+(B-A-r.height)/2,cur=parseFloat(f.style.marginTop)||0;f.style.setProperty('margin-top',(cur+want-r.top).toFixed(1)+'px','important')}}
+var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});addEventListener('load',later);addEventListener('resize',later)})();</script>""", 'html.parser').script)
+    # b40 review: the template's photo-align script (20 Oct: level with the first text line after the title) fought every lift.
+    # mm-fitlines, the template's own exception class, takes this one image out of that script (its centring between beige lines
+    # applies only between two beige lines, which this entry does not have); the image then stands where the flow puts it, 16.3 above
+    # the title's capitals at every width (measured 1440-641), so a fixed 16.3 down puts it level - her 22 Dec 09:2x words.
+    _f[1]['class'] = _f[1].get('class', []) + ['mm-fitlines']
+    _nx = _f[1].find_parent('div', class_='res-entry').find_next_sibling('div', class_='res-entry')
+    _nx['id'] = 'mm-after-spoon'   # b38 review fault 2: at 1440 the image ran beside the next entry's name - that entry starts below it
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
 
 
@@ -459,7 +476,7 @@ CSS = ('main table.mm-table{display:block;overflow-x:auto;max-width:100%}'
        '@media (min-width:641px){html body main .mm-float .pim{height:clamp(120px,calc((100vw - 300px) * 0.2193),250px) !important;width:auto !important}}'   # owner 09:40: "have the images be dynamic" - 250 on wide screens, shrinking with the column, never under 120; phones as the template
        'html body main .mm-ownblue{color:#0432FF !important}'   # her 09:14-09:15 blue lines
        'html body main table.mm-table th{text-align:left !important}'
-       '@media (min-width:641px){html body main #mm-spoon{margin-top:calc(-1 * var(--lift, 0px)) !important}}')   # owner 09:17: "don't centre Phonological Awareness Phonemic Awareness Phonics, align them to the left"   # owner 22 Dec 09:13: "make them each 250 high" (page only)
+       '@media (min-width:641px){html body main #mm-spoon .pim{height:clamp(120px,calc((100vw - 300px) * 0.1754),200px) !important}html body main #mm-spoon{margin-top:16.3px !important;padding-bottom:9px !important}html body main #mm-after-spoon{clear:right}}')   # owner 09:17: "don't centre Phonological Awareness Phonemic Awareness Phonics, align them to the left"   # owner 22 Dec 09:13: "make them each 250 high" (page only)
 
 
 # agent review 21 Dec (b12): Word's blue sub-headings and its tab-column lines

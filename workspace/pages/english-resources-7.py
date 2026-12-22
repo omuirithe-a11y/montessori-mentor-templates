@@ -150,6 +150,12 @@ def POST_MAIN(main, s, report):
     main.clear()
     main.append(BeautifulSoup('<section class="section">%s</section>' % ''.join(out), 'html.parser'))
 
+    # 22 Dec b6 looked at: with no contents box the template takes the first quotation for an introduction and puts its "66 below a
+    # first sentence" on the second entry's quotation (44 px under its title). This page has no introduction: that quotation keeps the
+    # 25 every other quotation here has (mm-nointro-js, before and after the template's gap runs)
+    main.append(BeautifulSoup("""<script id="mm-nointro-js">(function(){function go(){var d=document.querySelectorAll('main .res-desc[data-gap="66"]');[].forEach.call(d,function(e){e.setAttribute('data-gap','25');e.style.removeProperty('margin-top');});if(d.length&&window.__mmLetterGaps)window.__mmLetterGaps();}
+var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>""", 'html.parser').script)
+
     # 8.4 build 9 review A1: each green heading opens a section of its own (as the converter's pages and 8.1), so the template's
     # heading rules (first entry 25 px below the heading; 51 px above a heading with no beige line above) apply to every heading alike
     _sec = main.find('section', class_='section'); _cur = _sec

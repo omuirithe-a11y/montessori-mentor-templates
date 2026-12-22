@@ -246,8 +246,10 @@ def cmd_handoff(name, argv):
             bl = bl.transpose({3: Image.ROTATE_180, 6: Image.ROTATE_90, 8: Image.ROTATE_270}[o]); turned += 1
             note += ', the EXIF turn undone so the page turns it once'
         ext = os.path.splitext(img_name)[1].lower()
-        bl.save(os.path.join(dst, img_name), 'PNG' if ext == '.png' else 'JPEG',
-                **({} if ext == '.png' else {'quality': 95}))
+        if o in (3, 6, 8) or ext == '.png':
+            bl.save(os.path.join(dst, img_name), 'PNG' if ext == '.png' else 'JPEG', **({} if ext == '.png' else {'quality': 95}))
+        else:   # 22 Dec 2026 (separate pixel check of English Resources 3): an image with no turn is copied byte for byte - the checked file itself, never re-encoded
+            shutil.copyfile(src_img, os.path.join(dst, img_name))
         rec.append([img_name, note]); blurred += 1
     json.dump(rec, open(dst + '.json', 'w'), indent=0)
     R['final'] = {'answered': ans.get('answered', ''), 'sheet': ans.get('sheet', ''), 'words': words,

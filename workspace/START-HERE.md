@@ -93,11 +93,12 @@ How:
 6. Say "image", never "photo".
 7. Plain English. She never runs commands. When you send her somewhere, give the full link on its own line first, then the steps.
 8. Questions: decide wherever the evidence settles it. Otherwise ask one simple question, with the live preview open.
-9. Answers are short. Give bare numbers, no phone figures and no measuring methods. (11 Nov she said "stop all agents now". 12 Nov: "start the agents again", then "stop the agents"; at the end of 12 Nov agents are OFF for answers, and they stay off: don't agent-check replies. She sometimes asks for one answer to be agent-checked ("have an agent check that answer"); do that one.) **The screenshot review is different: 21 Dec 2026, her words, "Turn on an agent to do the review, for this page and for every page" - the final page is compared with the approved preview by an agent that did not build it, on every page, every time. Claude never writes that verdict itself; the agent writes it. She does not check the work: "checking your work isn't something I have time for" (21 Dec).**
-10. If a fault, mistake or typo is found, correct it at once.
-11. One page per chat.
-12. Don't refer to The English Curriculum build or its decisions (8 Nov: "Whatever was done with that build was wrong"). This means the old builds before 8 Nov; the page finished on 12 Nov by section 2 is a valid reference.
-13. "save this" means a download link, never GitHub.
+9. No idle waiting (22 Dec 2026): while reviewers, agents or checks run, work on the next jobs that do not depend on them; hold back only heavy browser jobs during a speed check. Her words: "I was waiting, and that's wasted time. add a note to the project files that this wasted time needs to be avoided".
+10. Answers are short. Give bare numbers, no phone figures and no measuring methods. (11 Nov she said "stop all agents now". 12 Nov: "start the agents again", then "stop the agents"; at the end of 12 Nov agents are OFF for answers, and they stay off: don't agent-check replies. She sometimes asks for one answer to be agent-checked ("have an agent check that answer"); do that one.) **The screenshot review is different: 21 Dec 2026, her words, "Turn on an agent to do the review, for this page and for every page" - the final page is compared with the approved preview by an agent that did not build it, on every page, every time. Claude never writes that verdict itself; the agent writes it. She does not check the work: "checking your work isn't something I have time for" (21 Dec).**
+11. If a fault, mistake or typo is found, correct it at once.
+12. One page per chat.
+13. Don't refer to The English Curriculum build or its decisions (8 Nov: "Whatever was done with that build was wrong"). This means the old builds before 8 Nov; the page finished on 12 Nov by section 2 is a valid reference.
+14. "save this" means a download link, never GitHub.
 
 ## 6. Where things are
 - **Working copy (templates and every tool):** the GitHub repository omuirithe-a11y/montessori-mentor-templates (section 1), https://github.com/omuirithe-a11y/montessori-mentor-templates . Older copies, history only: Drive "Claude December 2026" holds the same files loose - workspace (17toIh1tVzYxG8UaOiT2_ZNbPm1qM4eUY), Templates (1VrNJxt8FpPRmyNaYvZI5XJ1i-bksyujs), handover-2026-10-29, files/org-rule.html - and the zip bundle in "Montessori Mentor" is retired (21 Dec 2026).

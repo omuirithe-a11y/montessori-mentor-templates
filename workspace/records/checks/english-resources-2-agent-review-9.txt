@@ -1,0 +1,28 @@
+english-resources-2 - independent review 9 (2026-12-22)
+Page: /home/claude/r2/pv/p/english-resources-2/index.html  (md5 5745c2bd6742a1665ea803a7e011c361, mtime 11:23:28)
+NOTE: the file changed while I was reviewing (spoon cap 250 -> 200, Wasik layout changed). All results below are for the md5 above.
+Method: Playwright Chromium served over http, images loaded; 1440,1360,1280,1024,900,800,768,700,641,390; 3 fresh loads each, 4 samples each over 7-21 s after load.
+Capital tops are measured from the pixels of the first capital letter.
+
+RESULT: FAIL - 3 faults
+
+1. [all widths 641+] Wasik/Hindman world-languages chart: its top is not on the first text line after the title, and it moves between loads.
+   Gap from chart top to the top of the capitals of "Let Children Talk" (negative = chart is higher):
+   1440: -69.6 (2 loads), -12.5 (1 load) - on 2 of 3 loads the chart starts 53 px ABOVE the bottom of the name line "Barbara Wasik and Annemarie Hindman" (screenshot wasik-1440.png)
+   1360: -60.8 (3/3)   1280: -52.1 (2), -12.5 (1)   1024: -24.1 (1), -12.5 (2)   900: -12.3/-10.3   800: -12.6/-4.8
+   768: +13.8 (1), -12.6 (2)   700 and 641: +14.5 (3/3)
+   Against the description line "Strategies to foster...": -21 to -106. It is level with neither line at any width. Each load stays the same over 15 s, but loads differ by up to 57 px.
+2. [1440-1024] The spoon image is not 250 high at 1440. A new rule, #mm-spoon .pim clamp(120px, (100vw-300px)*0.1754, 200px), caps it:
+   1440: 200.0, 1360: 185.9, 1280: 171.9, 1024: 127.0, 900 and below: 120. The Wasik chart is 250 at 1440 (232.5, 214.9, 158.8, 131.6, then 120).
+   So at 1440 the image is no longer the lower of image and text, and the exact image-to-"Reading Rockets" 30 px does not apply (it is 62.2).
+3. [390] Minor faults reported before and still there: the Reading Well links "Phonemic Awareness" and "Phonemes" are one word space apart, so their underlines look like one link. The Yopp "PDF" is plain text one word space after "Children".
+
+PASSED
+- Check 1: the spoon's top is level with the top of the capitals of "Phonological Awareness, Phonemic..." at every width 641+, on every load and every sample: within -0.41 to +0.48 px (1440 -0.11, 1360 -0.11, 1280 -0.11, 1024 +0.48, 900 +0.20, 800 -0.22, 768 -0.41, 700 -0.20, 641 -0.25).
+  At 390 the image stacks above the title (its bottom is 31 px above the title's capitals), as in the template.
+  The 4 px jumps seen in my first pass came from my full-page screenshots (which resize the page) and/or the earlier file. They did not occur in the clean run.
+- Check 2: "Reading Rockets" is never beside the image (clear:right). Its text is full width (1140/1140 at 1440, 561/561 at 641).
+  Image bottom to the "Reading Rockets" capitals: 62.2 (1440), 76.2, 90.2, 135.5, 142.8, 209.2, 209.4, 209.2, 246.3 (641). The text is always the lower part, and the last text line to "Reading Rockets" is 37.5-38.2 (the usual entry gap). Nothing is squeezed and there are no holes.
+- Check 3: side images never go below 120 at 641+.
+- Check 4: no horizontal overflow at 1440 or 390 (scrollWidth = viewport). The comparison table scrolls in its own box at 390. I saw no overlaps or broken layout in the full-page screenshots.
+Scratch: /home/claude/review-b44/ (results-*.json, run3-*.log, spoon-*.png, wasik-*.png, slice-*.png)

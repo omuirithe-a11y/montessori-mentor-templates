@@ -1,0 +1,8 @@
+# tools/allowed/english-resources-1-code.txt - this page's own code, kept on the page by the owner, 22 Dec 2026 09:59, word for word: "Resources 1 is ready for hostinger"
+# Her edit, 21 Dec: "One edit: increase the space before each of the three blue headings in maitri section so they are more distinct" (class mm-gap40, data-gap 40).
+# mm-page style, mm-nw, mm-kp1, mm-kp2: keep short phrases and PDF badges on one line with their words, from the independent reviews of the preview she approved (records/english-resources-1-EDITS.md).
+1 | +<style id="mm-page">html body main .mm-nw,html body main .mm-keep{white-space:nowrap}html body main .mm-nw wbr{display:none}html body main .res-title .mm-keep > .mm-tsp{font-size:0 !important}html body main .mm-kp1 > a.pdf,html body main .mm-kp1 > span.meta,html body main .mm-kp2 > a.pdf{margin-left:24px !important}html body main .mm-kp2 > span.meta{margin-left:0 !important}html body main .res-title .mm-keep > span.meta{color:#000}</style>
+3 | class mm-gap40
+3 | class mm-kp1
+3 | class mm-kp2
+3 | class mm-nw

@@ -1,0 +1,24 @@
+# tools/allowed/english-resources-2-code.txt - this page's own code, kept on the page by the owner's edits to the preview she approved
+# (22 Dec 2026: 11:22 "No further edits to this page.", 11:23 "I was referring to resources 2"; then 15:38 "Are resources 2 and 3 ready for hostinger?").
+# mm-page style: her edits - 09:13 "make them each 250 high", 09:40 "have the images be dynamic", 11:21 "reduce this image to 200 high",
+#   table headers "don't centre ... align them to the left", "make this blue and none of it in bold", spoon "align thr top with the top of the line ...",
+#   the comparison table scrolling in its own box on phones (her 21 Dec: "when the page is finished i'll open it on my phoe and see what it looks like").
+# mm-world-js: her 11:20 "centre this image on this space".
+# data-l, data-lab, --lab: the label column of Word's tab-aligned task lines (Sample ... tasks) and the table's phone labels, from the agent reviews of 21-22 Dec.
+# mm-ownblue: her "make this blue and none of it in bold"; mm-yopp: the Yopp "PDF" kept with its title (agent review 22 Dec).
+1 | +<style id="mm-page">main table.mm-table{display:block;overflow-x:auto;max-width:100%}main table.mm-table th,main table.mm-table td:first-child{color:#0432FF !important}@media (min-width:641px){main p.mm-hanglab[data-lab]{padding-left:var(--lab) !important;text-indent:calc(-1 * var(--lab)) !important}main p.mm-hanglab[data-lab] .mm-lab{min-width:var(--lab) !important}}main p.mm-hanglab a.pdf,main p.mm-hanglab .mm-lab{text-indent:0 !important}main span.meta.mm-yopp{margin-left:24px !important}main .res-title .mm-keep > .mm-tsp{font-size:0 !important}@media (max-width:640px){main p.mm-hanglab .mm-keep{display:block}main p.mm-hanglab .mm-keep > a:first-child{margin-left:0 !important}}@media (min-width:641px) and (max-width:830px){main p.mm-hanglab[data-lab="aplc"]{padding-left:0 !important;text-indent:0 !important}main p.mm-hanglab[data-lab="aplc"] .mm-lab{min-width:0 !important}main p.mm-hanglab[data-lab="aplc"] .mm-keep{display:block}main p.mm-hanglab[data-lab="aplc"] .mm-keep > a:first-child{margin-left:0 !important}}@media (min-width:641px){html body main .mm-float .pim{height:clamp(120px,calc((100vw - 300px) * 0.2193),250px) !important;width:auto !important}}html body main .mm-ownblue{color:#0432FF !important}html body main table.mm-table th{text-align:left !important}@media (min-width:641px){html body main #mm-spoon .pim{height:clamp(120px,calc((100vw - 300px) * 0.1754),200px) !important}html body main #mm-spoon{margin-top:16.3px !important;padding-bottom:9px !important}html body main #mm-after-spoon{clear:right}}</style>
+1 | +<script id="mm-world-js">(function(){var cv=document.createElement('canvas').getContext('2d');
+1 | +function m(el){var s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;return cv.measureText('H')}
+1 | +function lines(el){var r=document.createRange();r.selectNodeContents(el);return [].filter.call(r.getClientRects(),function(x){return x.width>1})}
+1 | +function capTop(el){var q=lines(el)[0],k=m(el);return q.top+(q.height-(k.fontBoundingBoxAscent+k.fontBoundingBoxDescent))/2+k.fontBoundingBoxAscent-k.actualBoundingBoxAscent}
+1 | +function base(el){var l=lines(el),q=l[l.length-1],k=m(el);return q.top+(q.height-(k.fontBoundingBoxAscent+k.fontBoundingBoxDescent))/2+k.fontBoundingBoxAscent}
+1 | +function go(){var f=document.getElementById('mm-world');if(!f)return;if(innerWidth<=640){f.style.removeProperty('margin-top');return}
+1 | +var e=f.closest('.res-entry'),up=e.previousElementSibling,dn=e.nextElementSibling&&e.nextElementSibling.nextElementSibling;if(!up||!dn)return;
+1 | +var a=up.querySelector('p.res-desc:last-of-type')||up.lastElementChild,b=dn.querySelector('h3');var im=f.querySelector('.pim');
+1 | +for(var k=0;k<6;k++){var A=base(a),B=capTop(b),r=im.getBoundingClientRect(),want=A+(B-A-r.height)/2,cur=parseFloat(f.style.marginTop)||0;f.style.setProperty('margin-top',(cur+want-r.top).toFixed(1)+'px','important')}}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});addEventListener('load',later);addEventListener('resize',later)})();</script>
+3 | attribute data-l
+3 | attribute data-lab
+3 | class mm-ownblue
+3 | class mm-yopp
+3 | inline style --lab (the template never reads it)

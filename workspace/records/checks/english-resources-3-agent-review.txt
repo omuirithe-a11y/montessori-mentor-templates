@@ -1,0 +1,34 @@
+english-resources-3 - independent agent review (2026-12-22)
+Page: /home/claude/r3/pv/p/english-resources-3/index.html
+Rendered: Playwright Chromium at 1440/1024/768/641/390, images loaded, 12 s wait. All 20 images load. Nothing runs off the screen at any width (scrollWidth = viewport). All 40 hrefs match Word's hyperlinks exactly, in the same order. Red/blue/green colours, PDF badges and float levels are correct.
+
+RESULT: FAIL - 12 faults
+
+1. Changed words in quotes (all widths). These quotes were respelt in UK English, but quoted words must stay as written:
+   - Anitra quote: Word "customizes" / "individualize"; page "customises" / "individualise".
+   - Learning A-Z sound-wall quote: Word "organize" and "organized" (x4); page "organise" and "organised".
+2. Lost formatting (all widths):
+   - Underline missing on "Except the Sound Game" (Montessori Materials paragraph).
+   - Bold missing on "/s/" and "/k/" (Also, as someone... paragraph).
+   - Italic missing on "Montessori Matters" (Sandpaper Letters, Carinato line). It is blue but not italic.
+3. Order wrong (all widths): "The Montessori Room $110 - 40 Objects (Pink Series)" should be the last line of the vendor list, after Montessori Enterprises and before the 6-image row (PDF p.3). On the page it comes after the row.
+4. Order wrong (all widths): "ABC books serve a similar purpose... works of art." should come between the 3-image sound-wall row and the 5-image ABC-book row (PDF p.3). On the page it comes after both rows.
+5. Image rows are not 150 high at 641+. At 1440 every row is 121-122 high. The rows shrink with the screen: 1024 = 100, 768 = 71, 641 = 57. Even the 3-image row (images 009-011) shrinks, though at 150 high it would be only ~500 px wide. All rows seem tied to the 6-image row's height.
+   On phones (390) the swipe rows are 180 high, while the stacked images are 150.
+6. Text is not justified at 768 and 641: every paragraph is text-align:left. Only 1024 and 1440 are justified.
+7. Bullets became numbers (all widths): the Language Nerds list ("Languages differ...", "Pronunciation varies...", "Spelling can be misleading...") is a bullet list in Word and the PDF. The page shows it as 1. 2. 3.
+8. Typo not corrected (all widths): first paragraph link text "Julia Vokman". She is "Julia Volkman" later in the Word file and on the page (it is her Maitri Learning article).
+9. Changed text (all widths):
+   - Heading "The Sound Game / I-Spy" shows as "The Sound Game/I-Spy" (spaces dropped), in both the heading and the contents list.
+   - "By an AMI 3–6 Trainer" shows a hyphen (3-6) where Word has an en dash.
+10. Uneven gaps around the image rows (1440 shown; same at other widths):
+    - text to first row: 28 px (3766 to 3794);
+    - row to row: 20 px;
+    - row to text: 19-20 px (Montessori Enterprises to row: 20 px; row to Montessori Room: 20 px).
+    The gap above the title "The 44 Sounds (Phonemes) of English" is 15 px (4114 to 4129). Other entries are ~29-30 apart.
+11. Broken layout at 641: the title "What Order to Introduce Letters." wraps after "Introduce" though there is room. "Letters." drops to a second line with the six PDF badges (title block 59 high, against 30 at 768+).
+    At 390 the Seldin and Living Montessori Now letter lines wrap inside a group ("k q / v x y z").
+12. Minor, differs from the PDF (all widths): image 002 (objects pile) floats LEFT of "The objects should reflect..." but sits on the right in the PDF. Every other side image is on the right.
+    The two italic AMI quotes ("Because this is..." and "She customizes...") and "Play the beginning sounds game..." are indented in the PDF but not on the page.
+
+Not faults (checked): Word contents list and "WEB LINK" left out on the owner's word. "here" is plain text. Image orders in both rows match the PDF. North American Montessori Center image is level with its title (between name and title, no text). Every other side image is level with the first text line after its title. Badges stay with their words. Phones: images stack, rows swipe with dots.
