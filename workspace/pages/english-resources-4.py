@@ -302,6 +302,57 @@ if(innerWidth>640){if(k){t.appendChild(document.createTextNode(k.firstChild.text
 if(k||!t)return;var n=t.lastChild;if(!n||n.nodeType!==3)return;var v=n.nodeValue,m=v.match(/\S+\s*$/);if(!m)return;n.nodeValue=v.slice(0,m.index);
 k=document.createElement('span');k.className='mm-twokeep';var ws=document.createElement('span');ws.className='res-title';ws.style.display='inline';ws.textContent=m[0].replace(/\s+$/,'');k.appendChild(ws);it.insertBefore(k,w);k.appendChild(w)}
 var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>""", 'html.parser').script)
+    # --- 22 Dec, full review 1 (agent) -------------------------------------------------------------------------------------
+    # dead links: Montessori for Everyone's post moved; Royal Road to Reading's own site is gone (now on Age of Montessori, Mary Ellen
+    # Maunz's organisation); How We Montessori's domain is parked - its Internet Archive copy
+    _new = {'http://www.blog.montessoriforeveryone.com/comparing-beginning-phonics-readers.html': 'https://www.blog.montessoriforeveryone.com/comparing-beginning-phonics-readers/',
+            'https://royalroadtoreading.org/program/': 'https://ageofmontessori.org/the-royal-road-to-reading/',
+            'http://www.howwemontessori.com/how-we-montessori/2014/11/top-three-montessori-first-readers.html': 'http://web.archive.org/web/20250914101208/https://www.howwemontessori.com/how-we-montessori/2014/11/top-three-montessori-first-readers.html'}
+    for _a in main.find_all('a', href=True):
+        if _a['href'] in _new: _a['href'] = _new[_a['href']]
+    # Starfall Books: Word's red name line is a name like the others (an h3), so it gets the same space above
+    for _p in main.select('p.res-desc'):
+        _f = _p.find('span', class_='mm-hc-EE0000', recursive=False)
+        if _f is not None and _f.get_text().strip() == 'Starfall Books' and _p.contents and _p.contents[0] is _f:
+            _h = BeautifulSoup('<h3 class="material-name res-src">Starfall Books</h3>', 'html.parser').h3
+            _f.extract(); _br = _p.find('br', recursive=False)
+            if _br is not None and _p.contents and _p.contents[0] is _br: _br.extract()
+            _p.insert_before(_h)
+    # the two Monkey Pen links stay together: if they wrap, both start the new line at the text edge (390: "Ages 5 - 6" sat alone, 24 in)
+    _a1 = main.find('a', href='https://monkeypen.com/pages/preschool-kindergarten-books')
+    if _a1 is not None:
+        _g = BeautifulSoup('<span class="mm-ages" style="white-space:nowrap"></span>', 'html.parser').span; _a1.insert_before(_g)
+        for _x in list(_g.next_siblings):
+            _g.append(_x.extract())
+            if getattr(_x, 'name', None) == 'a' and 'age-5-6' in (_x.get('href') or ''): break
+    # 22 Dec 19:38-19:41 (owner): "double the gap between the photos"; "increase the space before each of those lines" (the Trillium list);
+    # the Reading Rockets graphic "centred on the space and the height to 200"; "Table of contents" lined up with the headings
+    _tr = main.find('a', href=lambda h: h and 'trilliummontessori' in h)
+    if _tr is not None:
+        for _p in _tr.find_parent('p').find_next_siblings('p'):
+            _p['class'] = _p.get('class', []) + ['mm-tlist']; _p['data-gap'] = '35'   # the template's line gap 25, plus 10
+    for _fl in main.select('div.mm-float'):
+        if _fl.find('img', src=lambda x: x and '004' in x) is not None: _fl['class'] = _fl.get('class', []) + ['mm-rrctr']
+    main.append(BeautifulSoup('<style id="mm-22dec-css">'
+        ''
+        'html body main .mm-float.mm-rrctr .pim{height:200px !important;width:auto !important;max-height:none !important;max-width:100%}'
+        'main .res-entry:has(> .mm-rrctr){position:relative}'
+        '@media (max-width:640px){main .mm-row:has(img[src*="001-480"]){gap:20px !important}}main .res-entry:has(> .mm-rrctr:not(.mm-rrabs)) > .res-item{clear:right}main .mm-rrctr.mm-rrabs{position:absolute !important;float:none !important;margin:0 !important;z-index:1}</style>', 'html.parser').style)
+    main.append(BeautifulSoup("""<script id="mm-22dec-js">(function(){
+function gap(){var r=document.querySelector('main img[src="images/001-480.jpg"]');if(!r)return;var row=r.closest('.mm-row');if(!row||!row.style.gap)return;if(!row.__mo&&window.MutationObserver){row.__mo=new MutationObserver(function(){gap()});row.__mo.observe(row,{attributes:true,attributeFilter:['style']});}
+var g=parseFloat(row.style.gap);if(row.getAttribute('data-mmg')!==String(g)){var fs=row.querySelectorAll('figure'),wf=0;[].forEach.call(fs,function(x){wf+=x.getBoundingClientRect().width});var av=row.parentElement.clientWidth,mx=fs.length>1?(av-wf)/(fs.length-1):g;var n=+Math.max(g,Math.min(g*2,mx-0.5)).toFixed(2);   /* doubled, but the row stays inside the text column */row.style.gap=n+'px';row.setAttribute('data-mmg',String(n));}}
+function ctr(){var i4=document.querySelector('main .mm-float img[src*="004"]');if(!i4)return;var f=i4.closest('.mm-float');f.classList.add('mm-rrctr');if(!f.__q){f.__q=f.nextElementSibling;}
+function back(){f.classList.remove('mm-rrabs');f.style.removeProperty('top');f.style.removeProperty('left');f.style.removeProperty('padding');if(f.nextElementSibling!==f.__q)f.__q.parentNode.insertBefore(f,f.__q);}
+back();if(innerWidth<=640)return;var e=f.closest('.res-entry'),its=[].slice.call(e.querySelectorAll(':scope > .res-item')).slice(1);if(!its.length)return;
+var er=e.getBoundingClientRect(),R=0;its.forEach(function(it){[].forEach.call(it.querySelectorAll('a.pdf'),function(a){R=Math.max(R,a.getBoundingClientRect().right)})});
+
+e.appendChild(f);f.classList.add('mm-rrabs');f.style.setProperty('padding','0','important');var fr=f.getBoundingClientRect();var sp=er.right-R;
+if(sp<fr.width+48){back();return;}
+var t=its[0].getBoundingClientRect().top,b=its[its.length-1].getBoundingClientRect().bottom;er=e.getBoundingClientRect();f.style.setProperty('left',(R-er.left+(sp-fr.width)/2).toFixed(1)+'px','important');f.style.setProperty('top',(t-er.top+Math.max(0,(b-t-fr.height)/2)).toFixed(1)+'px','important');}
+function go(){gap();ctr();}
+[0,300,800,1500,3000,6000,9000,13000].forEach(function(d){setTimeout(go,d)});addEventListener('resize',function(){setTimeout(go,50);setTimeout(go,600)});addEventListener('load',go);
+})();</script>""", 'html.parser').script)
+    main.append(BeautifulSoup('<style id="mm-ages-css">main a[href*="monkeypen.com"]{white-space:nowrap}</style>', 'html.parser').style)   # "Ages 3 - 4" never splits at its dash (390: the "4" started the next line)
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
 
 

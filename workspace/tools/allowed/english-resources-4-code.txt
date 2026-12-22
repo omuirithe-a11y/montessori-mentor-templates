@@ -1,0 +1,37 @@
+# tools/allowed/english-resources-4-code.txt - this page's own code, kept by the owner's edits to the preview (22 Dec 2026, 20:17 "No further edits. Once this change is made, prepare for hostinger").
+# mm-page: the side graphic's height rule (his rule, 120 beside text; the Reading Rockets graphic 200 by 22dec rule below).
+# mm-twopdf-js / mm-twopdf: the line with two PDFs keeps its first badge in the PDF column (agent review 22 Dec).
+# mm-22dec-js / mm-tlist: his 19:38 "double the gap between the photos", 19:39 "increase the space before each of those lines",
+#   19:40 "move the image so it is centred on the space and the height to 200".
+# mm-ages: 22 Dec, the Monkey Pen "Ages 3 - 4" / "Ages 5 - 6" links kept together on phones (his look at the preview).
+# color span: the black full stop after the Joseph Neef title, as in his Word file.
+# style inside the content: the page's own style blocks (mm-twopdf-css, mm-ages-css, mm-22dec-css).
+1 | +<style id="mm-page">@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}</style>
+1 | +<script id="mm-twopdf-js">(function(){function go(){[].forEach.call(document.querySelectorAll('main .res-item .mm-twopdf'),function(w){
+1 | +w.style.removeProperty('margin-left');keep(w);if(innerWidth<=640)return;var it=w.closest('.res-item'),nx=it.nextElementSibling;while(nx&&!(nx.matches('.res-item')&&nx.querySelector(':scope > a.pdf, :scope > .meta > a.pdf')))nx=nx.nextElementSibling;if(!nx)return;
+1 | +var o=nx.querySelector(':scope > a.pdf, :scope > .meta > a.pdf'),a=w.querySelector('a.pdf');var d=o.getBoundingClientRect().left-a.getBoundingClientRect().left;var ml=parseFloat(getComputedStyle(w).marginLeft)||0;
+1 | +if(Math.abs(d)>0.5&&ml+d>=10)w.style.setProperty('margin-left',(ml+d).toFixed(1)+'px','important')})}
+1 | +function keep(w){var it=w.closest('.res-item'),t=it.querySelector(':scope > .res-title'),k=it.querySelector('.mm-twokeep');
+1 | +if(innerWidth>640){if(k){t.appendChild(document.createTextNode(k.firstChild.textContent));it.insertBefore(w,k);k.remove();t.normalize()}return}
+1 | +if(k||!t)return;var n=t.lastChild;if(!n||n.nodeType!==3)return;var v=n.nodeValue,m=v.match(/\S+\s*$/);if(!m)return;n.nodeValue=v.slice(0,m.index);
+1 | +k=document.createElement('span');k.className='mm-twokeep';var ws=document.createElement('span');ws.className='res-title';ws.style.display='inline';ws.textContent=m[0].replace(/\s+$/,'');k.appendChild(ws);it.insertBefore(k,w);k.appendChild(w)}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-22dec-js">(function(){
+1 | +function gap(){var r=document.querySelector('main img[src="images/001-480.jpg"]');if(!r)return;var row=r.closest('.mm-row');if(!row||!row.style.gap)return;if(!row.__mo&&window.MutationObserver){row.__mo=new MutationObserver(function(){gap()});row.__mo.observe(row,{attributes:true,attributeFilter:['style']});}
+1 | +var g=parseFloat(row.style.gap);if(row.getAttribute('data-mmg')!==String(g)){var fs=row.querySelectorAll('figure'),wf=0;[].forEach.call(fs,function(x){wf+=x.getBoundingClientRect().width});var av=row.parentElement.clientWidth,mx=fs.length>1?(av-wf)/(fs.length-1):g;var n=+Math.max(g,Math.min(g*2,mx-0.5)).toFixed(2);   /* doubled, but the row stays inside the text column */row.style.gap=n+'px';row.setAttribute('data-mmg',String(n));}}
+1 | +function ctr(){var i4=document.querySelector('main .mm-float img[src*="004"]');if(!i4)return;var f=i4.closest('.mm-float');f.classList.add('mm-rrctr');if(!f.__q){f.__q=f.nextElementSibling;}
+1 | +function back(){f.classList.remove('mm-rrabs');f.style.removeProperty('top');f.style.removeProperty('left');f.style.removeProperty('padding');if(f.nextElementSibling!==f.__q)f.__q.parentNode.insertBefore(f,f.__q);}
+1 | +back();if(innerWidth<=640)return;var e=f.closest('.res-entry'),its=[].slice.call(e.querySelectorAll(':scope > .res-item')).slice(1);if(!its.length)return;
+1 | +var er=e.getBoundingClientRect(),R=0;its.forEach(function(it){[].forEach.call(it.querySelectorAll('a.pdf'),function(a){R=Math.max(R,a.getBoundingClientRect().right)})});
+1 | +e.appendChild(f);f.classList.add('mm-rrabs');f.style.setProperty('padding','0','important');var fr=f.getBoundingClientRect();var sp=er.right-R;
+1 | +if(sp<fr.width+48){back();return;}
+1 | +var t=its[0].getBoundingClientRect().top,b=its[its.length-1].getBoundingClientRect().bottom;er=e.getBoundingClientRect();f.style.setProperty('left',(R-er.left+(sp-fr.width)/2).toFixed(1)+'px','important');f.style.setProperty('top',(t-er.top+Math.max(0,(b-t-fr.height)/2)).toFixed(1)+'px','important');}
+1 | +function go(){gap();ctr();}
+1 | +[0,300,800,1500,3000,6000,9000,13000].forEach(function(d){setTimeout(go,d)});addEventListener('resize',function(){setTimeout(go,50);setTimeout(go,600)});addEventListener('load',go);
+1 | +})();</script>
+3 | class mm-ages
+3 | class mm-tlist
+3 | class mm-twopdf
+3 | element <style> inside the content
+3 | inline style color on <span class="">
+3 | inline style white-space on <span class="mm-ages">

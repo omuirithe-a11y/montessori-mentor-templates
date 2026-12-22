@@ -1,0 +1,56 @@
+Resources 4 - Reading - independent full review 2 (22 Dec 2026)
+Page: /home/claude/r4/pv/p/english-resources-4/index.html
+Word: /home/claude/r4/src/3.5.4.docx (+ 3.5.4.pdf)   Style: Resources Code Template.html, r3 page (head, menu, styles identical to r3 apart from page title, hero title, contents entries)
+
+LINKS (tested from the shell with curl -L and a Chrome 124 user agent, at most 4 at a time; no WebFetch/WebSearch)
+Content links, in page order:
+ 1 advice - home-school.com/Articles/how-to-tell-real-from-phony-phonics.php - 200 OK
+ 2 Practical Homeschooling - http://www.practicalhomeschooling.com/ - 200 (to https) OK
+ 3 A Brutally Honest Review of Montessori Reading Programs - rhymeandreasonacademy.com/review-of-reading-programs/ - https: HTTP/2 PROTOCOL_ERROR from the site to this workspace; http: 202 "sg-captcha: challenge" (SiteGround bot check); DNS resolves. ALIVE (bot check)
+ 4 indirect preparation - montessoritraining.blogspot.com/2010/04/montessori-musings-development-needed.html - 200 OK
+ 5 How to Teach Your Child to Read the Montessori Way - amontessoristory.com/journal/teach-montessori-reading - 200 OK
+ 6 PDF (Using Multiple Methods...) - literacyworldwide.org/.../multiple-methods-position-statement.pdf - 202 "x-amzn-waf-action: challenge" (AWS bot check). ALIVE (bot check)
+ 7 Muriel Dwyer - maitrilearning.com/blogs/pedagogy-blog/montessori-dwyer - 200 OK
+ 8 YouTube video - youtube.com/watch?v=qJ_DOknOj7s - 200; noembed: "Montessori/Dwyer approach to early language learning: Exploration is the key!" by Maitri Learning. OK
+ 9 Joseph Neef - tandfonline.com/doi/epdf/10.1080/17597536.2020.1864983 - 403, Cloudflare "Just a moment..." bot check. ALIVE (bot check)
+10 PDFs - speldsa.org.au/pages/speld-sa-phonic-books - 200 OK
+11 Learn to Read Books - teach.starfall.com/books - 200 OK
+12 This page - bookbotkids.com/books/free/ - 200 OK
+13 Ages 3 - 4 - monkeypen.com/pages/preschool-kindergarten-books - 200 (to /collections/preschool-kindergarten-books) OK
+14 Ages 5 - 6 - monkeypen.com/pages/age-5-6-early-reader-books - 200 (to /collections/age-5-6-early-reader-books) OK
+15 Trillium Montessori - trilliummontessori.org/phonetic-books-for-beginning-readers/ - 200 OK (allowed replacement of Word's broken file:/// link)
+16 Books & Cards for Early Readers... - http://www.montessorinature.com/2014/07/books-cards-for-early-readers-suitable.html - 403 "Security Verification" bot check. ALIVE (bot check)
+17 Early Reading Recommendations, Activities & Printables - everystarisdifferent.blogspot.com/2015/05/... - 200 (to everystarisdifferent.com, same post) OK
+18 A Comparison of Beginning Phonics Readers - https://www.blog.montessoriforeveryone.com/comparing-beginning-phonics-readers/ - 200, title "A Comparison of Beginning Phonics Readers - Montessori for Everyone Blog" (first try 429 rate limit, retry 200). OK (allowed new address)
+19 Top Montessori First Readers - web.archive.org/web/20250914101208/https://www.howwemontessori.com/.../top-three-montessori-first-readers.html - this workspace's proxy refuses web.archive.org ("Blocked by egress policy"), so not opened here; archive.org's availability service lists this exact snapshot as status 200, available. Not dead (allowed archive copy)
+20 The Royal Road to Reading - https://ageofmontessori.org/the-royal-road-to-reading/ - 403 Cloudflare "Attention Required!" bot block. ALIVE (bot check; allowed new address)
+21 Free Phonetic Readers - http://www.freephoneticreaders.com/ - with a Chrome user agent 403 openresty; with a plain client 301 to https://archive.org/details/books_bundle, 200, "Books bundles" whose description is "Free Phonetic Readers and Fun Phonics short and long vowels books". Counts as working (allowed)
+22 Montessori Inspired Pink Readers - amzn.to/2w2JVAE - 200 (Amazon dp/1523666404) OK
+23 Montessori Inspired Blue Readers - amzn.to/2MLgKvj - 200 (Amazon dp/1530051231) OK
+24 Montessori Inspired Green Readers - amzn.to/2Li7V7F - 200 (Amazon dp/1530051371) OK
+25 Dialogic Reading: An Effective Way to Read Aloud... - readingrockets.org/topics/early-literacy-development/articles/... - 200 OK
+26 PDF (one-page overview, 1st) - ursdayton.org/wp-content/uploads/2020/06/Dialogic-Reading-handout.pdf - 200 (to ursdayton.speedstorecdn.com, same file) OK
+27 PDF (one-page overview, 2nd) - connectmodules.dec-sped.org/wp-content/uploads/2019/04/DECHandout-6-4.pdf - 200 OK (allowed replacement)
+28 PDF (How to prompt) - southampton.gov.uk/media/zdglmnth/dialogic_reading.pdf - 200 OK
+29 PDF (33-page report) - ies.ed.gov/ncee/wwc/Docs/InterventionReports/WWC_Dialogic_Reading_020807.pdf - 200 OK
+30 PDF (An Instructors Guide) - ccf.fiu.edu/summer-programs/reading-explorers/instructordrguide_english.pdf - 200 OK
+31 PDF (Research and Teaching Principles) - dropbox scl 1.-Dialogic-Reading_Research-and-Teaching-Principles-PPT.pdf - 200 OK (allowed replacement)
+32 PDF (Key Concepts) - dropbox scl 1.-Dialogic-Reading_Key-Concepts-PPT.pdf - 200 OK (allowed replacement)
+33 PDF (3-level Framework) - dropbox scl 3.-Three-Level-Framework.pdf - 200 OK (allowed replacement)
+34 PDF (Instructor Guide) - ccf.fiu.edu/.../instructordrguide_english.pdf - 200 OK (same address as Word)
+35 PDF (Preschool Language and Literacy) - dropbox scl 2.-DWW-Diagram.pdf - 200 OK (allowed replacement)
+In-page: #content, #phonics, #early-readers, #dialogic-reading, #top - each target present once.
+Menu/site links: 43 distinct montessorimentor.co.uk addresses - all 200.
+All 35 content link texts and addresses match Word in order, apart from the allowed replacements (Trillium, five PDFs, Montessori for Everyone, How We Montessori archive copy, Royal Road). No dead links.
+
+TEXT / FORMAT CHECK (rendered with Playwright chromium at 1440, 1024, 768, 641, 390, 15 s after load; full-page screenshots cut and every piece looked at)
+Word text vs rendered text, word by word: same words in the same order. Differences: the allowed green "Phonics" heading; the allowed space after "everywhere.’"; Word tabs before PDF links shown as gaps; Word's title line shown as the hero "Resources 4 - Reading" (the live menu's title for this page, as on other pages) with its three parts as the green section headings.
+Italics (“Kids ... words.” and “Children ... words.”) as Word; red names, blue titles, green headings, black "." after the Neef title, black "from"/"by", red source names; links blue and underlined; PDF badges in template style.
+Starfall Books is a red name heading with the same 29-30px space above as the other entries (fault 1 of review 1 fixed). Monkey Pen "Ages 3 - 4  Ages 5 - 6" stay together: on the quote's line at 1440/1024/768, together on a new line starting at the left margin at 641 and 390 (fault 2 of review 1 fixed).
+Images: 3-image row after Greg Brooks, centred, as Word; swipe row with dots at 390 (allowed). Dialogic diagram floats right beside the Reading Rockets quote, its top level with the quote's first line (1440: 3204 vs 3200), PDF rows narrowed beside it, no overlap at 1440/1024/768/641; stacked above the quote at 390. (In Word it sits a few lines lower, beside the PDF list; the template rule - top level with the first line beside it - is met, so not counted.)
+Spacing even: entries 29-30px apart (International Reading Association to Maitri 32px), headings 35-44px below the text above, PDF rows evenly 7-9px. No horizontal overflow at any width (scrollWidth = width); nothing overlaps text, header, hero or the blue band. At 390 every PDF badge stays on the line with its title's last word (e.g. "overview PDF PDF", "Principles PDF", "above) PDF").
+All 4 images loaded at every width.
+
+FAULTS
+(none)
+NO FAULTS SEEN

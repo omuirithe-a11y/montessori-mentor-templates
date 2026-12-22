@@ -1,0 +1,60 @@
+Resources 4 - Reading - independent full review 1 (22 Dec 2026)
+Page: /home/claude/r4/pv/p/english-resources-4/index.html
+Word: /home/claude/r4/src/3.5.4.docx (+ 3.5.4.pdf)   Style: Resources Code Template.html, r3 page
+
+LINKS (tested from the shell with a Chrome user agent, at most 4 at a time; no WebFetch/WebSearch)
+Content links, in page order:
+ 1 advice - home-school.com/Articles/how-to-tell-real-from-phony-phonics.php - 200 OK
+ 2 Practical Homeschooling - practicalhomeschooling.com - 200 OK
+ 3 A Brutally Honest Review of Montessori Reading Programs - rhymeandreasonacademy.com/review-of-reading-programs/ - https: connection refused by the site's server (HTTP/2 error, 502 in browser); http: 202 with SiteGround "sg-captcha: challenge" = bot check, site alive. ALIVE (bot check)
+ 4 indirect preparation - montessoritraining.blogspot.com/2010/04/... - 200 OK
+ 5 How to Teach Your Child to Read the Montessori Way - amontessoristory.com/journal/teach-montessori-reading - 200 OK
+ 6 PDF (Using Multiple Methods...) - literacyworldwide.org/.../multiple-methods-position-statement.pdf - 202, AWS WAF "x-amzn-waf-action: challenge" = bot check. ALIVE (bot check)
+ 7 Muriel Dwyer - maitrilearning.com/blogs/pedagogy-blog/montessori-dwyer - 200 OK
+ 8 YouTube video - youtube.com/watch?v=qJ_DOknOj7s - 429 script block; noembed: "Montessori/Dwyer approach to early language learning: Exploration is the key!" by Maitri Learning. ALIVE
+ 9 Joseph Neef - tandfonline.com/doi/epdf/10.1080/17597536.2020.1864983 - 403, Cloudflare "Just a moment..." bot check. ALIVE (bot check)
+10 PDFs - speldsa.org.au/pages/speld-sa-phonic-books - 200 OK
+11 Learn to Read Books - teach.starfall.com/books - 200 OK
+12 This page - bookbotkids.com/books/free/ - 200 OK
+13 Ages 3 - 4 - monkeypen.com/pages/preschool-kindergarten-books - 200 (redirects to /collections/preschool-kindergarten-books) OK
+14 Ages 5 - 6 - monkeypen.com/pages/age-5-6-early-reader-books - 429 first, retry 200 (redirects to /collections/age-5-6-early-reader-books) OK
+15 Trillium Montessori - trilliummontessori.org/phonetic-books-for-beginning-readers/ - 200 OK (allowed replacement)
+16 Books & Cards for Early Readers... - montessorinature.com/2014/07/books-cards-for-early-readers-suitable.html - 403, BigScoots "Security Verification" bot check. ALIVE (bot check)
+17 Early Reading Recommendations, Activities & Printables - everystarisdifferent.blogspot.com/2015/05/... - 200 (redirects to everystarisdifferent.com, same post) OK
+18 A Comparison of Beginning Phonics Readers - http://www.blog.montessoriforeveryone.com/comparing-beginning-phonics-readers.html - 404, title "Page not found - Montessori for Everyone Blog". DEAD
+   Replacement (same article, 200, title "A Comparison of Beginning Phonics Readers - Montessori for Everyone Blog"): https://www.blog.montessoriforeveryone.com/comparing-beginning-phonics-readers/  (Trillium's own list now links /books-reading/comparing-beginning-phonics-readers/, which redirects there)
+19 Top Montessori First Readers - http://www.howwemontessori.com/how-we-montessori/2014/11/top-three-montessori-first-readers.html - 302 to networksolutions.com/typepad (Typepad hosting ended); howwemontessori.com root is a parked "/lander" page; www has an expired certificate. DEAD
+   No live copy found on the blog's own site. Only copy found: Wayback Machine snapshot of 14 Sep 2025: http://web.archive.org/web/20250914101208/https://www.howwemontessori.com/how-we-montessori/2014/11/top-three-montessori-first-readers.html (from archive.org's availability service; the snapshot page itself could not be opened from here)
+20 The Royal Road to Reading - https://royalroadtoreading.org/program/ - domain no longer exists (DNS NXDOMAIN via dns.google). DEAD
+   Replacement (the same programme, as now linked from Trillium Montessori's list): https://ageofmontessori.org/the-royal-road-to-reading/ - returns Cloudflare "Attention Required" bot block to this workspace, so it could not be read here; please open it once by hand to confirm
+21 Free Phonetic Readers - http://www.freephoneticreaders.com/ - 403 "403 Forbidden openresty" (also https, also in a real browser). Not a 404/410/parked page, so not counted dead; could not be confirmed alive. Trillium still links the same address; Wayback has a snapshot of 2 Oct 2025. Worth a manual click
+22 Montessori Inspired Pink Readers - amzn.to/2w2JVAE - 200 (Amazon dp/1523666404) OK
+23 Montessori Inspired Blue Readers - amzn.to/2MLgKvj - 200 (Amazon dp/1530051231) OK
+24 Montessori Inspired Green Readers - amzn.to/2Li7V7F - 200 (Amazon dp/1530051371) OK
+25 Dialogic Reading: An Effective Way to Read Aloud... - readingrockets.org/topics/early-literacy-development/articles/... - 200 OK
+26 PDF (one-page overview, 1st) - ursdayton.org/wp-content/uploads/2020/06/Dialogic-Reading-handout.pdf - 200 (redirects to ursdayton.speedstorecdn.com, same file) OK
+27 PDF (one-page overview, 2nd) - connectmodules.dec-sped.org/wp-content/uploads/2019/04/DECHandout-6-4.pdf - 200 OK (allowed replacement)
+28 PDF (How to prompt) - southampton.gov.uk/media/zdglmnth/dialogic_reading.pdf - 200 OK
+29 PDF (33-page report) - ies.ed.gov/ncee/wwc/Docs/InterventionReports/WWC_Dialogic_Reading_020807.pdf - 200 OK
+30 PDF (An Instructors Guide) - ccf.fiu.edu/summer-programs/reading-explorers/instructordrguide_english.pdf - 200 OK
+31 PDF (Research and Teaching Principles) - dropbox scl ".../1.-Dialogic-Reading_Research-and-Teaching-Principles-PPT.pdf" - 200, title names that file OK (allowed replacement)
+32 PDF (Key Concepts) - dropbox scl ".../1.-Dialogic-Reading_Key-Concepts-PPT.pdf" - 200, title names that file OK (allowed replacement)
+33 PDF (3-level Framework) - dropbox scl ".../3.-Three-Level-Framework.pdf" - 200, title names that file OK (allowed replacement)
+34 PDF (Instructor Guide) - ccf.fiu.edu/.../instructordrguide_english.pdf - 200 OK (same address as Word)
+35 PDF (Preschool Language and Literacy) - dropbox scl ".../2.-DWW-Diagram.pdf" - 200, title names that file OK (allowed replacement)
+In-page: #phonics, #early-readers, #dialogic-reading, #content, #top - targets present.
+Menu/site links: 43 distinct addresses on montessorimentor.co.uk - all 200.
+All 35 content link texts and addresses match Word in order, apart from the allowed Trillium and five PDF replacements.
+
+TEXT / FORMAT CHECK
+Word text vs page text (word by word): only difference is the inserted "Phonics" heading, plus the allowed space after "everywhere.’". All words and links present and in order.
+Italics (both quotes), red names, blue titles, green headings, black "." after the Neef title, link underlines: as Word.
+Images: 3-image row after Greg Brooks (as Word); image 4 floats right beside the Reading Rockets quote, top level with its first line (image top 3193 / first line 3196 at 1440; same 3px at 1024, 768, 641); stacked above the text at 390; image row is a swipe row at 390 (allowed). No horizontal overflow at any width other than that row. Nothing overlaps text, header or blue band. PDF badges stay with the last word of their title at 390.
+
+FAULTS
+1. 1440, 1024, 768, 641, 390 - Early Readers, "Starfall Books" entry: space above it is about half that between every other entry (15-16px vs 29-30px from the end of the SPELD SA text), so SPELD SA and Starfall look run together. (Its red name is a span in a paragraph, not the template's h3 name like the other entries.)
+2. 390 - Early Readers, Monkey Pen: "Ages 5 - 6" wraps to a new line and starts 24px in from the left edge (the 24px .mm-lsp spacer between the two links lands at the start of the line).
+3. All widths - Early Readers, link "A Comparison of Beginning Phonics Readers": dead (404 page not found). Replacement: https://www.blog.montessoriforeveryone.com/comparing-beginning-phonics-readers/
+4. All widths - Early Readers, link "Top Montessori First Readers": dead (How We Montessori's Typepad blog gone, domain parked). Only copy found: Wayback snapshot (see LINKS 19) - her choice whether to use it or keep the plain title.
+5. All widths - Early Readers, link "The Royal Road to Reading": dead (royalroadtoreading.org no longer exists). Replacement: https://ageofmontessori.org/the-royal-road-to-reading/ (as linked by Trillium; bot-blocked here, confirm by hand)
+FAULTS SEEN: 5
