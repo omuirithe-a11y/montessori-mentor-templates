@@ -11,3 +11,4 @@ timeout 900 python3 $R/workspace/tools/v8/format_check_word.py $Z $DOCX --settin
 timeout 1500 python3 $R/workspace/tools/v8/place_check.py $Z > $Z.place.txt 2>&1; echo "place: $(tail -1 $Z.place.txt)"
 A=$R/workspace/tools/allowed/$P-compare.txt; [ -f $A ] || echo "# $P: final page vs the approved preview; nothing allowed to differ" > $A
 python3 $R/workspace/tools/compare_bytes.py $D/pv/p/$P $Z > $Z.compare.txt 2>&1; echo "compare: $(tail -1 $Z.compare.txt)"  # 23 Dec (owner 07:49 "Yes"): byte check in place of the render compare
+timeout 600 python3 $R/workspace/tools/link_gate.py $Z $R/workspace/tools/allowed/$P-links.txt > $Z.links.txt 2>&1; echo "links: $(tail -1 $Z.links.txt)"  # 23 Dec (owner 14:57 "Make changes that bite"): every link tested; the gate refuses unresolved ones

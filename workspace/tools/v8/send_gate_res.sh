@@ -41,7 +41,7 @@ p=$(unzip -p "$Z" "$SLUG/index.html" | grep -o 'id="mm-protect"\|id="mm-protect-
 # v7 (30 Oct 18:2x, plan item 4; owner 16:22 "implement them all"): also requires the placement check, lines through text (every
 # width reads 0), the format check and the separate checker's screenshot review - <zip>.place.txt, .lines.txt, .format.txt,
 # .screens.txt, each saved after the zip was made
-for k in place lines format screens compare; do f="$Z.$k.txt"; if [ ! -s "$f" ] || [ "$f" -ot "$Z" ]; then echo "$k: missing or older than the zip"; bad=1; continue; fi
+for k in place lines format screens compare links; do f="$Z.$k.txt"; if [ ! -s "$f" ] || [ "$f" -ot "$Z" ]; then echo "$k: missing or older than the zip"; bad=1; continue; fi
   case $k in
     place) if tail -1 "$f" | grep -q '^PLACE OK$'; then echo "placement: PLACE OK"; else o=$(grep -E 'fault' "$f" | python3 -I -c "
 import sys,re,ast,os
@@ -56,6 +56,7 @@ for l in sys.stdin:
     if m2 and all(x[0] in OWN for x in ast.literal_eval(m2.group(1))): continue
     print(l.rstrip())
 "); if [ -z "$o" ]; then echo "placement: OK - only images 40 above/below text (her rule 12 Nov: \"photos 40/40\"), $(grep -c fault "$f") widths"; else echo "placement: $o"; bad=1; fi; fi ;;
+    links) tail -1 "$f" | grep -q '^LINKS OK' && echo "links: $(tail -1 "$f")" || { echo "links: $(tail -1 "$f") - find working links yourself, never ask the owner (owner 23 Dec 14:54/14:57)"; bad=1; } ;;
     compare) tail -1 "$f" | grep -q '^PAGES MATCH' && echo "final page against the approved preview: $(tail -1 "$f")" || { echo "compare: $(tail -1 "$f")"; bad=1; } ;;
     lines) n0=$(grep -c 'line-through-text 0$' "$f"); nl=$(grep -c . "$f"); if [ "$n0" -ge 8 ] && [ "$n0" = "$nl" ]; then echo "lines through text: 0 at $n0 widths"; else echo "lines through text: FAULT ($n0 of $nl lines read 0)"; bad=1; fi ;;
     format) echo "format: $(tail -1 "$f")"; grep -q '^RESULT' "$f" || bad=1 ;;
