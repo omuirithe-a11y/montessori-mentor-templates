@@ -1635,7 +1635,7 @@ window.__mmPhotoAlign=true;
       var fm=cv.measureText('Hg'),fa=fm.fontBoundingBoxAscent,fd=fm.fontBoundingBoxDescent;
       for(var i=0;i<s.length;i++){if(!s[i].trim())continue;r.setStart(n,i);r.setEnd(n,i+1);var b=r.getClientRects()[0];if(!b||!b.width)continue;
         if(line===null)line=b.top;if(b.top>line+2)return best;
-        var t=b.top+(b.height-(fa+fd))/2+fa-cv.measureText(s[i]).actualBoundingBoxAscent;best=best===null?t:Math.min(best,t);}}
+        var t=b.top+(b.height-(fa+fd))/2+fa-cv.measureText('H').actualBoundingBoxAscent;best=best===null?t:Math.min(best,t);}}   /* 23 Dec 2026 (owner 06:46 "2"): level with the top of the capitals (H), not the tallest letter of the line (l, d and f stood 1 px higher) */
     return best;}
   /* 20 Oct 21:3x (your "center on the space you print", 5.4): a photo marked mm-mid is centred on the printed text beside it - midway between the top of the letters of its first line and the baseline of its last */
   function letBase(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,r=document.createRange(),base=null;
