@@ -1,0 +1,4 @@
+# links on english-resources-7 that block scripts (403 to curl) but work for people - confirmed by the worker, 23 Dec 2026
+https://digitalcommons.liu.edu/cgi/viewcontent.cgi?article=1028&context=post_fultext_dis | WebFetch 23 Dec: the Campanelli dissertation "Birth to Three Language Acquisition: Influences of Ambient Language in the Montessori Setting" (LIU Digital Commons)
+https://www.researchgate.net/profile/Anne-Cunningham-9/publication/13845653_Early_Reading_Acquisition_and_Its_Relation_to_Reading_Experience_and_Ability_10_Years_Later/links/02bfe510ff38d02c58000000/Early-Reading-Acquisition-and-Its-Relation-to-Reading-Experience-and-Ability-10-Years-Later.pdf | cloud browser 23 Dec: the 12-page PDF of Cunningham & Stanovich 1997 opens
+https://www.researchgate.net/publication/325058864_Picture_Books_in_Preschool | cloud browser 23 Dec: page "Picture Books in Preschool", Maria Simonsson, PDF available

@@ -1,0 +1,29 @@
+# tools/allowed/the-moveable-alphabet-code.txt - this page's own code (Resources 8, Essay template), 23 Dec 2026
+# the CARTA link: owner 14:38 "Find a link that works" (the old address gave page not found)
+# mm-cl / mm-cl-a / mm-cl-b: the four concepts as label and text columns, as his Word file sets them with tabs
+# mm-pair2 / mm-fmark: the Origin images beside the first line, and the headings under images 14 and 15 clear of them (review 1, 23 Dec)
+# mm-tl* and the svg arrow: owner 14:45 - the Word arrows were typed because Word had no better arrow; drawn arrows between the stages
+# style inside the content: the page's own style block
+1 | +'https://carta.anthropogeny.org/node/320523'
+3 | attribute d
+3 | attribute fill
+3 | attribute stroke
+3 | attribute stroke-linecap
+3 | attribute stroke-width
+3 | attribute viewbox
+3 | attribute x1
+3 | attribute x2
+3 | attribute y1
+3 | attribute y2
+3 | class mm-cl
+3 | class mm-cl-a
+3 | class mm-cl-b
+3 | class mm-fmark
+3 | class mm-pair2
+3 | class mm-tl
+3 | class mm-tl-a
+3 | class mm-tl-ar
+3 | class mm-tl-b
+3 | class mm-tl-c
+3 | element <style> inside the content
+3 | element <svg> inside the content
