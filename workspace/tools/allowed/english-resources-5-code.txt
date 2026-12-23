@@ -1,0 +1,50 @@
+# tools/allowed/english-resources-5-code.txt - this page's own code, kept by the owner's edits to the preview (23 Dec 2026, 06:22 "no further edits").
+# mm-page: the side images 120 high beside text (his rule; he asked 06:12 "are all the images the same height?" and was told yes, 120).
+# mm-pres-js: the space under each image before the next heading (his look at the preview, 30 Oct); timers extended 23 Dec after the page jumped (06:00 "the page keeps jumping").
+# mm-tabwrap-js / mm-tabgap, mm-lspwrap-js, mm-pbg, mm-seq-a/b: the link rows and the Pink Series Sequence columns kept as in his Word file.
+# mm-nointro-js / mm-pres-h: heading spacing (his look, 30 Oct).
+# mm-lbgroup-js: 05:59 "the images need to scroll. so each one needs to have arrows to the side"; 06:11 "yes" (arrows in the large view).
+# mm-rule2 / mm-rule2-js: the line under the Helpful Garden link, 35 below the text and 28 below the image at every width (it ran through the link at 768-900).
+# mm-rule3: 06:00 "add a divider above Margaret Homfray" (a line the template's script does not move).
+# mm-rules-js: the lines below the images kept clear of them; 06:01 "remove the divider at the bottom of the page".
+# style inside the content / color span / white-space span: the page's own style blocks and his Word file's colours.
+1 | +++ page
+1 | +<style id="mm-page">@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}</style>
+1 | +<script id="mm-pres-js">(function(){function go(){if(innerWidth<=640)return;var H=[].slice.call(document.querySelectorAll('main p.mm-pres-h')),ch=false;
+1 | +H.forEach(function(h,i){var f=h.previousElementSibling;if(!f||!f.matches('.mm-float'))return;var nh=H[i+1];if(!nh)return;var im=f.querySelector('img');if(!im)return;
+1 | +var b=im.getBoundingClientRect().bottom,t=nh.getBoundingClientRect().top+12,g=parseFloat(nh.getAttribute('data-gap'))||40,base=parseFloat(nh.getAttribute('data-gap0'));if(isNaN(base)){base=g;nh.setAttribute('data-gap0',g);}
+1 | +var d=b+40-t;var ng=Math.max(base,g+d);if(Math.abs(ng-g)>0.5){nh.setAttribute('data-gap',ng.toFixed(1));ch=true;}});if(ch&&window.__mmLetterGaps)window.__mmLetterGaps();}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,150,400,800,1200,2000,2700,3500,5200,8200,11200,13500].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-tabwrap-js">(function(){function go(){[].forEach.call(document.querySelectorAll('main a.mm-tabgap'),function(a){a.style.removeProperty('margin-left');
+1 | +var pe=a.parentElement;if(pe.classList.contains('mm-pbg'))pe=pe.parentElement;var l=pe.getBoundingClientRect().left;var r=a.getClientRects()[0];if(r&&r.left<=l+25)a.style.setProperty('margin-left','0','important');})}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-nointro-js">(function(){function go(){var d=document.querySelectorAll('main h3.material-name[data-gap="66"]');[].forEach.call(d,function(e){e.setAttribute('data-gap','50');e.style.removeProperty('margin-top');});if(d.length&&window.__mmLetterGaps)window.__mmLetterGaps();}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-lspwrap-js">(function(){function go(){[].forEach.call(document.querySelectorAll('main span.mm-lsp'),function(s){s.style.removeProperty('width');
+1 | +var b=s.parentElement;while(b&&getComputedStyle(b).display==='inline')b=b.parentElement;if(!b)return;var l=b.getBoundingClientRect().left+parseFloat(getComputedStyle(b).paddingLeft||0),r=s.getBoundingClientRect();if(r.width&&r.left<=l+1)s.style.setProperty('width','0','important');})}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-lbgroup-js">(function(){document.addEventListener('click',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||!t.classList.contains('doc-img')||!t.closest('main'))return;
+1 | +var m=t.closest('main'),cs=[].slice.call(m.querySelectorAll('.mm-imgs, .mm-pfig, .mm-trio'));cs.forEach(function(c){c.setAttribute('data-mmlb',c.className);c.className=''});m.classList.add('mm-pfig');
+1 | +setTimeout(function(){m.classList.remove('mm-pfig');cs.forEach(function(c){c.className=c.getAttribute('data-mmlb');c.removeAttribute('data-mmlb')})},0)},true)})();</script>
+1 | +<script id="mm-rule2-js">(function(){function go(){var r=document.querySelector('main .mm-rule2');if(!r)return;var a=[].slice.call(document.querySelectorAll('main a')).filter(function(x){return /thehelpfulgarden\.blog\/blog\/montessoripink/.test(x.href)}).pop();if(!a)return;
+1 | +r.style.setProperty('padding-top','0px','important');r.style.setProperty('margin-bottom','0px','important');var t=r.getBoundingClientRect().top,tb=a.getBoundingClientRect().bottom,ims=[].slice.call(document.querySelectorAll('main .mm-float .pim')),ib=-1e9;
+1 | +ims.forEach(function(p){var q=p.getBoundingClientRect();if(q.height&&getComputedStyle(p.closest('.mm-float')).cssFloat!=='none'&&q.top<t+1)ib=Math.max(ib,q.bottom)});var want=Math.max(tb+35,ib+28);r.style.setProperty('padding-top',Math.max(0,want-t).toFixed(2)+'px','important');
+1 | +var n=r.nextElementSibling;if(n){var nt=n.getBoundingClientRect().top,rb=r.getBoundingClientRect().bottom;r.style.setProperty('margin-bottom',Math.max(0,31-(nt-rb)).toFixed(2)+'px','important');}}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000,14500].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-rules-js">(function(){var busy=false;
+1 | +function low(r){var b=null,t=r.getBoundingClientRect().top,sec=r.parentElement,e=r.previousElementSibling,k=0;while(e&&k<3){[].forEach.call(e.querySelectorAll('.mm-float .pim'),function(i){var q=i.getBoundingClientRect();if(q.height&&q.top<t)b=b===null?q.bottom:Math.max(b,q.bottom)});e=e.previousElementSibling;k++}return b}
+1 | +function go(){if(busy)return;busy=true;try{var rs=[].slice.call(document.querySelectorAll('main .beige-rule'));
+1 | +rs.forEach(function(r){var b=low(r);if(b===null){r.classList.remove('mm-rlow');return;}var on=r.classList.contains('mm-rlow'),t=r.getBoundingClientRect().top;if(!on&&t-b<20)r.classList.add('mm-rlow');else if(on&&t-b>26)r.classList.remove('mm-rlow')});
+1 | +var bd=document.querySelector('.mc-band'),last=rs[rs.length-1];if(bd&&last&&innerWidth<=640&&!last.nextElementSibling){var d2=last.getBoundingClientRect().bottom+24-bd.getBoundingClientRect().top;if(d2>0.5){var m2=parseFloat(getComputedStyle(bd).marginTop)||0;bd.style.setProperty('margin-top',(m2+d2).toFixed(2)+'px','important')}}
+1 | +}finally{busy=false}}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000,14500].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+3 | class mm-pbg
+3 | class mm-pres-h
+3 | class mm-rule2
+3 | class mm-rule3
+3 | class mm-seq-a
+3 | class mm-seq-b
+3 | class mm-tabgap
+3 | element <style> inside the content
+3 | inline style color on <span class="">
+3 | inline style white-space on <span class="mm-pbg">

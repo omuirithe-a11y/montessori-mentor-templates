@@ -1,0 +1,4 @@
+# english-resources-5: final page vs the approved preview
+# The first entry (001-480.jpg) measures 2976 or 2977 px high at 1440 from run to run: the preview compared with ITSELF shows the same 1 px
+# (23 Dec, 08:00), so it is timing noise from the page's spacing scripts, not a change. Final html = preview html + the copy protection only.
+size | src:001-480.jpg

@@ -10,4 +10,4 @@ timeout 900 python3 $R/workspace/tools/v8/format_check_word.py $Z $DOCX --settin
 : > $Z.lines.txt; for w in 1440 1280 1024 900 768 641 480 390; do timeout 300 python3 $R/workspace/tools/lines_v2.py file://$PWD/u/$P/index.html $w 2>&1 | tail -1 >> $Z.lines.txt; done; echo "lines:"; cat $Z.lines.txt | cut -c1-90
 timeout 1500 python3 $R/workspace/tools/v8/place_check.py $Z > $Z.place.txt 2>&1; echo "place: $(tail -1 $Z.place.txt)"
 A=$R/workspace/tools/allowed/$P-compare.txt; [ -f $A ] || echo "# $P: final page vs the approved preview; nothing allowed to differ" > $A
-timeout 1200 python3 $R/workspace/tools/compare_pages.py $D/pv/p/$P/index.html u/$P/index.html $A > $Z.compare.txt 2>&1; echo "compare: $(tail -1 $Z.compare.txt)"
+python3 $R/workspace/tools/compare_bytes.py $D/pv/p/$P $Z > $Z.compare.txt 2>&1; echo "compare: $(tail -1 $Z.compare.txt)"  # 23 Dec (owner 07:49 "Yes"): byte check in place of the render compare
