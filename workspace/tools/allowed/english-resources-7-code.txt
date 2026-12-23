@@ -1,0 +1,10 @@
+# tools/allowed/english-resources-7-code.txt - this page's own code, approved by the owner (23 Dec 2026, 06:04 "Resources 7 - no edits. approved for hostinger. nice work").
+# mm-page: the space between entries as in his Word file (his look at the preview, 22 Dec).
+# mm-nointro-js: the first description's gap on a page with no intro (as Resources 5).
+# mm-lspwrap-js: the space before an author's name after a quote kept when the line wraps (as Resources 5).
+1 | +<style id="mm-page">main .res-entry + .res-entry > .res-item:first-child{margin-top:29.55px !important}main .res-entry > .res-item:first-child + .res-desc{margin-top:-0.7px !important}</style>
+1 | +<script id="mm-nointro-js">(function(){function go(){var d=document.querySelectorAll('main .res-desc[data-gap="66"]');[].forEach.call(d,function(e){e.setAttribute('data-gap','25');e.style.removeProperty('margin-top');});if(d.length&&window.__mmLetterGaps)window.__mmLetterGaps();}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-lspwrap-js">(function(){function go(){[].forEach.call(document.querySelectorAll('main span.mm-lsp'),function(s){s.style.removeProperty('width');
+1 | +var b=s.parentElement;while(b&&getComputedStyle(b).display==='inline')b=b.parentElement;if(!b)return;var l=b.getBoundingClientRect().left+parseFloat(getComputedStyle(b).paddingLeft||0),r=s.getBoundingClientRect();if(r.width&&r.left<=l+1)s.style.setProperty('width','0','important');})}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('resize',later)})();</script>

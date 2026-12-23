@@ -1956,6 +1956,8 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
     if(k<bl.length)bl[k].setAttribute('data-gap',String(GAP));}
   function fit(el,above,want){if(want===undefined)want=GAP;for(var k=0;k<4;k++){var a=above(),b=firstTop(el);if(a===null||b===null)return;var d=want-(b-a);if(Math.abs(d)<0.05)return;var mt=parseFloat(getComputedStyle(el).marginTop)||0;el.style.setProperty('margin-top',(mt+d).toFixed(2)+'px','important');}}
   function run(){var h=document.querySelector('.hero');if(!h)return;var hb=function(){return h.getBoundingClientRect().bottom;};var n=nav(),bl=blocks(m);if(!bl.length)return;var x=bl[0];
+    /* 23 Dec 2026 (owner 14:37 "Yes"): a page that opens with an entry title (Resources 7) - the title is the first text, not the description under it (the description was pulled up over its title for a moment on load) */
+    var ri=m.querySelector('div.res-item');if(ri&&ri.textContent.trim()&&(ri.compareDocumentPosition(x)&4))x=ri;
     for(var e=x.parentElement;e&&e!==m.parentElement;e=e.parentElement)e.style.setProperty('margin-top','0px','important');
     if(n){fit(n,hb);fit(x,function(){return lastBase(n);});}else fit(x,hb);
     /* 3 Nov 2026 (owner 21:03, "40" - live preview of 30 / 40): a row of images straight under text (no divider between) stands 40 below the baseline of the text's last line */

@@ -1,0 +1,11 @@
+# tools/allowed/english-resources-6-code.txt - this page's own code, kept by the owner's edits (23 Dec 2026, 06:03 "no blurring on this page. no further edits").
+# mm-page: the side image 120 high beside text (his rule).
+# mm-hcrow / mm-hcmark: 06:03 "place these two images above Handwriting - Cursive" (the two images in a row; a hidden mark under them so the
+#   template's heading gap counts from the row, not from the text above it).
+# mm-iwd: 06:02 "increase the space above 'Identifying Writing Difficulties'" (its gap raised to 40).
+# style inside the content: the page's own style blocks.
+1 | +<style id="mm-page">@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}</style>
+3 | class mm-hcmark
+3 | class mm-hcrow
+3 | class mm-iwd
+3 | element <style> inside the content
