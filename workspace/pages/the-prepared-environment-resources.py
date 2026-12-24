@@ -409,6 +409,7 @@ CSS = ('main .res-entry + .res-entry > .res-item:first-child{margin-top:29.55px 
        'main section:first-of-type > .res-entry:first-child > .res-item + .res-desc{text-indent:48px !important}'
        # owner 24 Dec 17:34 "i agree": one school's two images 12 apart, each school in its own half; the row in four equal parts, the 12 falls at the middle of each half in every row
        '@media (min-width:641px){html body main .mm-twocap + .mm-row{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px !important}html body main .mm-twocap + .mm-row > .mm-imgs{display:contents !important}html body main .mm-twocap + .mm-row figure:nth-of-type(odd){justify-self:end;margin:0 !important}html body main .mm-twocap + .mm-row figure:nth-of-type(even){justify-self:start;margin:0 !important}}'
+       '@media (max-width:640px){html body main .mm-twocap > span{display:block;text-align:left}}'   # phones: each school's name on its own line
        # owner 24 Dec 17:27 "he's the author, so space from the left margin accordingly": the template's 48 for the author of a quotation
        'html body main section:first-of-type > .res-entry:first-child > p.res-desc:nth-of-type(5){padding-left:48px !important}')   # tablets: the name over its place, so two long names do not run into each other
 
@@ -437,3 +438,20 @@ def POST_MAIN(main, s, report):
         b = BeautifulSoup('<span class="mm-blue"></span>', 'html.parser').span; b.string = n.rstrip()
         r = str(n)[len(n.rstrip()):]; n.replace_with(b)
         if r: b.insert_after(NavigableString(r))
+    # owner 24 Dec 17:56: "the first six schools are in no particular order ... the three schools with the longest photos could be in the first row, and the other three
+    # schools could be placed beside them": the longest pairs in the left column, the others beside them, longest first
+    caps = [c for c in main.select('.mm-twocap') if c.find_next_sibling() is not None and 'mm-row' in (c.find_next_sibling().get('class') or [])]
+    assert len(caps) == 3
+    sch = {}
+    for c in caps:
+        im = c.find_next_sibling().select_one('.mm-imgs'); f = im.find_all('figure', recursive=False); sp = c.find_all('span', recursive=False)
+        assert len(f) == 4 and len(sp) == 2
+        for k in (0, 1): sch[sp[k].get_text().split(',')[0].strip()] = (sp[k], f[2 * k:2 * k + 2])
+    order = [('My Montessori Garden', 'Montessori School'), ('Nanshan Kindergarten', 'Simba Vision Montessori School'), ('Marin Montessori School', 'Imagine Montessori School')]
+    assert sorted(x for o in order for x in o) == sorted(sch), sorted(sch)
+    for s_, f_ in sch.values():
+        s_.extract(); [g.extract() for g in f_]
+    for c, (l, r) in zip(caps, order):
+        im = c.find_next_sibling().select_one('.mm-imgs'); c.clear(); im.clear()
+        c.append(sch[l][0]); c.append(NavigableString(' ')); c.append(sch[r][0])
+        for g in sch[l][1] + sch[r][1]: im.append(g)

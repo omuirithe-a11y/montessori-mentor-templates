@@ -13,3 +13,4 @@
 - 24 Dec 2026 17:37: "Increase the space before those two titles" (Architectural Innovation ... / Fuji Kindergarten: How Tezuka ...) - 40
 - 24 Dec 2026 17:37: "no further edits"
 - 24 Dec 2026 17:51: "Part I: The Environment - make this blue" - done
+- 24 Dec 2026 17:56: "the first six schools are in no particvular order. meaning they can be moved, so the three schools with the longest photos could be in the first row, and the otehr three schools could be places beside them to fit the space" - left column My Montessori Garden, Nanshan, Marin; beside them Rionegro, Simba Vision, Imagine; no trimming
