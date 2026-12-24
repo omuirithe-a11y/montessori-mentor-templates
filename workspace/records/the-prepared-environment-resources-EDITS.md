@@ -1,0 +1,14 @@
+# The Prepared Environment Resources (2.2.1) - his edits
+- 24 Dec 2026 17:26: "Increase the space before: "The building must not be too beautiful, / How do we create places and spaces that are, to those thousands of children, "My School?"" - done, 40 (the template's space between entries)
+- 24 Dec 2026 17:27: "- Abe Moore, for Nature Play South Australia. he's the author, so space from the left margin accordingly" - done, 48
+- 24 Dec 2026 17:27: "Increase the space before: The House of Children - Lecture, Kodaikanal, 1944" - done, 40
+- 24 Dec 2026 17:27: "Increase the space before: Part I: The Environment" - done, 40
+- 24 Dec 2026 17:29: "Increase the space before: Essential Elements for Public Montessori / Essential Elements Implementation Rubric / Early Childhood Environment Inventory / Observing in the Prepared Environment" - done, 40
+- 24 Dec 2026 17:29: "reduce the space by half before the quotation "It is the tendency of the child actually to liv" - 48 to 24
+- 24 Dec 2026 17:30: "Increase the space before: The book: 'Montessori Architecture is the first / The website: 'Welcome to the online version of / Montessori Architectural Patterns" - 40
+- 24 Dec 2026 17:31: "increase the spacing between each of those blue lines/titles" (screenshot: the plant lines) - 40
+- 24 Dec 2026 17:32: "analyse the layout of this and how it helps or hinders the distinctness of the various schools" - answered; suggested 12 between one school's images, each school centred in its half
+- 24 Dec 2026 17:34: "i agree" (schools layout) - each school's two images 12 apart, each school in its own half
+- 24 Dec 2026 17:35: "what is the space under each school, before the title of the next school?" - 40; 17:36 "make it 50" - 50
+- 24 Dec 2026 17:37: "Increase the space before those two titles" (Architectural Innovation ... / Fuji Kindergarten: How Tezuka ...) - 40
+- 24 Dec 2026 17:37: "no further edits"

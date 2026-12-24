@@ -1,0 +1,1 @@
+line-height:32px | {line-height:32px | owner 12 Nov: "make the gap between lines of quotations 20 on this page and in the template"; 20 plus the height of the capitals, as on The Prepared Environment (live)

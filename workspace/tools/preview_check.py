@@ -132,7 +132,8 @@ print('The page is not sent until those pictures have been opened and looked at.
 # 21 Dec 2026 (owner 18:28: "all resources page should follow the resources template"; 18:31 "why don't you check?"): a page built
 # from the Resources template may not carry the Essay pages' one spacing rule.
 _html = open(page, encoding='utf-8').read()
-if 'mm-res-extra-js' in _html and 'id="mm-one-spacing"' in _html:
+# 24 Dec 2026: told apart by mm-res-2nov-i, which only the Resources template has (the Essay template also holds mm-res-extra-js, so an essay page was refused by mistake)
+if 'id="mm-res-2nov-i"' in _html and 'id="mm-one-spacing"' in _html:
     keep.append('a Resources page carries the essay spacing rule (mm-one-spacing): Resources pages follow the Resources template')
     print('  FAULT ' + keep[-1])
 # 21 Dec 2026 (owner, after Resources 2 went to her half looked at: "why the fuck do i have to fucking ask you again and again to

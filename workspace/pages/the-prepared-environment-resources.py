@@ -402,7 +402,30 @@ CSS = ('main .res-entry + .res-entry > .res-item:first-child{margin-top:29.55px 
        '@media (min-width:641px){html body main p.centred{text-align:center !important}}'
        'main .mm-float .mm-imgs:has(figure + figure){display:flex;gap:12px;justify-content:center}@media (max-width:640px){main .mm-float .mm-imgs:has(figure + figure){flex-direction:column}}'
        '@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'
-       '@media (min-width:641px){main .mm-row ~ .mm-twocap,main .mm-row ~ p.centred{padding-top:7px !important}main .mm-row ~ .res-entry > .res-item:first-child{padding-top:11px !important}}'
+       # owner 24 Dec 17:36 "make it 50": the space under each school before the next school's name (33 of the template + 17)
+       '@media (min-width:641px){main .mm-row ~ .mm-twocap,main .mm-row ~ p.centred{padding-top:17px !important}main .mm-row ~ .res-entry > .res-item:first-child{padding-top:11px !important}}'
        '@media (max-width:640px){main .mm-row ~ .res-entry > .res-item:first-child{padding-top:13px !important}}'
        'html body main .res-title .mm-keep > .mm-tsp{font-size:0 !important}html body main .res-title .mm-keep > a.pdf{margin-left:24px !important}main .mm-twocap span{text-align:center}@media (min-width:641px) and (max-width:1023px){html body main .mm-twocap b{display:block !important}}'
-       'main section:first-of-type > .res-entry:first-child > .res-item + .res-desc{text-indent:48px !important}')   # tablets: the name over its place, so two long names do not run into each other
+       'main section:first-of-type > .res-entry:first-child > .res-item + .res-desc{text-indent:48px !important}'
+       # owner 24 Dec 17:34 "i agree": one school's two images 12 apart, each school in its own half; the row in four equal parts, the 12 falls at the middle of each half in every row
+       '@media (min-width:641px){html body main .mm-twocap + .mm-row{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px !important}html body main .mm-twocap + .mm-row > .mm-imgs{display:contents !important}html body main .mm-twocap + .mm-row figure:nth-of-type(odd){justify-self:end;margin:0 !important}html body main .mm-twocap + .mm-row figure:nth-of-type(even){justify-self:start;margin:0 !important}}'
+       # owner 24 Dec 17:27 "he's the author, so space from the left margin accordingly": the template's 48 for the author of a quotation
+       'html body main section:first-of-type > .res-entry:first-child > p.res-desc:nth-of-type(5){padding-left:48px !important}')   # tablets: the name over its place, so two long names do not run into each other
+
+
+# his edits of 24 Dec from 17:26: "Increase the space before: ..." - 40, the template's own space between entries (3 Nov 19:32), set the template's way (data-gap)
+SPACE_BEFORE = ['\u201cThe building must not be too beautiful', 'How do we create places and spaces', 'The House of Children - Lecture', 'Part I: The Environment',
+                'Essential Elements for Public Montessori', 'Essential Elements Implementation Rubric', 'Early Childhood Environment Inventory', 'Observing in the Prepared Environment',   # 17:29
+                'The book: ', 'The website: ', 'Montessori Architectural Patterns',   # 17:30
+                # 17:31 "increase the spacing between each of those blue lines/titles" (the plant lines); the black line among them the same, so all stand evenly
+                'Top 10 Houseplants', 'Nontoxic Indoor Plants', '10 Best Plants', '10 Best House Plants', 'Easy Indoor Plants', 'Plants that clear and/or purify',
+                'Houseplants That Clean the Air', 'The 10 Best Houseplants', 'Plants to Improve Air Quality', '18 Houseplants That Clean',
+                'Architectural Innovation and Educational Philosophy', 'Fuji Kindergarten: How Tezuka']   # 17:37
+_PM = POST_MAIN
+def POST_MAIN(main, s, report):
+    _PM(main, s, report)
+    for t in SPACE_BEFORE:
+        h = [e for e in main.select('.res-item,.res-desc') if e.get_text().strip().startswith(t)]
+        assert len(h) == 1, (t, len(h)); h[0]['data-gap'] = '40'; report.append(('settings', 'space before set to 40 (owner 24 Dec)', t))
+    q = [b for b in main.select('blockquote') if 'It is the tendency of the child' in b.get_text()]
+    assert len(q) == 1; q[0]['data-gap'] = '24'   # owner 24 Dec 17:29 "reduce the space by half before the quotation": 48 measured, now 24

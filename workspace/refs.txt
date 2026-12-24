@@ -50,7 +50,7 @@ file	handover-2026-10-29-evening/tools-v5-fixA-200/vfast.py	-	check
 file	handover-2026-10-29-evening/tools-v5-fixA-200/stable.py	-	check
 contains	workspace/records/the-prepared-environment-gate-12nov.txt	8612affd	PE upload zip fingerprint
 # --- fingerprints
-sha	Essay Code Template.html	045b4cf9	current Essay template
+sha	Essay Code Template.html	eb62b0b7	current Essay template
 sha	Resources Code Template.html	da1d70c0	current Resources template (24 Dec)
 sha	workspace/templates/Essay Code Template.html	9c8448c3	older copy, not to use
 sha	workspace/templates/Resources Code Template.html	f14174ee	older copy, not to use

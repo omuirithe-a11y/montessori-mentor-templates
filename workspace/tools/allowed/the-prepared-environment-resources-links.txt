@@ -12,3 +12,4 @@ http://www.montessoriireland.ie/The_Prepared_Environment_as_Faith.html | 24 Dec:
 http://public-montessori.org/ | 24 Dec 15:39 workspace: answered 200 (https://www.public-montessori.org/); the site drops some scripted connections
 https://www.studiomatrx.org/guides/fuji-kindergarten | 24 Dec 15:39 workspace: answered 200; refused a repeat visit (403)
 https://journals.ku.edu/jmr/article/view/7716/9691 | 24 Dec 15:39 and 17:06 workspace: answered 200; dropped one repeat visit
+https://www.trees.com/blogs/plant-care-guides/plants-improve-air-quality | 24 Dec: answered 200 in the 16:42 and 18:31 gate runs of the same day; at 18:43 the site's visitor check ("Verifying your connection") stopped the repeat visits; the same address path and title found by WebSearch on the shop's own site
