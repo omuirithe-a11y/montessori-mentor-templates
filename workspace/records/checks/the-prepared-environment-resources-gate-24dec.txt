@@ -1,0 +1,57 @@
+gate 22:37:47 the-prepared-environment-resources 36c2fb09
+changes checked (the owner confirms this list):
+  New page (nothing live before): the-prepared-environment-resources, built from 2.2.1 (Word and PDF) on the Resources Code Template.
+  His edits on the preview, 24 Dec 2026:
+  - 24 Dec 2026 17:26: "Increase the space before: "The building must not be too beautiful, / How do we create places and spaces that are, to those thousands of children, "My School?"" - done, 40 (the template's space between entries)
+  - 24 Dec 2026 17:27: "- Abe Moore, for Nature Play South Australia. he's the author, so space from the left margin accordingly" - done, 48
+  - 24 Dec 2026 17:27: "Increase the space before: The House of Children - Lecture, Kodaikanal, 1944" - done, 40
+  - 24 Dec 2026 17:27: "Increase the space before: Part I: The Environment" - done, 40
+  - 24 Dec 2026 17:29: "Increase the space before: Essential Elements for Public Montessori / Essential Elements Implementation Rubric / Early Childhood Environment Inventory / Observing in the Prepared Environment" - done, 40
+  - 24 Dec 2026 17:29: "reduce the space by half before the quotation "It is the tendency of the child actually to liv" - 48 to 24
+  - 24 Dec 2026 17:30: "Increase the space before: The book: 'Montessori Architecture is the first / The website: 'Welcome to the online version of / Montessori Architectural Patterns" - 40
+  - 24 Dec 2026 17:31: "increase the spacing between each of those blue lines/titles" (screenshot: the plant lines) - 40
+  - 24 Dec 2026 17:32: "analyse the layout of this and how it helps or hinders the distinctness of the various schools" - answered; suggested 12 between one school's images, each school centred in its half
+  - 24 Dec 2026 17:34: "i agree" (schools layout) - each school's two images 12 apart, each school in its own half
+  - 24 Dec 2026 17:35: "what is the space under each school, before the title of the next school?" - 40; 17:36 "make it 50" - 50
+  - 24 Dec 2026 17:37: "Increase the space before those two titles" (Architectural Innovation ... / Fuji Kindergarten: How Tezuka ...) - 40
+  - 24 Dec 2026 17:37: "no further edits"
+  - 24 Dec 2026 17:51: "Part I: The Environment - make this blue" - done
+  - 24 Dec 2026 17:56: "the first six schools are in no particvular order. meaning they can be moved, so the three schools with the longest photos could be in the first row, and the otehr three schools could be places beside them to fit the space" - left column My Montessori Garden, Nanshan, Marin; beside them Rionegro, Simba Vision, Imagine; no trimming
+  - 24 Dec 2026 18:12: "Table of contents: put the three items in one row, under the table of contents" - already one row at 641 and wider; asked 18:13 whether he wants them close together from the left
+  - 24 Dec 2026 18:14: "Provides a detailed rubric ... Rewrite as NCMPS also provide a detailed rubric" - done
+  - 24 Dec 2026 18:38: "Table of contents: put the three items in one column, under the table of contents" - done (replaces the 18:12 "one row")
+  - 24 Dec 2026 18:39: (screenshot, the two plant images) "put the smaller image above the bigger one. centred on each other" - done
+  - 24 Dec 2026 18:39: "increase the space above Plants that clear and/or purify the air are recommended by many organisations:" - 40 to 50
+  - 24 Dec 2026 18:40: "align the pairs of photos on the left and right margins, so the gap in the middle will be different" - done
+  - 24 Dec 2026 18:41: "double the space between the pairs of photos" - each school's two images 12 to 24
+  - 24 Dec 2026 18:50: (screenshot, plant images hanging below the list) "If I don't ask every time you simply won't check" - images moved up beside "Plants that clear and/or purify the air"
+  - 24 Dec 2026 18:55: (screenshot, the two plant images) "centre those images on that space"; 18:56 "equal distance above below and between the images" - centred across, 91/91/91 down
+  - 24 Dec 2026 19:01: "add a divider above How Co-Creating Learning Spaces Develops a Connection to Place" - done
+  - 24 Dec 2026 19:01: "In it she says: / The building must not be to - the gap between those lines is too big" - 40 to 30
+  - 24 Dec 2026 19:02: "design process for those involved in creating Montessori schools and classrooms. add a divider after this" - done
+  - 24 Dec 2026 19:04: "those images are not centred on the space"; "top - homeschooling blog"; "18 Houseplants That Clean The Air ... - bottom" - centred between The Old Farmer's Almanac and the right margin, 62/62/62 between those two lines
+  - 24 Dec 2026 19:06: (screenshot, the six schools) "photos need to be organised in terms of size, so 1 + 6 / 2 + 5 / 3 + 4" - done, by the width of each pair
+  - 24 Dec 2026 19:10: on the suggestion to enlarge the school images: "i specifically asked you with the images to suggest a solution and your answer was change the size of the images, so they all look like shit because they're different" - image sizes NOT changed; space before "Elementary Classes" and "How a Montessori Prepared Environment Builds" 40, as in his Word file
+owner's confirmation:
+  owner, 24 Dec 2026 21:37 (Asia/Saigon): "approved. ready for hostinger"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 8390, "4s": 8390, "scrolled": 8390, "largest margin": [43, "SECTION.section Montessori schools around the "]}
+  ok
+height 390: {"1s": 17316, "4s": 17316, "scrolled": 17316, "largest margin": [44, "SECTION.section PlantsIt\u2019s important to have a"]}
+  ok
+image sizes: 20 large images; 20 under 1600 px long side, 20 under 2900 px; smallest 186 px; missing 0
+  under 1600: 001.jpg 143x186, 002.jpg 214x224, 003.jpg 491x223, 004.jpg 411x260, 005.jpg 391x260, 006.jpg 327x260, 007.jpg 332x260, 008.jpg 390x259, 009.jpg 390x260, 010.jpg 359x260, 011.jpg 384x260, 012.jpg 390x259, 013.jpg 390x260, 014.jpg 390x260, 015.jpg 389x260, 016.jpg 339x225, 017.jpg 336x225, 018.jpg 144x216, 019.jpg 342x225, 020.jpg 405x225
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"005.jpg": 0.77, "009.jpg": 0.75, "013.jpg": 0.75, "017.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"005.jpg": 0.78, "009.jpg": 0.75, "013.jpg": 0.75, "017.jpg": 0.75} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (36c2fb09)
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 12 widths
+lines through text: 0 at 8 widths
+format: RESULT: 64 differences (words and italic/bold/underline); 36 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 40 images identical)
+links: LINKS OK (63 links, 14 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/per/send/the-prepared-environment-resources-UPLOAD.zip (36c2fb09) | review only: /home/claude/per/send/the-prepared-environment-resources-NO-COPY-PROTECTION-REVIEW-ONLY.zip
