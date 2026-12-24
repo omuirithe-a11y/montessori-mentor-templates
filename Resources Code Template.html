@@ -1895,22 +1895,28 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
    gap check U uses). Set after every layout of the page, three passes; every width. */
 (function(){
   var cv=document.createElement('canvas').getContext('2d');
-  function met(el){var s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var t=cv.measureText('H');return [t.fontBoundingBoxAscent,t.fontBoundingBoxDescent,t.actualBoundingBoxAscent];}
+  var MC=new Map();function met(el){var c=MC.get(el);if(c)return c;c=met0(el);MC.set(el,c);return c;}   /* 24 Dec 2026 (same change): a block's letter sizes are read once per pass */
+  function met0(el){var s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var t=cv.measureText('H');return [t.fontBoundingBoxAscent,t.fontBoundingBoxDescent,t.actualBoundingBoxAscent];}
   function ok(n){var e=n.parentElement;return n.nodeValue.trim()&&e&&!e.closest('script,style,a.pdf,.mm-float,figure')&&e.getClientRects().length;}
   function lineOf(n,last){var r=document.createRange();r.selectNodeContents(n);var qs=[].filter.call(r.getClientRects(),function(q){return q.height>=5&&q.width>=1;});if(!qs.length)return null;
     var q=last?qs[qs.length-1]:qs[0],m=met(n.parentElement),b=(q.top+q.bottom)/2+(m[0]-m[1])/2;return {b:b,t:b-m[2]};}
   function firstTop(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(!ok(n))continue;var l=lineOf(n,false);if(l)return l.t;}return null;}
+  /* 24 Dec 2026 (owner 10:56 "yes" to: "in the Resources template, the spacing script measures the page once per pass instead of once per
+     line. Same spacing at every width, on every Resources page"): the text above is read backwards from the block, live, and the reading
+     stops once the lines reached stand more than 800 px above the lowest line found - it read the whole page from the top for every
+     spaced line before (0.3 s a pass on long pages) */
   function lastBase(el){var m=document.querySelector('main'),w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n,best=null;
     /* 3 Nov 2026 (owner 12:45, pair side by side): in the right column of a pair standing side by side, the left column is not the text above */
     var pg=el.closest&&el.closest('.mm-pair'),lc=null;if(pg&&getComputedStyle(pg).display==='grid'&&pg.firstElementChild&&!pg.firstElementChild.contains(el))lc=pg.firstElementChild;
-    while((n=w.nextNode())){if(el.contains(n))break;if(!(el.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_PRECEDING))continue;if(lc&&lc.contains(n))continue;if(!ok(n))continue;var l=lineOf(n,true);if(l)best=best===null?l.b:Math.max(best,l.b);}
+    var s=el;while(s&&s!==m&&!s.previousSibling)s=s.parentNode;if(!s||s===m)return null;w.currentNode=el;
+    while((n=w.previousNode())){if(n.nodeType!==3)continue;if(el.contains(n))continue;if(lc&&lc.contains(n))continue;if(!ok(n))continue;var l=lineOf(n,true);if(!l)continue;if(best===null||l.b>best)best=l.b;else if(l.b<best-800)break;}
     /* 4 Nov 2026 (8.3 t7 check: text over text at 350-730 px): a PDF badge that wrapped onto a line of its own, below the last line of letters above, counts as that line - measured from the badge's bottom, so the next line never runs over it */
     if(best!==null)[].forEach.call(m.querySelectorAll('a.pdf'),function(a){if(el.contains(a)||!(el.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_PRECEDING))return;if(lc&&lc.contains(a))return;var q=a.getBoundingClientRect();if(!q.height||q.top<best)return;best=Math.max(best,q.bottom);});
     return best;}
   function tgt(el){var t=el;while(t.parentElement&&t.parentElement.tagName==='SECTION'&&t.parentElement.firstElementChild===t)t=t.parentElement;return t;}
   /* a photo standing between the text above and this block (phones: the photo is no longer beside the text) - the gap is the template's, not set here */
   function photoBetween(el){var p=el.previousElementSibling;while(p&&p.matches('.mm-float'))return getComputedStyle(p).float==='none';return false;}
-  function run(){var pr=[];[].forEach.call(document.querySelectorAll('main [data-gap]'),function(el){var want=parseFloat(el.getAttribute('data-gap'));if(photoBetween(el))return;
+  function run(){var pr=[];MC.clear();[].forEach.call(document.querySelectorAll('main [data-gap]'),function(el){var want=parseFloat(el.getAttribute('data-gap'));if(photoBetween(el))return;
     /* 3 Nov 2026 (owner 12:45: "two lists marked as a pair stand side by side in two equal columns at 641 px and wider"): the right column's first line stands level with the left column's - the text above it on the page is the left column, so it is not measured from there */
     var pc=el.parentElement,pg=pc&&pc.parentElement;if(pg&&pg.classList.contains('mm-pair')&&pc===pg.lastElementChild&&el===pc.firstElementChild&&getComputedStyle(pg).display==='grid'){pr.push(el);return;}
     for(var k=0;k<3;k++){var a=lastBase(el),b=firstTop(el);if(a===null||b===null)return;var d=want-(b-a);if(Math.abs(d)<0.05)break;var t=tgt(el),mt=parseFloat(getComputedStyle(t).marginTop)||0;
@@ -1920,7 +1926,7 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
       t.style.setProperty('margin-top',(mt+d).toFixed(2)+'px','important');}});
     pr.forEach(function(el){var L=el.parentElement.parentElement.firstElementChild.firstElementChild;if(L)el.style.setProperty('margin-top',getComputedStyle(L).marginTop,'important');});}
   /* a beige line with data-rule-gap: that far from the baseline above to the line, and from the line to the top of the capitals below */
-  function rules(){[].forEach.call(document.querySelectorAll('main [data-rule-gap]'),function(g){var want=parseFloat(g.getAttribute('data-rule-gap'));if(!g.getBoundingClientRect().width)return;
+  function rules(){MC.clear();[].forEach.call(document.querySelectorAll('main [data-rule-gap]'),function(g){var want=parseFloat(g.getAttribute('data-rule-gap'));if(!g.getBoundingClientRect().width)return;
     /* 2 Nov 2026 (owner 10:49: "I agree to change the Resources Code Template so that a beige line straight after images that reach below the text above it is placed 30 px below the images, at every width, on every page built from the Resources template, starting with 8.3 Picture Books"): such a line is placed by mm-org-rule-js, which measures the images too, not here from the text above them */
     var pv=g.previousElementSibling,lb=lastBase(g);var skipAbove=!!(pv&&lb!==null&&[].some.call(pv.querySelectorAll('.pim'),function(x){var q=x.getBoundingClientRect();return q.height&&q.bottom>lb;}));
     /* 3 Nov 2026 (the 22 Oct "beige lines 30 / 30"): after images only the space ABOVE the line is left to mm-org-rule-js; the space below is set here as for every line (it was skipped too, so a heading under such a line stood 5 px lower) */

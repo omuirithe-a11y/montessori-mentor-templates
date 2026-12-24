@@ -1,0 +1,13 @@
+https://essentiels.bnf.fr/fr/image/ec896779-4a1d-45ea-ac86-ee82b3ab8cc3-bureau-typographique | WebFetch 23 Dec: "Le bureau typographique | BnF Essentiels", Dumas' bureau, engraving 1733
+https://unesdoc.unesco.org/ark:/48223/pf0000103087 | cloud browser 23 Dec: "Thinkers on education, v. 4 - UNESCO Digital Library", full text online
+https://www.nytimes.com/1976/05/16/archives/the-wild-boy-of-aveyron.html | owner 23 Dec 15:18 "Leave the original link" (New York Times archive; blocked to scripts and to the cloud browser here)
+https://bibulyon.hypotheses.org/13947 | 24 Dec cloud browser: "Apprendre en jouant" article loads (bot filter Anubis passes in a browser)
+https://magasindesenfants.hypotheses.org/5299 | 24 Dec cloud browser: "Le rôle du design graphique dans l'apprentissage de l'écriture" article loads
+https://maitrilearning.com/blogs/pedagogy-blog/100404679-montessori-sound-games-teaching-phonemic-awareness | 24 Dec cloud browser: "Montessori Sound Games: Teaching phonemic awareness" loads
+https://www.maitrilearning.com/blogs/pedagogy-blog/i-spy-sound-games-in-four-steps | 24 Dec browser-like request: 200, "I Spy Sound Games in Four Steps"
+https://montessoriacademy.com.au/material-spotlight-moveable-alphabet/ | 24 Dec cloud browser: "Material Spotlight: Montessori Moveable Alphabet" loads
+https://store.montessoribymom.com/products/language-miniatures/ | 24 Dec browser-like request: 200, "Montessori language miniatures - Montessori By Mom"
+https://themontessoriroom.com/collections/language-objects | 24 Dec browser-like request: 200, "Montessori Language Objects for Early Learning | The Montessori Room"
+https://www.montessori-n-such.com/collections/miniature-objects/products/a-z-more-language-objects-kits | 24 Dec browser-like request: 200, "A-Z Language Objects Kits Sets 1 & 2 - Montessori-n-Such"
+https://www.education.vic.gov.au/Documents/school/teachers/teachingresources/discipline/english/literacy/44SoundsofAusEnglish.pdf | 24 Dec: host resolves (203.22.145.36) and the Victorian government site refuses connections from this server only; WebSearch lists the same document (44SoundsofAusEnglish) at this path today
+https://montessoritraining.blogspot.com/2020/11/how-do-children-learn-with-large.html | 24 Dec: 200, NAMC blog "How Do Children Learn with the Large Movable Alphabet?" - replaces the dead littleclarion PDF

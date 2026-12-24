@@ -4,6 +4,49 @@
 #   (mm-shop, mm-price); 11:32 the alphabet chart (mm-namc-js); 11:33 the Ogham image (mm-ogham-js); rows 150 (her rule 7 Nov) and mm-rows-js;
 #   justified text at 641+ (her rule); mm-nw: letter groups never split on phones (agent review 22 Dec).
 # 22 Dec 16:2x: mm-ogham-js now keeps her Ogham placement in its own style rule (the template cleared the inline one on load).
+# 24 Dec 2026: the rebuild from his merged Word file (23 Dec 19:52 "I've deleted resources 8 and edited resources 3") and his edits of
+#   23 Dec 21:31-21:50 and 24 Dec 08:29-09:10 ("no further edits once that one is made. prepare for hostinger", 09:11): the Moveable Alphabet part
+#   (concept list mm-cl, drawn timeline mm-tl with svg arrows, Origin pair mm-pair2 - from his approved page 23 Dec 14:53), contents in two columns,
+#   letter columns mm-tabs, entries mm-mar/mm-wo/mm-ev, mm-hyp, mm-lwb (blue), the two gap scripts, the Ogham alignment; each size listed with its
+#   source in english-resources-3-numbers.txt.
+1 | +<style id="mm-page">html body main p.mm-cl:has(+ div.mm-float){margin-bottom:14px !important}html body main p.mm-hyp{margin-top:-14px !important}html body main h3.mm-lwb{color:#0432FF !important}html body main h3.mm-lwb::after{display:none !important}@media (min-width:740px){html body main #mm-ogham ~ p.res-desc{white-space:nowrap}}main .res-entry.mm-mar + .res-entry.mm-mar > .res-item:first-child,main .res-entry + .res-entry.mm-wo > .res-item:first-child{margin-top:29.55px !important}@media (min-width:641px){html body main .mm-float:has(img[src*="021-480"],img[src*="022-480"],img[src*="023-480"],img[src*="024-480"],img[src*="025-480"]) .pim{width:160px !important;height:auto !important}}@media (min-width:641px){html body main p.mm-tabs{display:flex;flex-wrap:wrap}html body main p.mm-tabs{column-gap:24px}html body main p.mm-tabs .mm-tab{min-width:calc(13.333% - 24px);white-space:pre}html body main p.mm-tabs .mm-lsp{display:none}}@media (max-width:640px){html body main p.mm-tabs{display:flex;flex-wrap:wrap;column-gap:24px}html body main p.mm-tabs .mm-tab{white-space:pre}html body main p.mm-tabs .mm-lsp{display:none}}main div.res-item.mm-ev + div.mm-float + p{margin-top:14px !important}@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}@media (max-width:640px){html body main .mm-tkeep{white-space:normal !important}}html body main #mm-seldin .mm-blue{display:inline !important}@media (min-width:641px){html body main p{text-align:justify}}html body main .mm-nw{white-space:nowrap}@media (min-width:641px){html body main .mm-row .pim{height:calc(min(var(--mh,153),150) * 1px) !important}}html body main p.mm-shop{display:grid;grid-template-columns:12.5em auto;align-items:baseline}html body main p.mm-shop .mm-price{display:block}@media (max-width:640px){html body main p.mm-shop{grid-template-columns:auto}}</style>
+1 | +<script id="mm-24dec-gap-js">(function(){/* owner 24 Dec 08:30 "increase the gap between each photo by 50%" (the French class row, the page's last row) */
+1 | +function gap(){var rs=document.querySelectorAll('main .mm-row');var row=rs[rs.length-1];if(!row||!row.style.gap)return;if(!row.__mo&&window.MutationObserver){row.__mo=new MutationObserver(function(){gap()});row.__mo.observe(row,{attributes:true,attributeFilter:['style']});}
+1 | +var g=parseFloat(row.style.gap);if(row.getAttribute('data-mmg')!==String(g)){var fs=row.querySelectorAll('figure'),wf=0;[].forEach.call(fs,function(x){wf+=x.getBoundingClientRect().width});var av=row.parentElement.clientWidth,mx=fs.length>1?(av-wf)/(fs.length-1):g;var n=+Math.max(g,Math.min(g*1.5,mx-0.5)).toFixed(2);row.style.gap=n+'px';row.setAttribute('data-mmg',String(n));}}
+1 | +<script id="mm-23dec-gap-js">(function(){
+1 | +function gap(){var r=document.querySelector('main img[src="images/008-480.jpg"]');if(!r)return;var row=r.closest('.mm-row');if(!row||!row.style.gap)return;if(!row.__mo&&window.MutationObserver){row.__mo=new MutationObserver(function(){gap()});row.__mo.observe(row,{attributes:true,attributeFilter:['style']});}
+1 | +var g=parseFloat(row.style.gap);if(row.getAttribute('data-mmg')!==String(g)){var fs=row.querySelectorAll('figure'),wf=0;[].forEach.call(fs,function(x){wf+=x.getBoundingClientRect().width});var av=row.parentElement.clientWidth,mx=fs.length>1?(av-wf)/(fs.length-1):g;var n=+Math.max(g,Math.min(g*2,mx-0.5)).toFixed(2);row.style.gap=n+'px';row.setAttribute('data-mmg',String(n));}}
+1 | +function go2(){go();go();var f=document.getElementById('mm-ogham');if(!f||innerWidth<=640)return;/* 23 Dec 2026: the text above (Hypotheses) now runs full width - the chart never rises into it */var pv=f.parentElement.previousElementSibling;while(pv&&!pv.textContent.trim())pv=pv.previousElementSibling;if(pv){var gap=textBox(pv)[1]+30-f.querySelector('.pim').getBoundingClientRect().top;var h0=f.parentElement.querySelector('h3'),cg=parseFloat(h0.getAttribute('data-gap'))||50,ng=Math.max(50,Math.round(cg+gap));if(Math.abs(ng-cg)>1){h0.setAttribute('data-gap',String(ng));setTimeout(function(){dispatchEvent(new Event('resize'))},50)}}var p=f.parentElement.querySelector('p.res-desc'),r=document.createRange();r.selectNodeContents(p);var n=[].filter.call(r.getClientRects(),function(q){return q.width>1}).map(function(q){return Math.round(q.bottom/12)});/* owner 24 Dec 08:32: bottom level with the last line at every width - no reset when the line wraps */var e=f.parentElement;e.style.removeProperty('padding-bottom');var ov=f.getBoundingClientRect().bottom-e.getBoundingClientRect().bottom;if(ov>0)e.style.setProperty('padding-bottom',ov.toFixed(1)+'px','important')}
+3 | attribute d
+3 | attribute fill
+3 | attribute stroke
+3 | attribute stroke-linecap
+3 | attribute stroke-width
+3 | attribute viewbox
+3 | attribute x1
+3 | attribute x2
+3 | attribute y1
+3 | attribute y2
+3 | class mm-cl
+3 | class mm-cl-a
+3 | class mm-cl-b
+3 | class mm-ev
+3 | class mm-hyp
+3 | class mm-lwb
+3 | class mm-mar
+3 | class mm-pair2
+3 | class mm-tabs
+3 | class mm-tl
+3 | class mm-tl-a
+3 | class mm-tl-ar
+3 | class mm-tl-b
+3 | class mm-tl-c
+3 | class mm-wo
+3 | element <style> inside the content
+3 | element <svg> inside the content
+3 | class mm-nw
+3 | class mm-price
+3 | class mm-shop
 1 | +<style id="mm-page">@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}@media (max-width:640px){html body main .mm-tkeep{white-space:normal !important}}html body main #mm-seldin .mm-blue{display:inline !important}@media (min-width:641px){html body main p{text-align:justify}}html body main .mm-nw{white-space:nowrap}@media (min-width:641px){html body main .mm-row .pim{height:calc(min(var(--mh,153),150) * 1px) !important}}html body main p.mm-shop{display:grid;grid-template-columns:12.5em auto;align-items:baseline}html body main p.mm-shop .mm-price{display:block}@media (max-width:640px){html body main p.mm-shop{grid-template-columns:auto}}</style>
 1 | +<script id="mm-rows-js">(function(){var m=document.querySelector("main");if(m)m.removeAttribute("data-rows")})();</script>
 1 | +<script id="mm-namc-js">(function(){var cv=document.createElement('canvas').getContext('2d');
@@ -25,6 +68,24 @@
 1 | +var right=e.getBoundingClientRect().right,tr=textBox(p)[0],w=im.getBoundingClientRect().width;MR=Math.max(0,(right-tr-w)/2);put()}
 1 | +function go2(){go();go();var f=document.getElementById('mm-ogham');if(!f||innerWidth<=640)return;var p=f.parentElement.querySelector('p.res-desc'),r=document.createRange();r.selectNodeContents(p);var n=[].filter.call(r.getClientRects(),function(q){return q.width>1}).map(function(q){return Math.round(q.bottom/12)});if(Math.max.apply(null,n)-Math.min.apply(null,n)>1){MT=0;MR=0;put()}var e=f.parentElement;e.style.removeProperty('padding-bottom');var ov=f.getBoundingClientRect().bottom-e.getBoundingClientRect().bottom;if(ov>0)e.style.setProperty('padding-bottom',ov.toFixed(1)+'px','important')}
 1 | +var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000].map(function(ms){return setTimeout(go2,ms)})}later();document.addEventListener('DOMContentLoaded',function(){T.push(setTimeout(function(){try{(typeof go2==='function'?go2:go)()}catch(e){}},0))});addEventListener('load',later);addEventListener('resize',later)})();</script>
-3 | class mm-nw
-3 | class mm-price
-3 | class mm-shop
+1 | +<script id="mm-rows-js">(function(){var m=document.querySelector("main");if(m)m.removeAttribute("data-rows")})();</script>
+1 | +<script id="mm-namc-js">(function(){var cv=document.createElement('canvas').getContext('2d');
+1 | +function capTop(el){var s=getComputedStyle(el);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var k=cv.measureText('H'),r=document.createRange();r.selectNodeContents(el);var q=[].filter.call(r.getClientRects(),function(x){return x.width>1})[0];return q.top+(q.height-(k.fontBoundingBoxAscent+k.fontBoundingBoxDescent))/2+k.fontBoundingBoxAscent-k.actualBoundingBoxAscent}
+1 | +function textRight(el){var r=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,m=-1e9;while((n=w.nextNode())){if(!n.nodeValue.trim())continue;r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width)m=Math.max(m,q.right)})}[].forEach.call(el.querySelectorAll('a.pdf'),function(a){m=Math.max(m,a.getBoundingClientRect().right)});return m}
+1 | +function go(){var f=document.getElementById('mm-namc');if(!f)return;if(innerWidth<=640){f.style.removeProperty('margin-top');f.style.removeProperty('margin-right');return}
+1 | +var e=f.parentElement,h=e.querySelector('h3'),im=f.querySelector('.pim');f.style.setProperty('margin-right','0px','important');
+1 | +for(var k=0;k<2;k++){var cur=parseFloat(f.style.marginTop)||0;f.style.setProperty('margin-top',(cur+capTop(h)-im.getBoundingClientRect().top).toFixed(1)+'px','important')}
+1 | +var right=e.getBoundingClientRect().right,tr=-1e9;[].forEach.call(e.children,function(c){if(c!==f)tr=Math.max(tr,textRight(c))});
+1 | +var w=im.getBoundingClientRect().width;f.style.setProperty('margin-right',Math.max(0,(right-tr-w)/2).toFixed(1)+'px','important')}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000].map(function(ms){return setTimeout(go,ms)})}later();document.addEventListener('DOMContentLoaded',function(){T.push(setTimeout(function(){try{(typeof go2==='function'?go2:go)()}catch(e){}},0))});addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +<script id="mm-ogham-js">(function(){var ST=document.createElement('style');ST.id='mm-ogham-css';document.head.appendChild(ST);var MT=0,MR=0;function put(){ST.textContent='@media (min-width:641px){html body main #mm-ogham{margin-top:'+MT.toFixed(1)+'px !important;margin-right:'+MR.toFixed(1)+'px !important}}'}
+1 | +function textBox(el){var r=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,R=-1e9,B=-1e9;while((n=w.nextNode())){if(!n.nodeValue.trim())continue;r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(q.width){R=Math.max(R,q.right);B=Math.max(B,q.bottom)}})}return [R,B]}
+1 | +function go(){var f=document.getElementById('mm-ogham');if(!f)return;if(innerWidth<=640){return}
+1 | +var e=f.parentElement,p=e.querySelector('p.res-desc'),im=f.querySelector('.pim');MR=0;put();
+1 | +var cv=document.createElement('canvas').getContext('2d'),s=getComputedStyle(p);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var k=cv.measureText('Hg');
+1 | +for(var i=0;i<4;i++){var tb=textBox(p),r=document.createRange();r.selectNodeContents(p);var ls=[].filter.call(r.getClientRects(),function(q){return q.width>1}),q=ls[ls.length-1];
+1 | +var bot=q.top+(q.height-(k.fontBoundingBoxAscent+k.fontBoundingBoxDescent))/2+k.fontBoundingBoxAscent+k.actualBoundingBoxDescent;MT=MT+bot-im.getBoundingClientRect().bottom;put()}
+1 | +var right=e.getBoundingClientRect().right,tr=textBox(p)[0],w=im.getBoundingClientRect().width;MR=Math.max(0,(right-tr-w)/2);put()}
+1 | +var T=[];function later(){T.forEach(clearTimeout);T=[300,1000,2500,5000,8000,11000].map(function(ms){return setTimeout(go2,ms)})}later();document.addEventListener('DOMContentLoaded',function(){T.push(setTimeout(function(){try{(typeof go2==='function'?go2:go)()}catch(e){}},0))});addEventListener('load',later);addEventListener('resize',later)})();</script>
+1 | +document.addEventListener('DOMContentLoaded',gap);addEventListener('load',gap);addEventListener('resize',function(){setTimeout(gap,300)});[500,1500,3000].forEach(function(t){setTimeout(gap,t)});})();</script>
+1 | +document.addEventListener('DOMContentLoaded',gap);addEventListener('load',gap);addEventListener('resize',function(){setTimeout(gap,300)});[500,1500,3000].forEach(function(t){setTimeout(gap,t)});})();</script>

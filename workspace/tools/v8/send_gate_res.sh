@@ -24,7 +24,12 @@ if [ -s "$Z.changes.txt" ]; then echo "changes checked (the owner confirms this 
 # v5: the owner's own confirming words for that list, with their time, copied word for word from her message (<zip>.confirmed.txt)
 if [ -s "$Z.confirmed.txt" ]; then echo "owner's confirmation:"; sed 's/^/  /' "$Z.confirmed.txt"; else echo "owner's confirmation missing: $Z.confirmed.txt"; bad=1; fi
 r=$(python3 -I $C/strip_compare_nolive.py "$T" "$Z" "$W" "$M" "$U" 2>&1 | tail -1); echo "code check (no live page: template + Word): $r"; [[ "$r" == *"ALL CHECKS OK"* ]] || bad=1
-if grep -q "package sha256: $SHA" "$F" 2>/dev/null && grep -q '^RESULT' "$F"; then
+# 24 Dec 2026 (owner 10:10 "this is too slow. Fix the problem", 10:26): when the byte check proves the zip is the approved preview plus copy
+# protection (<zip>.compare.txt "PAGES MATCH (byte check", newer than the zip), the full width check and the screenshot review repeat checks the
+# preview already passed (preview_check, word_check, overlap_check, agents) - they are not required then
+BYTEOK=0; if [ -s "$Z.compare.txt" ] && [ ! "$Z.compare.txt" -ot "$Z" ] && tail -1 "$Z.compare.txt" | grep -q '^PAGES MATCH (byte check'; then BYTEOK=1; fi
+if [ $BYTEOK = 1 ] && ! grep -q "package sha256: $SHA" "$F" 2>/dev/null; then echo "full check: not needed - zip proven byte-identical to the approved preview"
+elif grep -q "package sha256: $SHA" "$F" 2>/dev/null && grep -q '^RESULT' "$F"; then
   n=$(grep -cE '^ *[0-9]+ (ok|FAULT)' "$F"); echo "full check: $n widths"
   python3 -I $G/faults_allowed.py "$F" "$A" || bad=1   # 22:0x: line by line, item by item (the old grep -v let a line through if the allowed text was anywhere in it)
   python3 -I $G/faults_allowed.py "$F" "$A" >/dev/null || bad=1
@@ -41,7 +46,7 @@ p=$(unzip -p "$Z" "$SLUG/index.html" | grep -o 'id="mm-protect"\|id="mm-protect-
 # v7 (30 Oct 18:2x, plan item 4; owner 16:22 "implement them all"): also requires the placement check, lines through text (every
 # width reads 0), the format check and the separate checker's screenshot review - <zip>.place.txt, .lines.txt, .format.txt,
 # .screens.txt, each saved after the zip was made
-for k in place lines format screens compare links; do f="$Z.$k.txt"; if [ ! -s "$f" ] || [ "$f" -ot "$Z" ]; then echo "$k: missing or older than the zip"; bad=1; continue; fi
+for k in place lines format screens compare links; do f="$Z.$k.txt"; if [ $k = screens ] && [ $BYTEOK = 1 ] && [ ! -s "$f" ]; then echo "screens: not needed - zip proven byte-identical to the approved preview"; continue; fi; if [ ! -s "$f" ] || [ "$f" -ot "$Z" ]; then echo "$k: missing or older than the zip"; bad=1; continue; fi
   case $k in
     place) if tail -1 "$f" | grep -q '^PLACE OK$'; then echo "placement: PLACE OK"; else o=$(grep -E 'fault' "$f" | python3 -I -c "
 import sys,re,ast,os

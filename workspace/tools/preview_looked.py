@@ -17,6 +17,28 @@ for l in lines:
 for nm in m['pieces']:
     if len(said.get(nm, '')) < 15: bad.append('piece not looked at (no line of what it shows): ' + nm)
 if os.path.exists(lk) and os.path.getmtime(lk) < os.path.getmtime(os.path.join(pdir, 'manifest.json')): bad.append('looked.txt is older than the pieces')
+# 23 Dec 2026 (owner 21:06-21:07): the page is also held against his Word file, page by page (word_check.py)
+wd = '/home/claude/preview-check/word'; wm = os.path.join(wd, 'manifest.json')
+if not os.path.exists(wm): bad.append('no Word comparison: run word_check.py <page> <Word PDF> and look at every sheet')
+else:
+    w = json.load(open(wm))
+    if hashlib.sha256(open(page, 'rb').read()).hexdigest() != w['sha256']: bad.append('the Word comparison is of another version of the page: run word_check.py again')
+    wl = os.path.join(wd, 'looked.txt'); ws = {}
+    if os.path.exists(wl):
+        for l in open(wl, encoding='utf-8'):
+            if ':' in l: k, v = l.split(':', 1); ws[k.strip()] = v.strip()
+        if os.path.getmtime(wl) < os.path.getmtime(wm): bad.append('word/looked.txt is older than the Word sheets')
+    for nm in w['sheets']:
+        if len(ws.get(nm, '')) < 15: bad.append('Word page not compared (no line of what differs): ' + nm)
+# 23 Dec 2026 (owner 21:35-21:39 "why 14? where did you get that number from?"): no hand-set size without a source
+_pn = os.path.basename(os.path.dirname(os.path.abspath(page))); _ps = '/home/claude/mm/pages/%s.py' % _pn
+if os.path.exists(_ps):
+    import subprocess
+    _r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'numbers_gate.py'), _ps], capture_output=True, text=True)
+    if _r.returncode != 0: bad.append('numbers set by hand with no source (numbers_gate.py):\n' + _r.stdout.strip())
+else: bad.append('no page settings found at ' + _ps + ' for the numbers check')
+_o = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'overlap_check.py'), page], capture_output=True, text=True)   # 23 Dec 2026: text under an image
+if _o.returncode != 0: bad.append('text covered by an image (overlap_check.py):\n' + _o.stdout.strip())
 for b in bad: print('  FAULT ' + b)
 print('PREVIEW CHECK PASSED' if not bad else 'PREVIEW CHECK FAILED (%d)' % len(bad))
 sys.exit(1 if bad else 0)

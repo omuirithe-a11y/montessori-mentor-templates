@@ -1,0 +1,22 @@
+# english-resources-3: every size set by hand, with its source (numbers_gate.py, 23 Dec 2026). value | where | source
+data-gap 40 | This order was suggested in the post | owner 22 Dec 11:30: 40 above the three "order suggested" lines
+margin-top:14px | div.res-item.mm-ev + div.mm-float + p | the template's own gap between an entry's title and its text on this page (measured 14 where no image stands between)
+height:120px | .mm-float .pim{height:120px | owner rule 7 Nov: images beside text 120 high, every page
+grid-template-columns:12.5em | p.mm-shop{display:grid | owner 22 Dec 11:26 "prices in one column"; the column stands where the prices stand in his Word file (measured from the PDF, about 12 em)
+margin-top:4px | main p.mm-cl{margin-top:4px | his Word file: the four concept rows sit as close as lines of text (single spacing), as on the Moveable Alphabet page he approved 23 Dec 14:53
+gap:18px | main .mm-tl{display:flex | the drawn arrows he asked for 23 Dec 14:45: space either side of each arrow, as in his Word line (no site rule for a timeline)
+margin:11px | main .mm-tl{display:flex | the approved Moveable Alphabet essay page (owner 23 Dec 14:53): timeline 18 below the text above, 28 below it
+gap:6px | @media (max-width:900px){main .mm-tl{flex-direction:column;gap:6px} | the drawn arrows (owner 23 Dec 14:45) on phones: drawing of the stacked timeline
+height:44px | main .mm-tl .mm-tl-ar{height:44px | the drawn arrows (owner 23 Dec 14:45): size of the turned arrow's box
+width:40px | svg{transform:rotate(90deg);width:40px | the drawn arrows (owner 23 Dec 14:45): size of the arrow drawing
+height:16px | svg{transform:rotate(90deg);width:40px;height:16px | the drawn arrows (owner 23 Dec 14:45): size of the arrow drawing
+gap:12px | main .mm-float.mm-pair2 .mm-imgs | the approved Moveable Alphabet essay page (owner 23 Dec 14:53): the two Origin images 12 apart
+data-gap 30 | _nx['data-gap'] = '30' | owner 23 Dec 21:46 essay spacing: measured on the approved Moveable Alphabet page, 18-19 between title and text = 30 in this template's measure
+width:160px | .pim{width:160px | owner 23 Dec 21:50 "make those five images 160 wide"
+
+column-gap:24px | p.mm-tabs{display:flex;flex-wrap:wrap;column-gap:24px} | the template's own space between letter groups (mm-lsp, 24 wide), used on phones
+column-gap:24px | p.mm-tabs{column-gap:24px} | the template's own space between letter groups (mm-lsp, 24 wide), at 641 and wider
+margin-top:29.55px | .res-entry.mm-mar + .res-entry.mm-mar | Resources 7 (approved 23 Dec 06:04 "no edits"): its rule for entries that are a title with text, main .res-entry + .res-entry > .res-item:first-child 29.55
+
+margin-top:-14px | p.mm-hyp{margin-top:-14px | owner 24 Dec 08:31 "reduce the space under this heading": the 14 every resource title has to its text (28 - 14)
+margin-bottom:14px | p.mm-cl:has(+ div.mm-float){margin-bottom:14px | owner 24 Dec 09:10 'increase the space above this line': the page's own space between paragraphs (paragraph margin 14, 28 between lines as every other paragraph pair)
