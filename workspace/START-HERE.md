@@ -14,6 +14,7 @@ The website is montessorimentor.co.uk. The pages are built from the owner's Word
    ```
    It ends with SET-UP SUCCEEDED or SET-UP FAILED (tested 21 Dec 2026: SUCCEEDED). If it fails, tell the owner before doing anything else. For faces work also run `python3 /home/claude/mm/tools/blur/setup_blur.py` (installs mediapipe and downloads the two Google face models, checking their fingerprints; the sources were reachable on 20 Dec).
 2. Read this file (the master copy is workspace/START-HERE.md in the repository; the Project copy is uploaded from it), claude/preferences.md and claude/site-facts.md.
+**Never use the web-fetch tool (WebFetch), on any page, for any reason (24 Dec 2026, his words: "This has to fucking stop", "Asking a hundred fucking times for permissions when you could ask once").** It asks him for approval each time. Links are tested with curl in the workspace, then with a browser run in the workspace, then in the cloud browser. Enforced: tools/link_gate.py refuses a link confirmed with WebFetch on or after 24 Dec 2026.
 3. First reply: one line saying whether set-up passed, then the answer to his message. Don't send a list of files read, and don't send a report.
 
 The references check belongs at the end of a chat, not here (section 8): it checks this file's own references, which only change when this file changes.

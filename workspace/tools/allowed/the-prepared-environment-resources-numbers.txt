@@ -1,0 +1,11 @@
+# the-prepared-environment-resources: every hand-set size, where it comes from (24 Dec 2026)
+margin-top:29.55px | .res-entry + .res-entry > .res-item:first-child | Resources 7 (approved 23 Dec 06:04 "no edits"): its rule for entries that open with a title
+margin-top:-0.7px | .res-item:first-child + .res-desc | Resources 7 (approved 23 Dec 06:04 "no edits"): the text straight under a title that opens an entry
+gap:12px | figure + figure){display:flex;gap:12px | the approved Moveable Alphabet page (owner 23 Dec 14:53): two images beside text 12 apart
+height:120px | .mm-float .pim{height:120px | owner 7 Nov: images beside text 120 high, every page
+padding-top:7px | p.centred{padding-top:7px | owner 11 Nov: 40 below image rows, every page (the template leaves 33; 33 + 7)
+padding-top:11px | .res-item:first-child{padding-top:11px | owner 11 Nov: 40 below image rows, every page (the template leaves 29; 29 + 11)
+padding-top:13px | .res-item:first-child{padding-top:13px | owner 11 Nov: 40 below image rows, every page (the template leaves 27 on phones; 27 + 13)
+text-indent:48px | .res-desc{text-indent:48px | his Word file: this line is indented; 48 is the template's indent for quotations
+margin-left:24px | .mm-keep > a.pdf{margin-left:24px | the template's own space before a PDF badge, as English Resources 1 (live)
+font-size:0 | .mm-tsp{font-size:0 | the template's own setting for this hidden space (mm-tkeep .mm-tsp), as English Resources 1 (live)

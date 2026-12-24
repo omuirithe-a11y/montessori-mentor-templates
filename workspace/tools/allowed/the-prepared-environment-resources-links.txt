@@ -1,0 +1,14 @@
+# the-prepared-environment-resources: links whose sites refuse this server, and how each was confirmed (24 Dec 2026)
+https://www.public-montessori.org/wp-content/uploads/2023/07/NCMPS-Essential-Elements-for-Public-Montessori-Implementation.pdf | 24 Dec: text of the document read from this address today, title "Essential Elements for Public Montessori", (c) 2023; the site drops scripted connections
+https://www.public-montessori.org/wp-content/uploads/2023/10/NCMPS-Essential-Elements-Implementation-Rubric.pdf | 24 Dec workspace browser: the PDF starts to download from this address
+https://www.magnoliamontessorischool.com/uploads/6/3/2/9/63294681/guiding_principles_of_montessori_education.pdf | 24 Dec: text read from this address today, "Guiding Principles of Montessori Education", Center for Guided Montessori Studies; scripts are refused (403)
+https://www.researchgate.net/publication/327605241_Montessori_Architectural_Patterns | 24 Dec: Internet Archive holds this address answering 200 on 4 Oct 2026; ResearchGate refuses this server (403)
+https://www.sciencedirect.com/science/article/pii/S1877042812015224 | 24 Dec: Internet Archive holds this address answering 200; the article number is the one in his Word link; ScienceDirect refuses this server (403)
+https://www.missouribotanicalgarden.org/gardens-gardening/your-garden/help-for-the-home-gardener/advice-tips-resources/visual-guides/top-10-houseplants | 24 Dec: Internet Archive holds this address answering 200 on 5 Dec 2025; the site drops scripted connections
+https://www.dezeen.com/2017/10/02/fuji-kindergarten-tokyo-tezuka-architects-oval-roof-deck-playground/ | 24 Dec: Internet Archive holds this address answering 200 on 6 Nov 2026; Dezeen refuses this server (403)
+https://www.youtube.com/watch?v=g9989WOVeTk | 24 Dec: YouTube's own record of the video answers 200, "What Montessori Gets Right About School Design", Design Intent
+https://www.youtube.com/watch?v=LrRA_aUDX0E&list=PLTy_bSvE6fyhsdpqqHRNc1jkCxhlx1LuL&index=5 | 24 Dec: YouTube's own record of the video answers 200, "22 Setting up and Organizing the Classroom"
+http://www.montessoriireland.ie/The_Prepared_Environment_as_Faith.html | 24 Dec: NOT FULLY CONFIRMED - the site is online (home page 200) and shows a visitor check on this page to scripts and browsers here (401); Internet Archive holds the page from Feb 2020. Told to him with the preview
+http://public-montessori.org/ | 24 Dec 15:39 workspace: answered 200 (https://www.public-montessori.org/); the site drops some scripted connections
+https://www.studiomatrx.org/guides/fuji-kindergarten | 24 Dec 15:39 workspace: answered 200; refused a repeat visit (403)
+https://journals.ku.edu/jmr/article/view/7716/9691 | 24 Dec 15:39 and 17:06 workspace: answered 200; dropped one repeat visit
