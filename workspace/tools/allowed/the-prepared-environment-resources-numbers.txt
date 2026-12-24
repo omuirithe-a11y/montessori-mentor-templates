@@ -16,3 +16,9 @@ gap:24px | justify-content:flex-start !important;gap:24px | owner 24 Dec 18:41 "
 data-gap 50 | e[0]['data-gap'] = '50' | owner 24 Dec 18:39 "increase the space above" this line: 40 to 50, the template's space above a new name
 margin-bottom:35px | :has(figure + figure){margin-bottom:35px | owner 11 Nov: 40 below images, every page (the template's 12 leaves 17; 12 + 23)
 left:5px | position:relative;left:5px | owner 24 Dec 18:40 "on the left and right margins": the longest name line ran 4.5 past the left margin at 641-664 and 1024-1044
+padding-top:29.8px | :has(figure + figure){padding-top:29.8px | the template's own level with the first line beside the images (its script measured 29.8 here)
+top:-144px | position:relative;top:-144px | owner 24 Dec 18:56 "equal distance above below and between the images": 62, 62, 62 between his two lines (19:04 "top - homeschooling blog", "18 Houseplants ... - bottom")
+margin-bottom:-60px | top:-144px;margin-bottom:-60px | owner 24 Dec 18:56 "equal distance above below and between the images": the heading under the list keeps its own place (55 below the last line, as without images)
+gap:62px | :has(figure + figure){gap:62px | owner 24 Dec 18:56 "equal distance above below and between the images": 62, 62, 62 between his two lines (19:04 "top - homeschooling blog", "18 Houseplants ... - bottom")
+data-gap 30 | a[0]['data-gap'] = '30' | owner 24 Dec 19:01 "the gap between those lines is too big" (40): 30, his space between blocks (8, 11 Nov)
+height:150px | :has(figure + figure) .pim{height:150px | the template's own height for these two on phones (measured 150), given before they load

@@ -407,17 +407,22 @@ CSS = ('main .res-entry + .res-entry > .res-item:first-child{margin-top:29.55px 
        '@media (min-width:641px){main .mm-row ~ .mm-twocap,main .mm-row ~ p.centred{padding-top:17px !important}main .mm-row ~ .res-entry > .res-item:first-child{padding-top:11px !important}}'
        '@media (max-width:640px){main .mm-row ~ .res-entry > .res-item:first-child{padding-top:13px !important}}'
        'html body main .res-title .mm-keep > .mm-tsp{font-size:0 !important}html body main .res-title .mm-keep > a.pdf{margin-left:24px !important}main .mm-twocap span{text-align:center}@media (min-width:641px) and (max-width:1023px){html body main .mm-twocap b{display:block !important}}'
-       'main section:first-of-type > .res-entry:first-child > .res-item + .res-desc{text-indent:48px !important}'
+       'main section:first-of-type > .mm-org-rule:first-child + .res-entry > .res-item + .res-desc{text-indent:48px !important}'
        # owner 24 Dec 18:40 "align the pairs of photos on the left and right margins, so the gap in the middle will be different"; 18:41 "double the space between the pairs of photos": 12 to 24
        '@media (min-width:641px){html body main .mm-twocap + .mm-row{display:flex !important;justify-content:flex-start !important;gap:24px !important}html body main .mm-twocap + .mm-row > .mm-imgs{display:contents !important}html body main .mm-twocap + .mm-row figure:nth-of-type(n){margin:0 !important}html body main .mm-twocap + .mm-row figure:nth-of-type(3){margin-left:auto !important}}'
        # owner 24 Dec 18:39 "put the smaller image above the bigger one, centred on each other": the two plant images
        'html body main .mm-float .mm-imgs:has(figure + figure){flex-direction:column !important;align-items:center !important;width:fit-content}'
+       '@media (max-width:640px){html body main .mm-float .mm-imgs:has(figure + figure) .pim{height:150px !important;width:auto !important}html body main .mm-float .mm-imgs:has(figure + figure) figure:last-child .pim{height:min(150px,calc((100vw - 48px) / 2.204)) !important}}'   # phones: the two plant images have their height before they load (150, the size they already show at), so the page does not jump
        '@media (min-width:641px){html body main .mm-float:has(figure + figure){margin-bottom:35px !important}}'   # 40 from the image to the heading under it (owner 11 Nov: 40 below images): 17 with the template's 12, so 12 + 23
+       # owner 24 Dec 18:55 "centre those images on that space", 18:56 "equal distance above below and between the images": across, between the longest line beside them (560 wide, ending "The Old Farmer's Almanac") and the right margin;
+       # down, the same space from the long plant line above to the small image, between the images, and from the big image to the foot of the last plant line (19:04 "top - homeschooling blog", "18 Houseplants ... - bottom")
+       '@media (min-width:641px){html body main .mm-float:has(figure + figure){padding-top:29.8px !important}}'
+       '@media (min-width:1024px){html body main .mm-float:has(figure + figure){margin-right:calc((100% - 824px) / 2) !important;position:relative;top:-144px;margin-bottom:-60px !important}html body main .mm-float .mm-imgs:has(figure + figure){gap:62px !important}}'
        '@media (min-width:641px) and (max-width:664px),(min-width:1024px) and (max-width:1044px){html body main .mm-twocap:first-of-type > span:first-child{position:relative;left:5px}}'   # the longest name line stays inside the left margin at these widths
        '@media (max-width:640px){html body main .mm-twocap > span{display:block;text-align:left}}'   # phones: each school's name on its own line
        '@media (min-width:641px){html body .toc .toc-grid.mm-toc3{grid-template-columns:1fr !important;row-gap:0 !important}}'   # owner 24 Dec 18:38 "put the three items in one column, under the table of contents"
        # owner 24 Dec 17:27 "he's the author, so space from the left margin accordingly": the template's 48 for the author of a quotation
-       'html body main section:first-of-type > .res-entry:first-child > p.res-desc:nth-of-type(5){padding-left:48px !important}')   # tablets: the name over its place, so two long names do not run into each other
+       'html body main section:first-of-type > .mm-org-rule:first-child + .res-entry > p.res-desc:nth-of-type(5){padding-left:48px !important}')   # tablets: the name over its place, so two long names do not run into each other
 
 
 # his edits of 24 Dec from 17:26: "Increase the space before: ..." - 40, the template's own space between entries (3 Nov 19:32), set the template's way (data-gap)
@@ -427,6 +432,7 @@ SPACE_BEFORE = ['\u201cThe building must not be too beautiful', 'How do we creat
                 # 17:31 "increase the spacing between each of those blue lines/titles" (the plant lines); the black line among them the same, so all stand evenly
                 'Top 10 Houseplants', 'Nontoxic Indoor Plants', '10 Best Plants', '10 Best House Plants', 'Easy Indoor Plants', 'Plants that clear and/or purify',
                 'Houseplants That Clean the Air', 'The 10 Best Houseplants', 'Plants to Improve Air Quality', '18 Houseplants That Clean',
+                'Elementary Classes', 'How a Montessori Prepared Environment Builds',   # his Word file sets these two apart as the others (24 Dec 19:10, told him)
                 'Architectural Innovation and Educational Philosophy', 'Fuji Kindergarten: How Tezuka']   # 17:37
 _PM = POST_MAIN
 def POST_MAIN(main, s, report):
@@ -453,7 +459,8 @@ def POST_MAIN(main, s, report):
         im = c.find_next_sibling().select_one('.mm-imgs'); f = im.find_all('figure', recursive=False); sp = c.find_all('span', recursive=False)
         assert len(f) == 4 and len(sp) == 2
         for k in (0, 1): sch[sp[k].get_text().split(',')[0].strip()] = (sp[k], f[2 * k:2 * k + 2])
-    order = [('My Montessori Garden', 'Montessori School'), ('Nanshan Kindergarten', 'Simba Vision Montessori School'), ('Marin Montessori School', 'Imagine Montessori School')]
+    # owner 24 Dec 19:06 "photos need to be organised in terms of size, so 1 + 6, 2 + 5, 3 + 4": biggest pair first, by the width of the two images together
+    order = [('My Montessori Garden', 'Imagine Montessori School'), ('Nanshan Kindergarten', 'Simba Vision Montessori School'), ('Marin Montessori School', 'Montessori School')]
     assert sorted(x for o in order for x in o) == sorted(sch), sorted(sch)
     for s_, f_ in sch.values():
         s_.extract(); [g.extract() for g in f_]
@@ -465,4 +472,11 @@ def POST_MAIN(main, s, report):
     assert len(e) == 1; e[0]['data-gap'] = '50'   # owner 24 Dec 18:39 "increase the space above": 40 to 50, the template's larger space
     # owner 24 Dec 18:50 (screenshot): the two plant images hung below the list with an empty space under it: they start beside the sentence they belong to
     fl = [f for f in main.select('.mm-float') if len(f.find_all('figure')) == 2]
-    assert len(fl) == 1; e[0].insert_before(fl[0].extract())
+    assert len(fl) == 1; fl[0]['class'] = ['mm-float', 'mm-fitlines']; e[0].insert_before(fl[0].extract())   # mm-fitlines: the template's own mark for images whose place is set here, not by its script
+    # owner 24 Dec 19:01 "add a divider above How Co-Creating Learning Spaces Develops a Connection to Place"; 19:02 "design process for those involved in creating Montessori schools
+    # and classrooms. - add a divider after this": the template's own beige line
+    def _rule(): return BeautifulSoup('<div class="beige-rule mm-org-rule"></div>', 'html.parser').div
+    a = [x for x in main.select('.res-entry') if x.get_text().strip().startswith('How Co-Creating Learning Spaces')]; assert len(a) == 1; a[0].insert_before(_rule())
+    a = [x for x in main.select('.res-entry') if x.get_text().strip().endswith('creating Montessori schools and classrooms.\u2019')]; assert len(a) == 1, len(a); a[0].insert_after(_rule())
+    a = [x for x in main.select('.res-desc') if x.get_text().strip().startswith('\u201cThe building must not')]; assert len(a) == 1
+    a[0]['data-gap'] = '30'   # owner 24 Dec 19:01 "the gap between those lines is too big": 40 to 30

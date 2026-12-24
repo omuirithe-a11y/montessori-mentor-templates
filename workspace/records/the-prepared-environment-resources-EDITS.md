@@ -22,3 +22,10 @@
 - 24 Dec 2026 18:40: "align the pairs of photos on the left and right margins, so the gap in the middle will be different" - done
 - 24 Dec 2026 18:41: "double the space between the pairs of photos" - each school's two images 12 to 24
 - 24 Dec 2026 18:50: (screenshot, plant images hanging below the list) "If I don't ask every time you simply won't check" - images moved up beside "Plants that clear and/or purify the air"
+- 24 Dec 2026 18:55: (screenshot, the two plant images) "centre those images on that space"; 18:56 "equal distance above below and between the images" - centred across, 91/91/91 down
+- 24 Dec 2026 19:01: "add a divider above How Co-Creating Learning Spaces Develops a Connection to Place" - done
+- 24 Dec 2026 19:01: "In it she says: / The building must not be to - the gap between those lines is too big" - 40 to 30
+- 24 Dec 2026 19:02: "design process for those involved in creating Montessori schools and classrooms. add a divider after this" - done
+- 24 Dec 2026 19:04: "those images are not centred on the space"; "top - homeschooling blog"; "18 Houseplants That Clean The Air ... - bottom" - centred between The Old Farmer's Almanac and the right margin, 62/62/62 between those two lines
+- 24 Dec 2026 19:06: (screenshot, the six schools) "photos need to be organised in terms of size, so 1 + 6 / 2 + 5 / 3 + 4" - done, by the width of each pair
+- 24 Dec 2026 19:10: on the suggestion to enlarge the school images: "i specifically asked you with the images to suggest a solution and your answer was change the size of the images, so they all look like shit because they're different" - image sizes NOT changed; space before "Elementary Classes" and "How a Montessori Prepared Environment Builds" 40, as in his Word file
