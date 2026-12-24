@@ -1,0 +1,11 @@
+PASS (images 1-53, plus 57-b and 57-f; recheck of the re-run files, time-stamped 23:02)
+MUST FIX: none.
+FIXED, seen large in the full-size results (new letters):
+26-e pom-pom hat; 45-d purple bucket hat; 43-b girl far left; 34-f, g, h by the playhouse; 18-g, h tiny faces; 27-f pink hat and 27-g grey hat; 14-b glasses and brow; 57-b; 57-f. No eye, nose or mouth can be made out.
+OTHER FACES: every other face marked for blurring in 14, 18, 26, 27, 34, 43, 45 and 57 is still blurred. Left on purpose, and right: 14-a (wheel), 27-h (hat), 34-b and 43-a (adults), 57-c and 57-e (turned away).
+All blurred faces in the other images 9-53 were also looked at again after the re-run: still blurred.
+MINOR, no change needed:
+57-b: the blur also softens the ear and part of the white hair bow.
+14-b: the outer lens cover and a little of the plants beside it are now softened.
+37-a: top of the orange windmill, and 19-d: a patch of leaf, softened as before.
+NOT REPEATED: the search of whole images for missed faces was done before the re-run, not again. Images 1-8 are historical and 20 has both heads turned away.

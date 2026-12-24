@@ -1,0 +1,10 @@
+PASS
+No must-fix faults in images 54-92 and 105.
+57-b, work copy about (455-463, 258-270), face about 20 px: the blur sits on the neck and jaw below/behind the ear, not on the front of the face; nose and mouth edge stay unblurred. Eye hidden by hair, no feature readable even enlarged. Minor (worth moving the area to about x 452-470, y 250-272).
+57-f, about (334-346, 146-162), face about 10 px: left as "no eye showing", but it is a side view and a faint dark eye/nose shape shows. Not recognisable. Minor (blur it to follow the rule strictly).
+66-f, about (1050-1090, 520-540): blur spreads a little on to the white shirt by the chin. Minor, no action needed.
+79-d: blur softens part of the leaf held in front of the mouth. Minor, no action needed.
+Missed faces: none. Children not outlined in 55, 56, 57, 58, 64, 67, 71, 76, 88, 89, 92 were enlarged: turned away, bowed or hidden, no readable features. 54 child in dark coat at (2010, 585) is hidden by the bars.
+Left faces: the "adult", "turned away" and "hidden by cap" labels hold in 54, 56, 61, 68, 87, 88; 57-f is the one doubtful label.
+Note: whole-sheet/ pictures show the ORIGINAL faces unblurred with outlines, not the results. Do not publish them. This check of the results used images/.
+Not checked: 93-104 (internet images) were not opened.

@@ -1,0 +1,144 @@
+{
+ "pass": true,
+ "by": "separate agent",
+ "time": "2026-12-25 00:22",
+ "measured": "74 of 74 final images pixel-identical to the checked results (largest mean difference 0.000); 318 of 318 faces without 'skipped' differ from the original in full_box (smallest mean difference 2.46); Laplacian variance final/original in full_box: median 0.35, highest 0.99 (11-g), none at 1 or above; in the most changed 40% of each box: median 0.14, highest 0.70 (11-e)",
+ "unblurred_looked_at": [
+  {
+   "name": "image1.jpg",
+   "sha256": "d3dac73a9b360281a10ba17828ef56c0d609c117132b8a4b297c0f335640c19a"
+  },
+  {
+   "name": "image100.jpeg",
+   "sha256": "060bed452e7b29306fbac968d1360f41efa6b4764e9cd9c4633de5ef716b2698"
+  },
+  {
+   "name": "image101.jpeg",
+   "sha256": "50d7982437fc2de49836a95b1e7de01b8ea2d01e73e8a15f54cc223c6fc42d9e"
+  },
+  {
+   "name": "image102.jpeg",
+   "sha256": "45775e576b1b3c6f15f828e609e4ae12dd947de5bedf2806a682ca362c665c44"
+  },
+  {
+   "name": "image103.jpg",
+   "sha256": "2098ed065d074534a3a895d126a289d46260aeec89df3a77409ace7e03376d47"
+  },
+  {
+   "name": "image104.png",
+   "sha256": "3abe36879ced99670ee2a1a4fa79b1c46c08c94d57e1fc86d2851d4e2f527a7d"
+  },
+  {
+   "name": "image105.jpg",
+   "sha256": "96e6c2a409a3751418cc08be7a76baa9e80c60c317f186b41b1a67ab30b8ed36"
+  },
+  {
+   "name": "image106.JPG",
+   "sha256": "626eaec080076e88a1ca7ca9479fb87a6e09636381f6683db8a7a9815702d114"
+  },
+  {
+   "name": "image2.png",
+   "sha256": "f7fffdb6e6a6f31337157c0d968bf03062d875c55ef40e3f4fbff945dad7c9a9"
+  },
+  {
+   "name": "image20.jpg",
+   "sha256": "7e127111f374313a91f6a83a64fc0dd14bb6f3151f2509701f9d9a355dd114ed"
+  },
+  {
+   "name": "image3.jpg",
+   "sha256": "c050f99c853ef36f512771899ad47ffcf431322dcd4fae47a1b019ec71c238b1"
+  },
+  {
+   "name": "image4.jpeg",
+   "sha256": "ca4b5be8371218e0b2f76b75de618b9815bfcc3556ed16c46d4507d2cabd031d"
+  },
+  {
+   "name": "image44.jpg",
+   "sha256": "b768b8f1ab526c49a95823497f0ad9b1a18ca743e42f5e96846876248955fed7"
+  },
+  {
+   "name": "image5.jpeg",
+   "sha256": "26910f7bf4665e86b97f7a196dbd8f083f10c11425401741ed48882d722a14b4"
+  },
+  {
+   "name": "image6.jpeg",
+   "sha256": "515e3435216e4ee8a78fba1218b7884289c91d7e692e52ce746aa677efb72586"
+  },
+  {
+   "name": "image67.jpeg",
+   "sha256": "86909e17371cbda53af1c4b68bc95c332bc810f13a9a54b44adb58a6c7993214"
+  },
+  {
+   "name": "image7.jpeg",
+   "sha256": "6711e5da72c672491097ed0a2f1a16cc391f023775b8ddbbd13792fb1f1838d5"
+  },
+  {
+   "name": "image70.jpg",
+   "sha256": "b066406a84665490951cbfc86650f1b1130ab5b5b68d9eff24d2338f97b297e1"
+  },
+  {
+   "name": "image73.jpg",
+   "sha256": "b07c29a0ad28385ed17fc0611c1f18ab61b1213c43678fb9b9a5019b7cb1a49d"
+  },
+  {
+   "name": "image74.jpg",
+   "sha256": "f35dbe75346ec45a5c1780ac507d5f49952993d8daae8f298fa14e149838fc63"
+  },
+  {
+   "name": "image77.jpg",
+   "sha256": "b3f4da6250082f71c4f7284455f765695df8440b08250f9fbce2d21d2a442198"
+  },
+  {
+   "name": "image8.jpg",
+   "sha256": "03c69fbd991074e21092f6c85b064929c6c26d4fe70f16cea66d35674b8dd23a"
+  },
+  {
+   "name": "image80.jpg",
+   "sha256": "971b6380b2d8b471942cf5552c4ee294cc1cb859eca5193c92b8b1f671a5e773"
+  },
+  {
+   "name": "image84.jpeg",
+   "sha256": "66ef2233fdee1f36b597302df6eaebd3c0cfd05d1be65a175f115fa0fb31d721"
+  },
+  {
+   "name": "image91.jpg",
+   "sha256": "9223030407ce31e3050a0f48b331180abdc259439191e78ab0235a77ff61ba8c"
+  },
+  {
+   "name": "image93.png",
+   "sha256": "f2ca6700f6f8af9441bbece0cfedc493a30ac610a8d40685929abd67220179ef"
+  },
+  {
+   "name": "image94.png",
+   "sha256": "ad7e3928ee46c73e9ba0ddf041ab11b99a0641eca274af5091adc077bdcb339d"
+  },
+  {
+   "name": "image95.gif",
+   "sha256": "4f2691fa419b36da990c7827c375289188070fbb4b392fc8f93bcff39af34107"
+  },
+  {
+   "name": "image96.jpeg",
+   "sha256": "4e4b2953089911b025dd5f26daefaba70b819f0f3c967a4f7ef2e874d9922c6d"
+  },
+  {
+   "name": "image97.jpeg",
+   "sha256": "3eef2b143e58dba03703df77dbddd087bfed0f60512ffd33c600e63108f29c01"
+  },
+  {
+   "name": "image98.jpeg",
+   "sha256": "a6d44d7cabc20885f9579d8686282a22c0334c310a2dcfcbbbc2b00fb6d846d0"
+  },
+  {
+   "name": "image99.jpeg",
+   "sha256": "5925a3b7f7609496d387dd31d6080f10c6d5257a3ffdc507d2a6045c42a062f0"
+  }
+ ],
+ "notes": [
+  "Point 2: in 84 faces the full_box ratio is above 0.5, because the box also holds hair, hat, fence or leaves that are not blurred. All 84 were looked at beside the original: each has its features blurred.",
+  "Weakest by number over the whole box: 11-g 0.99, 9-g 0.92, 11-e 0.82, 11-d 0.81. For 11-g the most changed part has ratio 0.33. All four are side or downward views, visibly blurred.",
+  "The 37 'skipped' faces in the blurred images were also looked at: adults, heads turned away, faces hidden by a hat or cap, and things that are not faces; none contradicts its reason.",
+  "Point 3: all 32 unblurred images looked at whole, sha256 of each file matches. School images with children: image20 (two from behind) and image67 (six from above), no eye showing. image84 has tiny figures reflected in a window, not recognisable. image44 and image73 show adults only.",
+  "image93 (screenshot of other schools' web pages) and image102, image103 show children who are not of the owner's school: allowed as internet images.",
+  "No final image has EXIF data or an EXIF turn left in it."
+ ]
+}

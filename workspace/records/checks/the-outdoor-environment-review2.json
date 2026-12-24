@@ -1,0 +1,15 @@
+{
+ "round": {
+  "sheet": "outdoor-environment-faces.html (sent to him as The Outdoor Environment - faces.html, same faces and crops)",
+  "words": "approved. no edits",
+  "answered": "2026-12-24 23:15"
+ },
+ "final": {
+  "answered": "2026-12-24 23:15",
+  "sheet": "outdoor-environment-faces.html (sent to him as The Outdoor Environment - faces.html, same faces and crops)",
+  "words": "approved. no edits",
+  "check": "/home/claude/oe/faces-out/sheet-check.json pass 2026-12-24 23:06",
+  "source": "/home/claude/oe/faces-out/images -> faces/photos-final (page names; the EXIF turn undone where the original is stored unturned)",
+  "recorded": "by page.py handoff, from review2.json \"round\" - her words, unchanged"
+ }
+}

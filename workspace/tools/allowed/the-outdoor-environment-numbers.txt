@@ -1,0 +1,6 @@
+# the-outdoor-environment: every hand-set size, where it comes from (24 Dec 2026)
+margin-top:29.55px | .res-entry + .res-entry > .res-item:first-child | Resources 7 (approved 23 Dec 06:04 "no edits"): its rule for entries that open with a title
+margin-top:-0.7px | .res-item:first-child + .res-desc | Resources 7 (approved 23 Dec 06:04 "no edits"): the text straight under a title that opens an entry
+data-gap 30 | c['data-gap'] = '30' | owner 24 Dec 17:29-17:31 on The Prepared Environment Resources: more space before a title that follows text; 30, his space between blocks
+height:120px | .mm-float .pim{height:120px | owner 7 Nov: images beside text 120 high, every page
+data-gap 30 | x[0]['data-gap'] = '30' | as the line above: "Inspirational Projects" is a title after text

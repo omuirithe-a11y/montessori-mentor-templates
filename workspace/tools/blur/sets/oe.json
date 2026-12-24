@@ -1,0 +1,355 @@
+{
+ "src": "/home/claude/oe/faces",
+ "work": "/home/claude/oe/faces/work",
+ "media": "/home/claude/oe/faces-out/media",
+ "out": "/home/claude/oe/faces-out",
+ "docx": "/home/claude/oe/src/2.2.3.docx",
+ "answers": {
+  "57-b": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     452,
+     250,
+     472,
+     274
+    ]
+   ]
+  },
+  "57-f": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     328,
+     147,
+     343,
+     162
+    ]
+   ]
+  },
+  "14-b": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     690,
+     540,
+     848,
+     650
+    ]
+   ]
+  },
+  "45-d": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1274,
+     449,
+     1284,
+     466
+    ]
+   ]
+  },
+  "26-e": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1162,
+     588,
+     1172,
+     597
+    ]
+   ]
+  },
+  "27-f": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1752,
+     333,
+     1764,
+     373
+    ]
+   ]
+  },
+  "27-g": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     2182,
+     353,
+     2197,
+     392
+    ]
+   ]
+  },
+  "54-d": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1412,
+     598,
+     1444,
+     638
+    ]
+   ]
+  },
+  "54-e": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     650,
+     630,
+     684,
+     668
+    ]
+   ]
+  },
+  "54-f": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     884,
+     602,
+     910,
+     642
+    ]
+   ]
+  },
+  "54-h": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     748,
+     628,
+     780,
+     660
+    ]
+   ]
+  },
+  "54-i": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1176,
+     622,
+     1206,
+     658
+    ]
+   ]
+  },
+  "54-j": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1697,
+     580,
+     1717,
+     604
+    ]
+   ]
+  },
+  "54-k": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1520,
+     592,
+     1548,
+     622
+    ]
+   ]
+  },
+  "54-m": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1600,
+     586,
+     1638,
+     616
+    ]
+   ]
+  },
+  "54-n": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     530,
+     592,
+     552,
+     634
+    ]
+   ]
+  },
+  "83-a": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     330,
+     240,
+     425,
+     350
+    ]
+   ]
+  },
+  "86-b": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     318,
+     180,
+     372,
+     250
+    ]
+   ]
+  },
+  "92-a": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     342,
+     470,
+     414,
+     552
+    ]
+   ]
+  },
+  "92-b": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     526,
+     275,
+     576,
+     340
+    ]
+   ]
+  },
+  "92-f": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     704,
+     195,
+     765,
+     262
+    ]
+   ]
+  },
+  "92-g": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     592,
+     430,
+     622,
+     505
+    ]
+   ]
+  },
+  "15-i": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     868,
+     205,
+     932,
+     240
+    ]
+   ]
+  },
+  "64-g": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     348,
+     116,
+     366,
+     136
+    ]
+   ]
+  },
+  "28-l": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     1804,
+     524,
+     1822,
+     544
+    ]
+   ],
+   "cut": [
+    [
+     1822,
+     500,
+     1840,
+     560
+    ]
+   ]
+  },
+  "29-c": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     480,
+     172,
+     503,
+     194
+    ]
+   ],
+   "cut": [
+    [
+     460,
+     165,
+     477,
+     200
+    ]
+   ]
+  },
+  "71-a": {
+   "note": "check: the area did not cover the whole face, the missing part added by hand",
+   "add": [
+    [
+     780,
+     345,
+     797,
+     362
+    ]
+   ]
+  },
+  "90-a": {
+   "note": "check: the area cut back by hand to the edge of the face",
+   "cut": [
+    [
+     650,
+     440,
+     720,
+     700
+    ]
+   ]
+  }
+ },
+ "candidates_ok": [
+  "10@534,516",
+  "18@500,30",
+  "19@278,238",
+  "27@127,293",
+  "28@1811,522",
+  "34@540,270",
+  "34@372,155",
+  "34@242,183",
+  "34@331,160",
+  "34@484,171",
+  "35@777,24",
+  "43@320,376",
+  "45@1346,412",
+  "45@1288,492",
+  "59@217,539",
+  "76@616,313",
+  "87@307,162",
+  "88@333,462",
+  "92@590,423"
+ ],
+ "made": "26 Oct 2026 or later, by page.py new - the agreed method version 22"
+}
