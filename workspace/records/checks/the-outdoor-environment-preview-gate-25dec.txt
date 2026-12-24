@@ -1,0 +1,21 @@
+gate 01:11:44 the-outdoor-environment 402c6aa3
+preview mode: changes list and owner's confirmation come at the send
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 17951, "4s": 17999, "scrolled": 17999, "largest margin": [43, "SECTION.section Curriculum and ActivitiesCamp "]}
+  ok
+height 390: {"1s": 33773, "4s": 33773, "scrolled": 33773, "largest margin": [44, "SECTION.section Curriculum and ActivitiesCamp "]}
+  ok
+image sizes: 105 large images; 49 under 1600 px long side, 60 under 2900 px; smallest 367 px; missing 0
+  under 1600: 001.jpg 364x433, 002.jpg 920x505, 003.jpg 1069x705, 004.jpg 600x601, 005.jpg 250x367, 006.jpg 737x477, 007.jpg 736x476, 008.jpg 732x433, 017.jpg 998x1244, 018.jpg 1547x804, 019.jpg 809x607, 020.jpg 1369x840, 022.jpg 682x521, 023.jpg 390x520, 024.jpg 682x519, 033.jpg 672x434, 043.jpg 694x519, 044.jpg 390x520, 048.jpg 1161x1425, 052.jpg 1280x1321, 057.jpg 767x648, 058.jpg 695x935, 059.jpg 757x568, 060.jpg 703x938, 061.jpg 757x568, 062.jpg 705x529, 063.jpg 815x533, 064.jpg 706x529, 065.jpg 740x521, 066.jpg 767x545, 067.jpg 742x556, 068.jpg 701x567, 083.jpg 743x557, 084.jpg 596x748, 085.jpg 1599x847, 086.jpg 667x748, 087.jpg 675x545, 093.jpg 1058x633, 094.jpg 753x343, 095.jpg 669x487, 096.jpg 710x488, 097.jpg 733x488, 098.jpg 730x487, 099.jpg 461x376, 100.jpg 509x766, 101.jpg 500x333, 102.jpg 753x502, 103.jpg 476x337, 104.jpg 1000x604
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"022.jpg": 0.79, "043.jpg": 0.77, "064.jpg": 0.75, "085.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"022.jpg": 0.78, "043.jpg": 0.78, "064.jpg": 0.75, "085.jpg": 0.73} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+lines through text: 0 at 8 widths
+format: RESULT: 158 differences (words and italic/bold/underline); 52 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 210 images identical)
+links: LINKS OK (99 links, 16 confirmed by hand)
+PREVIEW FULL GATE PASSED

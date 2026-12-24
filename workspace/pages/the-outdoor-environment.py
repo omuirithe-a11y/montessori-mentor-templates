@@ -122,7 +122,9 @@ def POST_MAIN(main, s, report):
         if i in FLOAT_AT: add(str(floats[fi])); fi += 1; report.append(('settings', 'image beside text placed at Word paragraph %d' % i, ''))
         if i in ROW_AT:
             close(); out.append(str(rows[ri])); ri += 1; blank = True; continue
-        if photos and not txt: continue
+        if photos and not txt:
+            if lines: close(); out.append('<div class="beige-rule mm-org-rule"></div>'); blank = False   # Word 201: the line above Sharon Caldwell stands in the same paragraph as her image
+            continue
         if lines and not txt:
             close(); out.append('<div class="beige-rule mm-org-rule"></div>'); blank = False; continue
         if not txt:
@@ -426,6 +428,11 @@ def POST_MAIN(main, s, report):
         t = x.contents[0]
         if isinstance(t, str) and len(t) > 30:
             j = t.rstrip().rfind(' ') + 1; x.insert_before(t[:j]); t.replace_with(t[j:])
+    # "A not-quite-completed resource": a tab of Word's as well as the badge's own space made the gap double
+    for a in main.select('p a.pdf'):
+        pv = a.previous_sibling
+        while isinstance(pv, str) and not pv.strip(): pv = pv.previous_sibling
+        if getattr(pv, 'name', None) == 'span' and 'mm-lsp' in (pv.get('class') or []): pv.replace_with(' ')
     for p in main.select('p.mm-form'): del p['class']   # a class of the converter the template does not use
     for f in main.select('figure[style]'):
         f['style'] = ';'.join(x for x in f['style'].split(';') if x.strip() and not x.strip().startswith('--h:'))

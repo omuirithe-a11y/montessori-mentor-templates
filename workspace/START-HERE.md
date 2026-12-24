@@ -117,12 +117,12 @@ How:
 - **Build guard:** retired 20 Dec 2026 (his words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 24 Dec 2026 22:16 (2.2.1 live; 2.2.2 Essential Characteristics sent; 2.2.3 template question asked; Essay template contents box).
+Last updated: 25 Dec 2026 00:26 (2.2.1 live; 2.2.2 Essential Characteristics sent; 2.2.3 The Outdoor Environment preview ready; Essay template contents box).
 
 **Essential Elements (claude/essential-elements-plan.md):**
 - **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). Live since 21:43 and checked live (index.html identical to the zip, all 40 images load). Original images sent 24 Dec 22:16. No menu links to it yet (one menu job at the end).
 - **2.2.2 Essential Characteristics:** his edit "remove the table of contents" done, zip sent 24 Dec 22:13 (his words 21:58 "no further edits. prepare for hostinger"), sha256 f3835448, GATE PASSED (records/checks/essential-characteristics-gate-24dec.txt). When he says it is up: check it live. Preview https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp
-- **2.2.3 The Outdoor Environment:** opening shown to him in both templates 24 Dec 22:16, https://claude.ai/artifact/DbR934SGasCz9dWHGtcyxs ; waiting for his choice, Essay or Resources (Claude suggested Resources). 15 PDF pages: 5 of essay and images, 10 of resources lists. Next: its hero, then faces (read claude/BLUR-METHOD-26-oct.md first; the 8 historical images are not blurred), then build. Its link "The Natural Learning Initiative PDF" points to a file on his Mac: find a replacement.
+- **2.2.3 The Outdoor Environment:** Resources template (his words 24 Dec 22:19). Faces approved 24 Dec 23:15 ("approved. no edits"; 318 faces, 74 images; faces-data/2.2.3-faces-24dec.json). Preview https://claude.ai/artifact/2z4Vu3RuuW9xD83HqJCCda , build b11, every check passed 25 Dec 00:23. Waiting for his edits or "finished"; the hero (his roof-garden image, Word image 45) was chosen by Claude. Then the zip by section 2 step 5 (separate pixel check already passed).
 - Then 2.2.4, 2.3.x.
 
 **Waiting on him (he uploads; Claude checks after):**
