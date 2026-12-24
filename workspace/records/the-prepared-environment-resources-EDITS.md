@@ -14,3 +14,11 @@
 - 24 Dec 2026 17:37: "no further edits"
 - 24 Dec 2026 17:51: "Part I: The Environment - make this blue" - done
 - 24 Dec 2026 17:56: "the first six schools are in no particvular order. meaning they can be moved, so the three schools with the longest photos could be in the first row, and the otehr three schools could be places beside them to fit the space" - left column My Montessori Garden, Nanshan, Marin; beside them Rionegro, Simba Vision, Imagine; no trimming
+- 24 Dec 2026 18:12: "Table of contents: put the three items in one row, under the table of contents" - already one row at 641 and wider; asked 18:13 whether he wants them close together from the left
+- 24 Dec 2026 18:14: "Provides a detailed rubric ... Rewrite as NCMPS also provide a detailed rubric" - done
+- 24 Dec 2026 18:38: "Table of contents: put the three items in one column, under the table of contents" - done (replaces the 18:12 "one row")
+- 24 Dec 2026 18:39: (screenshot, the two plant images) "put the smaller image above the bigger one. centred on each other" - done
+- 24 Dec 2026 18:39: "increase the space above Plants that clear and/or purify the air are recommended by many organisations:" - 40 to 50
+- 24 Dec 2026 18:40: "align the pairs of photos on the left and right margins, so the gap in the middle will be different" - done
+- 24 Dec 2026 18:41: "double the space between the pairs of photos" - each school's two images 12 to 24
+- 24 Dec 2026 18:50: (screenshot, plant images hanging below the list) "If I don't ask every time you simply won't check" - images moved up beside "Plants that clear and/or purify the air"

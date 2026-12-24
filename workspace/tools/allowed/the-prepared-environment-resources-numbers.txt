@@ -12,4 +12,7 @@ font-size:0 | .mm-tsp{font-size:0 | the template's own setting for this hidden s
 padding-left:48px | p.res-desc:nth-of-type(5){padding-left:48px | owner 24 Dec 17:27 "he's the author, so space from the left margin accordingly": the template's 48 for the author of a quotation
 data-gap 40 | h[0]['data-gap'] = '40' | owner 24 Dec 17:26-17:29 "Increase the space before": 40, the template's own space between entries (owner 3 Nov 19:32)
 data-gap 24 | q[0]['data-gap'] = '24' | owner 24 Dec 17:29 "reduce the space by half before the quotation": 48 measured, 24
-gap:12px | minmax(0,1fr));gap:12px | owner 24 Dec 17:34 "i agree": one school's two images 12 apart, as on the Moveable Alphabet page
+gap:24px | justify-content:flex-start !important;gap:24px | owner 24 Dec 18:41 "double the space between the pairs of photos": 12 to 24
+data-gap 50 | e[0]['data-gap'] = '50' | owner 24 Dec 18:39 "increase the space above" this line: 40 to 50, the template's space above a new name
+margin-bottom:35px | :has(figure + figure){margin-bottom:35px | owner 11 Nov: 40 below images, every page (the template's 12 leaves 17; 12 + 23)
+left:5px | position:relative;left:5px | owner 24 Dec 18:40 "on the left and right margins": the longest name line ran 4.5 past the left margin at 641-664 and 1024-1044

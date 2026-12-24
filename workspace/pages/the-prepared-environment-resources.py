@@ -15,6 +15,7 @@ TOC_END = 4   # Word paragraphs 0-4: the title (the hero's), Word's contents lis
 TEXT_EDITS = [('End of Her Lifet', 'End of Her Life'), ('Montessori\u2019 created', 'Montessori created'), ('Part II was about', 'Part II about'),
               ('PDF\u2019s', 'PDFs'), ('education -as described', 'education - as described'), ('of her life- in', 'of her life - in'), ('free - dom', 'freedom'), ('selfcontrol', 'self-control'), ('building at was designed', 'building was designed'),
               ('Achitecture', 'Architecture'), ('Selda Ala,', 'Selda Al,'), ('bythe University', 'by the University'), ('\u00abMontessori Architecture', '\u201cMontessori Architecture'),
+              ('Provides a detailed rubric', 'NCMPS also provide a detailed rubric'),   # owner 24 Dec 18:14
               ('for Schools.\u2019', 'for Schools\u201d.\u2019'), ('child-centered environments', 'child-centred environments'), ('cozy corners', 'cosy corners')]
 KEEP_SPELLING = ['is organized intentionally', 'diploma programs', 'firm specializing', 'and Organizing the']   # quoted words and a published title
 LINKS = {'Free%20Tools%20for%20Montessori%20Practitioners': 'https://montessori-action.org/free-tools',   # Word's link is not an address; PMAI's own page of that name
@@ -407,9 +408,14 @@ CSS = ('main .res-entry + .res-entry > .res-item:first-child{margin-top:29.55px 
        '@media (max-width:640px){main .mm-row ~ .res-entry > .res-item:first-child{padding-top:13px !important}}'
        'html body main .res-title .mm-keep > .mm-tsp{font-size:0 !important}html body main .res-title .mm-keep > a.pdf{margin-left:24px !important}main .mm-twocap span{text-align:center}@media (min-width:641px) and (max-width:1023px){html body main .mm-twocap b{display:block !important}}'
        'main section:first-of-type > .res-entry:first-child > .res-item + .res-desc{text-indent:48px !important}'
-       # owner 24 Dec 17:34 "i agree": one school's two images 12 apart, each school in its own half; the row in four equal parts, the 12 falls at the middle of each half in every row
-       '@media (min-width:641px){html body main .mm-twocap + .mm-row{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px !important}html body main .mm-twocap + .mm-row > .mm-imgs{display:contents !important}html body main .mm-twocap + .mm-row figure:nth-of-type(odd){justify-self:end;margin:0 !important}html body main .mm-twocap + .mm-row figure:nth-of-type(even){justify-self:start;margin:0 !important}}'
+       # owner 24 Dec 18:40 "align the pairs of photos on the left and right margins, so the gap in the middle will be different"; 18:41 "double the space between the pairs of photos": 12 to 24
+       '@media (min-width:641px){html body main .mm-twocap + .mm-row{display:flex !important;justify-content:flex-start !important;gap:24px !important}html body main .mm-twocap + .mm-row > .mm-imgs{display:contents !important}html body main .mm-twocap + .mm-row figure:nth-of-type(n){margin:0 !important}html body main .mm-twocap + .mm-row figure:nth-of-type(3){margin-left:auto !important}}'
+       # owner 24 Dec 18:39 "put the smaller image above the bigger one, centred on each other": the two plant images
+       'html body main .mm-float .mm-imgs:has(figure + figure){flex-direction:column !important;align-items:center !important;width:fit-content}'
+       '@media (min-width:641px){html body main .mm-float:has(figure + figure){margin-bottom:35px !important}}'   # 40 from the image to the heading under it (owner 11 Nov: 40 below images): 17 with the template's 12, so 12 + 23
+       '@media (min-width:641px) and (max-width:664px),(min-width:1024px) and (max-width:1044px){html body main .mm-twocap:first-of-type > span:first-child{position:relative;left:5px}}'   # the longest name line stays inside the left margin at these widths
        '@media (max-width:640px){html body main .mm-twocap > span{display:block;text-align:left}}'   # phones: each school's name on its own line
+       '@media (min-width:641px){html body .toc .toc-grid.mm-toc3{grid-template-columns:1fr !important;row-gap:0 !important}}'   # owner 24 Dec 18:38 "put the three items in one column, under the table of contents"
        # owner 24 Dec 17:27 "he's the author, so space from the left margin accordingly": the template's 48 for the author of a quotation
        'html body main section:first-of-type > .res-entry:first-child > p.res-desc:nth-of-type(5){padding-left:48px !important}')   # tablets: the name over its place, so two long names do not run into each other
 
@@ -455,3 +461,8 @@ def POST_MAIN(main, s, report):
         im = c.find_next_sibling().select_one('.mm-imgs'); c.clear(); im.clear()
         c.append(sch[l][0]); c.append(NavigableString(' ')); c.append(sch[r][0])
         for g in sch[l][1] + sch[r][1]: im.append(g)
+    e = [x for x in main.select('.res-desc') if x.get_text().strip().startswith('Plants that clear and/or purify')]
+    assert len(e) == 1; e[0]['data-gap'] = '50'   # owner 24 Dec 18:39 "increase the space above": 40 to 50, the template's larger space
+    # owner 24 Dec 18:50 (screenshot): the two plant images hung below the list with an empty space under it: they start beside the sentence they belong to
+    fl = [f for f in main.select('.mm-float') if len(f.find_all('figure')) == 2]
+    assert len(fl) == 1; e[0].insert_before(fl[0].extract())
