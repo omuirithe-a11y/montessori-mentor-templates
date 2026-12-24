@@ -1,0 +1,30 @@
+gate 23:12:54 essential-characteristics f3835448
+changes checked (the owner confirms this list):
+  New page (nothing live before): essential-characteristics, built from 2.2.2 (Word and PDF) on the Essay Code Template.
+  His edit: table of contents removed (24 Dec 21:57); 40 from the hero to the first heading.
+  Typos corrected: notes, give, accommodate, curly quotation marks in Order, full stop after p. 27.
+owner's confirmation:
+  owner, 24 Dec 2026 21:58 (Asia/Saigon): "no further edits. prepare for hostinger"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 2174, "4s": 2174, "scrolled": 2174, "largest margin": [23, "H2.mm-hc-0432FF Accessibility"]}
+  ok
+height 390: {"1s": 4611, "4s": 4611, "scrolled": 4611, "largest margin": [25, "H2.mm-hc-0432FF Accessibility"]}
+  ok
+image sizes: 0 large images; 0 under 1600 px long side, 0 under 2900 px; smallest 0 px; missing 0
+  under 1600: 
+speed 1440  no images on the page - judged on busy time alone (owner 2 Nov 08:59)
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {} (limit 1.0 s)
+speed 390  no images on the page - judged on busy time alone (owner 2 Nov 08:59)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (f3835448)
+copy protection: present
+placement: PLACE OK
+lines through text: 0 at 8 widths
+format: RESULT: 8 differences (words and italic/bold/underline); 6 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 0 images identical)
+links: LINKS OK (0 links, 0 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/ec2/send/essential-characteristics-UPLOAD.zip (f3835448) | review only: /home/claude/ec2/send/essential-characteristics-NO-COPY-PROTECTION-REVIEW-ONLY.zip

@@ -121,7 +121,7 @@ Last updated: 24 Dec 2026 21:45 (2.2.1 The Prepared Environment Resources approv
 
 **Essential Elements (claude/essential-elements-plan.md):**
 - **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). New page, not live at 21:37. When he says it is up: check it live, then send the original images.
-- **2.2.2 Essential Characteristics:** preview https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp , build b8, every check passed. Waiting for his edits or "finished".
+- **2.2.2 Essential Characteristics:** his edit "remove the table of contents" done, zip sent 24 Dec 22:13 (his words 21:58 "no further edits. prepare for hostinger"), sha256 f3835448, GATE PASSED (records/checks/essential-characteristics-gate-24dec.txt). When he says it is up: check it live. Preview https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp
 - Then 2.2.3 (ask the template first, both shown side by side), 2.2.4, 2.3.x.
 
 **Waiting on him (he uploads; Claude checks after):**

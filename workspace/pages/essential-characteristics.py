@@ -10,7 +10,8 @@ TEXT_EDITS = [('Montessori often note that', 'Montessori often notes that'),
 TEXT_EDITS += [('p. %s.' % n, 'p.\u00a0%s.' % n) for n in (267, 84, 123, 227, 125, 71, 27)]
 # The Prepared Environment (live), its page rules of 12 Nov: the gap between lines of quotations 20 ("on this page and in the template");
 # no line under a contents entry ("should NOT appear", "In the template and on this page")
-CSS = 'html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote p,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote cite,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote span.mm-attr{line-height:32px !important}html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}@media (max-width:640px){html body .toc .toc-grid{row-gap:0 !important}}'   # last rule: the Resources template's own (contents entries evenly spaced on phones)
+NO_TOC = True   # owner 24 Dec 21:57 "remove the table of contents"
+CSS = 'html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote p,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote cite,html:not(#mm-q):not(#mm-r) body main blockquote.pullquote span.mm-attr{line-height:32px !important}'
 
 
 def POST_MAIN(main, s, report):
