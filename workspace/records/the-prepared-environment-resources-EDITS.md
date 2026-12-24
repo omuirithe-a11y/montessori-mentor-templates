@@ -12,3 +12,4 @@
 - 24 Dec 2026 17:35: "what is the space under each school, before the title of the next school?" - 40; 17:36 "make it 50" - 50
 - 24 Dec 2026 17:37: "Increase the space before those two titles" (Architectural Innovation ... / Fuji Kindergarten: How Tezuka ...) - 40
 - 24 Dec 2026 17:37: "no further edits"
+- 24 Dec 2026 17:51: "Part I: The Environment - make this blue" - done

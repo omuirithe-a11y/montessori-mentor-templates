@@ -429,3 +429,11 @@ def POST_MAIN(main, s, report):
         assert len(h) == 1, (t, len(h)); h[0]['data-gap'] = '40'; report.append(('settings', 'space before set to 40 (owner 24 Dec)', t))
     q = [b for b in main.select('blockquote') if 'It is the tendency of the child' in b.get_text()]
     assert len(q) == 1; q[0]['data-gap'] = '24'   # owner 24 Dec 17:29 "reduce the space by half before the quotation": 48 measured, now 24
+    # owner 24 Dec 17:51 "Part I: The Environment - make this blue": the template's blue title inside a line (mm-blue)
+    from bs4 import BeautifulSoup, NavigableString
+    e = [x for x in main.select('.res-desc') if x.get_text().strip().startswith('Part I: The Environment')]
+    assert len(e) == 1
+    for n in [n for n in e[0].find_all(string=True) if n.strip() and n.find_parent('a') is None]:
+        b = BeautifulSoup('<span class="mm-blue"></span>', 'html.parser').span; b.string = n.rstrip()
+        r = str(n)[len(n.rstrip()):]; n.replace_with(b)
+        if r: b.insert_after(NavigableString(r))
