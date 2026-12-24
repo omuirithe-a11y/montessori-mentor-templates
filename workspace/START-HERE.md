@@ -117,12 +117,13 @@ How:
 - **Build guard:** retired 20 Dec 2026 (his words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 24 Dec 2026 21:45 (2.2.1 The Prepared Environment Resources approved and sent; 2.2.2 Essential Characteristics preview ready; Essay template contents box).
+Last updated: 24 Dec 2026 22:16 (2.2.1 live; 2.2.2 Essential Characteristics sent; 2.2.3 template question asked; Essay template contents box).
 
 **Essential Elements (claude/essential-elements-plan.md):**
-- **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). New page, not live at 21:37. When he says it is up: check it live, then send the original images.
+- **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). Live since 21:43 and checked live (index.html identical to the zip, all 40 images load). Original images sent 24 Dec 22:16. No menu links to it yet (one menu job at the end).
 - **2.2.2 Essential Characteristics:** his edit "remove the table of contents" done, zip sent 24 Dec 22:13 (his words 21:58 "no further edits. prepare for hostinger"), sha256 f3835448, GATE PASSED (records/checks/essential-characteristics-gate-24dec.txt). When he says it is up: check it live. Preview https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp
-- Then 2.2.3 (ask the template first, both shown side by side), 2.2.4, 2.3.x.
+- **2.2.3 The Outdoor Environment:** opening shown to him in both templates 24 Dec 22:16, https://claude.ai/artifact/DbR934SGasCz9dWHGtcyxs ; waiting for his choice, Essay or Resources (Claude suggested Resources). 15 PDF pages: 5 of essay and images, 10 of resources lists. Next: its hero, then faces (read claude/BLUR-METHOD-26-oct.md first; the 8 historical images are not blurred), then build. Its link "The Natural Learning Initiative PDF" points to a file on his Mac: find a replacement.
+- Then 2.2.4, 2.3.x.
 
 **Waiting on him (he uploads; Claude checks after):**
 1. **Resources 3** (rebuilt from the merged Word file of 23 Dec: the Moveable Alphabet history and resources now sit in Resources 3). Sent 24 Dec ~13:30 as english-resources-3-UPLOAD.zip, sha256 5614fdf6, GATE PASSED (records/checks/english-resources-3-gate-24dec.txt; change list records/english-resources-3-changes-24dec.txt; his go: 24 Dec 09:11 "no further edits once that one is made. prepare for hostinger"). Not live at 15:15. He said at 15:09 "Don't mention resources 3 again": do not remind him; check the live page silently (byte-compare live index.html with the zip's) and report only when it is live. Then send the original images (rule: originals after publishing). Working files: /home/claude/r3n (gone in a new session; rebuild with pages/english-resources-3.build.sh if needed).
