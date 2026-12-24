@@ -1,7 +1,6 @@
-# 3.5.6 English Resources 6 - Handwriting and Cursive - page settings (22 Dec 2026), made from English Resources 1 settings (the same Resources-template entry style).
-# (pages/websites.py: the same Resources-template entry style - red names, blue titles, PDF badges, green headings).
-# Word: Drive 1EAr5tAFTAhr2Hf1HzNr07nJMnD3gGPHP (20417 bytes, saved 11 Nov 2026, sha256 c25801a0...); PDF 1khYAJLjuM92mKPkEkmKRJ3qSOAGahCMM (a1de4bbe...)
-# Images: online printable cards and stock pictures, no classroom photos (owner 22 Dec 11:40 on such a picture: "image 2 is an online image no blurring needed").
+# 3.5.6 English Resources 6 - Handwriting and Cursive - page settings (22 Dec 2026), made from English Resources 4's settings (the same
+# Resources-template entry style), with Resources 4's page-only edits left out.
+# Word: /home/claude/r6/src/3.5.6.docx (Drive). Faces: round 1 sheet; preview from the round 1 images (START-HERE section 4).
 import re, os, sys, runpy
 
 _H = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'books-by-montessori.py'))
@@ -11,9 +10,10 @@ GREENS = ('00B050',)
 
 # Word and the PDF have a contents list (Word paragraphs 0-11, ending with a line picture): the template's own contents box
 # ("Table of contents", owner preference) lists the green headings; Word's copy of the list is not repeated in the text.
-TOC_END = 0   # Word paragraph 0: the title (the hero's); no contents list in Word
+NO_TOC = True   # 23 Dec 06:01 (owner): "Resources 6 - delete the table of contents"
+TOC_END = 0   # Word paragraph 0 is the title (the hero's); Word has no contents list
 # typos corrected (owner 27 Oct: correct all typos; listed for her)
-TEXT_EDITS = [('Hertfrdshire', 'Hertfordshire')]   # typo (owner 27 Oct: correct all typos; listed for her)
+TEXT_EDITS = [('Hertfrdshire', 'Hertfordshire'), ('(GraphemePhoneme', '(Grapheme-Phoneme'), ('planning and reviewing . The', 'planning and reviewing. The')]   # typo (owner 27 Oct: correct all typos; listed for her)
 KEEP_SPELLING = []
 
 
@@ -240,68 +240,67 @@ def POST_MAIN(main, s, report):
         _p.replace_with(_it); report.append(('settings', 'link line under a red name as a title line (owner 2 Nov 18:07)', _t.get_text()[:40]))
     # 4 Nov 11:16 (owner "Yes change the template now and in GitHub"): now a Resources template rule (mm-kind-gaps-js); no page setting
     # 4 Nov 11:16 (owner "Yes change the template now and in GitHub"): now a Resources template rule (mm-kind-gaps-js); no page setting
-    # 21 Dec 2026, preview look: Word's order - "Letters and Sounds ... PDF (214 pages)": the badge before the page count, as Word and the PDF
-    for _it in main.select('div.res-item'):
-        _m = _it.find('span', class_='meta'); _b = _it.find('a', class_='pdf')
-        if _m is not None and _b is not None and '214 pages' in _m.get_text():
-            _b.extract(); _m.insert_before(_b); _b.insert_after(NavigableString(' '))
-            report.append(('settings', 'PDF badge before "(214 pages)", as Word', ''))
-    # Word sets the six "Phase N - Age" lines bold (owner: all text weight 400 unless marked bold)
-    _nb = 0
-    for _p in main.find_all('p'):
-        if re.fullmatch(r'Phase \d - Age [\d -]+', _p.get_text().strip()):
-            _st = BeautifulSoup('<strong></strong>', 'html.parser').strong
-            for c in list(_p.contents): _st.append(c.extract())
-            _p.append(_st); _nb += 1
-    assert _nb == 6, ('Phase lines', _nb)
-    report.append(('settings', 'the six Phase lines bold, as Word', str(_nb)))
-    # owner 22 Dec 2026 08:56: "increase the space before each of the three blue headings in maitri section so they are more distinct" -
-    # 40 above each (was 25), the gap her rules give to set-off blocks (quotations 40/40)
-    _mh = [x for x in main.find_all('h3') if 'Maitri' in x.get_text()]
-    assert len(_mh) == 1
-    _n = 0; _e = _mh[0]
-    while True:
-        _e = _e.find_next_sibling()
-        if _e is None or _e.name in ('h2', 'h3'): break
-        _t = _e.get_text(' ', strip=True)
-        if _t.startswith('Setting up the Language Area') or _t.startswith('The Sequence & Order') or _t.startswith('Montessori/'):
-            _e['class'] = (_e.get('class') or []) + ['mm-gap40']; _e['data-gap'] = '40'; _n += 1   # the template's gap script sets each block's gap from data-gap
-    assert _n == 3, ('Maitri blue lines', _n)
-    # agent review 22 Dec (b5), faults 2-7: lines that broke badly on narrow screens
-    def _nowrap(txt, frag):
-        hits = [t for t in main.find_all(string=lambda x: x and frag in x)]
-        assert len(hits) == 1, (frag, len(hits))
-        t = hits[0]; a, b = str(t).split(frag, 1)
-        sp = BeautifulSoup('<span class="mm-nw"></span>', 'html.parser').span; sp.string = frag
-        t.replace_with(sp); sp.insert_before(NavigableString(a)); sp.insert_after(NavigableString(b))
-    _nowrap(None, '-ed).')   # fault 2: "-ed" never split after its own hyphen
-    _nowrap(None, '-ing')   # review 2: its twin
-    _nowrap(None, '3-6+)')   # review 2: the age range whole
-    _nowrap(None, 'E-Book - $6')   # review 2: kept whole
-    # fault 3: "s/he" is one word - no break after its slash (the slash-break is for word lists such as Junk/Adventure)
-    #   (the slash break is added after these settings; white-space:nowrap on the word suppresses it)
-    _nowrap(None, 's/he')
-    # faults 4-6: "Letters and Sounds ... PDF (214 pages)" - the title's last word, the badge and "(214 pages)" kept together, 24 apart
-    _it = [d for d in main.select('div.res-item') if '(214 pages)' in d.get_text()]
-    assert len(_it) == 1
-    _it = _it[0]; _tt = _it.find('span', class_='res-title'); _pd = _it.find('a', class_='pdf'); _mt = _it.find('span', class_='meta')
-    _tx = _tt.get_text(); _i = _tx.rstrip().rfind(' ')
-    _tt.string = _tx[:_i + 1]
-    _kp = BeautifulSoup('<span class="mm-keep mm-kp1">%s<span class="mm-tsp"> </span></span>' % _tx[_i + 1:].strip(), 'html.parser').span
-    _tt.append(_kp); _kp.append(_pd.extract()); _kp.append(BeautifulSoup('<span class="mm-tsp"> </span>', 'html.parser').span); _kp.append(_mt.extract())
-    for _n in list(_tt.next_siblings):
-        if isinstance(_n, NavigableString) and not _n.strip(): _n.extract()
-    # fault 7: "(Ages 3 to 6)." kept whole, and with its badge
-    _it = [d for d in main.select('div.res-item') if '(Ages 3 to 6).' in d.get_text()]
-    assert len(_it) == 1
-    _it = _it[0]; _mt = _it.find('span', class_='meta'); _pd = _it.find('a', class_='pdf'); _tt = _it.find('span', class_='res-title')
-    _kp = BeautifulSoup('<span class="mm-keep mm-kp2"></span>', 'html.parser').span
-    if not _tt.get_text().endswith(' '): _tt.append(NavigableString(' '))   # Word's space before "(Ages" (b7 looked at: "House(Ages")
-    _tt.append(_kp); _kp.append(_mt.extract()); _kp.append(BeautifulSoup('<span class="mm-tsp"> </span>', 'html.parser').span); _kp.append(_pd.extract())
-    for _n in list(_tt.next_siblings):
-        if isinstance(_n, NavigableString) and not _n.strip(): _n.extract()
+    # --- 22 Dec, first preview (b1) looked at, against Word and the PDF ---------------------------------------------------
+    # Word sets "Composition" and "Transcription" bold (the run lost in the rebuild)
+    for _p in main.select('p.res-desc'):
+        for _w in ('Composition', 'Transcription'):
+            _f = _p.contents[0] if _p.contents else None
+            if isinstance(_f, NavigableString) and str(_f).startswith(_w + ' '):
+                _f.replace_with(NavigableString(str(_f)[len(_w):])); _st = BeautifulSoup('<strong>%s</strong>' % _w, 'html.parser').strong; _p.insert(0, _st)
+    # Word: "National Library of Medicine" red, "(USA)" black (span.mm-ink, the template's black words in a red name)
+    for _h in main.select('h3.material-name'):
+        if _h.get_text().strip() == 'National Library of Medicine (USA)':
+            _h.string = 'National Library of Medicine '; _h.append(BeautifulSoup('<span class="mm-ink">(USA)</span>', 'html.parser').span)
+    # images where the PDF has them, all on the right (her rule: beside the text, top level with the first line beside it):
+    # the writing rope beside the "Composition" paragraph; the document beside William Klemm's entry (top level with his name, as the quill with Sam Blumenfeld's); the quill beside Sam Blumenfeld
+    _fl = main.select('div.mm-float')
+    _comp = [p for p in main.select('p.res-desc') if p.get_text().startswith('Composition')][0]
+    _comp.insert_before(_fl[0].extract())
+    _kl = [h for h in main.select('h3.material-name') if 'Klemm' in h.get_text()][0]
+    _fl[1]['class'] = [c for c in _fl[1].get('class', []) if c != 'mm-left']   # left where the build put it (before his entry), on the right
+    _fl[1]['class'] = _fl[1]['class'] + ['mm-klemm']   # its top level with his name's capitals (b4 measured 14 high), as the quill's with Sam Blumenfeld's
+    main.append(BeautifulSoup('<style id="mm-klemm-css">@media (min-width:641px){main .mm-float.mm-klemm{margin-top:14px !important}}</style>', 'html.parser').style)
+    _sb = [h for h in main.select('h3.material-name') if 'Blumenfeld' in h.get_text()][0]
+    _sb.insert_before(_fl[2].extract())
+    # --- 22 Dec, full review 1 (agent) -------------------------------------------------------------------------------------
+    # dead link: Blumenfeld's PDF site (blumenfeld.campconstitution.net) no longer exists; the same file at Camp Constitution's own store
+    for _a in main.find_all('a', href=lambda h: h and 'blumenfeld.campconstitution.net' in h):
+        _a['href'] = 'https://campconstitutionmedia.s3.us-east-1.amazonaws.com/Articles/Benefits%20of%20Cursive%20Writing.pdf'
+    # Word sets the opening quote mark of Klemm's "In surprising studies" blue
+    for _p in main.select('p.res-desc'):
+        _c = _p.contents
+        if len(_c) > 1 and isinstance(_c[0], NavigableString) and str(_c[0]) == '\u2018' and str(_c[1]).startswith('In surprising studies'):
+            _sp = BeautifulSoup('<span class="mm-blue"></span>', 'html.parser').span; _sp.string = '\u2018'; _c[0].replace_with(_sp)
+    # phones: the quill image stood 12 below the Klemm entry; 30, as the other stacked images here
+    _fl = main.select('div.mm-float')
+    if len(_fl) >= 3: _fl[2]['class'] = _fl[2].get('class', []) + ['mm-quill']
+    main.append(BeautifulSoup('<style id="mm-quill-css">@media (max-width:640px){main .mm-float.mm-quill{margin-top:30px !important}}</style>', 'html.parser').style)
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
-
+    # 23 Dec 06:02-06:03 (owner): "increase the space above 'Identifying Writing Difficulties'"; "place these two images above Handwriting - Cursive"
+    _iw = [t for t in main.select('span.res-title') if t.get_text().strip() == 'Identifying Writing Difficulties']
+    if _iw:
+        _iw[0].find_parent('div', class_='res-item')['class'] = _iw[0].find_parent('div', class_='res-item')['class'] + ['mm-iwd']
+        # the template sets each line's gap from the letters above (25 here), so padding does nothing: this line's gap is raised to 40
+        _iw[0].find_parent('div', class_='res-item')['data-gap'] = '40'
+        report.append(('settings', 'more space above "Identifying Writing Difficulties" (owner 23 Dec)', ''))
+    _hc = main.find('h2', id='handwriting-cursive')
+    _two = [f for f in main.select('div.mm-float') if f.find('img', src=lambda x: x and ('002' in x or '003' in x))]
+    if _hc is not None and len(_two) == 2:
+        row = BeautifulSoup('<div class="mm-hcrow"></div>', 'html.parser').div
+        for f in _two:
+            for fig in f.find_all('figure'): row.append(fig.extract())
+            f.decompose()
+        # at the end of the section before the heading (at the start of the heading's section the template pulled the section up over the text above)
+        _sec = _hc.find_parent('section'); _ps = _sec.find_previous_sibling('section') if _sec is not None else None
+        if _hc.find_previous_sibling() is None and _ps is not None: _ps.append(row)
+        else: _hc.insert_before(row)
+        main.append(BeautifulSoup('<style id="mm-hcrow-css">main .mm-hcrow{display:flex;justify-content:center;gap:40px;margin:30px 0 10px}main .mm-hcrow figure{--h:180;height:180px}main .mm-hcrow .pim{height:180px;width:auto}'
+            '@media (max-width:720px){main .mm-hcrow figure{height:auto;flex:0 1 270px;min-width:0}main .mm-hcrow .pim{height:auto;width:100%}}@media (max-width:640px){main .mm-hcrow{gap:20px}}</style>', 'html.parser').style)
+        # the template sets this heading's gap from the last letters above, not counting images: a hidden full stop at the foot of the row is
+        # those letters, so the heading stands its usual 60 below the row at every width
+        row.insert_after(BeautifulSoup('<div class="mm-hcmark" aria-hidden="true">.</div>', 'html.parser').div)
+        main.append(BeautifulSoup('<style id="mm-hcmark-css">main .mm-hcmark{display:block;height:8px;line-height:8px;font-size:8px;margin:-8px 0 0;color:transparent;overflow:hidden;user-select:none}</style>', 'html.parser').style)
+        report.append(('settings', 'the document and quill images together above "Handwriting - Cursive" (owner 23 Dec)', ''))
 
 def _plain(pcs): return ''.join(x[0] for x in pcs)
 
@@ -391,14 +390,5 @@ def _src_html(pcs):
         html.append((' ' if lead else '') + h + (' ' if tail else '')); i = j
     return re.sub(r' {2,}', ' ', ''.join(html)).strip()
 
+CSS = '@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'   # her rule (7 Nov): beside text 120 high
 
-
-# owner 22 Dec 08:56: the three blue lines in the Maitri entry 40 above (margin set so the measured gap, letters to letters, is 40)
-
-
-# agent review 22 Dec: kept-together pieces - no break inside, spaces with no width, 24 before each badge and note, and the note black as Word
-CSS = ('html body main .mm-nw,html body main .mm-keep{white-space:nowrap}html body main .mm-nw wbr{display:none}'
-       'html body main .res-title .mm-keep > .mm-tsp{font-size:0 !important}'
-       'html body main .mm-kp1 > a.pdf,html body main .mm-kp1 > span.meta,html body main .mm-kp2 > a.pdf{margin-left:24px !important}'
-       'html body main .mm-kp2 > span.meta{margin-left:0 !important}'
-       'html body main .res-title .mm-keep > span.meta{color:#000}')   # review 2, fault 1: black as Word

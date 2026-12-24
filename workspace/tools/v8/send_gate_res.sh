@@ -20,9 +20,11 @@ set -u; Z=$1; C=$2; T=$3; W=$4; M=$5; U=$6; F=$7; A=$8; O=$9; G=/home/claude/mon
 SHA=$(sha256sum "$Z" | cut -d' ' -f1); SLUG=$(unzip -Z1 "$Z" | head -1 | cut -d/ -f1); bad=0
 export MM_PLACE_ALLOWED="$(cd "$(dirname "$0")/.." && pwd)/allowed/$SLUG-place.txt"   # 22 Dec 2026: images the owner placed herself
 echo "gate $(TZ=Asia/Shanghai date +%H:%M:%S) $SLUG ${SHA:0:8}"
-if [ -s "$Z.changes.txt" ]; then echo "changes checked (the owner confirms this list):"; sed 's/^/  /' "$Z.changes.txt"; else echo "changes list missing: $Z.changes.txt"; bad=1; fi
+# 24 Dec 2026 (owner 12:01 "Implement 1 and 2"): MM_PREVIEW_MODE=1 runs every check on the preview before the owner sees it; only his sign-off (changes, confirmation) waits for the real send
+PM=${MM_PREVIEW_MODE:-0}
+if [ $PM = 1 ]; then echo "preview mode: changes list and owner's confirmation come at the send"; elif [ -s "$Z.changes.txt" ]; then echo "changes checked (the owner confirms this list):"; sed 's/^/  /' "$Z.changes.txt"; else echo "changes list missing: $Z.changes.txt"; bad=1; fi
 # v5: the owner's own confirming words for that list, with their time, copied word for word from her message (<zip>.confirmed.txt)
-if [ -s "$Z.confirmed.txt" ]; then echo "owner's confirmation:"; sed 's/^/  /' "$Z.confirmed.txt"; else echo "owner's confirmation missing: $Z.confirmed.txt"; bad=1; fi
+if [ $PM = 1 ]; then :; elif [ -s "$Z.confirmed.txt" ]; then echo "owner's confirmation:"; sed 's/^/  /' "$Z.confirmed.txt"; else echo "owner's confirmation missing: $Z.confirmed.txt"; bad=1; fi
 r=$(python3 -I $C/strip_compare_nolive.py "$T" "$Z" "$W" "$M" "$U" 2>&1 | tail -1); echo "code check (no live page: template + Word): $r"; [[ "$r" == *"ALL CHECKS OK"* ]] || bad=1
 # 24 Dec 2026 (owner 10:10 "this is too slow. Fix the problem", 10:26): when the byte check proves the zip is the approved preview plus copy
 # protection (<zip>.compare.txt "PAGES MATCH (byte check", newer than the zip), the full width check and the screenshot review repeat checks the
@@ -34,13 +36,15 @@ elif grep -q "package sha256: $SHA" "$F" 2>/dev/null && grep -q '^RESULT' "$F"; 
   python3 -I $G/faults_allowed.py "$F" "$A" || bad=1   # 22:0x: line by line, item by item (the old grep -v let a line through if the allowed text was anywhere in it)
   python3 -I $G/faults_allowed.py "$F" "$A" >/dev/null || bad=1
 else echo "full check: not run on this zip"; bad=1; fi
-mkdir -p "$O"; HC=$O/$SLUG-${SHA:0:16}-height   # 28 Oct 22:0x: height results kept per exact zip and width (run early, alongside the full check), reused here
+mkdir -p "$O" /home/claude/gate-cache; HC=/home/claude/gate-cache/$SLUG-${SHA:0:16}-height   # 24 Dec 2026 (owner 11:31 item 3): one cache for the preview gate and the send gate, keyed by the exact zip   # 28 Oct 22:0x: height results kept per exact zip and width (run early, alongside the full check), reused here
 for W in 1440 390; do if [ -s "$HC-$W.txt" ]; then o=$(cat "$HC-$W.txt"); else o=$(timeout 900 python3 $G/stable.py $W "$Z" 2>/dev/null | grep "^$SLUG"); [ -n "$o" ] && echo "$o" > "$HC-$W.txt"; fi; echo "height $W: ${o#* }"
   python3 -I -c "
 import json,sys;r=json.loads(sys.argv[1].split(' ',1)[1]);ok=r['4s']==r['scrolled'] and r.get('closed again',r['4s'])==r['4s'] and r['largest margin'][0]<=150 and r.get('largest margin, open',[0])[0]<=150   # 22:0x: also height after opening and closing albums (Culture's fault)
 o=[v for k,v in r.items() if k.startswith('all ')];print('  ok' if ok else '  FAULT');sys.exit(0 if ok else 1)" "$o" || bad=1; done
 python3 -I $G/image_sizes.py "$Z"   # v5: report only
-timeout 1200 python3 -I $G/speed_check.py "$Z" 1440,390 | sed 's/^/speed /'; [ ${PIPESTATUS[0]} = 0 ] || bad=1
+SC=/home/claude/gate-cache/$SLUG-${SHA:0:16}-speed.txt   # 24 Dec 2026 (owner 11:31 item 3): a speed result already taken for this exact zip is reused, not taken again
+if [ -s "$SC" ] && tail -1 "$SC" | grep -q 'SPEED OK'; then sed 's/^/speed /' "$SC"; echo "speed: reused from the earlier run on this exact zip (${SHA:0:8})"
+else timeout 1200 python3 -I $G/speed_check.py "$Z" 1440,390 > "$SC.tmp"; rc=$?; sed 's/^/speed /' "$SC.tmp"; if [ $rc = 0 ]; then mv "$SC.tmp" "$SC"; else rm -f "$SC.tmp"; bad=1; fi; fi
 p=$(unzip -p "$Z" "$SLUG/index.html" | grep -o 'id="mm-protect"\|id="mm-protect-js"' | sort | uniq -c | awk '{print $1}' | tr '\n' ' ')
 [ "$p" = "1 1 " ] && echo "copy protection: present" || { echo "copy protection: MISSING in the checked zip ($p)"; bad=1; }
 # v7 (30 Oct 18:2x, plan item 4; owner 16:22 "implement them all"): also requires the placement check, lines through text (every
@@ -68,4 +72,5 @@ for l in sys.stdin:
     space) tail -1 "$f" | grep -q '^RESULT: SPACING OK$' && echo "spacing against the PDF: SPACING OK ($(grep -c '^ *[0-9]* |' "$f") gaps)" || { echo "spacing against the PDF: $(tail -1 "$f")"; bad=1; } ;;   # 3 Nov 2026 (owner 17:08-17:23): spacecheck.py, 13 widths
     screens) tail -1 "$f" | grep -q 'NO UNLISTED FAULTS SEEN' && echo "screenshot review: NO UNLISTED FAULTS SEEN" || { echo "screenshot review: $(tail -1 "$f")"; bad=1; } ;;
   esac; done
+if [ $PM = 1 ]; then [ $bad = 0 ] && echo "PREVIEW FULL GATE PASSED" || echo "PREVIEW FULL GATE FAILED"; exit $bad; fi
 if [ $bad = 0 ]; then cp "$Z" "$O/$SLUG-UPLOAD.zip" && cmp -s "$Z" "$O/$SLUG-UPLOAD.zip" && python3 -I $G/strip_protect.py "$Z" "$O/$SLUG-NO-COPY-PROTECTION-REVIEW-ONLY.zip" && echo "GATE PASSED - upload: $O/$SLUG-UPLOAD.zip (${SHA:0:8}) | review only: $O/$SLUG-NO-COPY-PROTECTION-REVIEW-ONLY.zip"; else echo "GATE FAILED: nothing made"; fi

@@ -1,4 +1,5 @@
 # 3.5.4 English Resources 4 - Reading - page settings (22 Dec 2026), made from English Resources 1's settings (the same
+NO_TOC = True   # 23 Dec 19:15 (owner): "resource 4 - delete the table of contents"
 # Resources-template entry style), with Resources 1's page-only edits left out.
 # Word: /home/claude/r4/src/3.5.4.docx (Drive); faces: owner 22 Dec 15:09 "Resources 4 blurring approved".
 import re, os, sys, runpy

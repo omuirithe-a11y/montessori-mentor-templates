@@ -50,8 +50,8 @@ file	handover-2026-10-29-evening/tools-v5-fixA-200/vfast.py	-	check
 file	handover-2026-10-29-evening/tools-v5-fixA-200/stable.py	-	check
 contains	workspace/records/the-prepared-environment-gate-12nov.txt	8612affd	PE upload zip fingerprint
 # --- fingerprints
-sha	Essay Code Template.html	31c43e91	current Essay template
-sha	Resources Code Template.html	7f9458c9	current Resources template
+sha	Essay Code Template.html	045b4cf9	current Essay template
+sha	Resources Code Template.html	da1d70c0	current Resources template (24 Dec)
 sha	workspace/templates/Essay Code Template.html	9c8448c3	older copy, not to use
 sha	workspace/templates/Resources Code Template.html	f14174ee	older copy, not to use
 sha	workspace/faces/BLUR-METHOD-26-oct-v22.md	1dc672e9	faces method v22
@@ -100,3 +100,22 @@ file	pages/biography.py	-	Biography page settings, as START-HERE names it
 file	records/biography-EDITS.md	-	her edits on Biography, in her words
 file	records/checks/biography-gate-21dec.txt	-	the Biography gate, GATE PASSED
 file	workspace/tools/preview_looked.py	-	the second half of the preview gate (section 2 step 2)
+# --- 24 Dec 2026
+note	5614fdf6	-	Resources 3 upload zip sha256 (24 Dec); sent to him, not kept in the working copy
+note	7c711d77	-	menu-update-3-UPLOAD.zip sha256 (24 Dec); sent to him, not kept
+file	workspace/pages/english-resources-3.build.sh	-	Resources 3 build command
+file	pages/english-resources-3.build.sh	-	as START-HERE names it
+file	workspace/records/checks/english-resources-3-gate-24dec.txt	-	Resources 3 gate, GATE PASSED
+file	records/checks/english-resources-3-gate-24dec.txt	-	as START-HERE names it
+file	workspace/records/english-resources-3-changes-24dec.txt	-	Resources 3 change list
+file	records/english-resources-3-changes-24dec.txt	-	as START-HERE names it
+note	tools/allowed/PAGE-links.txt	-	pattern: one file per page
+note	tools/allowed/PAGE-numbers.txt	-	pattern: one file per page
+file	workspace/tools/live_check.py	-	live check after an upload
+file	tools/live_check.py	-	as START-HERE names it
+file	workspace/tools/word_check.py	-	Word PDF beside the page
+file	tools/word_check.py	-	as START-HERE names it
+note	word/looked.txt	-	written in /home/claude/preview-check/word during a preview check
+file	workspace/tools/changed_parts.py	-	changed parts after a small edit
+file	workspace/tools/preview_full.sh	-	the one gate for preview and zip
+projectdoc	claude/essential-elements-plan.md	-	Essential Elements plan (24 Dec)

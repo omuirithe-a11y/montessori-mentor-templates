@@ -1,0 +1,26 @@
+english-resources-7 - independent full review 1 - 22 Dec 2026
+Page: /home/claude/r7/pv/p/english-resources-7/index.html | Word: /home/claude/r7/src/3.5.7.docx (+ .pdf) | Template: Resources Code Template.html, r3 as reference
+Rendered with Playwright chromium at 1440, 1024, 768, 641, 390 (15 s wait), full-page shots cut into pieces and all viewed.
+
+LINKS
+Content links (all 8 Word links present, on "PDF", in Word order, same addresses):
+1 https://www.montessori.org/wp-content/uploads/2021/09/Bibliography-Writing-Reading-in-the-Montessori-Classroom.pdf - 200, PDF (Caldwell bibliography, matches) - OK
+2 https://amshq.org/wp-content/uploads/2019/01/school-wide-reading-assessment-in-a-montessori-program.pdf - 200, PDF (Zankowksy position paper, matches) - OK
+3 https://digitalcommons.liu.edu/cgi/viewcontent.cgi?article=1028&context=post_fultext_dis - 403 Cloudflare "Just a moment" bot check, not dead; the repository's OAI record post_fultext_dis-1028 exists ("Birth to Three Language Acquisition...") - OK (live)
+4 https://pmc.ncbi.nlm.nih.gov/articles/PMC7658343/pdf/fpsyg-11-555654.pdf - 200 to PMC "Preparing to download" proof-of-work bot page, not dead; Europe PMC confirms PMC7658343 exists - OK (live). NOTE for the owner (not a page fault, the page matches Word): PMC7658343 is a 2020 Frontiers in Psychology paper "Differential Effects of the Home Language and Literacy Environment on Child Language and Theory of Mind..." (doi 10.3389/fpsyg.2020.555654), not the Sénéchal et al. 1998 Reading Research Quarterly paper the entry's title and quotation describe.
+5 https://www.researchgate.net/profile/Anne-Cunningham-9/publication/13845653_.../Early-Reading-Acquisition-and-Its-Relation-to-Reading-Experience-and-Ability-10-Years-Later.pdf - 403 ResearchGate "Temporarily Unavailable" bot block, not dead - OK (unverified beyond the block)
+6 https://journals.ku.edu/jmr/article/download/21686/19534/66197 - 200, PDF (Newman and Archer, matches) - OK
+7 https://minds.wisconsin.edu/bitstream/handle/1793/74007/TahzeemRyan.pdf - 200 after redirect to https://minds.wisc.edu/server/api/core/bitstreams/cb2e9bca-4945-44b5-8fec-335887f85d32/content, PDF (Tahzeem Ryan, matches) - OK
+8 https://www.researchgate.net/publication/325058864_Picture_Books_in_Preschool - 403 ResearchGate "Temporarily Unavailable" bot block, not dead - OK (unverified beyond the block)
+Dead links: none, so no replacements proposed.
+Site links (menu/header/footer, https://montessorimentor.co.uk + path): all 200 with the right page title -
+/ /a-montessori-journey/ /administration/ /aun-aprendo/ /beginning-of-the-year-for-teachers/ /biography/ /books-by-montessori/ /books-of-interest/ /classroom-management/ /culture-resources/ /curriculum-scope-and-sequence-resources/ /essential-elements-resources/ /essential-elements/ /glossary/ /mathematics-resources/ /montessori-scope-and-sequence/ /observations-for-teachers/ /parent-resources/ /picture-books/ /play-varieties-and-characteristics/ /play/ /practical-life-resources/ /resources/ /school-handbook/ /sensorial-resources/ /staff/ /the-culture-curriculum/ /the-english-curriculum/ /the-first-casa-dei-bambini/ /the-history-of-education/ /the-history-of-montessori-education/ /the-mathematics-curriculum/ /the-montessori-curriculum/ /the-practical-life-curriculum-2/ /the-prepared-environment/ /the-role-of-the-adult-resources/ /the-role-of-the-adult/ /the-role-of-the-assistant/ /the-sensorial-curriculum/ /the-story-of-san-lorenzo/ /timeline/ /websites/ /why-this-website/ - all OK
+Google Fonts stylesheet - 200 OK. #content, #top - in-page anchors, OK.
+
+Text/format checks passed: every word of the Word file present and in order (only Zankowksy->Zankowsky and miracle—but->miracle - but, both listed in the build log); titles blue as Word #0432FF, quotations black, no bold/italic/underline in Word; no images in Word (hero only, as template); nothing off screen at any width; nothing overlapping text or the blue band; titles' last word stays with the PDF badge at 768/641/390.
+
+FAULTS
+390 - "0 to 3 Language Acquisition" entry, end of quotation: the 24px author gap wraps to the start of the line, so "Claudine J Campanelli." starts indented.
+390 - "The Importance of Writing Before Reading" entry, end of quotation: same, "Tahzeem Ryan." starts indented by the wrapped 24px gap.
+All widths - "Differential Effects of Home Literacy Experiences" entry: Word has a wide gap (8 spaces) before "Sénéchal, LeFevre, Thomas, Daley." like the other author lines, but the page has a single space, so this author line is not set off like the other entries' author lines.
+FAULTS SEEN: 3

@@ -1,0 +1,13 @@
+Resources 3 rebuilt from the merged Word file of 23 Dec (Moveable Alphabet history and resources added; Resources 8 removed).
+Table of contents in two columns.
+Shop list spaced like the rest of the text (the 14 removed).
+Classroom image row gaps doubled (23 Dec 21:40); French class row gaps 1.5x (24 Dec 08:30).
+What Order to Introduce Letters its own entry; letter groups in Word's columns.
+Evolution titles spaced as in the essay template (23 Dec 21:46).
+Five images 160 wide (23 Dec 21:50).
+Third image of the children row deleted (24 Dec 08:29).
+Less space under Hypotheses (08:31); Ogham chart level with its last line (08:32); The Language of the Woods in blue (08:33).
+More space above the bureau typographique paragraph (09:10).
+Dead NAMC PDF link replaced with the NAMC article on the large movable alphabet.
+Template: the Resources spacing script reads only the text just above each spaced line (owner 24 Dec 10:56 "yes"); Resources 1-7 unchanged to 1 px.
+Phones: the two Origin book images sit at their final 150 height from the start, so the page no longer grows after scrolling.

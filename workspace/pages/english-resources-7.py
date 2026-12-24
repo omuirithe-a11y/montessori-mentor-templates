@@ -29,6 +29,7 @@ def _word():
     return docx.Document(f), qn
 
 
+from bs4 import NavigableString
 def POST_MAIN(main, s, report):
     from bs4 import BeautifulSoup
     D, qn = _word()
@@ -258,6 +259,19 @@ var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,1
         _n += 1
     assert _n == 8, ('entries', _n)
     report.append(('settings', 'each blue title an entry with its quotation', str(_n)))
+    # 22 Dec review 1: Word sets the Senechal author line off with a wide gap (8 spaces), as the other author lines (tab, span.mm-lsp)
+    import re as _re
+    for _t in main.find_all(string=_re.compile(r'\u2019 S\u00e9n\u00e9chal, LeFevre')):
+        _i = _t.index('\u2019 S\u00e9n\u00e9chal') + 1
+        _a, _b = _t[:_i], _t[_i + 1:]
+        _sp = BeautifulSoup('<span class="mm-lsp"> </span>', 'html.parser').span
+        _n1 = NavigableString(_a); _n2 = NavigableString(_b)
+        _t.replace_with(_n1); _n1.insert_after(_sp); _sp.insert_after(_n2)
+        report.append(('settings', 'wide gap before "Senechal, LeFevre, Thomas, Daley." (Word: 8 spaces)', ''))
+    # 22 Dec review 1: a gap that wraps to the start of a line takes no width there (390: "Claudine J Campanelli." / "Tahzeem Ryan." indented)
+    main.append(BeautifulSoup("""<script id="mm-lspwrap-js">(function(){function go(){[].forEach.call(document.querySelectorAll('main span.mm-lsp'),function(s){s.style.removeProperty('width');
+var b=s.parentElement;while(b&&getComputedStyle(b).display==='inline')b=b.parentElement;if(!b)return;var l=b.getBoundingClientRect().left+parseFloat(getComputedStyle(b).paddingLeft||0),r=s.getBoundingClientRect();if(r.width&&r.left<=l+1)s.style.setProperty('width','0','important');})}
+var T=[];function later(){T.forEach(clearTimeout);T=[0,300,1000,2500,5000,8000,11000,13000].map(function(ms){return setTimeout(go,ms)})}later();addEventListener('DOMContentLoaded',later);addEventListener('resize',later)})();</script>""", 'html.parser').script)
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style (as 8.1 and Culture Resources): %d entries' % len(main.select('div.res-entry')), ''))
 
 

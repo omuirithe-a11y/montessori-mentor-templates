@@ -1,0 +1,49 @@
+Resources 5 - The Pink, Blue and Green Series - independent full review 2 (22 Dec 2026)
+Page: /home/claude/r5/pv/p/english-resources-5/index.html (same file as build b20 preview) | Word: /home/claude/r5/src/3.5.5.docx (+ PDF) | Template: Resources Code Template.html (finished page in use: english-resources-3)
+Rendered with Playwright chromium at 1440, 1024, 768, 641, 390 (15 s wait, full-page shots cut into 57 pieces, all looked at), plus measurements in the browser.
+
+LINKS (24 links on the page, 22 addresses, same order and same addresses as Word except the 2 allowed archive copies; tested from the shell)
+1. https://www.blog.montessoriforeveryone.com/montessori-basics-8-pink-blue-and-green-series/ - first try no answer in 25 s, retry 200 "Montessori Basics 8: Pink, Blue, and Green Series" - OK
+2. http://www.ourmontessorihome.com/montessori-pink-series/ - 200 "Montessori Pink Series" - OK
+3. https://montessorimommyme.wordpress.com/2021/07/18/the-green-language-series-alisons-montessori/ - 200 "The Green Language Series, Alison's Montessori" - OK
+4. http://web.archive.org/web/20260616220707/https://mymontessorimoments.com/pink-blue-and-green-series-in-montessori/ (allowed archive copy; Word's own address still redirects to a hugedomains.com "domain for sale" page) - web.archive.org is refused by this workspace's own egress policy (403 "Blocked by egress policy", x-block-reason hostname_blocked), not by the archive; archive.org's availability API reports this exact capture, status 200, 16 Jun 2026 - OK (not opened from here)
+5. https://montessoriforhomeschoolers.com/pages/reading-collection - 200 "Reading Collection" - OK
+6. https://www.montessorird.com/pink-reading-series/ - 200 "How the Montessori Pink Reading Series Works" - OK
+7. https://momtessorilife.com/2018/03/28/beginning-reading-with-the-montessori-pink-series/ - 429 (WordPress.com rate limit); WordPress public API: published at this URL, "Beginning Reading with the Montessori Pink Series" - OK
+8. https://momtessorilife.com/2018/05/09/teaching-consonant-blends-with-the-montessori-blue-series/ - 429 as above; API: published, "Teaching Consonant Blends with the Montessori Blue Series" - OK
+9. https://momtessorilife.com/2018/06/27/building-blends-phonograms-and-digraphs-with-the-montessori-green-series/ - 429 as above; API: published, "Building Blends, Phonograms, and Digraphs with the Montessori Green Series" - OK
+10. https://thehelpfulgarden.blogspot.com/2011/11/montessori-pink-reading-series.html - 200 "Montessori Pink Reading Series" - OK
+11. https://thehelpfulgarden.blogspot.com/2018/03/blue-reading.html - 200 "Blue Reading" - OK
+12. https://thehelpfulgarden.blogspot.com/search/label/Green%20Reading - 200 "Green Reading" - OK
+13. https://www.thehelpfulgarden.blog/blog/montessoripinkreadingseries - 200 "All About the Montessori Pink Reading Series" - OK
+14. https://www.mwei.edu.au/wp-content/uploads/2021/03/MWEI-30th-Anniversary-Book.pdf - 200 application/pdf, 4.0 MB, real PDF - OK
+15. http://www.mwei.edu.au - 200 (https://www.mwei.edu.au/) "Montessori World Education Institute" - OK
+16. https://www.youtube.com/watch?v=TcU8UjduWoU&list=PL8rB1_L0vhfo_Taiz26ShkUDCtXcoYgbO - 200; noembed: "01 Preparing Children to Read"; playlist page "Montessori Reading Course - montessoriworld.org" - OK
+17. https://draft.blogger.com/blogin?u=http://whatdidwedoallday.blogspot.com/2010/09/better-language-approach-for-montessori_21.html&pli=1 ("blog post") - 200 Google sign-in: private blog (invitation only, as her own text says) - not dead by the rules
+18. http://whatdidwedoallday.blogspot.com/2010/02/homfray-video-word-analysis-and.html ("Homfray's", and again "Homfray video") - Google sign-in (private blog) - not dead by the rules
+19. http://whatdidwedoallday.blogspot.com/2009/07/language-tips-and-tricks.html ("word drawers over at My Montessori Journey", and again "Language Tips and Tricks") - Google sign-in (private blog) - not dead by the rules
+20. http://web.archive.org/web/20150709230616/http://faculty.fullerton.edu:80/syen/mts/lang/_link.htm ("Shu-Chen album"; allowed archive copy; Word's own host faculty.fullerton.edu still does not resolve) - web.archive.org blocked by this workspace's egress policy as in 4; archive.org API reports this exact capture, status 200, 9 Jul 2015 - OK (not opened from here)
+21. http://whatdidwedoallday.blogspot.com/2010/03/whats-on-shelf.html ("Here is a link") - Google sign-in (private blog) - not dead by the rules
+22. http://whatdidwedoallday.blogspot.com/2010/09/better-language-approach-for-montessori_21.html (bare address at the end) - Google sign-in (private blog) - not dead by the rules
+Dead: 0 (both dead Word addresses already replaced by the allowed archive copies). Private blog behind sign-in: 6 links (17-19, 21, 22).
+
+THE 7 FAULTS OF REVIEW 1 - all fixed
+1. Dwyer dash lists: now bullet lists with dashes (9 and 3 items), all widths - fixed
+2. Margaret Homfray: 16 px between paragraphs (17 at 390) - fixed
+3. Dwyer blog post: 8 px between paragraphs (9 at 390) - fixed
+4. Montessori for Everyone -> Our Montessori Home: 32 px like the other source entries (34 at 390) - fixed
+5. Pink Series Sequence: wrapped right-column text stays in the right column at 768 and 641 (two columns at 641 and up; one run-on line per item at 390 as on phones) - fixed
+6. "Blue Series here" (641, 390) and "www.mwei.edu.au" (641, 390) start at the text edge when they wrap - fixed
+7. Helpful Garden: tab gap before "Pink" now the same wide gap as the others (1440-641) - fixed
+
+NOTES (not counted as faults)
+- Text: every word, link, italic and bold of Word present and in order. Differences: the 2 allowed typo fixes and 7 en dashes made short dashes; "find humor in", "practiced continuously", "any reading program" keep Word's spelling as allowed.
+- Colours as Word/PDF (red source names, blue labels, pink/blue/green Helpful Garden links, blue MWEI names). Word's underline on the Homfray text has no type and the PDF shows none; the page shows none.
+- Images: all 19 load, right of their bold headings with the top 5 px above the heading's first line at 1440-641; stacked above their headings at 390. Nothing off screen at any width (page width = window width). PDF badge stays with "free" at every width.
+- Contents box: empty, hidden by the template rule; its title is 20 px at every width.
+
+FAULTS
+1440, 1024, 768, 641, 390 - before "Pink, Blue and Green vs Dwyer": Word/PDF draw a line picture there (top of PDF page 6; build log b20 also lists it) but the page has no beige line between "The following blog post ... many useful links." and the red "Pink, Blue and Green vs Dwyer".
+390 - end of the page: the closing beige line after "http://whatdidwedoallday.blogspot.com/2010/09/better-language-approach-for-montessori_21.html" is covered by the blue footer band (band top 0.2 px above the line's top, margin-top -57.8 px), so it does not show; at 1440-641 it shows 22-24 px above the band.
+1440 - after "https://www.thehelpfulgarden.blog/blog/montessoripinkreadingseries": the beige line is only 12 px below image 19 (18 px below the text), against 27-31 px above every other beige line; the image nearly touches the line.
+FAULTS SEEN: 3

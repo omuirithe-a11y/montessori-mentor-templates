@@ -1,4 +1,5 @@
 # 3.5.1 English Resources 1 - Curriculum/Scope and Sequence, Montessori - page settings (21 Dec 2026), made from 8.4 Websites' settings
+NO_TOC = True   # 23 Dec 19:11 (owner): "Resources 1 - delete the table of contents"
 # (pages/websites.py: the same Resources-template entry style - red names, blue titles, PDF badges, green headings).
 # Word: Drive 1EAr5tAFTAhr2Hf1HzNr07nJMnD3gGPHP (20417 bytes, saved 11 Nov 2026, sha256 c25801a0...); PDF 1khYAJLjuM92mKPkEkmKRJ3qSOAGahCMM (a1de4bbe...)
 # No images in the Word file, so no faces step.

@@ -8,12 +8,12 @@ mkdir -p /home/claude/r6/build
 python3 tools/build_page.py \
   --docx /home/claude/r6/src/3.5.6.docx --pdf /home/claude/r6/src/3.5.6.pdf \
   --template resources \
-  --title "Resources 6 - Handwriting and Cursive" \
+  --title "Resources 6 - Handwriting" \
   --folder english-resources-6 \
   --menu-from /home/claude/r1/live/the-english-curriculum/index.html \
   --hero /home/claude/r1/src/hero/english-hero.jpg \
   --section-href /the-montessori-curriculum/ \
-  --no-faces "a diagram and two stock pictures, no people" \
+  --no-blur /home/claude/r6/english-resources-6-no-blur.json \
   --settings pages/english-resources-6.py \
   --out /home/claude/r6/build/$B > /home/claude/r6/build/$B.log 2>&1
 tail -5 /home/claude/r6/build/$B.log

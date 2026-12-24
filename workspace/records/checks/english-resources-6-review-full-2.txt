@@ -1,0 +1,43 @@
+english-resources-6 - independent full review 2 (22 Dec 2026)
+Page: /home/claude/r6/pv/p/english-resources-6/index.html (build b10 preview)
+Against: 3.5.6.docx / 3.5.6.pdf, Resources Code Template.html (page CSS = template + 3 page-only rules: mm-page, mm-klemm-css, mm-quill-css), english-resources-3 as the template in use.
+Method: links tested from the shell with curl (max 4 at a time, Chrome UA; no WebFetch/WebSearch). Rendered with Playwright chromium at 1440, 1024, 768, 641, 390 (15 s wait), full-page screenshots cut into pieces, every piece looked at; positions measured in the browser.
+
+LINKS (22 in Word, 22 on the page, same text and order; only no. 15 has a new address, as agreed)
+1  PDF (Joosten) https://files.eric.ed.gov/fulltext/EJ1094700.pdf - 200 application/pdf (%PDF) - OK
+2  PDF (Handwriting Checklist.) https://www.hertfordshire.gov.uk/.../spld-checklist-handwriting.pdf - 200 application/pdf - OK
+3  PDF (Identifying Writing Difficulties) https://www.hertfordshire.gov.uk/.../writing-difficulties-doc-883-kb.pdf - 200 application/pdf - OK
+4  The Importance of Teaching Handwriting (readingrockets.org) - 200, title matches - OK
+5  The Teaching of Handwriting (education.stateuniversity.com) - 200, title "Teaching of Handwriting - The Eighteenth Century..." - OK
+6  two case studies (nha-handwriting.org.uk case-study-comparison-using-dash) - 200, title "Case Study: Comparison Using DASH" - OK
+7  Ages and Key Stages - The National Curriculum for England (nha-handwriting.org.uk) - 200, title "Ages and Key Stages" - OK
+8  Useful Resources (nha-handwriting.org.uk/handwriting/providing-help/) - 200, title "Useful Resources" - OK
+9  PDF (How Handwriting Trains the Brain, squarespace) - 200 application/pdf - OK
+10 PDF (What's Lost as Handwriting Fades, casaverams.com) - 200 application/pdf - OK
+11 Handwriting (alldayprimary.com) - 200, title "Handwriting - All-Day Primary" - OK
+12 PDF (Klemm, nildcanada.org) - 200 application/pdf - OK
+13 Biological and Psychology Benefits of Learning Cursive (psychologytoday.com) - 200 after redirect to /us/blog/..., title matches - OK
+14 What Learning Cursive Does for Your Brain (waldorftoday.com) - 200, title matches - OK
+15 PDF (Blumenfeld) https://campconstitutionmedia.s3.us-east-1.amazonaws.com/Articles/Benefits%20of%20Cursive%20Writing.pdf - 200 application/pdf, text "The Benefits of Cursive Writing / By Sam Blumenfeld" - OK (new address in place)
+16 PDF (NIH, PMC7399101) - 200 text/html "Checking your browser - reCAPTCHA" (NIH bot check before the PDF) - OK (alive)
+17 PDF (Summary Of Advantages Of Cursive Handwriting, lighthouseedservices.net) - 200 application/pdf - OK
+18 Ten Reasons People Still Need Cursive (thefederalist.com) - 200, title matches - OK
+19 PDF (Why Learn Cursive Writing?, legislature.ky.gov) - 200 application/pdf - OK
+20 frequently asked questions https://www.newamericancursive.com/faq/ - 200 "One moment, please..." (host's JavaScript bot check; review 1 got the FAQ page) - OK (alive)
+21 Top 10 Reasons to Learn Cursive (memoriapress.com) - 200, title matches - OK
+22 New American Cursive (memoriapress.com curriculum) - 200, title matches - OK
+
+REVIEW 1 FAULTS
+1 (390 quill gap) - FIXED: 37 px from "Texas A&M University" to the quill (other stacked images 34-35 px above, 25 px below).
+2 (Klemm opening quote) - FIXED: the opening quotation mark is blue rgb(4,50,255), the rest black, at all widths.
+3 (dead Blumenfeld PDF) - FIXED: link 15 now the S3 address, 200 application/pdf, same document.
+
+CHANGES SINCE REVIEW 1
+- Contents title "Table of contents" 20 px, green, at 1440/1024/768/641/390; entries 18 px. Left edge equal to the section heading at every width (150/40/40/40/24 px).
+
+CHECKED AND FOUND RIGHT
+- Every word of the Word file present and in order; only the allowed changes (title 6, Hertfordshire, Grapheme-Phoneme, "reviewing.", en dash -> hyphen in "Handwriting - Cursive").
+- Red names, blue titles, black text, green section heading, bold Composition/Transcription, black "(USA)" - as in Word.
+- Images on the right beside their text at 1440/1024/768/641: diagram top within 5 px of the "Composition" line, document image level with "William Klemm", quill within 4 px of "Sam Blumenfeld"; stacked at 390 with even gaps. No text overlaps an image; nothing overlaps the blue band or hero.
+- PDF badges stay with the title's last word at 641 and 390; no horizontal overflow at any width (scrollWidth = width); entry spacing even.
+NO FAULTS SEEN

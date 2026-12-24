@@ -1,0 +1,42 @@
+Resources 5 - The Pink, Blue and Green Series - independent full review 1 (22 Dec 2026)
+Page: /home/claude/r5/pv/p/english-resources-5/index.html (same as build b9 preview) | Word: /home/claude/r5/src/3.5.5.docx (+ PDF) | Template: Resources Code Template.html
+Rendered with Playwright chromium at 1440, 1024, 768, 641, 390 (15 s wait, full-page shots cut into 76 pieces, all looked at).
+
+LINKS (24 links on the page, 22 addresses, all in the same order and with the same addresses as Word; tested from the shell)
+1. https://www.blog.montessoriforeveryone.com/montessori-basics-8-pink-blue-and-green-series/ - first try 429 (rate limit), retry 200 "Montessori Basics 8: Pink, Blue, and Green Series" - OK
+2. http://www.ourmontessorihome.com/montessori-pink-series/ - 200 "Montessori Pink Series" - OK
+3. https://montessorimommyme.wordpress.com/2021/07/18/the-green-language-series-alisons-montessori/ - 200 "The Green Language Series, Alison's Montessori" - OK
+4. https://mymontessorimoments.com/pink-blue-and-green-series-in-montessori/ - DEAD: domain parked, redirects to a hugedomains.com "domain for sale" page. Proposed replacement (same article, archived copy): http://web.archive.org/web/20260616220707/https://mymontessorimoments.com/pink-blue-and-green-series-in-montessori/ (the archive's API reports a status-200 capture of 16 Jun 2026; the archive page itself could not be opened from this workspace, and no live copy was found - search engines refuse shell queries)
+5. https://montessoriforhomeschoolers.com/pages/reading-collection - 200 "Reading Collection - Montessori for Homeschoolers" - OK
+6. https://www.montessorird.com/pink-reading-series/ - 200 "How the Montessori Pink Reading Series Works" - OK
+7. https://momtessorilife.com/2018/03/28/beginning-reading-with-the-montessori-pink-series/ - 429 rate-limit page (WordPress.com script block); WordPress public API: post published at this exact URL - OK
+8. https://momtessorilife.com/2018/05/09/teaching-consonant-blends-with-the-montessori-blue-series/ - 429 as above; API: published at this URL - OK
+9. https://momtessorilife.com/2018/06/27/building-blends-phonograms-and-digraphs-with-the-montessori-green-series/ - 429 as above; API: published at this URL - OK
+10. https://thehelpfulgarden.blogspot.com/2011/11/montessori-pink-reading-series.html - 200 "Montessori Pink Reading Series" - OK
+11. https://thehelpfulgarden.blogspot.com/2018/03/blue-reading.html - 200 "Blue Reading" - OK
+12. https://thehelpfulgarden.blogspot.com/search/label/Green%20Reading - 200 "Green Reading" - OK
+13. https://www.thehelpfulgarden.blog/blog/montessoripinkreadingseries - 200 "All About the Montessori Pink Reading Series" - OK
+14. https://www.mwei.edu.au/wp-content/uploads/2021/03/MWEI-30th-Anniversary-Book.pdf - 200 (PDF) - OK
+15. http://www.mwei.edu.au - 200 (https://www.mwei.edu.au/) - OK
+16. https://www.youtube.com/watch?v=TcU8UjduWoU&list=PL8rB1_L0vhfo_Taiz26ShkUDCtXcoYgbO - 200; noembed: "01 Preparing Children to Read"; playlist "Montessori Reading Course - montessoriworld.org" - OK
+17. https://draft.blogger.com/blogin?u=http://whatdidwedoallday.blogspot.com/2010/09/better-language-approach-for-montessori_21.html&pli=1 ("blog post") - 200 Google sign-in page: the blog is private (invitation only, as her own text says) - not dead by the rules
+18. http://whatdidwedoallday.blogspot.com/2010/02/homfray-video-word-analysis-and.html ("Homfray's", and again "Homfray video") - Google sign-in (private blog) - not dead by the rules
+19. http://whatdidwedoallday.blogspot.com/2009/07/language-tips-and-tricks.html ("word drawers over at My Montessori Journey", and again "Language Tips and Tricks") - Google sign-in (private blog) - not dead by the rules
+20. http://faculty.fullerton.edu/syen/mts/lang/_link.htm ("Shu-Chen album") - DEAD: the host faculty.fullerton.edu no longer exists (DNS NXDOMAIN; fullerton.edu itself is up). Proposed replacement (same page, archived copy): http://web.archive.org/web/20150709230616/http://faculty.fullerton.edu:80/syen/mts/lang/_link.htm (archive API reports a status-200 capture of 9 Jul 2015; not opened from here)
+21. http://whatdidwedoallday.blogspot.com/2010/03/whats-on-shelf.html ("Here is a link") - Google sign-in (private blog) - not dead by the rules
+22. http://whatdidwedoallday.blogspot.com/2010/09/better-language-approach-for-montessori_21.html (bare address at the end) - Google sign-in (private blog) - not dead by the rules
+Dead: 2 (items 4 and 20). Private blog behind sign-in: 6 links (items 17-19, 21, 22).
+
+NOTES (not counted as faults)
+- Text: every word, link, italic and bold of Word is present and in order. Differences: the 2 allowed typo fixes, 7 en dashes made short dashes, and UK spellings "practised", "programme", "humour" (build log, site UK-English rule). Doubt for the owner: that Helpful Garden overview reads like the Helpful Garden/Foresight wording ("sets Foresight apart"); if she counts it as a quotation those 3 words should keep their spelling.
+- Images: all 19 load, right of their bold headings, top level with the heading's first line (within 5 px) at 1440-641; stacked full-width above their headings at 390. Nothing overlaps text or the blue bands; nothing off screen at any width; the PDF badge stays with "free".
+
+FAULTS
+1440, 1024, 768, 641, 390 - "Pink, Blue and Green vs Dwyer": the two dash-bullet lists in Word ("one box of pictures..." 9 items; "sentence cards using the words..." 3 items) are shown as numbered lists 1-9 and 1-3.
+1440, 1024, 768, 641, 390 - "Margaret Homfray": the 7 paragraphs from "As part of the celebration..." to "We are proud to continue..." have no gap between them (0 px); Word puts 12 pt after each and the PDF shows clear paragraph gaps.
+1440, 1024, 768, 641, 390 - "Pink, Blue and Green vs Dwyer": the blog post's paragraphs run on with no gap (0 px); Word puts 6 pt after each and the PDF shows the gaps.
+1440, 1024, 768, 641, 390 - top of the page: gap between "Montessori for Everyone" entry and "Our Montessori Home" is 48 px (50 at 390), every other gap between source entries is 32 px (34 at 390); Word has the same single blank line between all of them.
+768, 641 - "Pink Series Sequence of Materials": right-column text that wraps continues under the left column (768: items 6, 7, 10, 14, 15; 641: items 4-11, 14, 15, 17), e.g. "packet)" under "Matching".
+641, 390 - wrapped lines start with a tab-gap indent: "Blue Series here" (MOMtessori Life) and "www.mwei.edu.au" (30th Anniversary e-Book) begin about 24 px in from the text edge.
+1440, 1024, 768, 641 - "The Helpful Garden": the tab after "Montessori Reading Series" is shown as a single space before "Pink", while the other tabs on that line are wide gaps (Word/PDF show a tab gap there; 390 is fine).
+FAULTS SEEN: 7

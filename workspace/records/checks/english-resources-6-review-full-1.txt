@@ -1,0 +1,43 @@
+english-resources-6 - independent full review 1 (22 Dec 2026)
+Page: /home/claude/r6/pv/p/english-resources-6/index.html (build b5)
+Against: 3.5.6.docx / 3.5.6.pdf, Resources Code Template.html, english-resources-3 as the template in use.
+Method: links tested from the shell with curl (max 4 at a time, Chrome UA; no WebFetch/WebSearch). Page rendered with Playwright chromium at 1440, 1024, 768, 641, 390 (15 s wait after load), full-page screenshots cut into pieces and every piece looked at; positions measured in the browser.
+
+LINKS (22 in Word, 22 on the page, same text, same addresses, same order)
+1  PDF (Joosten) https://files.eric.ed.gov/fulltext/EJ1094700.pdf - 200 application/pdf - OK
+2  PDF (Handwriting Checklist.) https://www.hertfordshire.gov.uk/microsites/local-offer/media-library/documents/resource-area-documents/spld-checklist-handwriting.pdf - 200 application/pdf - OK
+3  PDF (Identifying Writing Difficulties) https://www.hertfordshire.gov.uk/microsites/local-offer/media-library/documents/writing-difficulties-doc-883-kb.pdf - 200 application/pdf - OK
+4  The Importance of Teaching Handwriting https://www.readingrockets.org/topics/writing/articles/importance-teaching-handwriting - 200, title "The Importance of Teaching Handwriting | Reading Rockets" - OK
+5  The Teaching of Handwriting https://education.stateuniversity.com/pages/2027/Handwriting-Teaching.html - 200, title "Teaching of Handwriting - The Eighteenth Century..." - OK
+6  two case studies https://nha-handwriting.org.uk/handwriting/case-studies/case-study-comparison-using-dash/ - 200, title "Case Study: Comparison Using DASH" - OK
+7  Ages and Key Stages - The National Curriculum for England https://nha-handwriting.org.uk/handwriting/help-for-teachers/ages-and-key-stages/ - 200, title "Ages and Key Stages" - OK
+8  Useful Resources https://nha-handwriting.org.uk/handwriting/providing-help/ - 200, title "Useful Resources" - OK
+9  PDF (How Handwriting Trains the Brain) https://static1.squarespace.com/static/5963b197893fc05e623bac64/t/5b560fe370a6ad648ffada7b/1532366820224/How+Handwriting+Trains+the+Brain.pdf - 200 application/pdf - OK
+10 PDF (What's Lost as Handwriting Fades) https://www.casaverams.com/public/articles/stories/nyt_A130-What's%20Lost%20as%20Handwriting%20Fades.pdf - 200 application/pdf - OK
+11 Handwriting https://www.alldayprimary.com/handwriting - 200, title "Handwriting - All-Day Primary" - OK
+12 PDF (Why Writing by Hand Could Make You Smarter) https://nildcanada.org/wp-content/uploads/2020/12/Why-Writing-by-Hand-Could-Make-You-Smarter-by-William-Klemm-1.pdf - 429 to a plain request (rate limit); a ranged request returned 206 application/pdf starting %PDF-1.6 - OK (alive)
+13 Biological and Psychology Benefits of Learning Cursive http://www.psychologytoday.com/blog/memory-medic/201308/biological-and-psychology-benefits-learning-cursive - 200 after redirect to https://www.psychologytoday.com/us/blog/memory-medic/201308/biological-and-psychology-benefits-of-learning-cursive, title matches - OK
+14 What Learning Cursive Does for Your Brain https://www.waldorftoday.com/2013/06/what-learning-cursive-does-for-your-brain-cursive-writing-makes-kids-smarter/ - 200, title matches - OK
+15 PDF (Blumenfeld, The Benefits of Cursive Writing) http://blumenfeld.campconstitution.net/Articles/Benefits%20of%20Cursive%20Writing.pdf - DEAD: host no longer exists (DNS "Could not resolve host"; campconstitution.net now redirects to campconstitution.org).
+   Proposed replacement (same document, checked: 2-page PDF "The Benefits of Cursive Writing / By Sam Blumenfeld", 200 application/pdf), from Camp Constitution's own "Sam Blumenfeld Archives" (linked from https://campconstitution.org/the-weekly-sam-faith-and-education-by-samuel-l-blumenfeld/):
+   https://campconstitutionmedia.s3.us-east-1.amazonaws.com/Articles/Benefits%20of%20Cursive%20Writing.pdf
+   (Archived copy also exists: http://web.archive.org/web/20250814142137/http://blumenfeld.campconstitution.net/Articles/Benefits%20of%20Cursive%20Writing.pdf)
+16 PDF (The Importance of Cursive Handwriting Over Typewriting...) https://pmc.ncbi.nlm.nih.gov/articles/PMC7399101/pdf/fpsyg-11-01810.pdf - 200 text/html "Preparing to download ..." (NIH bot check before the PDF) - OK (alive)
+17 PDF (Summary Of Advantages Of Cursive Handwriting) http://www.lighthouseedservices.net/wpsite/wp-content/uploads/advantages_of_cursive_handwriting.pdf - 200 application/pdf - OK
+18 Ten Reasons People Still Need Cursive https://thefederalist.com/2015/02/25/ten-reasons-people-still-need-cursive/ - 200, title matches - OK
+19 PDF (Why Learn Cursive Writing?) https://apps.legislature.ky.gov/CommitteeDocuments/70/28836/29Feb2024%20-%20SB%20167%20Handout%20-%20Why%20Learn%20Cursive%20Writing.pdf - 200 application/pdf - OK
+20 frequently asked questions https://www.newamericancursive.com/faq/ - 200, title "FAQ - New American Cursive" - OK
+21 Top 10 Reasons to Learn Cursive https://www.memoriapress.com/articles/top-10-reasons-to-learn-cursive/ - 200, title matches - OK
+22 New American Cursive https://www.memoriapress.com/curriculum/penmanship/new-american-cursive/ - 200, title "New American Cursive - Memoria Press" - OK
+
+CHECKED AND FOUND RIGHT
+- Every word of the Word file present and in order; allowed changes only (title 6, Hertfordshire, Grapheme-Phoneme, "reviewing.", en dash in "Handwriting – Cursive" made a hyphen as the build log lists).
+- Red names, blue titles, black text, green section heading, bold "Composition"/"Transcription", black "(USA)" after the red name - as in Word. Word's italic exists only on empty paragraph marks (nothing visible).
+- Images 1-3 on the right beside the text as in the PDF (1 beside "Composition", 2 beside William Klemm, 3 beside Sam Blumenfeld); tops level with the first line beside them at 1440/1024/768/641 (within 1-5 px of the line box); stacked full-width-left on 390. No text overlaps an image; nothing overlaps the blue band.
+- PDF badges stay with the title's last word at 641 and 390. No horizontal overflow at any width (scrollWidth = width).
+
+FAULTS
+1. 390 (phone), Handwriting - Cursive section, image 3 (quill) above "Sam Blumenfeld": the gap above it is only 12 px from Klemm's last line ("Texas A&M University") against 24-28 px above the other stacked images and 30-34 px between entries, so it sits tight under the Klemm entry and looks attached to it rather than to Blumenfeld.
+2. All widths, William Klemm entry, line "'In surprising studies, researchers find benefits to setting keyboards aside.'": in Word the opening quotation mark is blue (0432FF) and the rest black; on the page the whole line is black (the build log says this line keeps Word's colours). One character - owner may prefer black; flagging as a colour difference from Word.
+3. All widths, Sam Blumenfeld entry: the PDF link is dead (host blumenfeld.campconstitution.net no longer exists) - replacement proposed above in LINKS item 15.
+FAULTS SEEN: 3

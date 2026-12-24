@@ -23,7 +23,13 @@ try:
 except FileNotFoundError:
     pass
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
-def test(u):
+def test(u):   # 24 Dec 2026: a 429 (site rate limit) is retried twice, 8 s apart, before it counts as a failure
+    for _ in range(3):
+        u2, code = test1(u)
+        if code != '429': return u2, code
+        __import__('time').sleep(8)
+    return u2, code
+def test1(u):
     try:
         r = subprocess.run(['curl', '-s', '-L', '-m', '25', '-A', UA, '-o', '/dev/null', '-w', '%{http_code} %{url_effective}', u],
                            capture_output=True, text=True, timeout=40)

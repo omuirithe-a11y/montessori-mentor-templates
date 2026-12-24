@@ -1,0 +1,29 @@
+english-resources-7 - independent full review 2 - 22 Dec 2026
+Page: /home/claude/r7/pv/p/english-resources-7/index.html (same as build b8 preview) | Word: /home/claude/r7/src/3.5.7.docx (+ .pdf) | Template: Resources Code Template.html, r3 as reference
+Rendered with Playwright chromium at 1440, 1024, 768, 641, 390 (15 s wait), full-page shots cut into pieces and all viewed.
+
+LINKS
+Content links (all 8 Word links present, on "PDF", in Word order, same addresses as Word):
+1 https://www.montessori.org/wp-content/uploads/2021/09/Bibliography-Writing-Reading-in-the-Montessori-Classroom.pdf - 200, PDF 3 pages (Caldwell bibliography) - OK
+2 https://amshq.org/wp-content/uploads/2019/01/school-wide-reading-assessment-in-a-montessori-program.pdf - 200, PDF (Zankowsky position paper) - OK
+3 https://digitalcommons.liu.edu/cgi/viewcontent.cgi?article=1028&context=post_fultext_dis - 403 Cloudflare "Just a moment..." bot check, not dead - OK (live)
+4 https://pmc.ncbi.nlm.nih.gov/articles/PMC7658343/pdf/fpsyg-11-555654.pdf - 200 to PMC "Preparing to download" bot page, not dead - OK (live). Owner note from review 1 still stands (not a page fault, page matches Word): PMC7658343 is a 2020 Frontiers in Psychology paper, not the Senechal et al. 1998 paper the entry describes
+5 https://www.researchgate.net/profile/Anne-Cunningham-9/publication/13845653_Early_Reading_Acquisition_and_Its_Relation_to_Reading_Experience_and_Ability_10_Years_Later/links/02bfe510ff38d02c58000000/Early-Reading-Acquisition-and-Its-Relation-to-Reading-Experience-and-Ability-10-Years-Later.pdf - 403 ResearchGate "Temporarily Unavailable" bot block, not dead - OK
+6 https://journals.ku.edu/jmr/article/download/21686/19534/66197 - 200, PDF 11 pages (Newman and Archer) - OK
+7 https://minds.wisconsin.edu/bitstream/handle/1793/74007/TahzeemRyan.pdf - 200 after redirect to minds.wisc.edu bitstream, PDF (Tahzeem Ryan) - OK
+8 https://www.researchgate.net/publication/325058864_Picture_Books_in_Preschool - 403 ResearchGate "Temporarily Unavailable" bot block, not dead - OK
+Dead links: none, so no replacements proposed.
+Site links (menu/header/footer): 43 addresses on https://montessorimentor.co.uk, all 200 with the right page title - all OK:
+/ /a-montessori-journey/ /administration/ /aun-aprendo/ /beginning-of-the-year-for-teachers/ /biography/ /books-by-montessori/ /books-of-interest/ /classroom-management/ /culture-resources/ /curriculum-scope-and-sequence-resources/ /essential-elements-resources/ /essential-elements/ /glossary/ /mathematics-resources/ /montessori-scope-and-sequence/ /observations-for-teachers/ /parent-resources/ /picture-books/ /play-varieties-and-characteristics/ /play/ /practical-life-resources/ /resources/ /school-handbook/ /sensorial-resources/ /staff/ /the-culture-curriculum/ /the-english-curriculum/ /the-first-casa-dei-bambini/ /the-history-of-education/ /the-history-of-montessori-education/ /the-mathematics-curriculum/ /the-montessori-curriculum/ /the-practical-life-curriculum-2/ /the-prepared-environment/ /the-role-of-the-adult-resources/ /the-role-of-the-adult/ /the-role-of-the-assistant/ /the-sensorial-curriculum/ /the-story-of-san-lorenzo/ /timeline/ /websites/ /why-this-website/
+Google Fonts stylesheet - 200 OK. fonts.googleapis.com / fonts.gstatic.com roots are preconnect hints only (404 at the bare root is normal), not links. #content, #top - in-page anchors, OK.
+
+Review 1 faults - all fixed:
+1 (390, 0 to 3 Language Acquisition): "Claudine J Campanelli." now starts at the text edge (gap set to 0 when it falls at a line start); also at the text edge at 1024 where it wraps - fixed.
+2 (390, The Importance of Writing Before Reading): "Tahzeem Ryan." now starts at the text edge - fixed.
+3 (all widths, Differential Effects): wide 24px gap before "Senechal, LeFevre, Thomas, Daley." like the other author lines - fixed.
+Other wrapped author lines (Zankowsky at 641, Simonsson at 768) also start at the text edge.
+
+Text/format checks passed: every word of the Word file present and in order (only Zankowksy->Zankowsky and miracle—but->miracle - but, both listed in the build log); titles blue #0432FF as Word, quotations black, no bold/italic/underline in Word or page; entry styles match r3 at 1440/768/390; no images in Word (hero only, as template); nothing off screen at any width; nothing overlapping text or the blue band; even spacing between entries; titles' last word stays with the PDF badge at all widths.
+
+FAULTS
+NO FAULTS SEEN

@@ -13,7 +13,7 @@ python3 tools/build_page.py \
   --menu-from /home/claude/r1/live/the-english-curriculum/index.html \
   --hero /home/claude/r1/src/hero/english-hero.jpg \
   --section-href /the-montessori-curriculum/ \
-  --no-faces "online printable cards (Foresight Montessori) and stock pictures, no classroom photos; owner 22 Dec 11:40: image 2 is an online image no blurring needed" \
+  --no-blur /home/claude/r5/english-resources-5-no-blur.json \
   --settings pages/english-resources-5.py \
   --out /home/claude/r5/build/$B > /home/claude/r5/build/$B.log 2>&1
 tail -5 /home/claude/r5/build/$B.log
