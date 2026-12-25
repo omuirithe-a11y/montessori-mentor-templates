@@ -74,6 +74,13 @@ def POST_MAIN(main, s, report):
     close(); assert nt == len(TITLES), nt
     main.clear()
     main.append(BeautifulSoup(''.join('<section class="section">%s</section>' % ''.join(x) for x in secs), 'html.parser'))
+    # owner 25 Dec 18:47 "place the Lori Woellhaf article last instead of first", "Mihaly Csikszentmihalyi place first in that section" (Flow)
+    fl = main.find('h2', id='flow').parent; en = fl.select('.res-entry')
+    assert len(en) == 4 and 'Woellhaf' in en[0].h3.get_text() and 'Mihaly' in en[3].h3.get_text()
+    fl.h2.insert_after(en[3].extract()); fl.append(en[0].extract())
+    # owner 25 Dec 18:46 "the space here looks too large" (under the first entry): the template puts 66 after the first element of a page; here 50, as between the other entries
+    main.append(BeautifulSoup('<script id="mm-second-entry-gap"></script>', 'html.parser').script)
+    main.find('script', id='mm-second-entry-gap').string = "document.addEventListener('DOMContentLoaded',function(){var h=document.querySelectorAll('main h3.res-src')[1];if(h)h.setAttribute('data-gap','50');});"
     hr = [l['href'] for l in main.find_all('a', href=True)]
     assert not [x for x in hr if 'rhymeandreasonacademy' in x or '_tp=' in x or 'montessoridigital' in x], hr
     # his spacing: blue titles inside an entry 40 below the line above, the first one under a red name keeps the template's 25 (owner 25 Dec 07:40-07:42) - set by the template

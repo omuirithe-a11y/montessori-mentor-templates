@@ -1,2 +1,3 @@
 # the-three-hour-cycle-resources: every hand-set size, where it comes from (25 Dec 2026)
 font-size:0 | .mm-tsp{font-size:0 | the template's own setting for this hidden space before a PDF badge, as Anji Play (live)
+'data-gap','50' | setAttribute('data-gap','50') | owner 25 Dec 18:46 "the space here looks too large": 50, the space between the other entries

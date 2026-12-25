@@ -2,3 +2,4 @@
 1 | +<style id="mm-page">html body .hero{background-size:contain !important;background-repeat:no-repeat !important;background-color:#E9E0CE !important}html body main .mm-keep > .mm-tsp{font-size:0 !important}</style>
 1 | -<div class="hero" style="background-image:url()">
 1 | +<div class="hero" style="background-image:url();background-position:center 50%">
+1 | +<script id="mm-second-entry-gap">document.addEventListener('DOMContentLoaded',function(){var h=document.querySelectorAll('main h3.res-src')[1];if(h)h.setAttribute('data-gap','50');});</script>

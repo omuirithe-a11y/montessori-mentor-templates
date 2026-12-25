@@ -7,3 +7,8 @@
 - 25 Dec 18:24 "yes" - nothing on the page needs to be blurred (pages/the-three-hour-cycle-resources-noblur.json).
 - 25 Dec 18:44 preview https://claude.ai/artifact/2f5pwGsg6QcvPSV2vuK6eh (build b5), PREVIEW CHECK PASSED, separate reviewer's findings fixed (records/checks/the-three-hour-cycle-resources-review-25dec.txt). Waiting for his edits.
 - To check on the other Resources pages: the helper _runs (pages/books-by-montessori.py) drops the "#..." part of a Word link (w:anchor), so links to a page inside a book may open at its top. Found here on "Pp. 97+" (#Page_97), fixed on this page only.
+- 25 Dec 18:46 (screenshot, under "The Advanced Montessori Method") "the space here looks too large" - 66 to 50, as between the other entries, this page only
+- 25 Dec 18:47 "place the Lori Woellhaf article last instead of first" - done (Flow section)
+- 25 Dec 18:47 "Mihaly Csikszentmihalyi place first in that section" - done
+- 25 Dec 18:48 "no furtehr edits. prepare hostinger"
+- the-three-hour-cycle-resources-UPLOAD.zip sent 25 Dec 18:52, sha256 f2d2c201, GATE PASSED (records/checks/the-three-hour-cycle-resources-gate-25dec.txt)

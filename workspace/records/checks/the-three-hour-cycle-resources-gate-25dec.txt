@@ -1,0 +1,28 @@
+gate 19:56:15 the-three-hour-cycle-resources f2d2c201
+changes checked (the owner confirms this list):
+  New page: The Three-Hour Cycle Resources. His edits: the space under the first entry 66 to 50; Lori Woellhaf last in Flow; Mihaly Csikszentmihalyi first in Flow.
+owner's confirmation:
+  25 Dec 2026 18:48 Asia/Saigon: "no furtehr edits. prepare hostinger"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 2559, "4s": 2559, "scrolled": 2559, "largest margin": [54, "H3.material-name.res-src Maria Montessori"]}
+  ok
+height 390: {"1s": 4168, "4s": 4168, "scrolled": 4168, "largest margin": [58, "H3.material-name.res-src Maria Montessori"]}
+  ok
+image sizes: 0 large images; 0 under 1600 px long side, 0 under 2900 px; smallest 0 px; missing 0
+  under 1600: 
+speed 1440  no images on the page - judged on busy time alone (owner 2 Nov 08:59)
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {} (limit 1.0 s)
+speed 390  no images on the page - judged on busy time alone (owner 2 Nov 08:59)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (f2d2c201)
+copy protection: present
+placement: PLACE OK
+lines through text: 0 at 8 widths
+format: RESULT: 42 differences (words and italic/bold/underline); 4 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 0 images identical)
+links: LINKS OK (23 links, 7 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/tr/send/the-three-hour-cycle-resources-UPLOAD.zip (f2d2c201) | review only: /home/claude/tr/send/the-three-hour-cycle-resources-NO-COPY-PROTECTION-REVIEW-ONLY.zip
