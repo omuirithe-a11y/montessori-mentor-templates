@@ -4,3 +4,10 @@
 - Hero as decided 18 Oct 2026 (Drive, essential-elements-heroes/index.html): whole diagram, band #E9E0CE, title white.
 - Images Word shows more than once (the diagram five times, five others twice or three times) stand in every place Word has them.
 - Typos corrected: weren't/become -> aren't/becomes; "the children. are"; "that The extended"; parents /caregiver -> parents/caregivers; "tasks, serve"; "seem someone" -> see; 4 1/2 year-old's -> 4½-year-old's; Practice tying -> Practise tying; "carried out”."; "false fatigue" in single marks inside the quotation; Pg. -> p.; the stray note number 3 after the Grazzini quotation removed (no note on the page).
+- 25 Dec 17:28 "add a divider below the table of contents" - done (build b8), this page only
+- 25 Dec 17:33 "change the order of these: swop 2 and 3" (Second Period, first row: yoga mat and goldfish) - done
+- 25 Dec 17:34 "add this phoyo - place at #2" (IMG_0346.jpg, sha256 8842ffe0; First Period, first row) - done, two boys' faces blurred
+- 25 Dec 17:38 "delete 35 and replace with the attached" (P1060859.JPG, sha256 143d4044, in place of image33.jpg, the fifth of the Second Period's first row) - done, five children's faces blurred
+- 25 Dec 17:38 "no furtehr edits"
+- 25 Dec 17:38 "faces blurring approved. no changes. prepare the page fpr hostinger" - the faces sheet (126 faces). The two images of 17:34 and 17:38 were blurred after it and are sent to him with the zip.
+- the-three-hour-cycle-UPLOAD.zip sent 25 Dec 17:56, sha256 a7fb3f01, GATE PASSED (records/checks/the-three-hour-cycle-gate-25dec.txt). The preview link shows the same page; its image files keep their earlier numbers (only two new files were added there), the zip's are numbered in page order.

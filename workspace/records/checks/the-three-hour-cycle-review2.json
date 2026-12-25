@@ -1,0 +1,15 @@
+{
+ "round": {
+  "sheet": "The Three-Hour Cycle - faces.html (thc-sheet.html)",
+  "words": "faces blurring approved. no changes.",
+  "answered": "2026-12-25 17:38"
+ },
+ "final": {
+  "answered": "2026-12-25 17:38",
+  "sheet": "The Three-Hour Cycle - faces.html (thc-sheet.html)",
+  "words": "faces blurring approved. no changes.",
+  "check": "/home/claude/mm/blur2/m_thc/sheet-check.json pass 2026-12-25 16:52",
+  "source": "/home/claude/mm/blur2/m_thc/images -> faces/photos-final (page names; the EXIF turn undone where the original is stored unturned)",
+  "recorded": "by page.py handoff, from review2.json \"round\" - her words, unchanged"
+ }
+}

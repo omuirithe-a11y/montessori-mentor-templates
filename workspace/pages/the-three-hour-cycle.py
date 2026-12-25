@@ -46,13 +46,26 @@ def POST_MAIN(main, s, report):
     for g in main.find_all('p', class_='mm-gl', recursive=False):
         v = g.find_previous_sibling('section'); v.append(g.extract()); n += 1
     assert n == 5, n
+    # owner 25 Dec 17:28 "add a divider below the table of contents"
+    main.find('section').insert(0, B('<p class="mm-gl"></p>'))
     # the images Word shows more than once stand in each place Word shows them (the builder keeps the first only)
     def fig(no): return IM[no - 1].find_parent('figure')
     first = main.find('div', class_='mm-float')
     for sec, start in (('first-period', '\u201cIn the first period of the morning'), ('second-period', '\u201cAt 10 o'), ('third-period', '\u201cAfter a few minutes'), ('fourth-period', '\u2018When this work ceases')):
         S_ = main.find('section', id=lambda i: i and i.startswith(sec)); q = [b for b in S_.find_all('blockquote') if T(b).startswith(start)]; assert len(q) == 1, (sec, len(q))
         q[0].insert_before(copy.copy(first)); q[0]['class'] = list(dict.fromkeys(q[0].get('class', []) + ['beside-photo']))
-    fig(30).insert_after(copy.copy(fig(20)))          # Second Period, row 1: the goldfish third
+    fig(29).insert_after(copy.copy(fig(20)))          # Second Period, row 1: the goldfish second (owner 25 Dec 17:33 "swop 2 and 3"; third in Word)
+    # owner 25 Dec 17:34 "add this phoyo - place at #2": his image IMG_0346.jpg second in the First Period's first row; 17:38 "delete 35 and replace with the attached": P1060859.JPG in place of the fifth image (035, the boy on the cushions) of the Second Period's first row. Faces blurred, method v22
+    import base64
+    from PIL import Image
+    def added(nm, like):
+        f = '/home/claude/tc/add/' + nm; W, H = Image.open(f).size; n = copy.copy(like); x = n.find('img')
+        x['src'] = 'data:image/jpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode(); x['data-name'] = nm; r_ = W / H
+        n.find('div', class_='pim')['style'] = 'aspect-ratio:' + ('%.5g' % r_ if r_ < 1 else '%.5f' % r_); return n
+    fig(8).insert_after(added('image201.jpg', fig(10)))
+    fig(32).replace_with(added('image202.jpg', fig(31)))
+    report.append(('settings', 'image added by him as the second in its row', 'IMG_0346.jpg'))
+    report.append(('settings', 'image replaced by him', 'image33.jpg -> P1060859.JPG'))
     boy = fig(39); fig(52).insert_after(boy.extract())   # the boy with the map belongs to the Third Period (PDF page 5)
     r = fig(40); r.insert_before(copy.copy(fig(14)))  # Second Period, row 3: 14, 40, 20, 16, 22 as in the PDF
     for k in (22, 16, 20): r.insert_after(copy.copy(fig(k)))

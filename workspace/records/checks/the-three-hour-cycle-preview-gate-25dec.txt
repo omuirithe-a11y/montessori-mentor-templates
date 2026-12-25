@@ -1,0 +1,21 @@
+gate 18:49:50 the-three-hour-cycle a7fb3f01
+preview mode: changes list and owner's confirmation come at the send
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 6899, "4s": 6899, "scrolled": 6899, "largest margin": [72, "DIV.mm-row "]}
+  ok
+height 390: {"1s": 11622, "4s": 11622, "scrolled": 11622, "largest margin": [32, "DIV.mm-float "]}
+  ok
+image sizes: 90 large images; 6 under 1600 px long side, 51 under 2900 px; smallest 600 px; missing 0
+  under 1600: 001.jpg 600x150, 008.jpg 600x150, 031.jpg 600x150, 048.jpg 600x150, 063.jpg 1481x1017, 075.jpg 600x150
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"019.jpg": 0.78, "037.jpg": 0.75, "055.jpg": 0.78, "073.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"019.jpg": 0.75, "037.jpg": 0.75, "055.jpg": 0.79, "073.jpg": 0.73} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 11 widths
+lines through text: 0 at 8 widths
+format: RESULT: 42 differences (words and italic/bold/underline); 20 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 180 images identical)
+links: LINKS OK (4 links, 0 confirmed by hand)
+PREVIEW FULL GATE PASSED

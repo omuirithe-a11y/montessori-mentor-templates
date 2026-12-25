@@ -1,0 +1,51 @@
+{
+ "pass": true,
+ "by": "separate agent",
+ "time": "2026-12-25 17:40",
+ "measured": "71 of 71 files in photos-final are pixel-identical to the approved blurred images (EXIF turn applied), none missing or extra (71, not the 72 expected: image49.jpg has only a skipped blindfolded child, so the original is used); all 126 blurred faces differ from the original inside full_box, smallest mean difference 3.34 levels of 255 (68-b), next 3.73 (16-b).",
+ "unblurred_looked_at": [
+  {
+   "name": "image1.png",
+   "sha256": "65908506c5092d798e303b1f955a80420e0e5e16ae31d62e2463885f2a18bc67"
+  },
+  {
+   "name": "image27.jpg",
+   "sha256": "9e96e1bce337f9082d66baf4342161c56fccff41986396deee4faca77f7d3d9e"
+  },
+  {
+   "name": "image3.jpg",
+   "sha256": "de766bf3edb70062097442c37ef50e9dd21940bff45299001b6af53ea642ab34"
+  },
+  {
+   "name": "image4.jpg",
+   "sha256": "cfe71a80ebf58d440c03a75503094ac12af3d863ce7c4e2070e0aa09b3ae79e9"
+  },
+  {
+   "name": "image44.jpeg",
+   "sha256": "40d30eca61c3d786fea1de93cc3370f32eba3db147c7cc6f84a5840c80823454"
+  },
+  {
+   "name": "image49.jpg",
+   "sha256": "96d817d8d25ed42fc6bd578227e6de2b1f97041d987ab5a053791e118eb3f987"
+  },
+  {
+   "name": "image80.jpeg",
+   "sha256": "248276da07490edb24c6d1195ff2118dcf61111d6e2a04778ee02fc415ae199b"
+  },
+  {
+   "name": "image81.jpeg",
+   "sha256": "32b2b3fbb6a429e906e37130928171ee8ad50c6009db3861e1f199cdd60b78a2"
+  },
+  {
+   "name": "image201.jpg",
+   "sha256": "80075550ad62662c29da6ea1728be29e8c32702b1af7020c45d15f9cc8115ee1",
+   "note": "blurred copy added after the sheet; looked at whole"
+  },
+  {
+   "name": "image202.jpg",
+   "sha256": "1b3060fe515d0099034b6a0402e5246f9bf17b84dea8775ab8ebdf7949ee582a",
+   "note": "blurred copy added after the sheet; looked at whole"
+  }
+ ],
+ "added_images": "pass: image201.jpg (2 faces) and image202.jpg (5 faces) - every visible eye, nostril and mouth covered, no child with an eye showing missed, only a soft fringe on surroundings, date stamp on image201 not blurred (JPEG re-save differences only)."
+}
