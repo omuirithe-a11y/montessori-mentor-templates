@@ -4,3 +4,11 @@
 - The article's author line corrected from the article's own first page: Dr. Avi Abner is the only author; "Prof. Dr. Assen Zlatarov" is the name of Burgas State University.
 - Folder: constructivism; menu entry "Constructivism". The menu link goes into the other pages with the menu job.
 - 25 Dec 13:25 "Mind in Society was published in 1930, so that's correct. Change the second reference tho" - 1930 kept; In Search of Understanding now by Jacqueline Grennon Brooks & Martin G. Brooks - done (build b4).
+- 25 Dec 15:20 "change the Constructivism title to Constructivism"
+- 25 Dec 15:21 "remove the table of contents. no page in the education section is to have a table of contents"
+- 25 Dec 15:22 "Key Principles of Constructivism - change to Key Principles"
+- 25 Dec 15:22 "Early Psychological Foundations - Early 20th Century change to  Psychological Foundations - Early 20th Century"
+- 25 Dec 15:23 "Resources - Secondary Texts - increase the space between the texts" - 40 (was 30)
+- 25 Dec 15:23 "no further edits"
+- 25 Dec 15:40 "also looks good. approved" - zip 37aa4927 sent
+- 25 Dec 15:41 "both are in hostinger" - live and checked 15:44: index.html identical to the zip, all images load; original images sent

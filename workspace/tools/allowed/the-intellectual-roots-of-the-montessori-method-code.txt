@@ -64,3 +64,5 @@
 1 | +if(window.ResizeObserver){var m0=document.querySelector('main');if(m0)new ResizeObserver(function(){soon(60);}).observe(m0);}
 1 | +})();
 1 | +</script>
+# his words of 25 Dec 15:21: no contents box in the Education section
+1 | +/* 24 Dec 2026 (owner 21:57 "remove the table of contents"): with no contents box his 40 under the hero goes to the first heading */if(hero&&tw&&!tw.getBoundingClientRect().height&&B[1]){set(document.querySelector('main'),'padding-top','0px');/* the template's own script would add to it (60) */for(var j2=0;j2<3;j2++){var t4=top(B[1]);if(t4===null)break;var d4=40-(t4-hero.getBoundingClientRect().bottom);if(Math.abs(d4)<0.3)break;set(B[1],'margin-top',((parseFloat(getComputedStyle(B[1]).marginTop)||0)+d4).toFixed(2)+'px');}}

@@ -4,6 +4,7 @@ import os
 MASK_WHITE = ['image5.jpeg', 'image7.tif']   # the engraving of Froebel and the portrait of Seguin stand on white: the white takes the page colour (his rule)
 
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
+NO_TOC = True   # owner 25 Dec 15:21 "no page in the education section is to have a table of contents"
 TEXT_EDITS = [
  ('the extend of his knowledge', 'the extent of his knowledge'),
  ('insight -that the child', 'insight - that the child'), ('needs and capacities- marked', 'needs and capacities - marked'),
@@ -66,7 +67,7 @@ def POST_MAIN(main, s, report):
         if m: x.replace_with(NavigableString(x[:m.start()] + '(' + m.group(1) + ')')); n += 1
     assert n == 9, ('dates', n)
     # owner 25 Dec 11:02 "add a divider after the table of contents": the template's beige line, 30 above and below
-    main.find('section').insert(0, BeautifulSoup('<p class="mm-gl"></p>', 'html.parser').p)
+    # (25 Dec 15:21: the table of contents is gone, and the line under it with it)
     # owner 25 Dec 11:06 "make one paragraph": This innovation ... + Comenius's extensive ...
     u, v = one('p', 'This innovation reflected'), one('p', "Comenius's extensive"); assert u.find_next_sibling() is v
     u.append(NavigableString(' '))

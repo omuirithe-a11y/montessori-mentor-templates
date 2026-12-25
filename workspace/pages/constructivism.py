@@ -3,6 +3,7 @@
 import os, re
 MASK_WHITE = ['image5.jpeg']   # the oval portrait of Vygotsky stands on white: the white takes the page colour (his rule)
 LABEL_COL = '10em'   # one column for names and labels, as in Word: the longest is Ernst von Glasersfeld
+NO_TOC = True   # owner 25 Dec 15:21 "no page in the education section is to have a table of contents"
 TEXT_EDITS = [
  ('by Jacqueline Grennon & Martin Brooks.', 'by Jacqueline Grennon Brooks & Martin G. Brooks.'),   # owner 25 Dec 13:25 "Change the second reference tho"
  ('By Dr. Avi Abner and Prof. Dr. Assen Zlatarov, Burgas State University, Republic', 'By Dr. Avi Abner, Burgas State University \u201cProf. Dr. Assen Zlatarov\u201d, Republic'),   # the article's own first page: one author; Prof. Dr. Assen Zlatarov is the university's name
@@ -30,6 +31,8 @@ def POST_MAIN(main, s, report):
     for w in q.select('span.mm-wordrun'):   # the full stop inside the quotation is italic in Word, the one after Source is not
         if T(w) == '.': w.unwrap()
     t = a.parent.next_sibling; assert t.strip() == '.', repr(t); a.parent.append('.'); t.extract()
+    for o, w, i_ in (('Key Principles of Constructivism', 'Key Principles', 'key-principles'), ('Early Psychological Foundations', 'Psychological Foundations - Early 20th Century', 'psychological-foundations-early-20th-century')):   # owner 25 Dec 15:22
+        h = one('h2', o); h.string = w; h.find_parent('section')['id'] = i_
     # an entry's description stands under its title, like the others
     u, v = one('p', '\u2018Why Minimal Guidance'), one('p', 'This article critiques'); u.append(s.new_tag('br'))
     for c in list(v.contents): u.append(c.extract())

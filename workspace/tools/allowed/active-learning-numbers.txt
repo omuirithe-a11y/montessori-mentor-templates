@@ -4,3 +4,7 @@ line-height:32px | {line-height:32px | owner 12 Nov "make the gap between lines 
 column-gap:24px | column-gap:24px | the Essay template's own gap between the columns of a table (.mm-table td padding-right 24)
 padding-left:8em | p.mm-hanglab{padding-left:8em | the Essay template's own label column (p.mm-hanglab, owner 5 Nov "I agree")
 text-indent:-8em | text-indent:-8em | the Essay template's own label column (p.mm-hanglab, owner 5 Nov "I agree")
+height:150px | .mm-float .pim{height:150px | owner 25 Dec 15:14 "make the educators beside the text also 150"
+padding-left:24px | ul.mm-inner{padding-left:24px | the Essay template's own space between a list mark and its text (main ul.mm-inner)
+left:-24px | ::before{content:"\\2022" !important;left:-24px | the same 24, so the dots stand in line with the text above, owner 25 Dec 15:16
+margin-top:12.3px | p.mm-hl{margin-top:12.3px | owner 25 Dec 15:17 "increase the spacing between each of those lines": the space between the references and between the entries of Works Referenced (his 30 between blocks)

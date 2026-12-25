@@ -153,3 +153,8 @@ file	records/checks/constructivism-preview-gate-25dec.txt	-	as START-HERE names 
 note	https://claude.ai/artifact/Umsbo7Z9AzMJ7S7gPGD2mW	-	Active Learning preview
 note	https://claude.ai/artifact/9qwsb43A9oMFFrkR3t51a3	-	Constructivism preview
 note	a925ff18	-	Constructivism Word file, 25 Dec 12:03
+file	records/checks/active-learning-gate-25dec.txt	-	as START-HERE names it
+file	records/checks/constructivism-gate-25dec.txt	-	as START-HERE names it
+file	records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec-2.txt	-	as START-HERE names it
+file	pages/constructivism.build.sh	-	as START-HERE names it
+file	pages/constructivism-spacing.js	-	as START-HERE names it

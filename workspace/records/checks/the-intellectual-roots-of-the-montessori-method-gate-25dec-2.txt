@@ -1,0 +1,26 @@
+gate 16:42:25 the-intellectual-roots-of-the-montessori-method 001af608
+changes checked (the owner confirms this list):
+  The live page with the table of contents and the line under it taken out; nothing else changed.
+owner's confirmation:
+  25 Dec 2026 15:21: "no page in the education section is to have a table of contents"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 6206, "4s": 6206, "scrolled": 6206, "largest margin": [33, "H2.mm-hc-EE0000 The Foundations of Modern Educ"]}
+  ok
+height 390: {"1s": 15804, "4s": 15804, "scrolled": 15804, "largest margin": [35, "H2.mm-hc-EE0000 The Foundations of Modern Educ"]}
+  ok
+image sizes: 12 large images; 3 under 1600 px long side, 8 under 2900 px; smallest 657 px; missing 0
+  under 1600: 009.jpg 657x264, 006.jpg 928x1260, 008.jpg 1017x1428
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"003.jpg": 0.77, "005.jpg": 0.77, "008.jpg": 0.76, "010.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"003.jpg": 0.77, "005.jpg": 0.77, "008.jpg": 0.78, "010.jpg": 0.76} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (001af608)
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+lines through text: 0 at 8 widths
+format: RESULT: 76 differences (words and italic/bold/underline); 32 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 24 images identical)
+links: LINKS OK (5 links, 3 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/roots/send/the-intellectual-roots-of-the-montessori-method-UPLOAD.zip (001af608) | review only: /home/claude/roots/send/the-intellectual-roots-of-the-montessori-method-NO-COPY-PROTECTION-REVIEW-ONLY.zip

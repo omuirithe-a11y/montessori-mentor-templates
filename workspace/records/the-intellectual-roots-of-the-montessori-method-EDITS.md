@@ -12,3 +12,5 @@
 - 11:08 "make all the photos of the 8 educators 3.5cm high" - done, every width
 - 11:08 "no further edits". Build b11, zip sha256 02d9ea61, GATE PASSED (records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec.txt), sent 25 Dec 11:29.
 - 11:32 "done" (uploaded) - live and checked 11:33: index.html identical to the zip, all 30 images load, hero turning; original images sent
+- 25 Dec 15:21 "remove the table of contents. no page in the education section is to have a table of contents"
+- 25 Dec 15:46: index.html without the contents box and the line under it sent (gate -2, zip 001af608)

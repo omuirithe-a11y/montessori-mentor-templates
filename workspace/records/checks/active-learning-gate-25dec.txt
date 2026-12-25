@@ -1,0 +1,31 @@
+gate 16:31:35 active-learning 744d9acd
+changes checked (the owner confirms this list):
+  New page, built from the Word file of 25 Dec. Hero: the six rotating images of The History of Education.
+  Typos corrected, US spellings changed to UK, Fröbel throughout, 14 stray codes removed from References, four links repaired (listed 25 Dec 12:46).
+  Aquinas and Erasmus in the Summary (12:53).
+  No table of contents (15:12). Educators beside the text 150 high (15:14). Gaps in the row of five doubled (15:14).
+  References further apart (15:15). Round black dots under 17, in line with the text (15:16). Head, Heart, Hands lines further apart (15:17).
+  "More than 2300 years ago" (15:18). Title: Active Learning (15:20).
+owner's confirmation:
+  25 Dec 2026 15:17: "no further edits. any questions?"; 15:18 "change it, yes"; 15:20 "lady edit for the active learning page: change the title to Active Learning"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 16430, "4s": 16430, "scrolled": 16430, "largest margin": [42, "H2.mm-hc-EE0000 The Seventeenth-Century Scaffo"]}
+  ok
+height 390: {"1s": 36362, "4s": 36362, "scrolled": 36362, "largest margin": [35, "H2.mm-hc-EE0000 The Ancient Spark"]}
+  ok
+image sizes: 15 large images; 15 under 1600 px long side, 15 under 2900 px; smallest 520 px; missing 0
+  under 1600: 001.jpg 455x607, 002.jpg 453x607, 003.jpg 404x607, 004.jpg 521x533, 005.jpg 816x1294, 006.jpg 848x1247, 007.jpg 368x520, 008.jpg 417x521, 009.jpg 526x606, 010.jpg 498x606, 011.jpg 467x592, 012.jpg 469x613, 013.jpg 403x545, 014.jpg 430x557, 015.jpg 631x715
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"004.jpg": 0.77, "007.jpg": 0.73, "010.jpg": 0.73, "013.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"004.jpg": 0.77, "007.jpg": 0.75, "010.jpg": 0.76, "013.jpg": 0.78} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (744d9acd)
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+lines through text: 0 at 8 widths
+format: RESULT: 150 differences (words and italic/bold/underline); 104 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 30 images identical)
+links: LINKS OK (14 links, 5 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/al/send/active-learning-UPLOAD.zip (744d9acd) | review only: /home/claude/al/send/active-learning-NO-COPY-PROTECTION-REVIEW-ONLY.zip

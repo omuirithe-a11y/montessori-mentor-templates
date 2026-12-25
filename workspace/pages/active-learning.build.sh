@@ -7,7 +7,7 @@ set -e
 cd /home/claude/mm
 P=active-learning; B=${1:?build name}; D=/home/claude/al; H=heroes/education
 mkdir -p $D/build; rm -rf $D/build/$B
-python3 tools/build_page.py --docx $D/src/7.1.2.docx --pdf $D/src/7.1.2.pdf --template essay --title "Learning by Doing: The Foundations of Active Learning" --folder $P \
+python3 tools/build_page.py --docx $D/src/7.1.2.docx --pdf $D/src/7.1.2.pdf --template essay --title "Active Learning" --folder $P \
   --menu-from $D/menu-ref.html --hero $H/hero.jpg --hero-pos "center 50%" --section-href /the-history-of-education/ --no-blur pages/$P-noblur.json --settings pages/$P.py --out $D/build/$B > $D/build/$B.log 2>&1 || { tail -15 $D/build/$B.log; exit 1; }
 cp $H/hero*.jpg $D/build/$B/preview/images/; cp $H/hero*.jpg $D/build/$B/hostinger/$P/images/
 rm $D/build/$B/$P.zip; (cd $D/build/$B/hostinger && zip -qr ../$P.zip $P)

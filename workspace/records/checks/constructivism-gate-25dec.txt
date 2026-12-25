@@ -1,0 +1,30 @@
+gate 16:36:58 constructivism 37aa4927
+changes checked (the owner confirms this list):
+  New page, built from the Word file of 25 Dec 12:03. Hero: the six rotating images of The History of Education.
+  Typo corrected (Student-Centred), UK spelling, short dashes; the article's author line corrected (listed 25 Dec 13:20).
+  In Search of Understanding: Jacqueline Grennon Brooks & Martin G. Brooks; Mind in Society stays 1930 (13:25).
+  Title: Constructivism (15:20). No table of contents (15:21). Headings Key Principles and Psychological Foundations - Early 20th Century (15:22).
+  More space between the Secondary Texts (15:23).
+owner's confirmation:
+  25 Dec 2026 15:23: "no further edits"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 4556, "4s": 4556, "scrolled": 4556, "largest margin": [33, "H2.mm-hc-EE0000 Key Principles"]}
+  ok
+height 390: {"1s": 8125, "4s": 8125, "scrolled": 8125, "largest margin": [35, "H2.mm-hc-EE0000 Key Principles"]}
+  ok
+image sizes: 8 large images; 8 under 1600 px long side, 8 under 2900 px; smallest 229 px; missing 0
+  under 1600: 001.jpg 177x234, 002.jpg 190x234, 003.jpg 176x229, 004.jpg 190x234, 005.jpg 169x234, 006.jpg 187x234, 007.jpg 213x234, 008.jpg 177x234
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.76, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.73, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.73} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (37aa4927)
+copy protection: present
+placement: PLACE OK
+lines through text: 0 at 8 widths
+format: RESULT: 20 differences (words and italic/bold/underline); 40 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 16 images identical)
+links: LINKS OK (5 links, 3 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/co/send/constructivism-UPLOAD.zip (37aa4927) | review only: /home/claude/co/send/constructivism-NO-COPY-PROTECTION-REVIEW-ONLY.zip
