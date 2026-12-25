@@ -21,3 +21,4 @@
 - 25 Dec 21:55 "make this image 200 and line ip up with the last line on the page" (the Rembrandt) - done
 - 25 Dec 21:55 "no further edits"
 - comenius-UPLOAD.zip sent 25 Dec 22:15, sha256 eb76c20b, GATE PASSED (records/checks/comenius-gate-25dec.txt); preview build b17.
+- 25 Dec 22:19 "Comenius is uploaded" - live and checked 22:25: index.html identical to the zip, all 25 images load; original images sent. The page now builds from the Education template (build b18).

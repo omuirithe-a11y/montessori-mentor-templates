@@ -41,7 +41,7 @@ if [ $fp_ok = 1 ]; then row "2. Fingerprints" succeeded "$fpmsg"; else row "2. F
 if [ $fp_ok = 1 ]; then
   mkdir -p "$MM/templates" &&
   cp -a "$REPO/workspace/." "$MM/" &&
-  cp "$REPO/Essay Code Template.html" "$REPO/Resources Code Template.html" "$REPO/org-rule.html" "$MM/templates/" &&
+  cp "$REPO/Essay Code Template.html" "$REPO/Resources Code Template.html" "$REPO/Education Code Template.html" "$REPO/org-rule.html" "$MM/templates/" &&
   copied=$(cd "$MM" && sha256sum -c FINGERPRINTS.txt 2>&1 | grep -vc ': OK$')
   if [ "${copied:-1}" = 0 ]; then
     e=$(sha256sum "$MM/templates/Essay Code Template.html" | cut -c1-8)

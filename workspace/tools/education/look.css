@@ -1,0 +1,13 @@
+/* Education template (owner 25 Dec 2026 22:18 "yes"): the look of the Education essays, from Comenius */
+/* the red line under red headings (8 Nov) and the green line under green headings (25 Dec 21:29), 16 below the letters */
+html body main section > h2:is(.mm-hc-EE0000,.mm-hc-00B050){border-bottom:1px solid currentColor !important}
+/* 12 Nov: gap between lines of quotations 20 */
+html:not(#mm-q):not(#mm-r) body main blockquote:is(*,.pullquote),html:not(#mm-q):not(#mm-r) body main blockquote:is(*,.pullquote) :is(p,cite){line-height:32px !important}
+/* 25 Dec 21:27, 21:30: images beside text 150; they open on a click (a list lay over them) */
+html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}
+html body main .mm-float{position:relative;z-index:1}
+/* an image level with the last line beside it (class mm-endline): the space that levels its top is not used */
+html body main .mm-fspacer:has(+ .mm-endline){height:0 !important}
+/* three PDF badges on one line: each 24 after what stands before it */
+html body main p.mm-pdfline .mm-bj{white-space:nowrap}
+html body main p.mm-pdfline .mm-bj > a.pdf{margin-left:24px !important}

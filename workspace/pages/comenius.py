@@ -1,7 +1,7 @@
 # 7.3 Comenius - page settings (25 Dec 2026), Essay template, as the other Education essays
 # Word: Drive 1A0i6TqWqagziizz9tKSt897EX2U7A1Rg (de4e58f6...); PDF 10tYkqSKeGK8lpivPGKaAfQ3PYD_rooYF (338dd37c...)
 import os, re
-NO_TOC = True   # owner 25 Dec 15:21 "no page in the education section is to have a table of contents"
+TITLE_LINES = ('John Amos Comenius -', 'The Father of Modern Education')   # owner 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
@@ -73,7 +73,7 @@ def POST_MAIN(main, s, report):
     p = one('p', '\u2018The Great Didactic of John Amos Comenius PDF'); us = [a['href'] for a in p.find_all('a')]; assert len(us) == 4
     q = one('blockquote', '\u201cTranslated into'); u = href(q, 'Here')
     p['class'] = ['mm-pdfline']; bd = lambda x: '<a class="pdf" href="%s" rel="noopener" target="_blank">PDF</a>' % x
-    fill(p, A(us[0], '\u2018The Great Didactic of John Amos ', 1) + '<span class="mm-bj" style="white-space:nowrap">' + A(us[0], 'Comenius\u2019', 1) + ''.join(bd(x) for x in us[1:]) + '</span>')   # three badges: the last word and the badges in the template's own unbreakable span
+    fill(p, A(us[0], '\u2018The Great Didactic of John Amos ', 1) + '<span class="mm-bj">' + A(us[0], 'Comenius\u2019', 1) + ''.join(bd(x) for x in us[1:]) + '</span>')   # three badges: the last word and the badges in the template's own unbreakable span
     d = s.new_tag('p'); fill(d, '<em>\u201cTranslated into English and Edited with Biographical, Historical and Critical Introductions by M. W. Keatinge\u201d</em>. (1967) ' + A(u, 'Here')); q.replace_with(d)
     p, q = one('#resources-books p', 'Orbis Sensualium Pictus'), one('p', 'Digiti'); u, u1, u2 = href(p, 'Orbis'), href(q, 'Digiti'), href(q, 'here')
     fill(p, A(u, 'Orbis Sensualium Pictus', 1) + '/<em class="mm-hc-0432FF">The Visible World Depicted</em>. (1887 version).<br/>' + A(u1, 'Digitised') + ' by the Library of Congress. Original in Latin, ' + A(u2, 'here') + '.'); q.decompose()
@@ -92,27 +92,12 @@ def POST_MAIN(main, s, report):
     # owner 25 Dec 21:28 "dividers before: Janua Linguarum Reserata, Orbis Sensualium Pictus": the template's beige line, 30 above and below
     for t in ('\u2018Janua', '\u2018Orbis'):
         s_ = one('h2', t).find_parent('section').find_previous_sibling('section'); s_.append(F('<p class="mm-gl"></p>')[0])
+    for f in (main.select_one('#orbis-sensualium-pictus-the-visible-world-in-pictures-1658 .mm-float') or fl[0], h.find_parent('section').select_one('.mm-float')):   # these two stand level with the last line beside them (owner 21:53, 21:55)
+        f['class'] = f['class'] + ['mm-endline']
     main.smooth()
 
 
-CSS = ('/* these two images stand by the last line beside them (owner 25 Dec 21:53, 21:55), so the space the template puts above an image to level its top is not used */html body main .mm-fspacer:has(+ .mm-float img:is([data-full="images/018.jpg"],[data-full="images/025.jpg"])){height:0 !important}'
-       '/* owner 25 Dec 21:55 "make this image 200" */html:not(#mm-q):not(#mm-r):not(#mm-s) body main .mm-float .pim:has(> img[data-full="images/025.jpg"]){height:200px !important;width:auto !important}'
+CSS = ('/* owner 25 Dec 21:55 "make this image 200" */html:not(#mm-q):not(#mm-r):not(#mm-s) body main .mm-float .pim:has(> img[data-full="images/025.jpg"]){height:200px !important}'
        '/* owner 25 Dec 21:54 "increase the space between these images by 50%": 57.6, was 38.4 (5.05% of the row, was 3.37%); on narrower computers as much of it as fits (the four images are 774 wide) */@media (min-width:960px){html:not(#mm-q) body main #death-of-comenius .mm-row,html:not(#mm-q) body main #death-of-comenius .mm-row .mm-imgs{column-gap:min(5.05%,calc((100% - 774px)/3)) !important}}'
-       '/* owner 25 Dec 21:50 "Line 1 full name, Line 2 Sub-title": each line stays one line; the usual size (28 on phones, 40 above), less where the screen is too narrow for the sub-title, which is 14.25 times as wide as its size */@media (max-width:640px){html:not(#mm-q):not(#mm-r) body .hero h1{font-size:min(28px,calc((100vw - 48px)/14.25)) !important}}@media (min-width:641px) and (max-width:720px){html:not(#mm-q):not(#mm-r) body .hero h1{font-size:min(40px,calc((100vw - 140px)/14.25)) !important}}'
-       '/* owner 25 Dec 21:27 "make this 150", 21:30 "also have photos beside text @150" */html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}'
-       '/* three PDF badges on one line: each 24 after what stands before it, the template\'s own space before a badge */html body main p.mm-pdfline .mm-bj > a.pdf{margin-left:24px !important}'
-       '/* the image beside the list opens on a click: the lines of the list lay over it */html body main .mm-float{position:relative;z-index:1}'
        '/* phones and tablets: the tabs in the three book titles are one space, so the titles wrap as ordinary lines */@media (max-width:830px){html body main h2 .mm-t{white-space:normal !important;word-spacing:.25em}}'
-       '/* the four images of the mausoleum row share one height on phones: the template\'s 180, less where the screen is too narrow for the banknote (600 x 285) */@media (max-width:640px){html body main #death-of-comenius .mm-row .pim{height:min(180px,calc((100vw - 48px)*285/600)) !important;width:auto !important}}')
-_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comenius-spacing.js'), encoding='utf-8').read().strip()
-_STY = ('<style id="mm-essay-look-12nov">'
- '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}/* owner 25 Dec 21:29: green lines under the green headings, the same line */html body main section > h2.mm-hc-00B050{border-bottom:1px solid currentColor !important}'
- '/* 12 Nov: gap between lines of quotations 20 */' + ','.join('html:not(#mm-q):not(#mm-r) body main blockquote' + x for x in ('', ' p', ' cite', '.pullquote', '.pullquote p', '.pullquote cite')) + '{line-height:32px !important}'
- '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
- '</style>')
-_TURN = '<script id="mm-hero-turn">(function(){var s=[].slice.call(document.querySelectorAll(\'.hero>.mm-hs\'));if(!s.length||(window.matchMedia&&matchMedia(\'(prefers-reduced-motion: reduce)\').matches))return;var i=-1;setInterval(function(){if(document.hidden)return;if(i>=0)s[i].classList.remove(\'on\');i++;if(i>=s.length){i=-1;return;}s[i].classList.add(\'on\');},6000);})();</script>'   # the script that turns the hero's images every 6 seconds, from The History of Education (live)
-_H = '<div class="hero" style="background-image:url(\'images/hero.jpg\');background-position:center 50%">'
-PAGE_CODE_REPLACE = [
- (_H, _H + ''.join("<div class=\"mm-hs\" style=\"background-image:url('images/hero-%d.jpg')\"></div>" % k for k in range(2, 7))),   # the Education section's rotating hero, as on The History of Education
- ('</body>', _TURN + _STY + '<script id="mm-one-spacing">\n' + _JS + '\n</script></body>'),
-]
+       '/* the four images of the mausoleum row share one height on phones */@media (max-width:640px){html body main #death-of-comenius .mm-row .pim{height:min(180px,calc((100vw - 48px)*285/600)) !important;width:auto !important}}')

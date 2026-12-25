@@ -245,6 +245,11 @@ def main():
             if not _ok: sys.exit('Refused: the faces round 2 sheet (%s) has no answer from the user recorded after it was made (review2.json: "sheet": "round2.html", "words": the answer). Send the sheet and wait for the answer.' % _r2)
     import runpy
     S = runpy.run_path(a.settings) if a.settings else {}
+    if a.template == 'education':   # 25 Dec 2026 (owner 22:18 "yes"): the Education template is the Essay template plus tools/education; built by the Essay template's rules, with the section's own defaults
+        a.edu = True; a.template = 'essay'; TEMPLATES['essay'] = os.path.join(WS, 'templates', 'Education Code Template.html')
+        S.setdefault('NO_TOC', True)   # 25 Dec 15:21 "no page in the education section is to have a table of contents"
+        a.hero = a.hero or os.path.join(WS, 'heroes', 'education', 'hero.jpg'); a.section_href = a.section_href or '/the-history-of-education/'
+    else: a.edu = False
     if S.get('TITLE'): a.title = S['TITLE']   # 22 Oct 2026 (user 04:08, "Hero title: \"Observations - Faculty\""): a page's title set in its settings wins over --title
     out = a.out or os.path.join(WS, 'build', a.folder)
     work = os.path.join(out, 'work'); os.makedirs(work, exist_ok=True)
@@ -1284,12 +1289,15 @@ def main():
     t = open(TEMPLATES[a.template], encoding='utf-8').read()
     def s1(pat, rep, txt):
         k = len(re.findall(pat, txt, re.S)); assert k == 1, (pat, k); return re.sub(pat, lambda m: rep, txt, flags=re.S)
+    _tl = S.get('TITLE_LINES')   # 25 Dec 2026 (owner 21:50 "Line 1 full name, Line 2 Sub-title"): the lines of the page's title; Word's own title stays in --title, to find where the text starts
+    _th, a.title = ('<br/>'.join(_tl), ' '.join(_tl)) if _tl else (a.title, a.title)
     t = s1(r'<title>.*?</title>', '<title>%s | Montessori Mentor</title>' % a.title, t)
     _tp = re.search(r'<div class="hero"[^>]*background-position:([^;"]+)', t)   # 21 Oct (5.3): with no --hero-pos the template's own hero position stays
     hp_ = a.hero_pos or (_tp.group(1).strip() if _tp else '')
     pos = (';background-position:%s' % hp_) if hp_ else ''
-    t = s1(r'<div class="hero"[^>]*><h1><span>Page title</span></h1></div>',
-           '<div class="hero" style="background-image:url(\'images/hero.jpg\')%s"><h1><span>%s</span></h1></div>' % (pos, a.title), t)
+    _hs = ''.join(re.findall(r'<div class="mm-hs"[^>]*></div>(?=(?:<div class="mm-hs"[^>]*></div>)*<h1><span>Page title</span></h1>)', t))   # the Education template's turning images
+    t = s1(r'<div class="hero"[^>]*>(?:<div class="mm-hs"[^>]*></div>)*<h1><span>Page title</span></h1></div>',
+           '<div class="hero" style="background-image:url(\'images/hero.jpg\')%s">%s<h1><span>%s</span></h1></div>' % (pos, _hs, _th), t)
     heads = [((h.get('id') or (h.find_parent('section') or {}).get('id')), h.get_text().strip()) for h in BeautifulSoup(content, 'html.parser').find_all('h2')]
     heads = [x for x in heads if x[0]]
     if S.get('TOC_ONLY'):   # 31 Oct 2026 (8.1): the contents box lists only these headings (the page's main sections); the others stay on the page as headings
@@ -1408,7 +1416,7 @@ def main():
     for f_ in S.get('BODY_END', []):   # 21 Oct 2026 (5.3 on the Essay template): a page part from the Resources template (e.g. tools/pages/pdf-column.html) added before </body>
         h_ = open(os.path.join(T, 'pages', f_), encoding='utf-8').read()
         if h_.strip() and h_.strip()[:40] not in t: t = t.replace('</body>', h_ + '</body>', 1); report.append(('settings', 'page part added', f_))
-    if a.template == 'essay' and 'mm-pdfline' in t:   # 22 Oct 2026 (2.1.2): the badges' look (5.3's) and the column rule, once each
+    if a.template == 'essay' and not a.edu and 'mm-pdfline' in t:   # 22 Oct 2026 (2.1.2): the badges' look (5.3's) and the column rule, once each
         css_ = ('html body main p.mm-pdfline{text-align:left !important}'
                 'html body main p.mm-pdfline a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;letter-spacing:.06em;line-height:1;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important}'
                 'html body main p.mm-pdfline a.pdf:hover{background:#0563C1;color:#fff !important}')
@@ -1441,6 +1449,8 @@ def main():
         if os.path.exists(dd): shutil.rmtree(dd)
         shutil.copytree(imgdir, os.path.join(dd, 'images'))
         if a.hero: Image.open(a.hero).convert('RGB').save(os.path.join(dd, 'images', 'hero.jpg'), quality=90)
+        if a.edu:   # the six turning images, the files as they are
+            for f_ in os.listdir(os.path.join(WS, 'heroes', 'education')): shutil.copy(os.path.join(WS, 'heroes', 'education', f_), os.path.join(dd, 'images', f_))
     open(os.path.join(pv, 'index.html'), 'w', encoding='utf-8').write(t)
     pr = open(PROTECT, encoding='utf-8').read()
     css = re.search(r'<style id="mm-protect">.*?</style>', pr, re.S).group(0); js = re.search(r'<script id="mm-protect-js">.*?</script>', pr, re.S).group(0)
