@@ -1,0 +1,7 @@
+# the-three-hour-cycle-resources: links whose sites refuse this server, and how each was confirmed (25 Dec 2026)
+https://www.youtube.com/watch?v=KUj8nFNz6mk | 25 Dec: cloud browser, "Unveiling Common Montessori Myths | Voices in Montessori", Greenspring Center; the quoted Trillium page links this address itself
+https://medium.com/a-teachers-hat/the-state-of-flow-while-learning-d1d15f332fa0 | 25 Dec: web search returns the article's text at this address, "The State of Flow while Learning"; Medium refuses this server (403)
+https://www.linkedin.com/in/jana-morgan-herman-a40b2365 | 25 Dec: the quoted Trillium page (live) links her name to this address; LinkedIn refuses every checker (999), so the profile itself was not seen
+https://www.researchgate.net/profile/Mihaly-Csikszentmihalyi/publication/224927532_Flow_The_Psychology_of_Optimal_Experience/links/55ad6c2f08aed614b097b39e/Flow-The-Psychology-of-Optimal-Experience.pdf | 25 Dec: web search returns ResearchGate's own cover page naming publication 224927532, this title; ResearchGate refuses this server (403), so the PDF itself was not opened
+https://greenspringcenter.org/podcast/ | 25 Dec: cloud browser, page "Podcast - Greenspring Center for Lifelong Learning"; the site answers this server 200 or not at all, by turns
+https://greenspringcenter.org/project/unveiling-common-montessori-myths/ | 25 Dec: answered 200 from here with the page itself, video KUj8nFNz6mk; the site answers this server by turns

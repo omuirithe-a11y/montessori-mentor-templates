@@ -1,0 +1,19 @@
+REVIEW: The Three-Hour Cycle Resources
+
+REAL FAULT
+1. First entry, link "Pp. 97+": the page target has lost its "#Page_97".
+   Word: https://www.gutenberg.org/files/24727/24727-h/24727-h.htm#Page_97 (w:hyperlink r:id="rId5" w:anchor="Page_97")
+   Page: https://www.gutenberg.org/files/24727/24727-h/24727-h.htm
+   It opens the top of the book, not page 97. Not in the list of deliberate differences.
+
+MINOR (your call)
+2. "(NCMPS)": opening bracket is red on the page; Word has it blue (0432FF). Closing bracket is black in both.
+3. Hero: the white title lies over the diagram's black lettering at all five widths ("Line of repose", "9 o'clock entrance"); worst at 1440 and 1024.
+4. Width 641: the footer quotation leaves "me.”" alone on a line; "(1917)" also wraps to a line of its own.
+5. Width 390: "Part 1 ... covers 9am to / 10am" wraps with "10am" alone.
+
+NO OTHER DIFFERENCES in words, order, colours, italics or link targets beyond the deliberate list.
+Menu at 1440: listed under The Three-Hour Cycle, linked to /the-three-hour-cycle-resources/, visible.
+No sideways scroll, cut-off text or PDF badge alone on a line at 1440, 1024, 768, 641, 390.
+Spelling: read by eye (no spell-checker installed); no errors found.
+Not checked: whether outside links open; footer quotation against a source (it is not in the Word file).

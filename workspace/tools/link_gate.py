@@ -29,7 +29,7 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 def test(u):   # 24 Dec 2026: a 429 (site rate limit) is retried twice, 8 s apart, before it counts as a failure
     for _ in range(3):
         u2, code = test1(u)
-        if code != '429': return u2, code
+        if code not in ('429', '000'): return u2, code   # 25 Dec 2026: no answer at all (000) is retried too; working sites failed by turns
         __import__('time').sleep(8)
     return u2, code
 def test1(u):

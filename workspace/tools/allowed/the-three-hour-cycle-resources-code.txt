@@ -1,0 +1,4 @@
+# this page's own code (25 Dec 2026). mm-page: the hero as decided 18 Oct 2026 (the whole diagram on its paper-coloured band), as on The Three-Hour Cycle (live), whose hero it shares.
+1 | +<style id="mm-page">html body .hero{background-size:contain !important;background-repeat:no-repeat !important;background-color:#E9E0CE !important}html body main .mm-keep > .mm-tsp{font-size:0 !important}</style>
+1 | -<div class="hero" style="background-image:url()">
+1 | +<div class="hero" style="background-image:url();background-position:center 50%">
