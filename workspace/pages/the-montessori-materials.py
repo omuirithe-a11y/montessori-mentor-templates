@@ -98,7 +98,8 @@ def POST_MAIN(main, s, report):
             if a['href'].startswith(o): a['href'] = w; n += 1
         t = a.get_text()   # the link stops with the word
         if t != t.rstrip(): x = [z for z in a.find_all(string=True)][-1]; x.replace_with(NavigableString(x.rstrip())); a.insert_after(' ')
-    assert n == 4, ('links', n)
+    left = [a['href'] for a in main.find_all('a', href=True) if any(a['href'].startswith(o) for o in LINKS)]; assert not left, ('old links left', left)
+    report.append(('settings', 'old links replaced', str(n)))   # his own new link in Word for Itard is used as it stands (25 Dec 19:50)
     a = next(a for a in main.find_all('a') if a.get_text() == 'Spiral Curriculum\u2019'); a.string = 'Spiral Curriculum'; a.insert_after('\u2019')
     j = open('/home/claude/mm/pages/the-montessori-materials-spacing.js', encoding='utf-8').read()
     main.append(B('<script id="mm-one-spacing"></script>')); main.find('script', id='mm-one-spacing').string = j

@@ -14,3 +14,4 @@
 - The arrow of dashes after "run." left out. Typos corrected: listed in TEXT_EDITS in the settings; quotation marks added to five quotations that had none. Send him the list with the preview.
 - 25 Dec 19:50 "correct all three" - in TEXT_EDITS, so the page has them whether or not his next Word file does: "roman numerals from 0 to 9" -> "numerals from 0 to 9"; "37 years of age" -> 36; "(i.e., no phonemes)" -> "(i.e., each letter almost always has the same sound)". If his new Word file words any of them differently, his wording stands.
 - The museum image in the text has the pink square that was filled in on the hero on 18 Oct.
+- 25 Dec 19:50 "I've added a new link for Itard - use that one". At 19:50 the Word file in Drive was still the 19:17 version (49143be5) with the old intelltheory.com link. Take his link from the new Word file; test it. The Wikipedia address in LINKS only applies if the old address is still there: if so, ask him for his link.
