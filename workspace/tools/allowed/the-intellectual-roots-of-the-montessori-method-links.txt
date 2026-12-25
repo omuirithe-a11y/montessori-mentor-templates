@@ -1,0 +1,3 @@
+# the-intellectual-roots-of-the-montessori-method: links whose sites refuse this server, and how each was confirmed (25 Dec 2026)
+https://academic.oup.com/book/59684/chapter-abstract/506420970?redirectedFrom=fulltext | 25 Dec: web search returns the chapter page at Oxford Academic (book 59684, chapter 506420970), "Influences on Montessori's Philosophical Thought", Patrick R Frierson; the DOI register gives the same address; the site shows this server a human check
+https://core.ac.uk/download/41230723.pdf | 25 Dec: web search returns the text of the PDF at this address, "Montessori's mediation of meaning: a social semiotic perspective", Susan Feez, PhD thesis, University of Sydney, May 2007; the site shows this server a human check

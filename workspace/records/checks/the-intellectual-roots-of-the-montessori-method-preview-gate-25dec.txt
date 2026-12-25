@@ -1,0 +1,21 @@
+gate 11:45:42 the-intellectual-roots-of-the-montessori-method 22f4b609
+preview mode: changes list and owner's confirmation come at the send
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 6169, "4s": 6169, "scrolled": 6169, "largest margin": [33, "H2.mm-hc-EE0000 The Foundations of Modern Educ"]}
+  ok
+height 390: {"1s": 16183, "4s": 16183, "scrolled": 16183, "largest margin": [35, "H2.mm-hc-EE0000 The Foundations of Modern Educ"]}
+  ok
+image sizes: 12 large images; 3 under 1600 px long side, 8 under 2900 px; smallest 657 px; missing 0
+  under 1600: 009.jpg 657x264, 006.jpg 928x1260, 008.jpg 1017x1428
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"003.jpg": 0.78, "005.jpg": 0.77, "008.jpg": 0.78, "010.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"003.jpg": 0.78, "005.jpg": 0.77, "008.jpg": 0.78, "010.jpg": 0.76} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+lines through text: 0 at 8 widths
+format: RESULT: 30 differences (words and italic/bold/underline); 32 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 24 images identical)
+links: LINKS OK (5 links, 2 confirmed by hand)
+PREVIEW FULL GATE PASSED
