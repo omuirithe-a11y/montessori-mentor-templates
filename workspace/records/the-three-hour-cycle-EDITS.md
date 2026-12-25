@@ -11,3 +11,4 @@
 - 25 Dec 17:38 "no furtehr edits"
 - 25 Dec 17:38 "faces blurring approved. no changes. prepare the page fpr hostinger" - the faces sheet (126 faces). The two images of 17:34 and 17:38 were blurred after it and are sent to him with the zip.
 - the-three-hour-cycle-UPLOAD.zip sent 25 Dec 17:56, sha256 a7fb3f01, GATE PASSED (records/checks/the-three-hour-cycle-gate-25dec.txt). The preview link shows the same page; its image files keep their earlier numbers (only two new files were added there), the zip's are numbered in page order.
+- 25 Dec 18:02 "uploaded" - live and checked 18:06: index.html identical to the zip, all images load; original images sent
