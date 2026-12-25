@@ -12,5 +12,5 @@
 - Links changed: Jean Itard (intelltheory.com now opens a football betting site) -> Wikipedia; Spiral Curriculum -> the same article's new address; Lillard's essay -> the same essay's new address; Margaret Homfray (page gone) -> her biography on the same institute's site, https://www.montessoriworld.org/about-montessoriworld
 - His note in Word "Web developer - add links in the curriculum section to each of those 5": left out of the page, the five links made.
 - The arrow of dashes after "run." left out. Typos corrected: listed in TEXT_EDITS in the settings; quotation marks added to five quotations that had none. Send him the list with the preview.
-- To raise with him, one at a time, with the preview: "roman numerals from 0 to 9" (Sandpaper Numerals are 0-9, not roman); "37 years of age" (born 31 Aug 1870, so 36 on 6 January 1907); "(i.e., no phonemes)".
+- 25 Dec 19:50 "correct all three" - in TEXT_EDITS, so the page has them whether or not his next Word file does: "roman numerals from 0 to 9" -> "numerals from 0 to 9"; "37 years of age" -> 36; "(i.e., no phonemes)" -> "(i.e., each letter almost always has the same sound)". If his new Word file words any of them differently, his wording stands.
 - The museum image in the text has the pink square that was filled in on the hero on 18 Oct.

@@ -6,6 +6,10 @@ KEEP_SPELLING = ['Materialized Abstractions', 'materialized abstraction', 'size,
 DROP = ['Web developer - add links']   # his note in Word to the web developer: the five links it asks for are made below
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
 TEXT_EDITS = [
+ # his words 25 Dec 19:50 "correct all three"
+ ('each of the roman numerals from 0 to 9', 'each of the numerals from 0 to 9'),
+ ('was 37 years of age', 'was 36 years of age'),
+ ('(i.e., no phonemes)', '(i.e., each letter almost always has the same sound)'),
  ('the materials -along with', 'the materials - along with'), ('blocks of time- are', 'blocks of time - are'), ('corner-stones', 'cornerstones'),
  ('contextual and active-learning', 'contextual and active learning'), ('ancient history -', 'ancient history - '), ('2500 years ago- but', '2500 years ago - but'),
  ('"I hear and I forget', '\u201cI hear and I forget'), ('I do and I understand,"', 'I do and I understand,\u201d'), ('the mid 18th century', 'the mid-18th century.'),
