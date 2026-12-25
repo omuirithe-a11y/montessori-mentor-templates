@@ -4,3 +4,5 @@ data-gap 40 | k['data-gap'] = '40' | owner 25 Dec 07:40-07:42 "all blue headings
 data-gap 40 | q['data-gap'] = '40' | owner 12 Nov: quotations 40 above and 40 below, every page and the template
 data-gap 25 | x[0]['data-gap'] = '25' | owner 3 Nov 19:31 "Lines of one entry: 25 between every line"
 font-size:0 | .mm-tsp{font-size:0 | the template's own setting for this hidden space before a PDF badge, as The Prepared Environment Resources (live)
+border-bottom:2px | h2.mm-hc-EE0000{border-bottom:2px | owner 25 Dec 09:31 "add a red line here": the template's own 2 px line under its section headings
+padding-bottom:11.4px | solid currentColor !important;padding-bottom:11.4px | his figure for the red line under red headings, 16 below the letters (8, 11 Nov): 8 gave 12.6, so 8 + 3.4

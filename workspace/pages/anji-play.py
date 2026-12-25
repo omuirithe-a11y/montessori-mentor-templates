@@ -10,7 +10,8 @@ MASK_WHITE = ['image2.png']   # the drawing of Cheng Xueqin stands on white: the
 TEXT_EDITS = [('kindergartens -and despite initial parental protests- the', 'kindergartens - and despite initial parental protests - the'),
               ('is centered on', 'is centred on'), ('China. Centered on', 'China. Centred on'), ('Children\u2019s Aide Society', 'Children\u2019s Aid Society'), ('[ \u2026]', '[\u2026]'), ('barrels, and tires', 'barrels, and tyres'), ('Chen traveled', 'Chen travelled'),
               ('True Play\u2014play', 'True Play - play'), ('of love\u2014is', 'of love - is'), ('True Play-play', 'True Play - play'), ('of love-is', 'of love - is')]
-LINKS = {'v': 'https://www.erikson.edu/early-math-collaborative/idea/the-five-principles-of-anji-play/'}   # Word's link is the letter "v"; the article itself, by Jie-Qi Chen, on the Erikson Institute's site
+LINKS = {'https://www.careforkids.com.au/child-care-provider-articles/article/254/anji-play-radical-joy-in-early-childhood-education': 'https://www.careforkids.co.nz/child-care-provider-articles/article/263/anji-play-radical-joy-in-early-childhood-education',   # gone: the address now opens the site's general articles page (25 Dec, built-in browser); the same article on Care For Kids' New Zealand site
+         'v': 'https://www.erikson.edu/early-math-collaborative/idea/the-five-principles-of-anji-play/'}   # Word's link is the letter "v"; the article itself, by Jie-Qi Chen, on the Erikson Institute's site
 
 HEADS = {28, 56, 71}                      # Word's red headings
 QUOTES = {3: None, 33: 34, 37: 38, 42: 43, 46: 47, 50: 51}   # quotation: the paragraph that names its author (3: in the same paragraph)
@@ -74,6 +75,8 @@ def POST_MAIN(main, s, report):
         if entry is None: entry = []
         if i == 30: entry.append(str(fl[0]))   # Word and the PDF: the drawing beside the first lines of "Overview"
         h = _pieces_html([x for x in pcs if x[0] != '\t'])
+        if i == 73:   # owner 25 Dec 09:29 "yes" to linking the word "bibliography" to the Anji Play website's Research page
+            assert h.count('bibliography') == 1; h = h.replace('bibliography', '<a href="https://www.anjiplay.co/research" rel="noopener" target="_blank">bibliography</a>')
         if i == 14: h = re.sub(r'blog,\s*$', 'blog.', h.rstrip()); assert h.endswith('blog.')   # typo: the sentence ends in a comma
         h = h.replace('\u2019</a>', '</a>\u2019')   # the closing quotation mark stands outside the link, like the opening one
         entry.append('<p class="res-desc">%s</p>' % h.strip())
@@ -94,17 +97,24 @@ def POST_MAIN(main, s, report):
     n = 0
     for l in main.find_all('a', href=True):
         if l['href'] in LINKS: l['href'] = LINKS[l['href']]; n += 1
-    assert n == 1, ('links', n)
+    assert n == 2, ('links', n)
     # his spacing (letters to letters): 40 above every blue title but the first under a red heading; quotations 40 above and below; lines of one entry 25
     for e in main.select('.res-entry'):
         k = next(c for c in e.children if getattr(c, 'name', None)); pv = e.find_previous_sibling()
         if pv is not None and pv.name != 'h2' : k['data-gap'] = '40'
     for q in main.select('blockquote'): q['data-gap'] = '40'
     x = [p for p in main.select('p.res-desc') if p.get_text().strip() == 'Source']; assert len(x) == 1; x[0]['data-gap'] = '25'
+    # owner 25 Dec 09:31 "add a divider after the table of contents", "and add one above Anji Play - The Child's Right to Play": the template's beige line
+    def _rule(): return BeautifulSoup('<div class="beige-rule mm-org-rule"></div>', 'html.parser').div
+    main.find('section').insert(0, _rule())
+    x = [e for e in main.select('.res-entry') if e.get_text().strip().startswith('Anji Play - The Child')]; assert len(x) == 1
+    del x[0].find('div', class_='res-item')['data-gap']; x[0].insert_before(_rule())
     report.append(('settings', 'beige line above "About Anji Play" left out', 'owner 12 Nov: no beige lines directly above red headings'))
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style: %d entries, %d quotations' % (len(main.select('.res-entry')), len(main.select('blockquote'))), ''))
 
 
 CSS = ('@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'   # owner 7 Nov: images beside text 120 high, every page
        '@media (min-width:641px){html body .toc .toc-grid.mm-toc3{grid-template-columns:1fr !important;row-gap:0 !important}}'
-       'html body main .mm-keep > .mm-tsp{font-size:0 !important}')   # three contents entries in one column, as he asked on The Prepared Environment Resources (24 Dec 18:38)
+       'html body main .mm-keep > .mm-tsp{font-size:0 !important}'
+       # owner 25 Dec 09:31-09:32 "add a red line here", "and here", "and here": About Anji Play, Additional Resources, Research - the template's 2 px section line in the red of the heading, 16 below the letters (his figure for red lines)
+       'html body main .section h2.mm-hc-EE0000{border-bottom:2px solid currentColor !important;padding-bottom:11.4px !important}')   # three contents entries in one column, as he asked on The Prepared Environment Resources (24 Dec 18:38)

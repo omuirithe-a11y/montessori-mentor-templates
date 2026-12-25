@@ -1,8 +1,5 @@
 # anji-play: links whose sites refuse this server, and how each was confirmed (25 Dec 2026)
-https://anjiplay.medium.com/the-21st-century-maria-montessori-is-changing-china-we-should-all-be-paying-attention-461acf0e8bfb | 25 Dec: Internet Archive holds this address answering 200 on 15 Dec 2026; web search returns the article at this address; Medium refuses this server (403)
 https://hub.exchangepress.com/wp-content/uploads/2024/06/5024228.pdf | 25 Dec: web search returns the text of the PDF at this address, 'The Child's Right to Play' by Joleen Voss-Rodriguez and Cheng Xueqin, Exchange, July/August 2018; the site shows a visitor check to browsers here (403)
-https://www.careforkids.com.au/child-care-provider-articles/article/254/anji-play-radical-joy-in-early-childhood-education | 25 Dec: web search returns the article's text at this address; the site refuses this server and the cloud browser (403)
-https://www.careforkids.com.au/ | 25 Dec: web search returns current pages of this site; the site refuses this server and the cloud browser (403)
 https://youtu.be/1UAH-sXWCJI | 25 Dec: YouTube's own record of the video answers 200, "11. Dr. David Whitebread - University of Cambridge (retired)"
 https://youtu.be/IWj7igvYr_M | 25 Dec: YouTube's own record of the video answers 200, "5. Professor Li Jimei - East China Normal University"
 https://youtu.be/xbiEmHl9lsk | 25 Dec: YouTube's own record of the video answers 200, "26. Dr. Mariana Brussoni - University of British Columbia"
@@ -19,3 +16,6 @@ https://youtu.be/tH-1aa43kmg | 25 Dec: YouTube's own record of the video answers
 https://youtu.be/x9hCpY54Rbc | 25 Dec: YouTube's own record of the video answers 200, "12. Professor Frances Rust"
 https://youtu.be/xkIMjb5bsMc | 25 Dec: YouTube's own record of the video answers 200, "4. Professor Hua Aihua"
 https://youtu.be/zE_iz2SqzXQ | 25 Dec: YouTube's own record of the video answers 200, "35. Dr. Rona Jualla van Oudenhoven"
+https://anjiplay.medium.com/the-21st-century-maria-montessori-is-changing-china-we-should-all-be-paying-attention-461acf0e8bfb | 25 Dec: opened in the built-in browser on his computer, the article by Jesse Coffino, 21 Mar 2016; Medium refuses this server (403)
+https://www.careforkids.co.nz/child-care-provider-articles/article/263/anji-play-radical-joy-in-early-childhood-education | 25 Dec: opened in the built-in browser on his computer, title 'Anji Play - Radical joy in early childhood education | CareforKids.co.nz'
+https://www.careforkids.com.au/ | 25 Dec: opened in the built-in browser on his computer, the site's home page; it refuses this server (403)

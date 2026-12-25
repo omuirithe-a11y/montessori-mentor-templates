@@ -3,3 +3,9 @@
 - Claude, corrections: kindergartens -and ... protests- (spaces), centred (twice), tyres, travelled, "blog," to "blog.", Durham Children's Aid Society (was Aide; its own name), long dashes to short; US spellings to UK as on every page. Kept: "Anjii" (it is spelt so in the article quoted), "Vigotsky" (the title as published on anjiplay.co)
 - Claude, link: "The Five Principles of Anji Play" (Jie-Qi Chen) had the letter "v" as its address in Word; now the article on the Erikson Institute's site
 - Claude, after the agent check: "[ ...]" closed up to "[...]"
+- 25 Dec 2026 09:29, asked whether to link the word "bibliography" to https://www.anjiplay.co/research: "yes" - done
+- 09:31 "add a divider after the table of contents" - done
+- 09:31 "and add one above Anji Play - The Child's Right to Play" - done
+- 09:31-09:32 (three screenshots) "add a red line here", "and here", "and here" - red lines under About Anji Play, Additional Resources, Research - done
+- 09:39 (his image) "use this as the hero . centre it on the words anji play" - done
+- 09:29 "I will switch on a VPN, then you can try the links again" - opened in the browser on his computer: Medium and the Care For Kids home page work; the Care For Kids article is gone from the Australian site, replaced with the same article on its New Zealand site; Exchange Press shows a visitor check
