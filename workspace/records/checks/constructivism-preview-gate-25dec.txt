@@ -1,4 +1,4 @@
-gate 14:05:48 constructivism 1f0537a4
+gate 14:27:34 constructivism ed444202
 preview mode: changes list and owner's confirmation come at the send
 code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
 full check: not needed - zip proven byte-identical to the approved preview
@@ -9,12 +9,12 @@ height 390: {"1s": 8065, "4s": 8065, "scrolled": 8065, "largest margin": [35, "H
 image sizes: 8 large images; 8 under 1600 px long side, 8 under 2900 px; smallest 229 px; missing 0
   under 1600: 001.jpg 177x234, 002.jpg 190x234, 003.jpg 176x229, 004.jpg 190x234, 005.jpg 169x234, 006.jpg 187x234, 007.jpg 213x234, 008.jpg 177x234
 speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.76, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.73} (limit 1.0 s)
-speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.75, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.78, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.75} (limit 1.0 s)
 speed SPEED OK
 copy protection: present
 placement: PLACE OK
 lines through text: 0 at 8 widths
-format: RESULT: 18 differences (words and italic/bold/underline); 40 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+format: RESULT: 22 differences (words and italic/bold/underline); 40 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
 screens: not needed - zip proven byte-identical to the approved preview
 final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 16 images identical)
 links: LINKS OK (5 links, 3 confirmed by hand)

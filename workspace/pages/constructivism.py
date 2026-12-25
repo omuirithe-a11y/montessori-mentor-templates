@@ -4,6 +4,7 @@ import os, re
 MASK_WHITE = ['image5.jpeg']   # the oval portrait of Vygotsky stands on white: the white takes the page colour (his rule)
 LABEL_COL = '10em'   # one column for names and labels, as in Word: the longest is Ernst von Glasersfeld
 TEXT_EDITS = [
+ ('by Jacqueline Grennon & Martin Brooks.', 'by Jacqueline Grennon Brooks & Martin G. Brooks.'),   # owner 25 Dec 13:25 "Change the second reference tho"
  ('By Dr. Avi Abner and Prof. Dr. Assen Zlatarov, Burgas State University, Republic', 'By Dr. Avi Abner, Burgas State University \u201cProf. Dr. Assen Zlatarov\u201d, Republic'),   # the article's own first page: one author; Prof. Dr. Assen Zlatarov is the university's name
 ]
 
