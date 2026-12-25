@@ -117,7 +117,7 @@ How:
 - **Build guard:** retired 20 Dec 2026 (his words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 25 Dec 2026 18:52 (2.3.1 The Three-Hour Cycle Resources: zip sent, waiting for his upload; 2.3.0, 7.1.1, 7.1.2, 7.2 and all of 2.2 live).
+Last updated: 25 Dec 2026 18:58 (2.3.1 The Three-Hour Cycle Resources: live; next ready page: 2.5.1 The Montessori Materials, Essay template, its Word file and PDF were both added to Drive on 25 Dec; 2.4.1 and 2.4.2 still have no PDF, look again first; 2.3.0, 7.1.1, 7.1.2, 7.2 and all of 2.2 live).
 
 **Essential Elements (claude/essential-elements-plan.md):**
 - **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). Live since 21:43 and checked live (index.html identical to the zip, all 40 images load). Original images sent 24 Dec 22:16. No menu links to it yet (one menu job at the end).
@@ -134,8 +134,8 @@ Last updated: 25 Dec 2026 18:52 (2.3.1 The Three-Hour Cycle Resources: zip sent,
 - **Fröbel (25 Dec 11:01, "always use Fröbel, everywhere"):** 8 live pages still have Froebel in his own text (listed in records/the-intellectual-roots-of-the-montessori-method-EDITS.md). Corrected together with the next menu update (his words, 25 Dec 11:30), not before: claude/to-do.md.
 - **Next, before 2.3.0 (his words, 25 Dec 10:10: "Update to the plan: I want to do these three pages next"): 7.1.1 The Intellectual Roots of the Montessori Method, 7.1.2 Active Learning, 7.2 Constructivism.** Details, Drive ids and what each file holds: claude/education-plan.md in the Project.
 - **2.3.0 The Three-Hour Cycle:** "no furtehr edits" and "faces blurring approved. no changes. prepare the page fpr hostinger" 25 Dec 17:38. the-three-hour-cycle-UPLOAD.zip sent 25 Dec 17:56, sha256 a7fb3f01, GATE PASSED (records/checks/the-three-hour-cycle-gate-25dec.txt). Preview https://claude.ai/artifact/A4wLBLBFWdfmKVWEhe8WRz (build b12). Live and checked 25 Dec 18:06 (index.html identical to the zip, all 90 images load), original images sent. Link it with the menu job. Edits: records/the-three-hour-cycle-EDITS.md.
-- **2.3.1 The Three-Hour Cycle Resources:** "no furtehr edits. prepare hostinger" 25 Dec 18:48. the-three-hour-cycle-resources-UPLOAD.zip sent 25 Dec 18:52, sha256 f2d2c201, GATE PASSED (records/checks/the-three-hour-cycle-resources-gate-25dec.txt). Preview https://claude.ai/artifact/2f5pwGsg6QcvPSV2vuK6eh (build b7). Waiting for his upload, then check it live and send the original image (the hero). Link it with the menu job. Edits: records/the-three-hour-cycle-resources-EDITS.md. To check afterwards: Resources pages may have lost the "#..." part of links into a book (same record).
-- After those three: 2.3.0 The Three-Hour Cycle (Essay template; 81 image files: faces first), 2.3.1. 2.4.1, 2.4.2 and 2.5.1 have no PDF in Drive yet (25 Dec).
+- **2.3.1 The Three-Hour Cycle Resources:** "no furtehr edits. prepare hostinger" 25 Dec 18:48. the-three-hour-cycle-resources-UPLOAD.zip sent 25 Dec 18:52, sha256 f2d2c201, GATE PASSED (records/checks/the-three-hour-cycle-resources-gate-25dec.txt). Preview https://claude.ai/artifact/2f5pwGsg6QcvPSV2vuK6eh (build b7). Live and checked 25 Dec 18:58 (index.html identical to the zip, the hero loads), original image sent. Link it with the menu job. Edits: records/the-three-hour-cycle-resources-EDITS.md. To check afterwards: Resources pages may have lost the "#..." part of links into a book (same record).
+- After those three: 2.3.0 The Three-Hour Cycle (Essay template; 81 image files: faces first), 2.3.1. 2.4.1 and 2.4.2 have no PDF in Drive yet (25 Dec 19:00); 2.5.1 has both files since 25 Dec.
 - The code check compares a page's menu with /home/claude/r1/live/the-english-curriculum/index.html: put the newest live Essential Elements page there first (25 Dec: The Outdoor Environment), since The English Curriculum's live menu does not link the new pages yet.
 
 **Waiting on him (he uploads; Claude checks after):**
@@ -143,7 +143,7 @@ Last updated: 25 Dec 2026 18:52 (2.3.1 The Three-Hour Cycle Resources: zip sent,
 2. **Menu update (Resources 8 removed):** done. Home page live and checked 25 Dec 16:14 (index.html 69daea62); the english-resources-8 folder is deleted (404); all 49 pages in the menu open and none lists Resources 8.
 3. **Essay contents box (answered 24 Dec 16:59):** the wider box, yes, and it is in the Essay template (max-width 1220 at 641 px and wider); "Table of contents" at 20, no, it stays 18. The English Curriculum page held from 22 Dec (toc22/new) has both changes: rebuild it with the box only before it is sent.
 
-**Live (checked 25 Dec):** Biography, The English Curriculum, English Resources 1-7, 2.2.1, 2.2.2, 2.2.3, 2.2.4.
+**Live (checked 25 Dec):** Biography, The English Curriculum, English Resources 1-7, 2.2.1, 2.2.2, 2.2.3, 2.2.4, 2.3.0, 2.3.1.
 
 **Templates:** Resources Code Template 74158f4b (25 Dec, his words 07:40 "change the settings in the template so there is a bigger space above blue headings", 07:42 "all blue headings except above the first one ina set": every blue title inside an entry 40 below the line above it, was 25; the first one under a red name keeps 25). Before it da1d70c0 (24 Dec, his "yes" 10:56 to "the spacing script measures the page once per pass instead of once per line": lastBase reads backwards from the element, met() cached per pass; Resources 1-7 equal to 1 px at 1440/768/390). Essay Code Template eb62b0b7 (24 Dec, contents box 1220). tools/v8/strip_compare_nolive.py pinned to both.
 
@@ -152,7 +152,7 @@ Last updated: 25 Dec 2026 18:52 (2.3.1 The Three-Hour Cycle Resources: zip sent,
 - preview_looked.py also needs word/looked.txt (tools/word_check.py with the Word PDF, not the docx), numbers_gate.py (every hand-set size listed with its source in tools/allowed/PAGE-numbers.txt; key is the exact CSS text, e.g. "height:150px") and overlap_check.py.
 - Height and speed results are cached per exact zip in /home/claude/gate-cache and reused by both gates (second run 2 s instead of 4 min).
 - run_final_page.sh (now in workspace/tools; copy to /home/claude) runs its six checks side by side. The send gate skips the 122-width check and the screenshot review when compare.txt proves the zip is the approved preview plus copy protection.
-- link_gate.py retries a 429 twice, 8 s apart. Sites that still refuse the checker are confirmed in the cloud browser and listed in tools/allowed/PAGE-links.txt.
+- link_gate.py retries a 429 or no answer at all (000) twice, 8 s apart. Sites that still refuse the checker are confirmed in the cloud browser and listed in tools/allowed/PAGE-links.txt.
 - After a small edit: `python3 workspace/tools/changed_parts.py OLD NEW` finds changed parts from the code and cuts each out at 8 widths plus whole pages at 1440/390, for agents to check. If any style or script changed it exits 2 and the full check runs instead (picture comparison was tried and dropped: the spacing scripts move text a few pixels between two openings).
 - Open jobs go in the task list beside the chat, in his order; the next starts as soon as one finishes.
 

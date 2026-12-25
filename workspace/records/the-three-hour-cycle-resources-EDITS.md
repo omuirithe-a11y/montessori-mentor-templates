@@ -12,3 +12,4 @@
 - 25 Dec 18:47 "Mihaly Csikszentmihalyi place first in that section" - done
 - 25 Dec 18:48 "no furtehr edits. prepare hostinger"
 - the-three-hour-cycle-resources-UPLOAD.zip sent 25 Dec 18:52, sha256 f2d2c201, GATE PASSED (records/checks/the-three-hour-cycle-resources-gate-25dec.txt)
+- 25 Dec 18:57 "dome" (uploaded) - live and checked 18:58: index.html identical to the zip, hero loads; original image sent

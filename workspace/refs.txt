@@ -161,3 +161,11 @@ file	pages/constructivism-spacing.js	-	as START-HERE names it
 note	744d9acd	-	Active Learning upload zip sha256 (25 Dec); sent to him, not kept
 note	37aa4927	-	Constructivism upload zip sha256 (25 Dec); sent to him, not kept
 note	86a945a9	-	Intellectual Roots zip sha256 (25 Dec, build b14); index.html sent to him, not kept
+note	a7fb3f01	-	2.3.0 The Three-Hour Cycle upload zip; sent to him, not kept
+note	f2d2c201	-	2.3.1 The Three-Hour Cycle Resources upload zip; sent to him, not kept
+note	https://claude.ai/artifact/2f5pwGsg6QcvPSV2vuK6eh	-	The Three-Hour Cycle Resources preview
+note	https://claude.ai/artifact/A4wLBLBFWdfmKVWEhe8WRz	-	The Three-Hour Cycle preview
+file	records/checks/the-three-hour-cycle-gate-25dec.txt	-	as START-HERE names it
+file	records/checks/the-three-hour-cycle-resources-gate-25dec.txt	-	as START-HERE names it
+file	records/the-three-hour-cycle-EDITS.md	-	as START-HERE names it
+file	records/the-three-hour-cycle-resources-EDITS.md	-	as START-HERE names it
