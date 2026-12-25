@@ -80,12 +80,14 @@ def POST_MAIN(main, s, report):
 
 CSS = ('/* the three busts share one height on phones: his 150 for images in a row, less where the screen is too narrow for the widest (1600 x 714) */'
        '@media (max-width:640px){html body main .mm-row .pim{height:min(150px,calc((100vw - 48px)*714/1600)) !important;width:auto !important}}'
+       # owner 25 Dec 15:52 "place the left image on the left margin and the right image on the right margin"
+       '@media (min-width:831px){html:not(#mm-q):not(#mm-r) body main .mm-row{justify-content:space-between !important}}'
        # the wide Newton image left no room for a line of text beside it at 641: his 120 for images beside text there too
        '@media (min-width:641px) and (max-width:830px){html body main .mm-float .pim:has(> img[data-full="images/009.jpg"]){height:120px !important;width:auto !important}}'
        # the space kept under the portrait of Itard pushed the portrait of Seguin 1 px below its first line: no extra space there, the two portraits stand level with their own first lines
        '@media (min-width:831px){html body main .mm-float:has(img[data-full="images/006.jpg"]){margin-bottom:0 !important}}'
-       # owner 25 Dec 11:08 "make all the photos of the 8 educators 3.5cm high"
-       'html body main .mm-float .pim:has(> img:is(' + ','.join('[data-full="images/%03d.jpg"]' % k for k in range(1, 9)) + ')){height:3.5cm !important;width:auto !important}')
+       # owner 25 Dec 11:08 "make all the photos of the 8 educators 3.5cm high"; 15:50 "make those images 150 as well"
+       'html:not(#mm-q):not(#mm-r) body main .mm-float .pim:has(> img:is(' + ','.join('[data-full="images/%03d.jpg"]' % k for k in range(1, 9)) + ')){height:150px !important;width:auto !important}')
 _JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'the-intellectual-roots-of-the-montessori-method-spacing.js'), encoding='utf-8').read().strip()
 _STY = ('<style id="mm-essay-look-12nov">'
  '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}'

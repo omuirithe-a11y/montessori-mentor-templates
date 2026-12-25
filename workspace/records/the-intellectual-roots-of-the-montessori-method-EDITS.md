@@ -14,3 +14,8 @@
 - 11:32 "done" (uploaded) - live and checked 11:33: index.html identical to the zip, all 30 images load, hero turning; original images sent
 - 25 Dec 15:21 "remove the table of contents. no page in the education section is to have a table of contents"
 - 25 Dec 15:46: index.html without the contents box and the line under it sent (gate -2, zip 001af608)
+- 25 Dec 15:50 "The Intellectual Roots - make those images 150 as well" - the eight educators, was 3.5 cm
+- 25 Dec 15:51 "except for Newton - no change for that image" - Newton (009) untouched, 120
+- 25 Dec 15:52 (screenshot of the three busts) "place the left image on the left matgin and the right image on the right margin" - row spread over the text column from 831 up
+- 25 Dec 15:52 "no further edits. ready for hsotinger"
+- 25 Dec 16:00: build b14 (zip 86a945a9, GATE PASSED) replaces b12: index.html sent for Hostinger (roots/idx14)

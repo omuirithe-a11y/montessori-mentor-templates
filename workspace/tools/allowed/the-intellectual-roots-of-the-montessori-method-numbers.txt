@@ -3,3 +3,4 @@ border-bottom:1px | h2.mm-hc-EE0000{border-bottom:1px | owner 8 Nov "add that li
 line-height:32px | {line-height:32px | owner 12 Nov "make the gap between lines of quotations 20 on this page and in the template": the figure on The Prepared Environment (live)
 height:min(150px | .mm-row .pim{height:min(150px | owner 7 Nov: images in a row 150 high; one height for a row's images
 height:120px | images/009.jpg"]){height:120px | owner 7 Nov: images beside text 120 high, every page
+height:150px | {height:150px | owner 25 Dec 15:50 "The Intellectual Roots - make those images 150 as well"
