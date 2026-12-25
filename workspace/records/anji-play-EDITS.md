@@ -10,3 +10,4 @@
 - 09:39 (his image) "use this as the hero . centre it on the words anji play" - done
 - 09:29 "I will switch on a VPN, then you can try the links again" - opened in the browser on his computer: Medium and the Care For Kids home page work; the Care For Kids article is gone from the Australian site, replaced with the same article on its New Zealand site; Exchange Press shows a visitor check
 - 09:56 "No furtehr edits"
+- 09:58 "anji plai is in hostinger" - live and checked (index.html identical to the zip, images load); original images sent
