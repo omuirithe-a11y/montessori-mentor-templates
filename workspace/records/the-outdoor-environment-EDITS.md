@@ -12,3 +12,4 @@
 - 07:48 CHILD "appears twice. Delete the first reference, but move the thirds line ... so the reference to CHILD in the architecture section has three lines instead of two. the documensts in Drive have this updated change" - done; his new Word file (ed376cb5) also has "Seven Cs" there, "neighbourhood", "education centres"
 - 07:49 "no furtehr edits"
 - 08:11 "yes" - the blurred added image. Zip sent 08:31, sha256 a746ac07, GATE PASSED
+- 08:37 "done" - live and checked 08:41, originals sent
