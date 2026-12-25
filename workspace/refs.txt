@@ -119,3 +119,21 @@ note	word/looked.txt	-	written in /home/claude/preview-check/word during a previ
 file	workspace/tools/changed_parts.py	-	changed parts after a small edit
 file	workspace/tools/preview_full.sh	-	the one gate for preview and zip
 projectdoc	claude/essential-elements-plan.md	-	Essential Elements plan (24 Dec)
+# --- 25 Dec 2026
+file	records/anji-play-EDITS.md	-	as START-HERE names it
+file	records/checks/anji-play-gate-25dec.txt	-	as START-HERE names it
+file	records/checks/essential-characteristics-gate-24dec.txt	-	as START-HERE names it
+file	records/checks/the-outdoor-environment-gate-25dec.txt	-	as START-HERE names it
+file	records/checks/the-prepared-environment-resources-gate-24dec.txt	-	as START-HERE names it
+file	records/the-outdoor-environment-EDITS.md	-	as START-HERE names it
+file	tools/link_gate.py	-	as START-HERE names it
+note	36c2fb09	-	2.2.1 upload zip; sent to him, not kept
+note	397ac039	-	2.2.4 Anji Play upload zip; sent to him, not kept
+note	69daea62	-	home page index.html (25 Dec); sent to him, not kept
+note	a746ac07	-	2.2.3 upload zip; sent to him, not kept
+note	da1d70c0	-	Resources template before 25 Dec; in git history
+note	ed376cb5	-	his Word file of 25 Dec for 2.2.3; in Drive
+note	f3835448	-	2.2.2 upload zip; sent to him, not kept
+note	https://claude.ai/artifact/2z4Vu3RuuW9xD83HqJCCda	-	The Outdoor Environment preview
+note	https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp	-	Essential Characteristics preview
+note	https://claude.ai/artifact/AgPgk66zjqUBxupL1AwGAt	-	Anji Play preview
