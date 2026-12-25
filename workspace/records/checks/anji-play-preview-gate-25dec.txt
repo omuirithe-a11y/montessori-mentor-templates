@@ -1,0 +1,22 @@
+gate 10:25:17 anji-play bd2c58e8
+preview mode: changes list and owner's confirmation come at the send
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 5911, "4s": 5911, "scrolled": 5911, "largest margin": [43, "SECTION.section About Anji PlayOverviewAnji Pl"]}
+  ok
+height 390: {"1s": 11915, "4s": 11915, "scrolled": 11915, "largest margin": [44, "SECTION.section About Anji PlayOverviewAnji Pl"]}
+  ok
+image sizes: 1 large images; 1 under 1600 px long side, 1 under 2900 px; smallest 587 px; missing 0
+  under 1600: 001.jpg 526x587
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"001.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"001.jpg": 0.74} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (bd2c58e8)
+copy protection: present
+placement: PLACE OK
+lines through text: 0 at 8 widths
+format: RESULT: 74 differences (words and italic/bold/underline); 32 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 2 images identical)
+links: LINKS OK (45 links, 20 confirmed by hand)
+PREVIEW FULL GATE PASSED

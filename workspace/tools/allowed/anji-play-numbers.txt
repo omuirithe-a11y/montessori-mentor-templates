@@ -1,0 +1,6 @@
+# anji-play: every hand-set size, where it comes from (25 Dec 2026)
+height:120px | .mm-float .pim{height:120px | owner 7 Nov: images beside text 120 high, every page
+data-gap 40 | k['data-gap'] = '40' | owner 25 Dec 07:40-07:42 "all blue headings except above the first one ina set" (40), and 3 Nov 19:32 "Between entries: 40"
+data-gap 40 | q['data-gap'] = '40' | owner 12 Nov: quotations 40 above and 40 below, every page and the template
+data-gap 25 | x[0]['data-gap'] = '25' | owner 3 Nov 19:31 "Lines of one entry: 25 between every line"
+font-size:0 | .mm-tsp{font-size:0 | the template's own setting for this hidden space before a PDF badge, as The Prepared Environment Resources (live)

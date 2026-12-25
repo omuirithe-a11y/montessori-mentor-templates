@@ -1,0 +1,4 @@
+# this page's own code (25 Dec 2026). mm-page: sizes, each with its source in anji-play-numbers.txt. hero: position as on The Prepared Environment (live), whose hero it shares.
+1 | +<style id="mm-page">@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}@media (min-width:641px){html body .toc .toc-grid.mm-toc3{grid-template-columns:1fr !important;row-gap:0 !important}}html body main .mm-keep > .mm-tsp{font-size:0 !important}</style>
+1 | -<div class="hero" style="background-image:url()">
+1 | +<div class="hero" style="background-image:url();background-position:center 22%">

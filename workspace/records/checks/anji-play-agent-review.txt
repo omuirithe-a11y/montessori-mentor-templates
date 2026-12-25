@@ -1,0 +1,17 @@
+ANJI PLAY - INDEPENDENT REVIEW
+
+FAULTS
+1. All widths, first quotation (Cheng Xueqin): "characterizes" is still American spelling; the rest of the page is UK (emphasises, revolutionising, prioritising). As in Word; leave only if quotations are meant to stay untouched.
+2. 768, "Crossing Borders..." description: the "[ ...]" breaks across two lines ("[" ends one line, "...]" starts the next). Cause: the space after "[" (it is in Word). Close it up or make it non-breaking.
+3. 390, wrapped titles: the bold black title "Empowering Children and Educators Through Recording Play" wraps with 36 px between its lines; the blue titles wrap with 28 px. Minor.
+
+IN WORD TOO (for the owner, not build errors)
+4. "A Parent and Advocates Guide to Anji Play": apostrophes missing (the PDF's file name says "A Parents and Advocates Guide").
+5. Research, 2nd paragraph promises "a bibliography of important research" below; neither Word nor the page has one.
+
+COMPARED
+Every paragraph, heading, link address, bold/italic/colour and the order, against 2.2.4.docx (text) and the PDF (layout): no other differences beyond the known intended ones. Links compared as addresses only, not opened online.
+
+LOOKED AT
+Every screen at 1440 (9), 1024 (12), 768 (10), 641 (13), 390 (18) after 5 s; 1440 at full size, the others in contact sheets. Essential Elements menu opened at all five widths (by its arrow button): Anji Play is listed as a link, underlined as current page.
+Measured: no sideways scrolling, no badge alone on a line, spacing between like items equal at each width.
