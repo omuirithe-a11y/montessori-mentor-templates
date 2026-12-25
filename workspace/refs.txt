@@ -137,3 +137,4 @@ note	f3835448	-	2.2.2 upload zip; sent to him, not kept
 note	https://claude.ai/artifact/2z4Vu3RuuW9xD83HqJCCda	-	The Outdoor Environment preview
 note	https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp	-	Essential Characteristics preview
 note	https://claude.ai/artifact/AgPgk66zjqUBxupL1AwGAt	-	Anji Play preview
+projectdoc	claude/education-plan.md	-	Education plan (25 Dec)
