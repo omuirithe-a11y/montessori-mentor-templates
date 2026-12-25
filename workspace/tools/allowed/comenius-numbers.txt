@@ -1,0 +1,5 @@
+# comenius: every hand-set size, where it comes from (25 Dec 2026)
+border-bottom:1px | h2.mm-hc-EE0000{border-bottom:1px | owner 8 Nov "add that line under the red headings ... match the distance": the 1 px line on The Prepared Environment and The English Curriculum (live)
+line-height:32px | {line-height:32px | owner 12 Nov "make the gap between lines of quotations 20 on this page and in the template": the figure on The Prepared Environment (live)
+margin-left:24px | .mm-bj > a.pdf{margin-left:24px | the template's own space before a PDF badge (main p a.pdf{margin-left:24px})
+height:min(180px | .mm-row .pim{height:min(180px | the template's own height for images in a row on phones (180), less where the screen is narrower than the banknote; the same method as the three busts on The Intellectual Roots (live)
