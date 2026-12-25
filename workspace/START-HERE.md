@@ -138,7 +138,7 @@ Last updated: 25 Dec 2026 15:46 (7.1.2 and 7.2 live; 7.1.1 without its contents 
 
 **Waiting on him (he uploads; Claude checks after):**
 1. **Resources 3:** live and checked 25 Dec (index.html identical to the zip 5614fdf6, all files answer 200); original images sent 25 Dec.
-2. **Menu update:** live on every page except the home page, checked 25 Dec (49 pages without Resources 8). The home page still lists it: home-page-UPLOAD.zip (index.html 69daea62, the live home page with only that menu line taken out) sent 25 Dec. After he uploads it and deletes the english-resources-8 folder on Hostinger, check both.
+2. **Menu update (Resources 8 removed):** done. Home page live and checked 25 Dec 16:14 (index.html 69daea62); the english-resources-8 folder is deleted (404); all 49 pages in the menu open and none lists Resources 8.
 3. **Essay contents box (answered 24 Dec 16:59):** the wider box, yes, and it is in the Essay template (max-width 1220 at 641 px and wider); "Table of contents" at 20, no, it stays 18. The English Curriculum page held from 22 Dec (toc22/new) has both changes: rebuild it with the box only before it is sent.
 
 **Live (checked 25 Dec):** Biography, The English Curriculum, English Resources 1-7, 2.2.1, 2.2.2, 2.2.3, 2.2.4.
