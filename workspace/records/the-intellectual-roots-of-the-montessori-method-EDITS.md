@@ -4,3 +4,10 @@
 - Folder: the-intellectual-roots-of-the-montessori-method; menu entry "The Roots of Montessori". The menu link goes into the other pages with the menu job.
 - Hero: the Education section's six rotating images. The Essay template has the styling for a rotating hero but not the script: the page carries it (mm-hero-turn).
 - Thesis link: Sydney's repository is offline until 5 Jan 2027 and is being replaced; the page links the copy on CORE.
+- 11:01 "always use Fröbel, everywhere" - done here; the film's published title and the Froebel Trust's quoted words keep their spelling. Other live pages with "Froebel" in his own text (scan 25 Dec): a-montessori-journey, culture-resources, english-resources-2, english-resources-4, play-varieties-and-characteristics, play, the-english-curriculum, the-history-of-education. Not changed yet.
+- 11:02 "add a divider after the tble of contents" - done
+- 11:02 "place all dates of books in brackets" - done (4 source lines, 5 books in Resources)
+- 11:06 (screenshot) "make one paragraph" - This innovation + Comenius's extensive - done
+- 11:06-11:07 "increase the space above Friedrich Froebel ...", "and also above Itard's student and collaborator" - 50 (was 30); phones keep 40 above images
+- 11:08 "make all the photos of the 8 educators 3.5cm high" - done, every width
+- 11:08 "no further edits". Build b11, zip sha256 02d9ea61, GATE PASSED (records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec.txt), sent 25 Dec 11:29.

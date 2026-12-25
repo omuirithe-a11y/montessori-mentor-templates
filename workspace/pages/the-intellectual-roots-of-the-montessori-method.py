@@ -19,7 +19,7 @@ TEXT_EDITS = [
  ('Method -like all', 'Method - like all'), ('preceded it- did', 'preceded it - did'),
  ('Oringianlly', 'Originally'), ('after she open her', 'after she opened her'),
  ('childhood development,.', 'childhood development.'),
- ('(eft to right)', '(left to right)'), ('Fr\u00f4bel', 'Froebel'),
+ ('(eft to right)', '(left to right)'), ('Fr\u00f4bel', 'Fr\u00f6bel'),
 ]
 LINKS = {'https://ses.library.usyd.edu.au/handle/2123/1859': 'https://core.ac.uk/download/41230723.pdf',   # the University of Sydney's repository is offline until 5 Jan 2027 and is being replaced (its own notice, 16 Dec 2026); the same thesis, whole, on CORE
          'http://ornamentalpassions.blogspot.com/2008/11/2-bloomsbury-square-wc1.html?google_abuse=': 'http://ornamentalpassions.blogspot.com/2008/11/2-bloomsbury-square-wc1.html'}   # the address without Google's temporary code
@@ -53,6 +53,27 @@ def POST_MAIN(main, s, report):
         for o, w in LINKS.items():
             if a['href'].startswith(o): a['href'] = w; n += 1
     assert n == 2, n
+    # owner 25 Dec 11:01 "always use Fr\u00f6bel, everywhere"; the film's published title and the Froebel Trust's own quoted description keep their spelling (his rule: names of organisations, published titles and quoted words stay)
+    film = one('p', 'Froebel, Steiner'); keep = (film, film.find_next_sibling('p')); n = 0
+    for x in list(main.find_all(string=lambda t: 'Froebel' in t)):
+        if any(k in x.parents for k in keep): continue
+        n += x.count('Froebel'); x.replace_with(NavigableString(x.replace('Froebel', 'Fr\u00f6bel')))
+    report.append(('settings', 'Froebel written Fr\u00f6bel (owner 25 Dec 11:01)', str(n)))
+    # owner 25 Dec 11:02 "place all dates of books in brackets": the four source lines and the five books in Resources, written alike, with no full stop after the bracket
+    import re; n = 0
+    for e in main.select('blockquote cite, p.mm-rt'):
+        x = [t for t in e.find_all(string=True) if t.strip()][-1]; m = re.search(r'(\d{4})\.?\s*$', x)
+        if m: x.replace_with(NavigableString(x[:m.start()] + '(' + m.group(1) + ')')); n += 1
+    assert n == 9, ('dates', n)
+    # owner 25 Dec 11:02 "add a divider after the table of contents": the template's beige line, 30 above and below
+    main.find('section').insert(0, BeautifulSoup('<p class="mm-gl"></p>', 'html.parser').p)
+    # owner 25 Dec 11:06 "make one paragraph": This innovation ... + Comenius's extensive ...
+    u, v = one('p', 'This innovation reflected'), one('p', "Comenius's extensive"); assert u.find_next_sibling() is v
+    u.append(NavigableString(' '))
+    for c in list(v.contents): u.append(c.extract())
+    v.decompose()
+    # owner 25 Dec 11:06-11:07 "increase the space above Friedrich Froebel", "and also above Itard's student and collaborator": 50, his figure for the space above a new section
+    for t in ('Friedrich Fr\u00f6bel', "Itard's student"): q = one('p', t); q['class'] = q.get('class', []) + ['mm-sp50']
     report.append(('settings', 'two attributions joined to their quotations; 8 resource titles marked; blog address cleaned', ''))
 
 
@@ -61,7 +82,9 @@ CSS = ('/* the three busts share one height on phones: his 150 for images in a r
        # the wide Newton image left no room for a line of text beside it at 641: his 120 for images beside text there too
        '@media (min-width:641px) and (max-width:830px){html body main .mm-float .pim:has(> img[data-full="images/009.jpg"]){height:120px !important;width:auto !important}}'
        # the space kept under the portrait of Itard pushed the portrait of Seguin 1 px below its first line: no extra space there, the two portraits stand level with their own first lines
-       '@media (min-width:831px){html body main .mm-float:has(img[data-full="images/006.jpg"]){margin-bottom:0 !important}}')
+       '@media (min-width:831px){html body main .mm-float:has(img[data-full="images/006.jpg"]){margin-bottom:0 !important}}'
+       # owner 25 Dec 11:08 "make all the photos of the 8 educators 3.5cm high"
+       'html body main .mm-float .pim:has(> img:is(' + ','.join('[data-full="images/%03d.jpg"]' % k for k in range(1, 9)) + ')){height:3.5cm !important;width:auto !important}')
 _JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'the-intellectual-roots-of-the-montessori-method-spacing.js'), encoding='utf-8').read().strip()
 _STY = ('<style id="mm-essay-look-12nov">'
  '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}'
