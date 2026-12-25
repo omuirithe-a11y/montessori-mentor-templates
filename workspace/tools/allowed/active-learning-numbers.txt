@@ -7,4 +7,4 @@ text-indent:-8em | text-indent:-8em | the Essay template's own label column (p.m
 height:150px | .mm-float .pim{height:150px | owner 25 Dec 15:14 "make the educators beside the text also 150"
 padding-left:24px | ul.mm-inner{padding-left:24px | the Essay template's own space between a list mark and its text (main ul.mm-inner)
 left:-24px | ::before{content:"\\2022" !important;left:-24px | the same 24, so the dots stand in line with the text above, owner 25 Dec 15:16
-margin-top:12.3px | p.mm-hl{margin-top:12.3px | owner 25 Dec 15:17 "increase the spacing between each of those lines": the space between the references and between the entries of Works Referenced (his 30 between blocks)
+margin-top:22.3px | p.mm-hl{margin-top:22.3px | owner 25 Dec 15:17 "increase the spacing between each of those lines" and 21:30 "increase the spacing for lines in resources": the same 40 as between the references

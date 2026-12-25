@@ -1,9 +1,9 @@
 # 7.2 Constructivism - page settings (25 Dec 2026), Essay template (owner 25 Dec 10:11 "yes")
 # Word: Drive 1iVWCgxiwuONoFDsMHnejh4AxNmBXH3l8 (a925ff18..., his update of 25 Dec 12:03, eight portraits added); PDF 1qg_NMfFgMk7q_A0Cvdm-6hrxEaRO0yEd (553cae32...)
 import os, re
+TITLE_LINES = ('Constructivism',)   # owner 25 Dec 15:20
 MASK_WHITE = ['image5.jpeg']   # the oval portrait of Vygotsky stands on white: the white takes the page colour (his rule)
 LABEL_COL = '10em'   # one column for names and labels, as in Word: the longest is Ernst von Glasersfeld
-NO_TOC = True   # owner 25 Dec 15:21 "no page in the education section is to have a table of contents"
 TEXT_EDITS = [
  ('by Jacqueline Grennon & Martin Brooks.', 'by Jacqueline Grennon Brooks & Martin G. Brooks.'),   # owner 25 Dec 13:25 "Change the second reference tho"
  ('By Dr. Avi Abner and Prof. Dr. Assen Zlatarov, Burgas State University, Republic', 'By Dr. Avi Abner, Burgas State University \u201cProf. Dr. Assen Zlatarov\u201d, Republic'),   # the article's own first page: one author; Prof. Dr. Assen Zlatarov is the university's name
@@ -44,15 +44,3 @@ def POST_MAIN(main, s, report):
 
 
 CSS = ''
-_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'constructivism-spacing.js'), encoding='utf-8').read().strip()
-_STY = ('<style id="mm-essay-look-12nov">'
- '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}'
- '/* 12 Nov: gap between lines of quotations 20 */' + ','.join('html:not(#mm-q):not(#mm-r) body main blockquote' + x for x in ('', ' p', ' cite', '.pullquote', '.pullquote p', '.pullquote cite')) + '{line-height:32px !important}'
- '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
- '</style>')
-_TURN = '<script id="mm-hero-turn">(function(){var s=[].slice.call(document.querySelectorAll(\'.hero>.mm-hs\'));if(!s.length||(window.matchMedia&&matchMedia(\'(prefers-reduced-motion: reduce)\').matches))return;var i=-1;setInterval(function(){if(document.hidden)return;if(i>=0)s[i].classList.remove(\'on\');i++;if(i>=s.length){i=-1;return;}s[i].classList.add(\'on\');},6000);})();</script>'   # the script that turns the hero's images every 6 seconds, from The History of Education (live)
-_H = '<div class="hero" style="background-image:url(\'images/hero.jpg\');background-position:center 50%">'
-PAGE_CODE_REPLACE = [
- (_H, _H + ''.join("<div class=\"mm-hs\" style=\"background-image:url('images/hero-%d.jpg')\"></div>" % k for k in range(2, 7))),   # the Education section's rotating hero, as on The History of Education
- ('</body>', _TURN + _STY + '<script id="mm-one-spacing">\n' + _JS + '\n</script></body>'),
-]

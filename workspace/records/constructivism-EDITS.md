@@ -12,3 +12,11 @@
 - 25 Dec 15:23 "no further edits"
 - 25 Dec 15:40 "also looks good. approved" - zip 37aa4927 sent
 - 25 Dec 15:41 "both are in hostinger" - live and checked 15:44: index.html identical to the zip, all images load; original images sent
+
+
+## 25 Dec 2026, evening: the Education template
+- 21:29 "add green lines under the two resources headings on this page and on all education pages"
+- 21:30 "increase the spacing for lines in resources and the photo credits. for this and all education pages." (40, was 30)
+- 21:30 "also have photos beside text @150"
+- 22:42 "Your rule is one page per chat - but those four pages can be done at the same time, as they're quick formatting changes"
+- Build e2, from the Education template; menu, title and content equal to the live page. Preview sent 26 Dec.

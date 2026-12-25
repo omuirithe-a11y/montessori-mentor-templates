@@ -2,7 +2,6 @@
 # Word: Drive 1_a6R4L6c3Wa06QxLi9HUrDy6GJwpIfl_ (16b8b74f...); PDF 1UVq9pXTzkU5DRxzsMxN6Lr_ZPo7xlvkq (409d55f9...)
 import os, re
 MASK_WHITE = ['image13.jpeg']   # the engraving of Froebel stands on white: the white takes the page colour (his rule; as on 7.1.1)
-NO_TOC = True   # owner 25 Dec 15:12 "remove the table of contents"
 KEEP_SPELLING = ['sap nor flavor', 'but the judgment']   # inside quotations (Rousseau, Locke): quoted words keep their spelling
 
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
@@ -149,21 +148,8 @@ CSS = ('/* Annotated Reading List: Word\'s two columns, 24 between them (the tem
        '@media (max-width:640px){html body main p.mm-rl .mm-rk:first-child{display:block}}'
        '/* Word\'s line breaks inside the table only where the columns have Word\'s width */@media (max-width:830px){html body main table.mm-table td br{display:none}}'
        '/* reference 26: its long address left wide gaps between the words of the line above */html body main #references li:has(> a[href*="creed.htm"]){text-align:left !important}'
-       '/* owner 25 Dec 15:14: "make the educators beside the text also 150" */html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}'
        '/* owner 25 Dec 15:14 "double the gaps between those images": twice the gap the page gives the row of five (38.4 at full width); on narrower computers as much of it as fits */@media (min-width:831px){html:not(#mm-q) body main .mm-row{column-gap:min(76.8px,calc((100% - 574px) / 4)) !important}}'
        '/* owner 25 Dec 15:16: regular small black dots, in line with the text above */html:not(#mm-q):not(#mm-r) body main #references ul.mm-inner{padding-left:24px !important}html:not(#mm-q):not(#mm-r) body main #references ul.mm-inner>li{padding-left:0 !important}html:not(#mm-q):not(#mm-r) body main #references ul.mm-inner>li::before{content:"\\2022" !important;left:-24px !important}'
-       '/* owner 25 Dec 15:17: Head, Heart, Hands and the address as far apart as the references */html:not(#mm-q) body main #references li p.mm-hl{margin-top:12.3px !important}'
+       '/* owner 25 Dec 15:17: Head, Heart, Hands and the address as far apart as the references */html:not(#mm-q) body main #references li p.mm-hl{margin-top:22.3px !important}'
        '/* Dewey: and Montessori: the template\'s label column, inside a quotation */'
        '@media (min-width:641px){html:not(#mm-q):not(#mm-r) body main blockquote.pullquote p.mm-hanglab{padding-left:8em !important;text-indent:-8em !important}html:not(#mm-q):not(#mm-r) body main blockquote.pullquote p.mm-hanglab .mm-lab{display:inline-block;min-width:8em;text-indent:0 !important}}')
-_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'active-learning-spacing.js'), encoding='utf-8').read().strip()
-_STY = ('<style id="mm-essay-look-12nov">'
- '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}'
- '/* 12 Nov: gap between lines of quotations 20 */' + ','.join('html:not(#mm-q):not(#mm-r) body main blockquote' + x for x in ('', ' p', ' cite', '.pullquote', '.pullquote p', '.pullquote cite')) + '{line-height:32px !important}'
- '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
- '</style>')
-_TURN = '<script id="mm-hero-turn">(function(){var s=[].slice.call(document.querySelectorAll(\'.hero>.mm-hs\'));if(!s.length||(window.matchMedia&&matchMedia(\'(prefers-reduced-motion: reduce)\').matches))return;var i=-1;setInterval(function(){if(document.hidden)return;if(i>=0)s[i].classList.remove(\'on\');i++;if(i>=s.length){i=-1;return;}s[i].classList.add(\'on\');},6000);})();</script>'   # the script that turns the hero's images every 6 seconds, from The History of Education (live)
-_H = '<div class="hero" style="background-image:url(\'images/hero.jpg\');background-position:center 50%">'
-PAGE_CODE_REPLACE = [
- (_H, _H + ''.join("<div class=\"mm-hs\" style=\"background-image:url('images/hero-%d.jpg')\"></div>" % k for k in range(2, 7))),   # the Education section's rotating hero, as on The History of Education
- ('</body>', _TURN + _STY + '<script id="mm-one-spacing">\n' + _JS + '\n</script></body>'),
-]

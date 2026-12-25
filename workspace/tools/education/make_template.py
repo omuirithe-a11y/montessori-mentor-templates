@@ -12,7 +12,7 @@ one('background-position:center 22%"><h1><span>Page title</span></h1></div>', 'b
 sys.path.insert(0, os.path.join(R, 'workspace', 'tools'))
 b = rd(os.path.join(R, 'workspace', 'tools', 'build_page.py'))
 badge = ''.join(eval('(' + re.search(r"css_ = \(('html body main p\.mm-pdfline.*?)\)\n", b, re.S).group(1) + ')'))
-turn = eval(re.search(r"^_TURN = ('.*?</script>')", rd(os.path.join(R, 'workspace', 'pages', 'constructivism.py')), re.M).group(1))
+turn = rd(os.path.join(D, 'turn.html')).strip()
 i = t.rindex('</head>'); t = t[:i] + '<style id="mm-pdfline">' + badge + '</style></head>' + t[i + 7:]
 end = turn + '<style id="mm-education">\n' + rd(os.path.join(D, 'look.css')) + '</style><script id="mm-one-spacing">\n' + rd(os.path.join(D, 'spacing.js')) + '</script><script id="mm-title-fit">\n' + rd(os.path.join(D, 'title.js')) + '</script>' + rd(os.path.join(R, 'workspace', 'tools', 'pages', 'pdf-column.html')).strip()
 i = t.rindex('</body>'); t = t[:i] + end + '</body>' + t[i + 7:]

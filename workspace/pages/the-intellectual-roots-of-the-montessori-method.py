@@ -4,7 +4,6 @@ import os
 MASK_WHITE = ['image5.jpeg', 'image7.tif']   # the engraving of Froebel and the portrait of Seguin stand on white: the white takes the page colour (his rule)
 
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
-NO_TOC = True   # owner 25 Dec 15:21 "no page in the education section is to have a table of contents"
 TEXT_EDITS = [
  ('the extend of his knowledge', 'the extent of his knowledge'),
  ('insight -that the child', 'insight - that the child'), ('needs and capacities- marked', 'needs and capacities - marked'),
@@ -83,20 +82,6 @@ CSS = ('/* the three busts share one height on phones: his 150 for images in a r
        # owner 25 Dec 15:52 "place the left image on the left margin and the right image on the right margin"
        '@media (min-width:831px){html:not(#mm-q):not(#mm-r) body main .mm-row{justify-content:space-between !important}}'
        # the wide Newton image left no room for a line of text beside it at 641: his 120 for images beside text there too
-       '@media (min-width:641px) and (max-width:830px){html body main .mm-float .pim:has(> img[data-full="images/009.jpg"]){height:120px !important;width:auto !important}}'
+       '@media (min-width:641px) and (max-width:830px){html:not(#mm-q):not(#mm-r):not(#mm-s) body main .mm-float .pim:has(> img[data-full="images/009.jpg"]){height:120px !important;width:auto !important}}'
        # the space kept under the portrait of Itard pushed the portrait of Seguin 1 px below its first line: no extra space there, the two portraits stand level with their own first lines
-       '@media (min-width:831px){html body main .mm-float:has(img[data-full="images/006.jpg"]){margin-bottom:0 !important}}'
-       # owner 25 Dec 11:08 "make all the photos of the 8 educators 3.5cm high"; 15:50 "make those images 150 as well"
-       'html:not(#mm-q):not(#mm-r) body main .mm-float .pim:has(> img:is(' + ','.join('[data-full="images/%03d.jpg"]' % k for k in range(1, 9)) + ')){height:150px !important;width:auto !important}')
-_JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'the-intellectual-roots-of-the-montessori-method-spacing.js'), encoding='utf-8').read().strip()
-_STY = ('<style id="mm-essay-look-12nov">'
- '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}'
- '/* 12 Nov: gap between lines of quotations 20 */' + ','.join('html:not(#mm-q):not(#mm-r) body main blockquote' + x for x in ('', ' p', ' cite', '.pullquote', '.pullquote p', '.pullquote cite')) + '{line-height:32px !important}'
- '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
- '</style>')
-_TURN = '<script id="mm-hero-turn">(function(){var s=[].slice.call(document.querySelectorAll(\'.hero>.mm-hs\'));if(!s.length||(window.matchMedia&&matchMedia(\'(prefers-reduced-motion: reduce)\').matches))return;var i=-1;setInterval(function(){if(document.hidden)return;if(i>=0)s[i].classList.remove(\'on\');i++;if(i>=s.length){i=-1;return;}s[i].classList.add(\'on\');},6000);})();</script>'   # the script that turns the hero's images every 6 seconds, from The History of Education (live)
-_H = '<div class="hero" style="background-image:url(\'images/hero.jpg\');background-position:center 50%">'
-PAGE_CODE_REPLACE = [
- (_H, _H + ''.join("<div class=\"mm-hs\" style=\"background-image:url('images/hero-%d.jpg')\"></div>" % k for k in range(2, 7))),   # the Education section's rotating hero, as on The History of Education
- ('</body>', _TURN + _STY + '<script id="mm-one-spacing">\n' + _JS + '\n</script></body>'),
-]
+       '@media (min-width:831px){html body main .mm-float:has(img[data-full="images/006.jpg"]){margin-bottom:0 !important}}')

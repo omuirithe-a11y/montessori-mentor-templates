@@ -20,3 +20,11 @@
 - 25 Dec 15:52 "no further edits. ready for hsotinger"
 - 25 Dec 16:00: build b14 (zip 86a945a9, GATE PASSED) replaces b12: index.html sent for Hostinger (roots/idx14)
 - 25 Dec 16:04 "done" - live and checked 16:05: index.html identical to the approved file, 30 images load
+
+
+## 25 Dec 2026, evening: the Education template
+- 21:29 "add green lines under the two resources headings on this page and on all education pages"
+- 21:30 "increase the spacing for lines in resources and the photo credits. for this and all education pages." (40, was 30)
+- 21:30 "also have photos beside text @150"
+- 22:42 "Your rule is one page per chat - but those four pages can be done at the same time, as they're quick formatting changes"
+- Build e2, from the Education template; menu, title and content equal to the live page. Preview sent 26 Dec.
