@@ -158,3 +158,6 @@ file	records/checks/constructivism-gate-25dec.txt	-	as START-HERE names it
 file	records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec-2.txt	-	as START-HERE names it
 file	pages/constructivism.build.sh	-	as START-HERE names it
 file	pages/constructivism-spacing.js	-	as START-HERE names it
+note	744d9acd	-	Active Learning upload zip sha256 (25 Dec); sent to him, not kept
+note	37aa4927	-	Constructivism upload zip sha256 (25 Dec); sent to him, not kept
+note	86a945a9	-	Intellectual Roots zip sha256 (25 Dec, build b14); index.html sent to him, not kept
