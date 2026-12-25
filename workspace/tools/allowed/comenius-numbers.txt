@@ -5,3 +5,6 @@ margin-left:24px | .mm-bj > a.pdf{margin-left:24px | the template's own space be
 height:min(180px | .mm-row .pim{height:min(180px | the template's own height for images in a row on phones (180), less where the screen is narrower than the banknote; the same method as the three busts on The Intellectual Roots (live)
 height:150px | .mm-float .pim{height:150px | owner 25 Dec 21:27 "make this 150", 21:30 "also have photos beside text @150"
 border-bottom:1px | h2.mm-hc-00B050{border-bottom:1px | owner 25 Dec 21:29 "add green lines under the two resources headings": the same line as under the red headings
+font-size:min(28px | .hero h1{font-size:min(28px | the template's own title size on phones, less where the sub-title would break: owner 25 Dec 21:50 "Line 1 full name, Line 2 Sub-title"
+font-size:min(40px | .hero h1{font-size:min(40px | the template's own title size, less where the sub-title would break: owner 25 Dec 21:50 "Line 1 full name, Line 2 Sub-title"
+height:200px | img[data-full="images/025.jpg"]){height:200px | owner 25 Dec 21:55 "make this image 200"

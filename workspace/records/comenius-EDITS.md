@@ -14,3 +14,10 @@
 - 25 Dec 21:30 "increase the spacing for lines in resources and the photo credits. for this and all education pages." - done here: 40, was 30
 - 25 Dec 21:30 "i wonder i we need a specific education template with all of those changes in it?" - answered yes, to be made from this page once it is approved
 - STILL TO DO on the other Education pages (7.1.1, 7.1.2, 7.2, The History of Education): green lines under green headings, 40 between the lines of resources and photo credits, images beside text 150.
+- 25 Dec 21:50 "Have the title of these education essays follow this pattern: Line 1 full name, Line 2 Sub-title ... John Amos Comenius - / The Father of Modern Education" - done; on narrow screens the title is made smaller so that it stays two lines. For the coming essays on educators too.
+- 25 Dec 21:51 "Correct: 'The Great Didactic' or 'The Whole Art of Teaching'" - done
+- 25 Dec 21:53 "place the bottom of this image in line with the bottom of Wisdom. Farewell!'" (the alphabet image) - done
+- 25 Dec 21:54 "increase the space between these images by 50%" (the mausoleum row) - 57.6, was 38.4; less where the row is too narrow
+- 25 Dec 21:55 "make this image 200 and line ip up with the last line on the page" (the Rembrandt) - done
+- 25 Dec 21:55 "no further edits"
+- comenius-UPLOAD.zip sent 25 Dec 22:25, sha256 eb76c20b, GATE PASSED (records/checks/comenius-gate-25dec.txt); preview build b17.

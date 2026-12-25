@@ -1,20 +1,20 @@
-gate 22:35:18 comenius b31af169
+gate 23:08:46 comenius eb76c20b
 preview mode: changes list and owner's confirmation come at the send
 code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
 full check: not needed - zip proven byte-identical to the approved preview
-height 1440: {"1s": 7176, "4s": 7176, "scrolled": 7176, "largest margin": [42, "H2.mm-hc-00B050 Resources - Online"]}
+height 1440: {"1s": 7178, "4s": 7178, "scrolled": 7178, "largest margin": [51, "DIV.mm-float "]}
   ok
-height 390: {"1s": 15086, "4s": 15086, "scrolled": 15086, "largest margin": [35, "H2.mm-hc-EE0000 Key Contributions to Education"]}
+height 390: {"1s": 15146, "4s": 15146, "scrolled": 15146, "largest margin": [35, "H2.mm-hc-EE0000 Key Contributions to Education"]}
   ok
 image sizes: 25 large images; 10 under 1600 px long side, 20 under 2900 px; smallest 433 px; missing 0
-  under 1600: 003.jpg 1361x1040, 004.jpg 1361x1046, 005.jpg 1361x1042, 006.jpg 607x837, 007.jpg 764x1200, 011.jpg 765x1200, 012.jpg 325x434, 018.jpg 179x433, 022.jpg 600x285, 023.jpg 1024x813
-speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.75, "011.jpg": 0.75, "016.jpg": 0.73, "021.jpg": 0.76} (limit 1.0 s)
-speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.77, "011.jpg": 0.73, "016.jpg": 0.73, "021.jpg": 0.77} (limit 1.0 s)
+  under 1600: 018.jpg 179x433, 003.jpg 1361x1040, 004.jpg 1361x1046, 005.jpg 1361x1042, 006.jpg 607x837, 007.jpg 764x1200, 011.jpg 765x1200, 012.jpg 325x434, 022.jpg 600x285, 023.jpg 1024x813
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.76, "011.jpg": 0.77, "016.jpg": 0.73, "021.jpg": 0.77} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.77, "011.jpg": 0.73, "016.jpg": 0.74, "021.jpg": 0.76} (limit 1.0 s)
 speed SPEED OK
 copy protection: present
-placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 18 widths
 lines through text: 0 at 8 widths
-format: RESULT: 74 differences (words and italic/bold/underline); 46 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+format: RESULT: 78 differences (words and italic/bold/underline); 46 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
 screens: not needed - zip proven byte-identical to the approved preview
 final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 50 images identical)
 links: LINKS OK (42 links, 6 confirmed by hand)

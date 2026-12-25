@@ -1,0 +1,30 @@
+gate 23:15:28 comenius eb76c20b
+changes checked (the owner confirms this list):
+  New page, built from the Word file of 25 Dec 19:44. Hero: the six rotating images of The History of Education.
+  Typos corrected, UK spelling, short dashes; links changed (listed 25 Dec 21:12). 1642 for the Harvard offer (21:25).
+  Images beside text 150 (21:27, 21:30). Dividers before Janua and Orbis (21:28). Green lines under the Resources headings (21:29). 40 between the lines of Resources and Photo Credits (21:30).
+  Title on two lines: John Amos Comenius - / The Father of Modern Education (21:50). 'The Great Didactic' or 'The Whole Art of Teaching' (21:51).
+  Alphabet image level with the end of the closing quotation (21:53). Spaces in the mausoleum row up by 50% (21:54). The Rembrandt 200, level with the last line (21:55).
+owner's confirmation:
+  25 Dec 2026 21:55: "no further edits"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 7178, "4s": 7178, "scrolled": 7178, "largest margin": [51, "DIV.mm-float "]}
+  ok
+height 390: {"1s": 15146, "4s": 15146, "scrolled": 15146, "largest margin": [35, "H2.mm-hc-EE0000 Key Contributions to Education"]}
+  ok
+image sizes: 25 large images; 10 under 1600 px long side, 20 under 2900 px; smallest 433 px; missing 0
+  under 1600: 018.jpg 179x433, 003.jpg 1361x1040, 004.jpg 1361x1046, 005.jpg 1361x1042, 006.jpg 607x837, 007.jpg 764x1200, 011.jpg 765x1200, 012.jpg 325x434, 022.jpg 600x285, 023.jpg 1024x813
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.76, "011.jpg": 0.77, "016.jpg": 0.73, "021.jpg": 0.77} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.77, "011.jpg": 0.73, "016.jpg": 0.74, "021.jpg": 0.76} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (eb76c20b)
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 18 widths
+lines through text: 0 at 8 widths
+format: RESULT: 78 differences (words and italic/bold/underline); 46 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 50 images identical)
+links: LINKS OK (42 links, 6 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/cm/send/comenius-UPLOAD.zip (eb76c20b) | review only: /home/claude/cm/send/comenius-NO-COPY-PROTECTION-REVIEW-ONLY.zip

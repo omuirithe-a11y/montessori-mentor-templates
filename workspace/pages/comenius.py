@@ -52,7 +52,7 @@ def POST_MAIN(main, s, report):
     c = one('figcaption', 'Keating'); fill(c, A('https://en.wikisource.org/wiki/The_Great_Didactic_of_John_Amos_Comenius', '<em>%s</em>' % T(c)))   # italic, as in Word
     # the three books: Latin title, English title, year - the English titles in one column (the template's own tab stops of 48)
     TAB = lambda k: '<span class="mm-t">%s</span>' % ('\u2409' * k)
-    h = one('h2', '\u2018Didactica Magna'); fill(h, '<em>\u2018Didactica Magna\u2019</em>' + TAB(3) + '\u2018The Great Didactic or The Whole Art of Teaching\u2019' + TAB(1) + '1628')
+    h = one('h2', '\u2018Didactica Magna'); fill(h, '<em>\u2018Didactica Magna\u2019</em>' + TAB(3) + '\u2018The Great Didactic\u2019 or \u2018The Whole Art of Teaching\u2019' + TAB(1) + '1628')
     h = one('h2', '\u2018Janua'); fill(h, '\u2018Janua Linguarum Reserata\u2019' + TAB(1) + '\u2018The Gate of Languages Unlocked\u2019' + TAB(1) + '1631')
     h = one('h2', '\u2018Orbis'); u = h.find('a')['href']; fill(h, '\u2018Orbis Sensualium Pictus\u2019' + TAB(2) + '\u2018' + A(u, 'The Visible World in Pictures') + '\u2019' + TAB(1) + '1658')
     # the fifth of the Key Ideas is a line of the list in Word, with a quotation in it
@@ -86,13 +86,20 @@ def POST_MAIN(main, s, report):
     p = one('p', '\u2018Comenius and The'); u = href(p, 'Comenius'); fill(p, A(u, '\u2018Comenius and The Beginnings of Educational Reform\u2019', 1) + ' by Will S. Monroe. (1900)')
     # red in Word like the other red headings
     h = one('h2', 'Photo Credits'); h['class'] = ['mm-hc-EE0000']
+    # owner 25 Dec 21:53 "place the bottom of this image in line with the bottom of Wisdom. Farewell!": the alphabet image goes beside the closing quotation; the spacing script sets its height on the page
+    e = one('p', 'The book ends with'); fl = [f for f in e.find_parent('section').select('.mm-float')]; assert len(fl) == 1; e.insert_before(fl[0].extract())
+    q = one('blockquote', '\u2018Thus thou'); q['class'] = ['pullquote', 'beside-photo']   # the template's own class for a quotation that stands beside an image
     # owner 25 Dec 21:28 "dividers before: Janua Linguarum Reserata, Orbis Sensualium Pictus": the template's beige line, 30 above and below
     for t in ('\u2018Janua', '\u2018Orbis'):
         s_ = one('h2', t).find_parent('section').find_previous_sibling('section'); s_.append(F('<p class="mm-gl"></p>')[0])
     main.smooth()
 
 
-CSS = ('/* owner 25 Dec 21:27 "make this 150", 21:30 "also have photos beside text @150" */html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}'
+CSS = ('/* these two images stand by the last line beside them (owner 25 Dec 21:53, 21:55), so the space the template puts above an image to level its top is not used */html body main .mm-fspacer:has(+ .mm-float img:is([data-full="images/018.jpg"],[data-full="images/025.jpg"])){height:0 !important}'
+       '/* owner 25 Dec 21:55 "make this image 200" */html:not(#mm-q):not(#mm-r):not(#mm-s) body main .mm-float .pim:has(> img[data-full="images/025.jpg"]){height:200px !important;width:auto !important}'
+       '/* owner 25 Dec 21:54 "increase the space between these images by 50%": 57.6, was 38.4 (5.05% of the row, was 3.37%); on narrower computers as much of it as fits (the four images are 774 wide) */@media (min-width:960px){html:not(#mm-q) body main #death-of-comenius .mm-row,html:not(#mm-q) body main #death-of-comenius .mm-row .mm-imgs{column-gap:min(5.05%,calc((100% - 774px)/3)) !important}}'
+       '/* owner 25 Dec 21:50 "Line 1 full name, Line 2 Sub-title": each line stays one line; the usual size (28 on phones, 40 above), less where the screen is too narrow for the sub-title, which is 14.25 times as wide as its size */@media (max-width:640px){html:not(#mm-q):not(#mm-r) body .hero h1{font-size:min(28px,calc((100vw - 48px)/14.25)) !important}}@media (min-width:641px) and (max-width:720px){html:not(#mm-q):not(#mm-r) body .hero h1{font-size:min(40px,calc((100vw - 140px)/14.25)) !important}}'
+       '/* owner 25 Dec 21:27 "make this 150", 21:30 "also have photos beside text @150" */html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}'
        '/* three PDF badges on one line: each 24 after what stands before it, the template\'s own space before a badge */html body main p.mm-pdfline .mm-bj > a.pdf{margin-left:24px !important}'
        '/* the image beside the list opens on a click: the lines of the list lay over it */html body main .mm-float{position:relative;z-index:1}'
        '/* phones and tablets: the tabs in the three book titles are one space, so the titles wrap as ordinary lines */@media (max-width:830px){html body main h2 .mm-t{white-space:normal !important;word-spacing:.25em}}'
