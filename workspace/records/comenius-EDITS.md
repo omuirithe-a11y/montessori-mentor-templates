@@ -20,4 +20,4 @@
 - 25 Dec 21:54 "increase the space between these images by 50%" (the mausoleum row) - 57.6, was 38.4; less where the row is too narrow
 - 25 Dec 21:55 "make this image 200 and line ip up with the last line on the page" (the Rembrandt) - done
 - 25 Dec 21:55 "no further edits"
-- comenius-UPLOAD.zip sent 25 Dec 22:25, sha256 eb76c20b, GATE PASSED (records/checks/comenius-gate-25dec.txt); preview build b17.
+- comenius-UPLOAD.zip sent 25 Dec 22:15, sha256 eb76c20b, GATE PASSED (records/checks/comenius-gate-25dec.txt); preview build b17.
