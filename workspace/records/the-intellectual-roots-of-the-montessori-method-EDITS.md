@@ -19,3 +19,4 @@
 - 25 Dec 15:52 (screenshot of the three busts) "place the left image on the left matgin and the right image on the right margin" - row spread over the text column from 831 up
 - 25 Dec 15:52 "no further edits. ready for hsotinger"
 - 25 Dec 16:00: build b14 (zip 86a945a9, GATE PASSED) replaces b12: index.html sent for Hostinger (roots/idx14)
+- 25 Dec 16:04 "done" - live and checked 16:05: index.html identical to the approved file, 30 images load
