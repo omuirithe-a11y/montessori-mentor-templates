@@ -6,6 +6,7 @@ CAPTIONS_FROM_WORD = True
 
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
 TEXT_EDITS = [
+ ('In 1654, he was offered', 'In 1642, he was offered'),   # owner 25 Dec 21:25 "change to 1642"
  ('teacher-centered', 'teacher-centred'), ('was inextricable intertwined', 'was inextricably intertwined'),
  ('in Germany, when he was exposed', 'in Germany, where he was exposed'),
  ('\u201cDidactic\u2019 signifies the art of teaching.\u201d', '\u2018Didactic\u2019 signifies the art of teaching.'),
@@ -85,16 +86,20 @@ def POST_MAIN(main, s, report):
     p = one('p', '\u2018Comenius and The'); u = href(p, 'Comenius'); fill(p, A(u, '\u2018Comenius and The Beginnings of Educational Reform\u2019', 1) + ' by Will S. Monroe. (1900)')
     # red in Word like the other red headings
     h = one('h2', 'Photo Credits'); h['class'] = ['mm-hc-EE0000']
+    # owner 25 Dec 21:28 "dividers before: Janua Linguarum Reserata, Orbis Sensualium Pictus": the template's beige line, 30 above and below
+    for t in ('\u2018Janua', '\u2018Orbis'):
+        s_ = one('h2', t).find_parent('section').find_previous_sibling('section'); s_.append(F('<p class="mm-gl"></p>')[0])
     main.smooth()
 
 
-CSS = ('/* three PDF badges on one line: each 24 after what stands before it, the template\'s own space before a badge */html body main p.mm-pdfline .mm-bj > a.pdf{margin-left:24px !important}'
+CSS = ('/* owner 25 Dec 21:27 "make this 150", 21:30 "also have photos beside text @150" */html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}'
+       '/* three PDF badges on one line: each 24 after what stands before it, the template\'s own space before a badge */html body main p.mm-pdfline .mm-bj > a.pdf{margin-left:24px !important}'
        '/* the image beside the list opens on a click: the lines of the list lay over it */html body main .mm-float{position:relative;z-index:1}'
        '/* phones and tablets: the tabs in the three book titles are one space, so the titles wrap as ordinary lines */@media (max-width:830px){html body main h2 .mm-t{white-space:normal !important;word-spacing:.25em}}'
        '/* the four images of the mausoleum row share one height on phones: the template\'s 180, less where the screen is too narrow for the banknote (600 x 285) */@media (max-width:640px){html body main #death-of-comenius .mm-row .pim{height:min(180px,calc((100vw - 48px)*285/600)) !important;width:auto !important}}')
 _JS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'comenius-spacing.js'), encoding='utf-8').read().strip()
 _STY = ('<style id="mm-essay-look-12nov">'
- '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}'
+ '/* red line under red headings, 16 below the letters (8 Nov) */html body main section > h2.mm-hc-EE0000{border-bottom:1px solid currentColor !important}/* owner 25 Dec 21:29: green lines under the green headings, the same line */html body main section > h2.mm-hc-00B050{border-bottom:1px solid currentColor !important}'
  '/* 12 Nov: gap between lines of quotations 20 */' + ','.join('html:not(#mm-q):not(#mm-r) body main blockquote' + x for x in ('', ' p', ' cite', '.pullquote', '.pullquote p', '.pullquote cite')) + '{line-height:32px !important}'
  '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
  '</style>')

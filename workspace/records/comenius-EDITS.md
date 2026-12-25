@@ -6,5 +6,11 @@
 - Left as it is, quoted from its source: "Machoñ" (the Comenius Museum's own page), "200 CKZ" (Amsterdam Now).
 - Links changed: LINKS in pages/comenius.py. The four archived Roehampton addresses now go to the University's own live pages, which hold the same collection.
 - Links not opened from here (the sites refuse this server): Wikiwand (2), Britannica, loc.gov/resource, Hartlib Papers (2). His own addresses kept. tools/allowed/comenius-links.txt.
-- To put to him: Word says 1654 for the Harvard offer; Wikipedia's account (from Cotton Mather) puts it around 1641-42. Not changed.
 - Preview https://claude.ai/artifact/RPMYcWbA9MktqHLKEQzMFQ (build b8) sent 25 Dec 21:12: full preview gate and PREVIEW CHECK PASSED (records/checks/comenius-preview-gate-25dec.txt). A separate agent checked build b6; its fault (the alphabet image did not open on a click) is fixed and tested at four widths.
+- 25 Dec 21:25 "change to 1642" (the Harvard offer; Word has 1654) - done
+- 25 Dec 21:27 "make this 150" (the portrait at the top) and 21:30 "also have photos beside text @150" - done, all five
+- 25 Dec 21:28 "dividers before: 'Janua Linguarum Reserata' 'Orbis Sensualium Pictus'" - done, 30 above and below
+- 25 Dec 21:29 "add green lines under the two resources headings on this page and on all education pages" - done here; the same line as under the red headings
+- 25 Dec 21:30 "increase the spacing for lines in resources and the photo credits. for this and all education pages." - done here: 40, was 30
+- 25 Dec 21:30 "i wonder i we need a specific education template with all of those changes in it?" - answered yes, to be made from this page once it is approved
+- STILL TO DO on the other Education pages (7.1.1, 7.1.2, 7.2, The History of Education): green lines under green headings, 40 between the lines of resources and photo credits, images beside text 150.
