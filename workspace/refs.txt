@@ -138,3 +138,9 @@ note	https://claude.ai/artifact/2z4Vu3RuuW9xD83HqJCCda	-	The Outdoor Environment
 note	https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp	-	Essential Characteristics preview
 note	https://claude.ai/artifact/AgPgk66zjqUBxupL1AwGAt	-	Anji Play preview
 projectdoc	claude/education-plan.md	-	Education plan (25 Dec)
+file	pages/the-intellectual-roots-of-the-montessori-method.py	-	as START-HERE names it
+file	records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec.txt	-	as START-HERE names it
+file	records/the-intellectual-roots-of-the-montessori-method-EDITS.md	-	as START-HERE names it
+note	02d9ea61	-	7.1.1 upload zip; sent to him, not kept
+note	https://claude.ai/artifact/DVo3y7EgvNVKsumHPLoZok	-	The Intellectual Roots preview
+projectdoc	claude/to-do.md	-	to-do list

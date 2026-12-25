@@ -11,3 +11,4 @@
 - 11:06-11:07 "increase the space above Friedrich Froebel ...", "and also above Itard's student and collaborator" - 50 (was 30); phones keep 40 above images
 - 11:08 "make all the photos of the 8 educators 3.5cm high" - done, every width
 - 11:08 "no further edits". Build b11, zip sha256 02d9ea61, GATE PASSED (records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec.txt), sent 25 Dec 11:29.
+- 11:32 "done" (uploaded) - live and checked 11:33: index.html identical to the zip, all 30 images load, hero turning; original images sent
