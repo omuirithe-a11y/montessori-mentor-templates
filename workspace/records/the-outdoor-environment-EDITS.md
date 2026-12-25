@@ -15,3 +15,4 @@
 - 08:37 "done" - live and checked 08:41, originals sent
 - 09:57 (IMG_1960.JPG) "Use this image as the hero for the outdoor environment" - ten children's faces blurred (method v22), the teacher left; fitted to the hero; shown to him on the preview for his OK. The live page will use images/hero-2.jpg (a new name, because browsers keep the old hero.jpg for 7 days)
 - 10:03 "happy with all of it, except crop the phot on the right so that boy isnt half in the hero" - cropped; index.html and hero-2.jpg sent 25 Dec
+- 10:07 "done" - live and checked, original sent
