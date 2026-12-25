@@ -1,0 +1,4 @@
+# the-three-hour-cycle: every hand-set size, where it comes from (25 Dec 2026)
+line-height:32px | {line-height:32px | owner 12 Nov "make the gap between lines of quotations 20 on this page and in the template": the figure on The Prepared Environment (live)
+border:1px | border:1px solid #D9C9AB | the template's own table line, 1 px, in his beige (#D9C9AB), on every side as in his Word table
+padding:16px | padding:16px 7.2px | 16 above and below: the template's own table cells; 7.2 at the sides: Word's own cell margin in this table (5.4 pt)

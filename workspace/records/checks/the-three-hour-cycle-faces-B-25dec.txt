@@ -1,0 +1,42 @@
+FAIL (images 41-79; no child's face with an eye showing was missed, but 5 blurred faces leave eye or mouth detail)
+
+MUST FIX (full-size pixels). In the first four the feature is inside the 50% line but in the feather, so fine lines still show:
+- 70-b: far eye, about (1205,923): outline, iris edge and lash readable. The clearest fault.
+- 41-a: far eye, about (1715,1122): individual lashes and lid line.
+- 66-a: far eye, about (840,706): lash and lid line.
+- 42-a: lips in profile, about (1090,1100) and (1145,1180): sharp edge, lip colour visible; also inner eye corner and brow, about (1195,905).
+- 68-b: blurring it is right, but the far eye's corner, about (2613,497), is outside the area (mask 0): a small dark spot, about 5 px.
+Extend each area outward past the feature.
+
+MINOR
+- 60-a (1890,1245) and 47-a (1700,535): very faint eye ghost or lash line; worth extending in the same pass.
+- 44-b: trace of lash only.
+- 74-b (812,767) and 63-c (1083,905): lash tips and profile show, no eye. Reason holds; owner may want to see them.
+- Image 51, left child, about (580,385): profile, no eye showing, left sharp. Allowed, but not in faces.json, so not on the sheet.
+
+Flagged by measurement: 42-a, 66-a, 68-b real (above); 44-b minor; 45-a fine; images 51 and 61: nothing visibly blurred outside the areas.
+
+SKIPPED: all 15 reasons true.
+
+SHEET: agrees with faces.json: 125 blurred, 17 left, 7 images left off (72 with faces). check-measure.json says 204 of 204 embedded images byte-identical; I recomputed this and got the same.
+
+LOOKED AT: 39 whole results, 55 blurred faces beside originals, 15 skipped faces, 36 enlargements of doubtful spots, plus close original/result pairs. Nothing in /home/claude/mm changed.
+
+PASS (images 41-79)
+
+MUST FIX: none.
+
+RECHECKED at full size, original / old / new: 41-a, 42-a, 44-b, 47-a, 60-a, 66-a, 68-b, 70-b. All eight faults are gone: no sharp eye, nostril or mouth line is left. 42-a keeps a soft profile outline (allowed).
+The other blurred faces in these images (44-a, 47-b, 66-b, 66-c, 68-a, 70-a) are still covered. No neighbour or object is wrongly blurred; the larger areas add only a soft fringe (basket and table behind 41-a, sleeve by 42-a, door edge by 44-b).
+
+CHANGED IMAGES: compared pixel by pixel with /home/claude/tc/v1/images. In my part exactly 41, 42, 44, 47, 60, 66, 68 and 70 differ; the rest are identical, so my first check of them stands.
+
+SHEET: agrees with faces.json: 126 blurred, 17 left, 7 images left off, 72 with faces. I recomputed the match myself: 205 of 205 embedded images are byte-identical to a file. The hand fixes are labelled as such, not as the owner's answers.
+
+MINOR (no action needed; the first two are unchanged from the old version and I did not list them in my first report)
+- 70-a, far eye, about (2815,755): a very faint soft shape at the edge.
+- 44-a, lips in profile, about (1747,2060): a faint edge about 10 px long, seen only when enlarged.
+- Image 51, left child, about (580,385): profile with no eye showing, left sharp by rule, still not in faces.json or on the sheet.
+- Measurement flags in my part (42-a, 44-b, 45-a, 66-a, 68-b, images 51, 61, 68): no real fault seen by eye.
+
+Nothing in /home/claude/mm changed by me.

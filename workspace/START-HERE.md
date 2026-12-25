@@ -117,7 +117,7 @@ How:
 - **Build guard:** retired 20 Dec 2026 (his words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 25 Dec 2026 15:46 (7.1.2 and 7.2 live; 7.1.1 without its contents box live; next: 2.3.0 The Three-Hour Cycle, faces first; 2.2.4 Anji Play live, 2.2 complete; 2.2.1, 2.2.2, 2.2.3 and Resources 3 live; menu update live except the home page; Resources template: 40 above blue titles).
+Last updated: 25 Dec 2026 18:20 (2.3.0 The Three-Hour Cycle: preview and faces sheet with him; after it 2.3.1; 7.1.1, 7.1.2, 7.2 and all of 2.2 live).
 
 **Essential Elements (claude/essential-elements-plan.md):**
 - **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). Live since 21:43 and checked live (index.html identical to the zip, all 40 images load). Original images sent 24 Dec 22:16. No menu links to it yet (one menu job at the end).
@@ -133,6 +133,7 @@ Last updated: 25 Dec 2026 15:46 (7.1.2 and 7.2 live; 7.1.1 without its contents 
 - **Send the preview link with every zip** (25 Dec 15:38: "you didn't send me a url so I couldn't chekc it").
 - **Fröbel (25 Dec 11:01, "always use Fröbel, everywhere"):** 8 live pages still have Froebel in his own text (listed in records/the-intellectual-roots-of-the-montessori-method-EDITS.md). Corrected together with the next menu update (his words, 25 Dec 11:30), not before: claude/to-do.md.
 - **Next, before 2.3.0 (his words, 25 Dec 10:10: "Update to the plan: I want to do these three pages next"): 7.1.1 The Intellectual Roots of the Montessori Method, 7.1.2 Active Learning, 7.2 Constructivism.** Details, Drive ids and what each file holds: claude/education-plan.md in the Project.
+- **2.3.0 The Three-Hour Cycle:** faces sheet (126 blurred, checked by two agents) and preview sent 25 Dec, preview gate PASSED; waiting for his answer on the faces and his edits. Preview https://claude.ai/artifact/A4wLBLBFWdfmKVWEhe8WRz (build b7). Settings pages/the-three-hour-cycle.py, faces choices faces-data/2.3.0-faces-25dec.json, records/the-three-hour-cycle-EDITS.md. No upload zip until he has answered the faces sheet, then page.py handoff, a separate pixel check and the final build. This page is not yet linked in any menu.
 - After those three: 2.3.0 The Three-Hour Cycle (Essay template; 81 image files: faces first), 2.3.1. 2.4.1, 2.4.2 and 2.5.1 have no PDF in Drive yet (25 Dec).
 - The code check compares a page's menu with /home/claude/r1/live/the-english-curriculum/index.html: put the newest live Essential Elements page there first (25 Dec: The Outdoor Environment), since The English Curriculum's live menu does not link the new pages yet.
 

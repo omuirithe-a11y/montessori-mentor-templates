@@ -1,0 +1,56 @@
+FAIL - images 2 to 40
+
+MUST FIX (full-size pixels; the first four are at the blur's edge, where the original shows through)
+- 7-f: far eye and lashes still sharp at about (2607,1962); lower lip still visible at (2586,2133).
+- 5-a: far eye recognisable (lid, iris, highlight) at about (1688,787).
+- 27-b: open mouth and lips still outlined at about (598,514); near eye's lid line faint but visible at (567,446).
+- 32-a: nose tip and both lips keep a clear outline, about (1255,1775) and (1242,1821).
+- Image 17, second child (dark blue, bending), not listed in faces.json: lips sharp at about (1475,808). No eye shows, so the "no eye" rule might allow it, but the mouth is visible. Blur it, or record it as skipped with a reason (owner's decision).
+
+MINOR
+- Faint far-eye lash or lid traces: 40-b (3150,1965), 40-c (1225,1942), 9-b (1638,476), 38-b (390,478).
+- 36-a: faint lip outline (1370,1325).
+- 40-e: blur fades the collar and cherry embroidery.
+- Images 26 and 31 (front girl): only a lash tip shows; heads turned away, correctly left, but not recorded in faces.json.
+
+MEASURE FLAGS
+- 16-b, 20-a: not real faults; features covered. Blurring 20-a was right (lashes show).
+- 27-b: real, see above.
+- Images 29 and 38 (3 and 1 stray pixels): nothing visible.
+
+SKIPPED
+- 29-e (face hidden by hand) and 30-a (adult): both reasons true.
+
+LOOKED AT
+39 whole images; all 70 blurred faces beside the originals; 2 skipped faces; 48 enlargements of backgrounds, mirrors, turned heads and doubtful spots; 27 blurred faces enlarged again at the edge. Judged by eye; masks not re-measured.
+
+PASS - images 2 to 40 (second check, after the fixes)
+
+MUST FIX
+None.
+
+WHAT CHANGED (every pixel compared with /home/claude/tc/v1/images)
+- Exactly images 5, 7, 9, 17, 27, 32, 36, 38 and 40 changed. The other 27 result images are pixel-identical, and images 2, 3 and 26 still have no result file (nothing blurred).
+- Visible changes lie only round the ten faces named below. Every other blurred face in the nine images is as it was.
+
+THE TEN FACES (original, old and new side by side, then enlarged at the edge)
+- 5-a: far eye gone.
+- 7-f: far eye, lashes and lower lip gone.
+- 9-b: far-eye lash gone.
+- 17-b: lips and nose covered; soft edge.
+- 27-b: lid line gone; mouth now only a soft, pale shape.
+- 32-a: lips gone; nose tip is a soft profile outline (allowed).
+- 36-a: lip outline gone.
+- 38-b, 40-b, 40-c: far-eye lash gone.
+
+The other 15 blurred faces in these images are still covered. No neighbour is wrongly blurred, and no object beyond a soft fringe.
+
+MINOR (no action needed)
+- 7-f: a very faint trace of the near eye's outer corner at about (2664,2021), visible only when enlarged.
+- 9-b, 40-c, 7-f: a bit of far eyebrow shows at the edge; not an eye, nose or mouth.
+- Soft fringe on the chair back (7-f), sleeve and mat (17-b) and shirt (36-a).
+- 40-e: collar and cherry embroidery faded, as before.
+- Images 26 and 31 (front girl): turned away, correctly left, but still not recorded in the new faces.json.
+
+LOOKED AT
+Nine whole images; all 25 blurred faces in them; 12 edge enlargements of the ten faces. For the unchanged images the first check stands. Judged by eye; masks not measured.

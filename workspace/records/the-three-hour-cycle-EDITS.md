@@ -1,0 +1,6 @@
+# The Three-Hour Cycle (2.3.0) - his edits and the decisions made while building
+- 25 Dec 2026: preview https://claude.ai/artifact/A4wLBLBFWdfmKVWEhe8WRz (build b7), full preview gate PASSED 18:06. Faces sheet (126 blurred, 17 left) sent, checked by two separate agents (records/checks/the-three-hour-cycle-faces-A/B-25dec.txt). Waiting for his answer on the faces and his edits.
+- Rebuild in a new chat: Word 1d3D2nhKlBR-ywn25ehATa4ElzEsHdwJl, PDF 1zVvngA8lfETu0DM_EVKlN1LT8Um85kcs, hero 1-Mjz8FHP5uLz3fjvNStXk6o59ufDnbT7 into /home/claude/tc/src; faces choices: faces-data/2.3.0-faces-25dec.json.
+- Hero as decided 18 Oct 2026 (Drive, essential-elements-heroes/index.html): whole diagram, band #E9E0CE, title white.
+- Images Word shows more than once (the diagram five times, five others twice or three times) stand in every place Word has them.
+- Typos corrected: weren't/become -> aren't/becomes; "the children. are"; "that The extended"; parents /caregiver -> parents/caregivers; "tasks, serve"; "seem someone" -> see; 4 1/2 year-old's -> 4½-year-old's; Practice tying -> Practise tying; "carried out”."; "false fatigue" in single marks inside the quotation; Pg. -> p.; the stray note number 3 after the Grazzini quotation removed (no note on the page).
