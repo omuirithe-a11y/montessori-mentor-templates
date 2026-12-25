@@ -9,3 +9,4 @@
 - 09:31-09:32 (three screenshots) "add a red line here", "and here", "and here" - red lines under About Anji Play, Additional Resources, Research - done
 - 09:39 (his image) "use this as the hero . centre it on the words anji play" - done
 - 09:29 "I will switch on a VPN, then you can try the links again" - opened in the browser on his computer: Medium and the Care For Kids home page work; the Care For Kids article is gone from the Australian site, replaced with the same article on its New Zealand site; Exchange Press shows a visitor check
+- 09:56 "No furtehr edits"
