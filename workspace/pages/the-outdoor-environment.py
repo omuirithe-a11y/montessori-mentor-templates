@@ -13,7 +13,7 @@ TOC_END = 172   # Word paragraphs 0-172: the contents list and the essay with it
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
 TEXT_EDITS = [('19thcentury', '19th-century'), ('Xiang , Alice', 'Xiang, Alice'), ('accessible -hands-on yet protected- along', 'accessible - hands-on yet protected - along'), ('settings -fixed and loose, natural and manufactured- necessary', 'settings - fixed and loose, natural and manufactured - necessary'), ('assess risk -and how to include children in that process- in', 'assess risk - and how to include children in that process - in'),
               ('play, of do some', 'play, or do some'), ('they\u2019d sewn', 'they\u2019d sown'), ('had less restrictions', 'had fewer restrictions'), ('andargues', 'and argues'), ('-and if it wasn\u2019t wet or too hot-', '- and if it wasn\u2019t wet or too hot -'), ('weather -and on which area the sun was shining- the', 'weather - and on which area the sun was shining - the')]
-KEEP_SPELLING = []
+KEEP_SPELLING = ['scrutinizes', 'specializing in child', 'recognized as an', 'Naturalized', 'naturalization', 'naturalized', 'maximize learning', '73 organizations', 'Conceptualization']   # words inside quotations and published titles keep their spelling (his rule, 26 Oct)
 LINKS = {'researchgate.net/profile/Alice-Ismail-2': 'https://journals.iium.edu.my/kaed/index.php/japcm/article/download/876/644/2904',   # ResearchGate asks visitors to sign in; the same article from the journal itself
          'pdfs/ReconnectingChildren.pdf': 'https://www.coeo.org/s/Reconnecting_Children.pdf',   # moved on COEO's own site; the same document
          'schoolspider.co.uk': 'https://www.campcuriosity.co.uk/_files/ugd/277183_7890214cc35948968bc73bf6856b4581.pdf',   # access denied; the same 70-page document on Camp Curiosity's own site
@@ -393,9 +393,8 @@ def POST_MAIN(main, s, report):
     B = lambda h: BeautifulSoup(h, 'html.parser')
     def h3(t):
         x = [h for h in main.select('h3.res-src') if h.get_text().strip().startswith(t)]; assert len(x) == 1, (t, len(x)); return x[0]
-    # Word: "Maria Montessori" red, "Nature in Education" blue, on one line
-    h = h3('Maria Montessori - Nature'); a = h.find('a', class_='pdf').extract(); h.clear()
-    h.append(B('Maria Montessori - <span class="mm-blue">Nature in Education</span> ')); h.append(a)
+    h = h3('Maria Montessori - Nature'); a = h.find('a', class_='pdf').extract(); h.clear(); h.append('Maria Montessori')
+    i = B('<div class="res-item"><span class="res-title">Nature in Education</span> </div>').div; i.append(a); h.insert_after(i)   # 25 Dec 07:38: the name on its own line, the title and PDF on the next
     # Word's tab before the PDF is not a space inside the name
     h = h3('The Natural Learning'); a = h.find('a', class_='pdf').extract(); h.clear(); h.append('The Natural Learning Initiative '); h.append(a)
     # Word: the name, then its title on the next line, blue
@@ -414,7 +413,7 @@ def POST_MAIN(main, s, report):
         for p, c in zip(k, k[1:]):
             cl = c.get('class') or []; only = c.name == 'p' and c.find('a') is not None and c.get_text().strip() == c.find('a').get_text().strip()
             blue1 = c.name == 'p' and next((x for x in c.children if str(x).strip()), None) is not None and 'mm-blue' in ((getattr(next(x for x in c.children if str(x).strip()), 'get', lambda *_: [])('class')) or [])
-            if 'res-desc' in (p.get('class') or []) and ('res-item' in cl or only or blue1): c['data-gap'] = '30'; n += 1
+            if 'res-desc' in (p.get('class') or []) and ('res-item' in cl or only or blue1): n += 1
     for f in main.select('.mm-float'):   # an image beside an entry stands inside it, level with its first line
         x = f.find_next_sibling()
         if x is not None and 'res-entry' in (x.get('class') or []): next(c for c in x.children if getattr(c, 'name', None)).insert_after(f.extract())   # under its title line, beside its text, as the other images here
@@ -436,7 +435,68 @@ def POST_MAIN(main, s, report):
     for p in main.select('p.mm-form'): del p['class']   # a class of the converter the template does not use
     for f in main.select('figure[style]'):
         f['style'] = ';'.join(x for x in f['style'].split(';') if x.strip() and not x.strip().startswith('--h:'))
-    # "Inspirational Projects": in Word its text follows after a line break in the same paragraph; the same space before it as its neighbours
-    x = [p for p in main.select('p.res-desc') if p.get_text().strip().startswith('Inspirational Projects')]; assert len(x) == 1; x[0]['data-gap'] = '30'; n += 1
-    report.append(('settings', 'space of 30 before a title that follows text inside an entry', str(n)))
+    # "Inspirational Projects": in Word its text follows after a line break in the same paragraph; the same 40 before it as the other blue titles
+    x = [p for p in main.select('p.res-desc') if p.get_text().strip().startswith('Inspirational Projects')]; assert len(x) == 1; x[0]['data-gap'] = '40'; n += 1
+    report.append(('settings', 'titles that follow text inside an entry (40 above, the template rule of 25 Dec)', str(n)))
 CSS += '@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'   # owner 7 Nov: images beside text 120 high, every page
+
+# 25 Dec 07:34-07:35 (his words: "the photos are sets, for example this is a set of 8 linked photos", "also 8"): image rows that follow
+# each other with no text between are one set: opened large, the arrows (and the swipe on phones) go through the whole set
+PAGE_CODE_REPLACE = list(globals().get('PAGE_CODE_REPLACE', [])) + [("    var c = img.closest('.mm-imgs, .mm-pfig, .mm-trio');", "    var st = img.closest('[data-set]'); if (st) return Array.prototype.slice.call(document.querySelectorAll('[data-set=\"' + st.getAttribute('data-set') + '\"] img.doc-img'));\n    var c = img.closest('.mm-imgs, .mm-pfig, .mm-trio');")]
+_PM2 = POST_MAIN
+def POST_MAIN(main, s, report):
+    _PM2(main, s, report)
+    rows = main.select('.mm-row'); runs = [[rows[0]]]
+    for a, b in zip(rows, rows[1:]):
+        e = a.next_element; ins = True
+        while e is not None and e is not b:
+            if isinstance(e, str) and e.strip() and a not in e.parents: ins = False; break
+            e = e.next_element
+        (runs[-1].append(b) if ins else runs.append([b]))
+    n = 0
+    for r in runs:
+        if len(r) < 2: continue
+        n += 1
+        for x in r: x['data-set'] = str(n)
+        print('SET', n, sum(len(x.find_all('img')) for x in r))
+    assert n == 6, n
+    report.append(('settings', 'image rows that follow each other linked as one set', '%d sets' % n))
+
+# "emphasized" stands inside the quotation 'Montessori school communities ...': its spelling is kept (his rule, 26 Oct)
+TEXT_EDITS = list(globals().get('TEXT_EDITS', [])) + [('beginning, Maria Montessori emphasised', 'beginning, Maria Montessori emphasized')]
+
+# 25 Dec 07:37 (his words: "add this photo to this set. place it #3"): his image IMG_5682.jpeg stands third in the row of four after "Each class had their own garden"
+_PM3 = POST_MAIN
+def POST_MAIN(main, s, report):
+    import copy, base64
+    from PIL import Image
+    f = '/home/claude/oe/add/media/image201.jpg'
+    r = main.select('.mm-row[data-level="8"]')[-1]
+    im = r.find_all('img'); assert len(im) == 4, len(im)
+    box = im[1].find_parent('figure')
+    n = copy.copy(box); x = n if n.name == 'img' else n.find('img')
+    W, H = Image.open(f).size
+    x['src'] = 'data:image/jpeg;base64,' + base64.b64encode(open(f, 'rb').read()).decode(); x['data-name'] = 'image201.jpg'
+    ar = '%.5g' % (W / H) if W / H < 1 else '%.5f' % (W / H); p = n.find('div', class_='pim'); p['style'] = 'aspect-ratio:' + ar
+    n['class'] = ['ph']; n['style'] = '--hp:180'
+    box.insert_after(n)
+    report.append(('settings', 'image added by him as the third in its row', 'IMG_5682.jpeg'))
+    _PM3(main, s, report)
+
+# 25 Dec 07:44 (his words: "photos 1 and 2 are in the wrong order, they're supposed to be an illustrations of before and after"): Outdoor-Classrooms row
+_PM4 = POST_MAIN
+def POST_MAIN(main, s, report):
+    _PM4(main, s, report)
+    p = [x for x in main.select('p') if 'Victoria Hackett' in x.get_text()]; assert len(p) == 1
+    r = p[0].find_next('div', class_='mm-row'); f = r.find_all('figure'); assert len(f) == 4, len(f)
+    f[0].insert_before(f[1].extract())
+    report.append(('settings', 'Outdoor-Classrooms row: images 1 and 2 changed places (before, after)', ''))
+
+# 25 Dec 07:48 (his words: CHILD "appears twice. Delete the first reference, but move the thirds line ... so the reference to CHILD in the architecture section has three lines"); his Word file of 25 Dec has this change, "Seven Cs", "neighbourhood" and "education centres"
+_PM5 = POST_MAIN
+def POST_MAIN(main, s, report):
+    _PM5(main, s, report)
+    e = [x for x in main.select('.res-entry') if x.get_text().strip().startswith('Consortium for Health')]; assert len(e) == 2, len(e)
+    p = e[0].find('p', class_='res-desc'); assert p.get_text().strip().startswith('An informational guide'); e[1].append(p.extract()); e[0].decompose()
+    report.append(('settings', 'CHILD: first entry deleted, its description moved to the second', ''))
+TEXT_EDITS += [('Seven C’s', 'Seven Cs')]

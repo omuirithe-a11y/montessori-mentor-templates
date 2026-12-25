@@ -1782,6 +1782,8 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
   function share(el,test){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,a=0,b=0;while((n=w.nextNode())){var s=n.nodeValue.replace(/\s/g,'');if(!s)continue;a+=s.length;if(test(n.parentElement))b+=s.length;}return a?b/a:0;}
   function bold(e){return parseInt(getComputedStyle(e).fontWeight,10)>=600;}
   function under(e){for(var x=e;x&&x.tagName!=='MAIN';x=x.parentElement){if(x.tagName==='A')continue;/* 2 Nov 2026 (owner's agreement): a link's own underline is not Word's underline - a line that is wholly a link is not spaced as an underlined phrase */if(getComputedStyle(x).textDecorationLine.indexOf('underline')>=0)return true;}return false;}
+  function blue(e){return !!e.closest('.res-title')||getComputedStyle(e).color==='rgb(4, 50, 255)';}
+  function title(el){if(el.matches('.res-item'))return !!el.querySelector('.res-title');if(!el.matches('p'))return false;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))if(n.nodeValue.trim())return blue(n.parentElement)&&(!n.parentElement.closest('a')||share(el,blue)>=0.9);return false;}
   function next(el){var n=el.nextElementSibling;while(n&&n.matches('.mm-float'))n=n.nextElementSibling;if(!n&&el.parentElement&&el.parentElement.tagName==='SECTION')n=el.parentElement.nextElementSibling;return n;}
   function set(el,v){if(el&&!el.hasAttribute('data-gap'))el.setAttribute('data-gap',String(v));}
   function rule(el){return el&&el.matches&&el.matches('.mm-org-rule,.beige-rule,p.mm-gl');}
@@ -1812,6 +1814,7 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
     /* 4 Nov 2026 (owner 3 Nov 19:31, word for word: "Lines of one entry: 25 between every line, in the Resources Code Template."): every line of an entry below its first is 25 below the line above it - titles, descriptions, paragraphs and list lines alike, also where Word and the PDF leave a space (that rule replaced the 32 between paragraphs of one entry); a line straight under images is left to the image rules; page settings (data-gap) win */
     [].forEach.call(m.querySelectorAll('.res-entry'),function(en){var kids=[].filter.call(en.children,function(c){return !c.matches('.mm-row,.mm-float,figure,.beige-rule,.mm-org-rule')&&nz(c.textContent);});
       for(var i=1;i<kids.length;i++){var k=kids[i],b=k.previousElementSibling;if(b&&b.matches('.mm-row,.mm-float,figure'))continue;
+        if(title(k)&&!kids[i-1].matches('h3')){set(k,40);continue;}   /* 25 Dec 2026 (owner 07:40 "change the settings in the template so there is a bigger space above blue headings"; 07:42 "all blue headings except above the first one ina set"): a blue title inside an entry stands 40 below the line above it (was 25); the first one, straight under the red name, keeps 25 */
         if(k.tagName==='OL'||k.tagName==='UL'){[].forEach.call(k.children,function(li){set(li,25);});}else set(k,25);}});
     [].forEach.call(m.querySelectorAll('ol>li'),function(li){var f=li.firstElementChild;if(f&&f.matches('strong,b')&&nz(li.textContent).indexOf(nz(f.textContent))===0)set(li,40);});
     if(window.__mmLetterGaps)window.__mmLetterGaps();}

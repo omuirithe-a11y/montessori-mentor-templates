@@ -1,7 +1,7 @@
 {
  "pass": true,
  "by": "separate agent",
- "time": "2026-12-25 00:22",
+ "time": "2026-12-25 09:20",
  "measured": "74 of 74 final images pixel-identical to the checked results (largest mean difference 0.000); 318 of 318 faces without 'skipped' differ from the original in full_box (smallest mean difference 2.46); Laplacian variance final/original in full_box: median 0.35, highest 0.99 (11-g), none at 1 or above; in the most changed 40% of each box: median 0.14, highest 0.70 (11-e)",
  "unblurred_looked_at": [
   {
@@ -140,5 +140,12 @@
   "Point 3: all 32 unblurred images looked at whole, sha256 of each file matches. School images with children: image20 (two from behind) and image67 (six from above), no eye showing. image84 has tiny figures reflected in a window, not recognisable. image44 and image73 show adults only.",
   "image93 (screenshot of other schools' web pages) and image102, image103 show children who are not of the owner's school: allowed as internet images.",
   "No final image has EXIF data or an EXIF turn left in it."
- ]
+ ],
+ "added_25dec": {
+  "pass": true,
+  "by": "separate agent",
+  "time": "2026-12-25 09:20",
+  "measured": "face box 1030-1440,950-1340: mean diff 13.79, Laplacian ratio 0.553 (box includes sharp hair/leaves); eye-nose core 1200-1370,1100-1280: mean diff 34.96, ratio 0.077; outside face box +200px: mean diff 0.47, max 9.7; 081.jpg vs image201.jpg mean diff 0.017, max 7; 081-480.jpg vs downscaled image201 mean diff 3.63, correlation 0.996 (small-size JPEG/resampling); 105/105 other large images sha256-identical to b11 (images and preview/images) under the stated mapping",
+  "faults": []
+ }
 }

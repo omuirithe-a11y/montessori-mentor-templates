@@ -109,7 +109,7 @@ How:
 
 ## 6. Where things are
 - **Working copy (templates and every tool):** the GitHub repository omuirithe-a11y/montessori-mentor-templates (section 1), https://github.com/omuirithe-a11y/montessori-mentor-templates . Older copies, history only: Drive "Claude December 2026" holds the same files loose - workspace (17toIh1tVzYxG8UaOiT2_ZNbPm1qM4eUY), Templates (1VrNJxt8FpPRmyNaYvZI5XJ1i-bksyujs), handover-2026-10-29, files/org-rule.html - and the zip bundle in "Montessori Mentor" is retired (21 Dec 2026).
-- **Current templates (24 Dec 2026):** Essay sha256 eb62b0b7, Resources da1d70c0, at the top of the repository. workspace/templates/ holds older copies - don't use them.
+- **Current templates (25 Dec 2026):** Essay sha256 eb62b0b7, Resources 74158f4b, at the top of the repository. workspace/templates/ holds older copies - don't use them.
 - **His Word files, PDFs, heroes and audience cards (shared 20 Dec 2026):** Drive folder "Montessori Mentor", https://drive.google.com/drive/folders/1J94_nAXZc2L1Mrdc0Tiro_1RiR6oTNAu **Every new or updated Word document goes here (his words, 21 Dec 2026), in its section folder: "1. Home Page" (1bHiRCNMxS-yLY-C7iG6uL4l0FavwqT2G), "2. Essential Elements", "3. Curriculum", "4. Play", "5. Administration", "6. Parents", "7. Education", "8. Resources".** It holds: hero folders 1-8 ("2 Hero + Audience Card", "4. Hero + Audience Card", "7. Hero + Audience Card", the others "N. Hero"), with the audience-card Word files for Essential Elements, Curriculum and Play, and 8.0 Resources; the folder "English" (below); and the Essential Elements Word files and PDFs 2.2.0 The Prepared Environment (live), 2.2.1 The Prepared Environment Resources, 2.2.2 Essential Characteristics, 2.2.3 The Prepared Outdoor Environment, 2.2.4 Anji Play (2.2.1-2.2.4 dated 13-16 Nov, not yet built). 2.2.0 docx is 1.16 GB and 2.2.3 docx 226 MB: use tools/fetch_drive.py.
 - **English Curriculum Resources Word files:** "Montessori Mentor/English" (1VZL3oTMC8eNapw1MpPymusl76fAVuoX0), one subfolder per page: 3.5.1 (1eeUf8nlSQVmwdHpHbolyRmXl3LUa0gXn), 3.5.2 (1yJ8fYyx9ATPYdMBMWTBt_VqETbULHjS7), 3.5.3 (1EIKZ6-ZifxRkiWpzjBzX9dd8kNf-tt3c), 3.5.4 (1SnQMiNrx3AzJN6UHWAV96wPD-AYI2aVk), 3.5.5 (18HcrdvDFW8IJZK7Y2h8WUsSZVTSkH9nh), 3.5.6 (1IOUkYdZIUIcFv9EX07zAV95CCjD_6qdD), 3.5.7 (1gWcPFmMGzYAdSqTbEz6ECe0IoispEmTQ). Files over 10 MB: tools/fetch_drive.py (tested 20 Dec 2026: 13 MB Resources 3 Word file fetched whole). It works only for files shared by link, as everything in "Montessori Mentor" is. The site montessorimentor.co.uk can be reached from the workspace (allowed 20 Dec 2026).
 - **Word files for the other sections:** his older Drive folder https://drive.google.com/drive/folders/1e4C3pZMYVQ5A0CjFls6f4feLVWespwm0 is not visible to the Drive connector; the "Montessori Mentor" folder above has no page Word files for Curriculum (other than English), Play, Administration, Parents or Education (20 Dec 2026).
@@ -117,12 +117,12 @@ How:
 - **Build guard:** retired 20 Dec 2026 (his words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 25 Dec 2026 00:26 (2.2.1 live; 2.2.2 Essential Characteristics sent; 2.2.3 The Outdoor Environment preview ready; Essay template contents box).
+Last updated: 25 Dec 2026 08:35 (2.2.1 and 2.2.2 live; 2.2.3 The Outdoor Environment sent; Resources template: 40 above blue titles).
 
 **Essential Elements (claude/essential-elements-plan.md):**
 - **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). Live since 21:43 and checked live (index.html identical to the zip, all 40 images load). Original images sent 24 Dec 22:16. No menu links to it yet (one menu job at the end).
 - **2.2.2 Essential Characteristics:** his edit "remove the table of contents" done, zip sent 24 Dec 22:13 (his words 21:58 "no further edits. prepare for hostinger"), sha256 f3835448, GATE PASSED (records/checks/essential-characteristics-gate-24dec.txt). Live and checked 25 Dec 00:27 (index.html identical to the zip). Preview https://claude.ai/artifact/8FvYL2tFqimaKXs4gEC8Xp
-- **2.2.3 The Outdoor Environment:** Resources template (his words 24 Dec 22:19). Faces approved 24 Dec 23:15 ("approved. no edits"; 318 faces, 74 images; faces-data/2.2.3-faces-24dec.json). Preview https://claude.ai/artifact/2z4Vu3RuuW9xD83HqJCCda , build b11, every check passed 25 Dec 00:23. Waiting for his edits or "finished"; the hero (his roof-garden image, Word image 45) was chosen by Claude. Then the zip by section 2 step 5 (separate pixel check already passed).
+- **2.2.3 The Outdoor Environment:** his edits of 25 Dec made (records/the-outdoor-environment-EDITS.md), "no furtehr edits" 07:49, added image approved 08:11. the-outdoor-environment-UPLOAD.zip sent 25 Dec 08:31, sha256 a746ac07, GATE PASSED (records/checks/the-outdoor-environment-gate-25dec.txt). Preview https://claude.ai/artifact/2z4Vu3RuuW9xD83HqJCCda (build b14). Built from the Word file of 24 Dec plus settings; his Word file of 25 Dec (ed376cb5) has the same text. Waiting for his upload: then check live, send the original images (add his IMG_5682.jpeg as 081). The link https://www.montessori.org.uk/ was down 24 and 25 Dec (its own server): retest. Rows of images that follow each other are one linked set (his words 07:34).
 - Then 2.2.4, 2.3.x.
 
 **Waiting on him (he uploads; Claude checks after):**
@@ -132,7 +132,7 @@ Last updated: 25 Dec 2026 00:26 (2.2.1 live; 2.2.2 Essential Characteristics sen
 
 **Live (checked 24 Dec):** Biography, The English Curriculum, English Resources 1, 2, 4, 5, 6, 7 (4-7 exactly as sent; only their menus still list Resources 8, fixed by item 2). Resources 3 live is the old page until item 1.
 
-**Templates:** Resources Code Template da1d70c0 (24 Dec, his "yes" 10:56 to "the spacing script measures the page once per pass instead of once per line": lastBase reads backwards from the element, met() cached per pass; Resources 1-7 equal to 1 px at 1440/768/390). Essay Code Template eb62b0b7 (24 Dec, contents box 1220). tools/v8/strip_compare_nolive.py pinned to both.
+**Templates:** Resources Code Template 74158f4b (25 Dec, his words 07:40 "change the settings in the template so there is a bigger space above blue headings", 07:42 "all blue headings except above the first one ina set": every blue title inside an entry 40 below the line above it, was 25; the first one under a red name keeps 25). Before it da1d70c0 (24 Dec, his "yes" 10:56 to "the spacing script measures the page once per pass instead of once per line": lastBase reads backwards from the element, met() cached per pass; Resources 1-7 equal to 1 px at 1440/768/390). Essay Code Template eb62b0b7 (24 Dec, contents box 1220). tools/v8/strip_compare_nolive.py pinned to both.
 
 **How a page now gets to him (24 Dec, his "Implement 1 and 2", "put 1, 2, 3 and 4 in place"):**
 - `bash workspace/tools/preview_full.sh DIR PAGE BUILD TEMPLATE` runs every final check (height and speed at 1440 and 390, code, format, lines, place, links) and the send gate in preview mode (MM_PREVIEW_MODE=1) on each preview build, and writes PAGE.fullgate.ok. preview_looked.py refuses PREVIEW CHECK PASSED without it. So a fault surfaces while building, not at the zip.
@@ -181,7 +181,7 @@ Last updated: 25 Dec 2026 00:26 (2.2.1 live; 2.2.2 Essential Characteristics sen
 - Answer exactly what he asks, one number; don't add a second measurement.
 
 **Versions:**
-- Essay Code Template sha256 eb62b0b7, Resources Code Template da1d70c0 (24 Dec). Before-copy of the Resources template from before 24 Dec: git history (commit 57046a5).
+- Essay Code Template sha256 eb62b0b7, Resources Code Template 74158f4b (25 Dec). Before-copy of the Resources template from before 24 Dec: git history (commit 57046a5).
 - tools/v8/strip_compare_nolive.py is pinned to both.
 - The repository holds these; a fresh clone proves it (section 8).
 
