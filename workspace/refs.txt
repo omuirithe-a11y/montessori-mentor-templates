@@ -169,3 +169,5 @@ file	records/checks/the-three-hour-cycle-gate-25dec.txt	-	as START-HERE names it
 file	records/checks/the-three-hour-cycle-resources-gate-25dec.txt	-	as START-HERE names it
 file	records/the-three-hour-cycle-EDITS.md	-	as START-HERE names it
 file	records/the-three-hour-cycle-resources-EDITS.md	-	as START-HERE names it
+file	records/the-montessori-materials-EDITS.md	-	as START-HERE names it
+url	https://www.montessoriworld.org/about-montessoriworld	200	replacement for the dead Homfray link
