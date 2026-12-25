@@ -1,0 +1,4 @@
+# constructivism: links whose sites refuse this server, and how each was confirmed (25 Dec 2026)
+https://www.thinkific.com/blog/social-constructivist-theory/ | 25 Dec: web search returns the article's text at this address, on Vygotsky's social constructivist theory; the site shows this server a human check
+https://www.tandfonline.com/doi/epdf/10.1207/s15326985ep4102_1?needAccess=true | 25 Dec: the article's own title page gives this DOI, 10.1207/s15326985ep4102_1, Educational Psychologist 41:2, 75-86, on tandfonline.com; the site shows this server a human check
+https://www.unige.ch/centre-piaget/en | 25 Dec: web search returns the Centre Jean Piaget, University of Geneva, at this address; the site shows this server a security check

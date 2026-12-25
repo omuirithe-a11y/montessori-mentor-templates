@@ -1,0 +1,6 @@
+# active-learning: links whose sites refuse this server, and how each was confirmed (25 Dec 2026)
+https://brocku.ca/MeadProject/Dewey/Dewey_1907/Dewey_1907a.html | 25 Dec: web search returns the page's text at this address, "School and Society, Chapter 1: The School and Social Progress", Dewey 1907, Brock University's Mead Project; the site shows this server a human check
+https://medium.com/the-mission/my-favourite-quote-of-all-time-is-a-misattribution-66356f22843d | 25 Dec: web search returns the article's text at this address, "My favourite quote of all time is a misattribution", Caelan Huntress; the site shows this server a human check
+https://www.bruehlmeier.info/articles-in-english/teaching-in-the-spirit-of-pestalozzi/ | 25 Dec: answered 200 twice today from this server with the right page, "Teaching in the spirit of Pestalozzi"; its server is slow and sometimes gives no answer
+https://drbo.org/ | 25 Dec: answered 200 three times today from this server, "Douay-Rheims Bible Online, Official Catholic Version with Search"; gave no answer once when all links were asked at the same time
+https://zeit-fragen.ch/en/2023/04/18/pestalozzis-motto-head-heart-and-hand/ | 25 Dec: answered 200 three times today from this server, "Pestalozzi's motto: head, heart and hand"; gave no answer once when all links were asked at the same time

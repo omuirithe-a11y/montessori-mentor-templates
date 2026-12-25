@@ -144,3 +144,12 @@ file	records/the-intellectual-roots-of-the-montessori-method-EDITS.md	-	as START
 note	02d9ea61	-	7.1.1 upload zip; sent to him, not kept
 note	https://claude.ai/artifact/DVo3y7EgvNVKsumHPLoZok	-	The Intellectual Roots preview
 projectdoc	claude/to-do.md	-	to-do list
+file	pages/active-learning.py	-	as START-HERE names it
+file	pages/constructivism.py	-	as START-HERE names it
+file	records/active-learning-EDITS.md	-	as START-HERE names it
+file	records/constructivism-EDITS.md	-	as START-HERE names it
+file	records/checks/active-learning-preview-gate-25dec.txt	-	as START-HERE names it
+file	records/checks/constructivism-preview-gate-25dec.txt	-	as START-HERE names it
+note	https://claude.ai/artifact/Umsbo7Z9AzMJ7S7gPGD2mW	-	Active Learning preview
+note	https://claude.ai/artifact/9qwsb43A9oMFFrkR3t51a3	-	Constructivism preview
+note	a925ff18	-	Constructivism Word file, 25 Dec 12:03
