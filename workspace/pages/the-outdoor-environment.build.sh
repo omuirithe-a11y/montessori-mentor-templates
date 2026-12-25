@@ -9,7 +9,7 @@ python3 tools/build_page.py \
   --docx /home/claude/oe/src-old/2.2.3.docx --pdf /home/claude/oe/src-old/2.2.3.pdf \
   --template resources --title "The Outdoor Environment" --folder the-outdoor-environment \
   --menu-from /home/claude/oe/menu-ref.html \
-  --hero /home/claude/oe/hero.jpg --hero-pos "center 50%" --section-href /essential-elements/ \
+  --hero /home/claude/montessori-mentor-templates/workspace/heroes/the-outdoor-environment-hero-2.jpg --hero-pos "center 50%" --section-href /essential-elements/ \
   --photos /home/claude/oe/ff/faces/photos-final \
   --settings pages/the-outdoor-environment.py --out /home/claude/oe/build/$B > /home/claude/oe/build/$B.log 2>&1 || true
 tail -5 /home/claude/oe/build/$B.log
