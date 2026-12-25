@@ -117,7 +117,7 @@ How:
 - **Build guard:** retired 20 Dec 2026 (his words: "retired. it made the work extremely slow/borderling impossible"). tools/build_page.py no longer runs tools/build_guard.sh; the old page scripts for The Prepared Environment and The English Curriculum still call it - don't reuse those lines.
 
 ## 7. Current state (update this section at the end of every chat; no new handover files)
-Last updated: 25 Dec 2026 19:31 (2.5.1 The Montessori Materials: started, then put on hold by him at 19:30, "I'll fix the images tomorrow. Leave this page for now". Read records/the-montessori-materials-EDITS.md before going on; wait for his new Word file and PDF. Also ready, both files in Drive: 2.5.2 and 2.5.3, Resources template. 2.4.1 and 2.4.2 have no PDF, look again first. 2.3.0, 2.3.1, 7.1.1, 7.1.2, 7.2 and all of 2.2 live).
+Last updated: 25 Dec 2026 19:54 (**next page: 7.3 Comenius**, his words 19:51 "next page is 7.3 Comenius": Essay template, Word file and PDF in Drive, everything known in the first section of claude/education-plan.md. 2.5.1 The Montessori Materials is on hold, his words 19:30 "I'll fix the images tomorrow. Leave this page for now": when its new Word file is in Drive, read records/the-montessori-materials-EDITS.md. Also ready, both files in Drive: 2.5.2 and 2.5.3, Resources template. 2.4.1 and 2.4.2 have no PDF, look again first. 2.3.0, 2.3.1, 7.1.1, 7.1.2, 7.2 and all of 2.2 live).
 
 **Essential Elements (claude/essential-elements-plan.md):**
 - **2.2.1 The Prepared Environment Resources:** approved 24 Dec 21:37 ("approved. ready for hostinger"), the-prepared-environment-resources-UPLOAD.zip sent, sha256 36c2fb09, GATE PASSED (records/checks/the-prepared-environment-resources-gate-24dec.txt). Live since 21:43 and checked live (index.html identical to the zip, all 40 images load). Original images sent 24 Dec 22:16. No menu links to it yet (one menu job at the end).
@@ -138,6 +138,9 @@ Last updated: 25 Dec 2026 19:31 (2.5.1 The Montessori Materials: started, then p
 - After those three: 2.3.0 The Three-Hour Cycle (Essay template; 81 image files: faces first), 2.3.1. 2.4.1 and 2.4.2 have no PDF in Drive yet (25 Dec 19:02); 2.5.1 has both files since 25 Dec, on hold.
 - **2.5.1 The Montessori Materials:** ON HOLD since 25 Dec 19:30 (his words above). No preview sent. State, links changed and what is left: records/the-montessori-materials-EDITS.md.
 - **Dead link on a live page (found 25 Dec):** The English Curriculum, Margaret Homfray, https://montessoriworld.org/info/Margaret-Homfray.html -> https://www.montessoriworld.org/about-montessoriworld . Not changed yet.
+- **Look at where every link lands, not only at its answer (25 Dec):** a link in 2.5.1 answered normally but opened a football betting site. tools/link_gate.py does not see this.
+- **An image beside a list or a quotation may not open on a click (25 Dec, 2.5.1):** the lines lay over it. In the page's CSS: html body main .mm-float{position:relative;z-index:1}. Live pages not checked for it yet.
+- **When a Word file is replaced in the same workspace, delete the <file>.docx.media folder beside it:** tools/faces.py reads that cache and misses new images (25 Dec).
 - The code check compares a page's menu with /home/claude/r1/live/the-english-curriculum/index.html: put the newest live Essential Elements page there first (25 Dec: The Outdoor Environment), since The English Curriculum's live menu does not link the new pages yet.
 
 **Waiting on him (he uploads; Claude checks after):**
