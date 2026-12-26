@@ -194,3 +194,9 @@ file	pages/comenius.py	-	page settings
 file	pages/the-history-of-education-25dec/apply.py	-	that page's edits
 file	records/comenius-EDITS.md	-	his edits
 file	workspace/tools/education/make_template.py	-	the Education template
+note	https://claude.ai/artifact/A77ubyWqRCH3LeJPdkoy8a	-	preview, 2.5.2
+note	https://claude.ai/artifact/Tnn7cjQjv43vmntxmsB4oK	-	preview, 2.5.3
+note	5b32f651	-	2.5.3 Word file
+note	d2880f78	-	2.5.3 PDF
+file	records/the-montessori-materials-resources-EDITS.md	-	2.5.2 records
+file	records/the-montessori-materials-sourcing-EDITS.md	-	2.5.3 records
