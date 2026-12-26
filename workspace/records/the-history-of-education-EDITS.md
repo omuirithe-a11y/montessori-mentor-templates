@@ -8,3 +8,4 @@
 26 Dec 2026: 06:45-06:46 22 between lines, 36 between paragraphs; 06:55 "remove the divider above Resources"; 06:56 "make the top of those images level with the first line of the text" (Elkind, Peter Gray; the last cover too); 06:57 "Recommended Reading - remove the divider above it and all dividers below it."; "no further edits".
 
 26 Dec 07:48: all five pages live and looked at in the cloud browser. Found then: booklets 2 and 3 had each other's address; swapped, index.html sent.
+26 Dec 07:50 "yes" to checking and correcting the year of the Meyer book: 1939, was 1900. New zip sent; it holds the two swapped links too. His Word file still says 1900.
