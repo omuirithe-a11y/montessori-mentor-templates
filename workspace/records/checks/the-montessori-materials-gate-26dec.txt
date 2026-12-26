@@ -1,27 +1,31 @@
-gate 11:03:08 the-montessori-materials 8d7bc633
+gate 11:56:10 the-montessori-materials 584e065e
 changes checked (the owner confirms this list):
   New page, built from his Word file 2.5.1 of 26 Dec 08:35, with the typos corrected and the changed links listed to him 26 Dec 09:53.
-  17 children's faces blurred on 8 images, shown to him on the faces sheet.
+  17 children's faces blurred on 8 images, approved 26 Dec 09:57.
+  His edits of 26 Dec 10:12-10:21 (divider, first image deleted, attribution, spacing, dashes, image centred, contents shortened).
+  10:43 "The Role of the Adult" in the contents and as the last heading.
+  10:44 the space between the three storage images doubled.
 owner's confirmation:
-  26 Dec 09:57 "all approved" - his answer to the preview, the list of corrections and links, and the question "Are the blurred faces approved, or do any need changing?"
+  26 Dec 09:57 "all approved" (the blurred faces)
+  26 Dec 10:45 "No further edits. Once they've been made, prepare the page for Hostinger"
 code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
 full check: not needed - zip proven byte-identical to the approved preview
-height 1440: {"1s": 11932, "4s": 11932, "scrolled": 11932, "largest margin": [75, "BLOCKQUOTE.pullquote \u201cDuring many years of experime"]}
+height 1440: {"1s": 11940, "4s": 11940, "scrolled": 11940, "largest margin": [42, "H2.mm-hc-EE0000 Characteristics of the Materia"]}
   ok
-height 390: {"1s": 27942, "4s": 27942, "scrolled": 27942, "largest margin": [35, "H2.mm-hc-EE0000 Categories/Types of Materials"]}
+height 390: {"1s": 27615, "4s": 27615, "scrolled": 27615, "largest margin": [35, "H2.mm-hc-0432FF Characteristics of the Materia"]}
   ok
-image sizes: 31 large images; 10 under 1600 px long side, 20 under 2900 px; smallest 567 px; missing 0
-  under 1600: 002.jpg 823x1024, 003.jpg 633x892, 005.jpg 1187x1426, 011.jpg 1560x1213, 016.jpg 1488x1328, 018.jpg 829x500, 020.jpg 1024x1024, 025.jpg 1376x774, 027.jpg 480x567, 031.jpg 1536x1091
-speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.78, "013.jpg": 0.78, "019.jpg": 0.77, "025.jpg": 0.73} (limit 1.0 s)
-speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.75, "013.jpg": 0.75, "019.jpg": 0.75, "025.jpg": 0.77} (limit 1.0 s)
+image sizes: 30 large images; 10 under 1600 px long side, 19 under 2900 px; smallest 567 px; missing 0
+  under 1600: 001.jpg 823x1024, 002.jpg 633x892, 004.jpg 1187x1426, 010.jpg 1560x1213, 015.jpg 1488x1328, 017.jpg 829x500, 019.jpg 1024x1024, 024.jpg 1376x774, 026.jpg 480x567, 030.jpg 1536x1091
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.77, "013.jpg": 0.75, "019.jpg": 0.76, "025.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.79, "013.jpg": 0.75, "019.jpg": 0.75, "025.jpg": 0.77} (limit 1.0 s)
 speed SPEED OK
+speed: reused from the earlier run on this exact zip (584e065e)
 copy protection: present
 placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
 lines through text: 0 at 8 widths
-format: RESULT: 120 differences (words and italic/bold/underline); 32 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+format: RESULT: 124 differences (words and italic/bold/underline); 32 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
 screens: not needed - zip proven byte-identical to the approved preview
-final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 62 images identical)
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 60 images identical)
 links: LINKS OK (10 links, 0 confirmed by hand)
 removed 1680 chars
-GATE PASSED - upload: /home/claude/mat/gate-send/the-montessori-materials-UPLOAD.zip (8d7bc633) | review only: /home/claude/mat/gate-send/the-montessori-materials-NO-COPY-PROTECTION-REVIEW-ONLY.zip
-DONE
+GATE PASSED - upload: /home/claude/mat/gate-send/the-montessori-materials-UPLOAD.zip (584e065e) | review only: /home/claude/mat/gate-send/the-montessori-materials-NO-COPY-PROTECTION-REVIEW-ONLY.zip

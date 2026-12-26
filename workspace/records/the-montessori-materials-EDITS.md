@@ -56,3 +56,6 @@
 - 26 Dec 10:20 "Table of contents: delete the following" (Characteristics of the Materials 1 to 9) - done; the headings stay on the page
 - 26 Dec 10:21 "no furter edits. tell me when the page is updated so I can review it again"
 - Build b21 with all these edits: PREVIEW CHECK and full preview gate PASSED; same preview link updated 26 Dec, for his second review. The zip 8d7bc633 is out of date: never upload it. After his approval of the page: final build, gate, new zip.
+- 26 Dec 10:43 "Role of the adult, change to The Role of the Adult in the table of contents and the section at the end" - done
+- 26 Dec 10:44 "double the space between those images" (the three storage images) - done
+- 26 Dec 10:45 "No further edits. Once they've been made, prepare the page for Hostinger" - THE PAGE IS APPROVED. Build b23; the-montessori-materials-UPLOAD.zip sent 26 Dec 10:57, sha256 584e065e, GATE PASSED (records/checks/the-montessori-materials-gate-26dec.txt). It replaces 8d7bc633. After "uploaded": check the live page against it, send the original images.

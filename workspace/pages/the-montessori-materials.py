@@ -38,7 +38,7 @@ LINKS = {'https://intelltheory.com/': 'https://en.wikipedia.org/wiki/Jean_Marc_G
          'https://www.montessorisociety.org.uk/Articles/4441937': 'https://montessorisociety.org.uk/how-important-are-the-montessori-materials/',   # the same article (it holds the words quoted); Word's address opens the list of articles
          'https://montessoriworld.org/info/Margaret-Homfray.html': 'https://www.montessoriworld.org/about-montessoriworld'}   # page not found; her biography on the same institute's site
 # owner 26 Dec 10:20: the nine "Characteristics of the Materials 1-9" deleted from the table of contents
-TOC_ONLY = ['The History and Evolution of the Montessori Materials', 'Purpose of the Materials', 'Characteristics of the Materials', 'Categories/Types of Materials', 'Extra Materials', 'Role of the Adult']
+TOC_ONLY = ['The History and Evolution of the Montessori Materials', 'Purpose of the Materials', 'Characteristics of the Materials', 'Categories/Types of Materials', 'Extra Materials', 'The Role of the Adult']
 AREAS = [('Practical Life', '/the-practical-life-curriculum-2/'), ('Sensorial', '/the-sensorial-curriculum/'), ('Culture', '/the-culture-curriculum/'), ('Language', '/the-english-curriculum/'), ('Mathematics', '/the-mathematics-curriculum/')]
 
 
@@ -111,10 +111,13 @@ def POST_MAIN(main, s, report):
     # owner 26 Dec 10:15 "Evolution of how materials have been stored. reduce the space under this": 20 (was 40)
     e = one('p', 'Evolution of how materials'); e['class'] = e.get('class', []) + ['mm-rowtitle']
     # owner 26 Dec 10:17 "double the space between these images" (number rods, spiral, sandpaper numerals); 10:19 "increase the space bwteeen those images by 50%" (pink tower, cubes, baric tablets, decanomial)
-    for nm, c_ in (('image18.jpg', 'mm-gap2'), ('image24.JPG', 'mm-gap15')):
+    for nm, c_ in (('image8.jpg', 'mm-gap2'),   # owner 26 Dec 10:44 "double the space between those images" (how materials have been stored)
+                   ('image18.jpg', 'mm-gap2'), ('image24.JPG', 'mm-gap15')):
         r_ = fig(nm).find_parent('div', class_='mm-row'); r_['class'] = r_['class'] + [c_]
     # owner 26 Dec 10:20 "centre that image on the space" (beside the five areas)
     f = fig('image25.jpg').find_parent('div', class_='mm-float'); f['class'] = f['class'] + ['mm-centred']
+    # owner 26 Dec 10:43 "Role of the adult, change to The Role of the Adult in the table of contents and the section at the end"
+    h = one('h2', 'Role of the Adult'); x = next(z for z in h.find_all(string=True) if 'Role of' in z); x.replace_with(NavigableString(x.replace('Role of', 'The Role of', 1)))
     # owner 26 Dec 10:12 "Add a divider below the table of contents"
     main.find('section').insert(0, B('<p class="mm-gl"></p>'))
     j = open('/home/claude/mm/pages/the-montessori-materials-spacing.js', encoding='utf-8').read()
@@ -129,5 +132,5 @@ CSS = ('/* red line under red headings, 16 below the letters (8 Nov) */html body
        '/* the five stages: the numbers blue like the names, as in Word */html body main ol.mm-stage>li::before,html body main ol.mm-stage>li::marker{color:#0432FF !important}'
        '/* their lines stand under a dash, as in Word */html:not(#mm-q) body main ol.mm-stage ul.mm-inner>li::before{content:"-" !important}'
        '/* 26 Dec 10:19: the dash under the first letter of the blue sub-heading, and half the space between the dash and the words */html:not(#mm-q) body main ol.mm-stage ul.mm-inner{padding-left:22px !important}html:not(#mm-q) body main ol.mm-stage ul.mm-inner>li::before{left:-22px !important}'
-       '/* 26 Dec 10:17 and 10:19: twice, and one and a half times, the template\'s space between images in a row, less where the row would not fit */@media (min-width:831px){html:not(#mm-q) body main .mm-row.mm-gap2{gap:6.737% !important}html:not(#mm-q) body main .mm-row.mm-gap15{gap:max(3.368%,min(5.053%,(100% - 756px)/3)) !important}}@media (min-width:760px) and (max-width:830px){html:not(#mm-q) body main .mm-row.mm-gap2{gap:20px !important}}'
+       '/* 26 Dec 10:17 and 10:19: twice, and one and a half times, the template\'s space between images in a row, less where the row would not fit */@media (min-width:831px){html:not(#mm-q) body main .mm-row.mm-gap2{gap:6.737% !important}html:not(#mm-q) body main .mm-row.mm-gap15{gap:max(3.368%,min(5.053%,(100% - 756px)/3)) !important}}@media (min-width:760px) and (max-width:830px){html:not(#mm-q) body main .mm-row.mm-gap2.mm-fits{gap:20px !important}}'
        'html body main ol.mm-stage span.mm-nb{white-space:nowrap}')
