@@ -22,3 +22,9 @@
 - His Itard link: https://www.acsu.buffalo.edu/~duchan/new_history/enlightenment/itard.html (tested, opens the Itard page).
 - 2.5.2 The Montessori Materials Resources: Word 1Ck-lEZ4sC_lp4bab6k7t69LVMOL0O7vE (098bdfdf), PDF 1dgBYJ8uxaCyPj4NRxoRNgWLeERtoTarD (92523145), 3 pages, Resources template. One small image: image10.jpeg, 132 x 243 (display cabinet, last in the second row of page 3). It has a note for the web developer: link to his article on Seguin later.
 - 26 Dec: his workspace network is open to every website.
+
+## 26 Dec 2026 08:40: all five small images replaced (his words 08:35). USE THESE FILES
+- 2.5.1: Word 1175b009, PDF ee9568fb (Drive 08:35, same ids, 10 pages; the PDF text is identical to ba97b148). 2.5.2: Word d0ad4bad, PDF aea224ae.
+- 2.5.1: page 1 desk image is now a DIFFERENT image (a museum classroom with desks); page 10 (Role of the Adult) is a DIFFERENT historical image (teacher at a blackboard with children: historical, so not blurred). Seguin, "Cupboard with Apparatus" and the 2.5.2 cabinet are larger versions.
+- image31.tif (1536 x 1091) is a TIF: browsers do not show it, so convert it to JPG for the page at full size.
+- Word has renamed the images again: check every image name in the settings by looking at the image. Smallest now: image20.png 829 x 500, image28.png 480 x 567; 2.5.2 image2.png 898 x 587. All large enough.
