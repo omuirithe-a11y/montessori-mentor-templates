@@ -15,3 +15,10 @@
 - 25 Dec 19:50 "correct all three" - in TEXT_EDITS, so the page has them whether or not his next Word file does: "roman numerals from 0 to 9" -> "numerals from 0 to 9"; "37 years of age" -> 36; "(i.e., no phonemes)" -> "(i.e., each letter almost always has the same sound)". If his new Word file words any of them differently, his wording stands.
 - The museum image in the text has the pink square that was filled in on the hero on 18 Oct.
 - 25 Dec 19:50 "I've added a new link for Itard - use that one". At 19:50 the Word file in Drive was still the 19:17 version (49143be5) with the old intelltheory.com link. Take his link from the new Word file; test it. The Wikipedia address in LINKS only applies if the old address is still there: if so, ask him for his link.
+
+## 26 Dec 2026 08:05: OFF HOLD, the next page (his words 08:02 "those pages are next": 2.5.1, then 2.5.2)
+- New files in Drive, same ids: Word 6f1b8581 (130 MB, 25 Dec 22:07), PDF ba97b148, 10 pages. This supersedes the version of 19:17 and the "small images" note above.
+- Images now full size except four, still 242 high: image5.jpeg (Seguin, first row), image6.jpeg (school desk, first row), image8.jpeg ("Cupboard with Apparatus", page 4), image31.jpeg (old classroom, page 10, Role of the Adult). He was told 26 Dec 08:05. Ask nothing: use a replacement if the Word file changed again, else use them as they are.
+- His Itard link: https://www.acsu.buffalo.edu/~duchan/new_history/enlightenment/itard.html (tested, opens the Itard page).
+- 2.5.2 The Montessori Materials Resources: Word 1Ck-lEZ4sC_lp4bab6k7t69LVMOL0O7vE (098bdfdf), PDF 1dgBYJ8uxaCyPj4NRxoRNgWLeERtoTarD (92523145), 3 pages, Resources template. One small image: image10.jpeg, 132 x 243 (display cabinet, last in the second row of page 3). It has a note for the web developer: link to his article on Seguin later.
+- 26 Dec: his workspace network is open to every website.
