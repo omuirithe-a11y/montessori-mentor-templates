@@ -43,6 +43,9 @@ def lift(img,before,cls):
 lift('003.jpg','David Elkind, Ph.D. is currently','');lift('004.jpg','Post # 81' if 'Post # 81</a>' in s else 'Post','');lift('005.jpg','Philosophical Foundations of Education</span>','mm-edfirst')
 # 26 Dec 2026 06:45-06:46 (owner): 22 between lines, 36 between paragraphs
 for a in('37','33'):s=s.replace('data-src-step="%s"'%a,'data-src-step="34"')
+# 26 Dec: booklets 2 and 3 had each other's address (the UNESCO page is "Curriculum alignment", Lorin W. Anderson; the PDF is Alejandra Mizala's)
+A='http://www.iaoed.org/images/Promoting-gender-equity-in-and-through-education_Alejandra-Mizala.pdf';B='https://unesdoc.unesco.org/ark:/48223/pf0000397143'
+assert s.count(A)==1 and s.count(B)==1 and s.index(A)<s.index(B);s=s.replace(A,'@@').replace(B,A).replace('@@',B)
 i=s.rindex('</body>');s=s[:i]+st+s[i:]
 os.makedirs('/home/claude/e4/hist/the-history-of-education',exist_ok=True);open('/home/claude/e4/hist/the-history-of-education/index.html','w',encoding='utf8').write(s)
 
