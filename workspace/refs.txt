@@ -200,3 +200,7 @@ note	5b32f651	-	2.5.3 Word file
 note	d2880f78	-	2.5.3 PDF
 file	records/the-montessori-materials-resources-EDITS.md	-	2.5.2 records
 file	records/the-montessori-materials-sourcing-EDITS.md	-	2.5.3 records
+file	workspace/records/WEEK-CORRECTIONS-26dec.md	-	the week corrected
+file	workspace/records/checks/the-montessori-materials-resources-gate-26dec.txt	-	gate 2.5.2
+note	55a4e5ae	-	zip of 2.5.2 sent 26 Dec
+note	ec616983	-	earlier zip of 2.5.2, out of date
