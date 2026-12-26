@@ -1,5 +1,7 @@
 # the-montessori-materials: every hand-set size, where it comes from (25 Dec 2026)
 border-bottom:1px | h2.mm-hc-EE0000{border-bottom:1px | owner 8 Nov "add that line under the red headings ... match the distance": the 1 px line on The Prepared Environment and The English Curriculum (live)
 line-height:32px | {line-height:32px | owner 12 Nov "make the gap between lines of quotations 20 on this page and in the template": the figure on The Prepared Environment (live)
-height:120px | {height:120px | his height for images beside text (120, 7 Nov), at 641-830 for the wide museum image, as for the Newton image on The Intellectual Roots of the Montessori Method (live)
 background-position:-31px | background-position:-31px center | decided 18 Oct 2026 (Drive, essential-elements-heroes/index.html, 2.5): "Phones: frame starts just left of the pink tower (background-position: -31px center at max-width 830px)"
+padding-left:22px | {padding-left:22px | owner 26 Dec 10:19 "reduce the space between the dash and the words by half": 17 (half of the 34 it was) plus the dash's own 5; the dash "in line with the P in Pink"
+left:-22px | {left:-22px | the same edit: the dash stands at the start of those 22, under the first letter of the blue sub-heading
+gap:20px | {gap:20px | owner 26 Dec 10:17 "double the space between these images": twice the template's 10 at these widths

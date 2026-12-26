@@ -44,3 +44,15 @@
 - the-montessori-materials-UPLOAD.zip sent 26 Dec 10:12, sha256 8d7bc633, GATE PASSED (records/checks/the-montessori-materials-gate-26dec.txt). After "uploaded": check the live index.html against the zip and all images, then send the original images (build/f1/the-montessori-materials-originals.zip, 130 MB; in a new chat, the builder makes it again).
 - "answered" in review2.json must be written YYYY-MM-DD HH:MM, or the builder refuses the zip.
 - 26 Dec 10:11, his question "the page in it is the preview you approved - when?": his "all approved" of 09:57 answered a question about the blurred FACES only. Claude wrongly took it as approval of the page too and sent the zip. The page itself is NOT approved until he says so; the zip of 8d7bc633 waits for that.
+- 26 Dec 10:12 "Add a divider below the table of contents" - done, this page only (as on The Three-Hour Cycle)
+- 26 Dec 10:14 "delete this" (the museum image beside the first paragraph, with its caption) - done
+- 26 Dec 10:14 "- Montessori, Maria Montessori Speaks to Parents, p. 20." / "Change to - Maria Montessori Speaks to Parents, p. 20." - done
+- 26 Dec 10:15 "Evolution of how materials have been stored. reduce the space under this" - done: 20 (was 40), his figure under Before/After on The Prepared Environment; told him the number
+- 26 Dec 10:16 "Characteristics of the Materials - increase the space above these blue sub-headings" - done: 50 (was 40), as above red headings; number 1, under the red heading, unchanged; told him
+- 26 Dec 10:17 "double the space between these images" (number rods, spiral, sandpaper numerals) - done
+- 26 Dec 10:19 "dash should be under the first letter of the blue sub-heading, so in this example in line with the P in Pink / reduce the space between the dash and the words by half" - done: 17 (was 34), all five stages
+- 26 Dec 10:19 "increase the space bwteeen those images by 50%" (pink tower, cubes, baric tablets, decanomial) - done
+- 26 Dec 10:20 "centre that image on the space" (the drawing beside the five areas) - done: in the middle of the space between the list and the right margin
+- 26 Dec 10:20 "Table of contents: delete the following" (Characteristics of the Materials 1 to 9) - done; the headings stay on the page
+- 26 Dec 10:21 "no furter edits. tell me when the page is updated so I can review it again"
+- Build b21 with all these edits: PREVIEW CHECK and full preview gate PASSED; same preview link updated 26 Dec, for his second review. The zip 8d7bc633 is out of date: never upload it. After his approval of the page: final build, gate, new zip.

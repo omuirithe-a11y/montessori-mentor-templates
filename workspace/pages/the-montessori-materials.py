@@ -2,6 +2,7 @@
 # Word: Drive 1LlETbxCCz5yRBupd9tJtCiGt3HQHCluG; PDF 1u-CE7v-1zdNM_Vn-FnoBheImQWnk-2sU, both of 26 Dec 08:35 (1175b009, ee9568fb)
 import re
 GREYS_TO_INK = True
+LEFT_ALIGN = {'Click on the links': '(max-width:830px)'}   # beside the image at these widths the short line was stretched
 MASK_WHITE = ['image18.jpg', 'image31.tif']   # an object on white, and an old photograph scanned on white paper: the white takes the page colour (his rule, 13, 19 Oct)
 KEEP_SPELLING = ['Materialized Abstractions', 'materialized abstraction', 'size, shape, and color', 'shapes, colors, textures']   # Montessori's own term and words inside quotations
 DROP = ['Web developer - add links']   # his note in Word to the web developer: the five links it asks for are made below
@@ -36,6 +37,8 @@ LINKS = {'https://intelltheory.com/': 'https://en.wikipedia.org/wiki/Jean_Marc_G
          'https://amshq.org/Blog/2023-09-11': 'https://amshq.org/blog/curriculum/2023-09-11-tracing-the-spiral-curriculum/',   # the same article at its new address
          'https://www.montessorisociety.org.uk/Articles/4441937': 'https://montessorisociety.org.uk/how-important-are-the-montessori-materials/',   # the same article (it holds the words quoted); Word's address opens the list of articles
          'https://montessoriworld.org/info/Margaret-Homfray.html': 'https://www.montessoriworld.org/about-montessoriworld'}   # page not found; her biography on the same institute's site
+# owner 26 Dec 10:20: the nine "Characteristics of the Materials 1-9" deleted from the table of contents
+TOC_ONLY = ['The History and Evolution of the Montessori Materials', 'Purpose of the Materials', 'Characteristics of the Materials', 'Categories/Types of Materials', 'Extra Materials', 'Role of the Adult']
 AREAS = [('Practical Life', '/the-practical-life-curriculum-2/'), ('Sensorial', '/the-sensorial-curriculum/'), ('Culture', '/the-culture-curriculum/'), ('Language', '/the-english-curriculum/'), ('Mathematics', '/the-mathematics-curriculum/')]
 
 
@@ -46,9 +49,10 @@ def POST_MAIN(main, s, report):
     def one(sel, start):
         x = [e for e in main.select(sel) if T(e).startswith(start)]; assert len(x) == 1, (start, len(x)); return x[0]
     def fig(nm): return main.find('img', attrs={'data-name': nm}).find_parent('figure')
-    # the caption in Word's text box, under its image as in the PDF
-    f = fig('image1.jpg'); f['class'] = f.get('class', []) + ['mm-cf']
-    f.append(B('<figcaption class="mm-cap mm-cap-below">A display of materials in the house where Maria Montessori was born, now The Casa Montessori Chiaravalle museum, in Ancona, Italy.</figcaption>'))
+    # owner 26 Dec 10:14 "delete this": the museum image and its caption beside the first paragraph
+    f = fig('image1.jpg').find_parent('div', class_='mm-float'); assert len(f.find_all('img')) == 1; f.decompose()
+    # owner 26 Dec 10:14: "- Montessori, Maria Montessori Speaks to Parents, p. 20." -> "- Maria Montessori Speaks to Parents, p. 20."
+    c = one('blockquote', '\u201cDuring many years').find('cite'); x = next(z for z in c.find_all(string=True) if 'Montessori,' in z); x.replace_with(NavigableString(re.sub(r'Montessori,\s*', '', x, count=1))); assert T(c) == '- Maria Montessori Speaks to Parents, p. 20.', T(c)
     # the five images of the first row in the PDF's order: Pestalozzi, Froebel, the desk, Itard, Seguin
     FIVE = ('image6.jpg', 'image5.png', 'image2.jpg', 'image4.jpg', 'image3.jpg')   # names in the Word file of 26 Dec 08:35
     row = next(f_.parent for f_ in map(fig, FIVE) if f_.find_parent('div', class_='mm-row')); olds = [fig(nm).find_parent('div', class_='mm-float') for nm in FIVE]
@@ -104,6 +108,15 @@ def POST_MAIN(main, s, report):
     left = [a['href'] for a in main.find_all('a', href=True) if any(a['href'].startswith(o) for o in LINKS)]; assert not left, ('old links left', left)
     report.append(('settings', 'old links replaced', str(n)))   # his own new link in Word for Itard is used as it stands (25 Dec 19:50)
     a = next(a for a in main.find_all('a') if a.get_text() == 'Spiral Curriculum\u2019'); a.string = 'Spiral Curriculum'; a.insert_after('\u2019')
+    # owner 26 Dec 10:15 "Evolution of how materials have been stored. reduce the space under this": 20 (was 40)
+    e = one('p', 'Evolution of how materials'); e['class'] = e.get('class', []) + ['mm-rowtitle']
+    # owner 26 Dec 10:17 "double the space between these images" (number rods, spiral, sandpaper numerals); 10:19 "increase the space bwteeen those images by 50%" (pink tower, cubes, baric tablets, decanomial)
+    for nm, c_ in (('image18.jpg', 'mm-gap2'), ('image24.JPG', 'mm-gap15')):
+        r_ = fig(nm).find_parent('div', class_='mm-row'); r_['class'] = r_['class'] + [c_]
+    # owner 26 Dec 10:20 "centre that image on the space" (beside the five areas)
+    f = fig('image25.jpg').find_parent('div', class_='mm-float'); f['class'] = f['class'] + ['mm-centred']
+    # owner 26 Dec 10:12 "Add a divider below the table of contents"
+    main.find('section').insert(0, B('<p class="mm-gl"></p>'))
     j = open('/home/claude/mm/pages/the-montessori-materials-spacing.js', encoding='utf-8').read()
     main.append(B('<script id="mm-one-spacing"></script>')); main.find('script', id='mm-one-spacing').string = j
 
@@ -113,7 +126,8 @@ CSS = ('/* red line under red headings, 16 below the letters (8 Nov) */html body
        'html body main .mm-row{clear:both}/* the image beside the list of areas and beside quotations opens on a click: it lies over the lines, not under them */html body main .mm-float{position:relative;z-index:1}@media (max-width:830px){html body .hero{background-position:-31px center !important}}'
        '/* 12 Nov: the gap between lines of quotations 20 */html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr{line-height:32px !important}'
        '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
-       '/* the wide museum image left no room for a line of text beside it at 641: his 120 for images beside text there too (as on The Intellectual Roots) */@media (min-width:641px) and (max-width:830px){html body main .mm-float .pim:has(> img[data-full="images/001.jpg"]){height:120px !important;width:auto !important}}'
        '/* the five stages: the numbers blue like the names, as in Word */html body main ol.mm-stage>li::before,html body main ol.mm-stage>li::marker{color:#0432FF !important}'
        '/* their lines stand under a dash, as in Word */html:not(#mm-q) body main ol.mm-stage ul.mm-inner>li::before{content:"-" !important}'
+       '/* 26 Dec 10:19: the dash under the first letter of the blue sub-heading, and half the space between the dash and the words */html:not(#mm-q) body main ol.mm-stage ul.mm-inner{padding-left:22px !important}html:not(#mm-q) body main ol.mm-stage ul.mm-inner>li::before{left:-22px !important}'
+       '/* 26 Dec 10:17 and 10:19: twice, and one and a half times, the template\'s space between images in a row, less where the row would not fit */@media (min-width:831px){html:not(#mm-q) body main .mm-row.mm-gap2{gap:6.737% !important}html:not(#mm-q) body main .mm-row.mm-gap15{gap:max(3.368%,min(5.053%,(100% - 756px)/3)) !important}}@media (min-width:760px) and (max-width:830px){html:not(#mm-q) body main .mm-row.mm-gap2{gap:20px !important}}'
        'html body main ol.mm-stage span.mm-nb{white-space:nowrap}')
