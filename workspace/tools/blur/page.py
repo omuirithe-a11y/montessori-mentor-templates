@@ -221,6 +221,8 @@ def cmd_handoff(name, argv):
     words = str(ans.get('words', ans.get('answer', ''))).strip()
     if not words:
         die('"%s" in review2.json holds no words of hers. The build locks need her answer as she wrote it.' % key)
+    import re as _re   # 26 Dec 2026: the builder compares this time as text; another form ("26 Dec 2026 09:57") made it refuse the zip
+    if not _re.match(r'^\d{4}-\d\d-\d\d \d\d:\d\d$', str(ans.get('answered', ''))): die('"answered" in review2.json must be written YYYY-MM-DD HH:MM, not "%s"' % ans.get('answered', ''))
     ckp = os.path.join(S['out'], 'sheet-check.json')
     if not os.path.exists(ckp):
         die('no sheet-check.json in %s - a separate agent has not recorded a passed check of the sheet she answered.' % S['out'])

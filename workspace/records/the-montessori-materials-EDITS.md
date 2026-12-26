@@ -59,3 +59,4 @@
 - 26 Dec 10:43 "Role of the adult, change to The Role of the Adult in the table of contents and the section at the end" - done
 - 26 Dec 10:44 "double the space between those images" (the three storage images) - done
 - 26 Dec 10:45 "No further edits. Once they've been made, prepare the page for Hostinger" - THE PAGE IS APPROVED. Build b23; the-montessori-materials-UPLOAD.zip sent 26 Dec 10:57, sha256 584e065e, GATE PASSED (records/checks/the-montessori-materials-gate-26dec.txt). It replaces 8d7bc633. After "uploaded": check the live page against it, send the original images.
+- 26 Dec 11:12 "The page looks good. I'll upload it when I'm free. For now, prepare the handover"

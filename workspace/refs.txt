@@ -158,7 +158,7 @@ file	records/checks/active-learning-gate-25dec.txt	-	as START-HERE names it
 file	records/checks/constructivism-gate-25dec.txt	-	as START-HERE names it
 file	records/checks/the-intellectual-roots-of-the-montessori-method-gate-25dec-2.txt	-	as START-HERE names it
 file	pages/constructivism.build.sh	-	as START-HERE names it
-file	pages/constructivism-spacing.js	-	as START-HERE names it
+file	tools/education/spacing.js	-	as START-HERE names it
 note	744d9acd	-	Active Learning upload zip sha256 (25 Dec); sent to him, not kept
 note	37aa4927	-	Constructivism upload zip sha256 (25 Dec); sent to him, not kept
 note	86a945a9	-	Intellectual Roots zip sha256 (25 Dec, build b14); index.html sent to him, not kept
@@ -172,3 +172,25 @@ file	records/the-three-hour-cycle-EDITS.md	-	as START-HERE names it
 file	records/the-three-hour-cycle-resources-EDITS.md	-	as START-HERE names it
 file	records/the-montessori-materials-EDITS.md	-	as START-HERE names it
 url	https://www.montessoriworld.org/about-montessoriworld	200	replacement for the dead Homfray link
+note	584e065e	-	2.5.1 The Montessori Materials upload zip; sent to him, not kept
+note	8d7bc633	-	2.5.1's earlier zip, out of date
+file	records/checks/the-montessori-materials-UPLOAD-files.txt	-	every file of that zip, for the live check
+file	pages/the-montessori-materials-spacing.js	-	the newest spacing script for Essay pages
+dfile	10L05zDKiFXM4qCF963__f5su4qehuTYp	2.5.3 The Montessori Materials Sourcing.pdf	2.5.3
+dfile	1gIN5PKeUWw4Ksw7LdU_HHc3UdSAMVc5P	2.5.3 The Montessori Materials Sourcing.docx	2.5.3
+dfile	1Ck-lEZ4sC_lp4bab6k7t69LVMOL0O7vE	2.5.2 The Montessori Materials Resources.docx	2.5.2
+dfile	1dgBYJ8uxaCyPj4NRxoRNgWLeERtoTarD	2.5.2 The Montessori Materials Resources.pdf	2.5.2
+note	d0ad4bad	-	2.5.2 Word file, fingerprint
+note	aea224ae	-	2.5.2 PDF, fingerprint
+note	18bc1dee	-	Comenius live index.html 26 Dec
+note	27248a87	-	The History of Education live index.html 26 Dec
+note	28cf99c4	-	7.2 index.html 26 Dec
+note	4ae32842	-	7.1.2 index.html 26 Dec
+note	dea5d2a7	-	7.1.1 index.html 26 Dec
+note	eb76c20b	-	Comenius upload zip 25 Dec; sent to him, not kept
+note	https://claude.ai/artifact/DQtcpia4LT4zGJ8ktjcgux	-	preview, The History of Education
+note	https://claude.ai/artifact/NKs9wHzNAvJpMHkjMvMPfj	-	preview, 2.5.1
+file	pages/comenius.py	-	page settings
+file	pages/the-history-of-education-25dec/apply.py	-	that page's edits
+file	records/comenius-EDITS.md	-	his edits
+file	workspace/tools/education/make_template.py	-	the Education template

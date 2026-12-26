@@ -19,6 +19,14 @@ for i, a in enumerate(sys.argv):
     if a == '--mm' and i + 1 < len(sys.argv): MM = os.path.abspath(sys.argv[i + 1])
 BLUR = os.path.join(MM, 'blur2')
 
+# 26 Dec 2026: a fresh workspace keeps these files in tools/ and faces/; the blur tools look for them in blur2/ and ws/ - put there here, not by hand
+import shutil
+for _a, _b in [('tools/blur/' + f, 'blur2/' + f) for f in ('method.py', 'method_sheet.py', 'method_check.py', 'changed.py', 'grid.py', 'page.py', 'pages.json', 'setup_blur.py')] + [('tools/faces.py', 'ws/tools/faces.py'), ('faces/yunet.onnx', 'ws/faces/yunet.onnx')]:
+    _a, _b = os.path.join(MM, _a), os.path.join(MM, _b)
+    if os.path.exists(_a) and os.path.abspath(_a) != os.path.abspath(_b):
+        os.makedirs(os.path.dirname(_b), exist_ok=True); shutil.copyfile(_a, _b)
+os.makedirs(os.path.join(MM, 'blur2', 'sets'), exist_ok=True)
+
 # every fingerprint the method names (item 1), plus yunet.onnx as read from the workspace on 26 Oct 01:5x
 MODELS = [
     (os.path.join(MM, 'models', 'face_landmarker.task'),
