@@ -86,10 +86,13 @@ def POST_MAIN(main, s, report):
     while T(sec.find('h2')) in names:
         nx = sec.find_next_sibling('section'); h = sec.find('h2'); assert T(h) == names[k]
         if k: rl.append(B('<p class="mm-gl"></p>'))
-        t = B('<p class="mm-wordline mm-rt"><strong class="mm-hc-0432FF"></strong></p>'); t.strong.string = T(h); h.replace_with(t)
+        t = B('<p class="mm-wordline mm-rt"><span class="mm-hc-EE0000"></span></p>'); t.span.string = T(h); h.replace_with(t)
         for c in list(sec.children): rl.append(c.extract())
         sec.decompose(); sec = nx; k += 1
     assert k == 11, k
+    # owner 26 Dec 06:52: "Socrates - red / Primary Sources - blue / Secondary Sources - blue / same for all the reading list authords. nothing in bold"
+    ml = rl.select('div.micro-label'); assert len(ml) == 22 and all(T(x) in ('Primary Sources', 'Secondary Sources') for x in ml), len(ml)
+    for x in ml: v = T(x); x.clear(); x.attrs = {'class': ['micro-label', 'mm-wc']}; w = s.new_tag('span', attrs={'class': 'mm-hc-0432FF'}); w.string = v; x.append(w)
     n = 0
     for p in rl.find_all('p', recursive=False):
         if not p.find('br'): continue
@@ -132,7 +135,7 @@ def POST_MAIN(main, s, report):
     for c in list(sec.children): ar.append(c.extract())
     sec.decompose()
     # Word's lines above the reading list and above References
-    for i_ in ('summary', 'annotated-reading-list'): main.find('section', id=i_).append(B('<p class="mm-gl"></p>'))
+    main.find('section', id='annotated-reading-list').append(B('<p class="mm-gl"></p>'))   # owner 26 Dec 06:50 "remove the divider above Annotated Reading List"
     for x in main.select('span.mm-wcol'):   # Word's near-black grey takes the template's text colour (his rule of 21 Oct), so a paragraph is one colour
         if '#0F1115' in x.get('style', ''): x.unwrap()
     main.smooth()
@@ -150,6 +153,6 @@ CSS = ('/* Annotated Reading List: Word\'s two columns, 24 between them (the tem
        '/* reference 26: its long address left wide gaps between the words of the line above */html body main #references li:has(> a[href*="creed.htm"]){text-align:left !important}'
        '/* owner 25 Dec 15:14 "double the gaps between those images": twice the gap the page gives the row of five (38.4 at full width); on narrower computers as much of it as fits */@media (min-width:831px){html:not(#mm-q) body main .mm-row{column-gap:min(76.8px,calc((100% - 574px) / 4)) !important}}'
        '/* owner 25 Dec 15:16: regular small black dots, in line with the text above */html:not(#mm-q):not(#mm-r) body main #references ul.mm-inner{padding-left:24px !important}html:not(#mm-q):not(#mm-r) body main #references ul.mm-inner>li{padding-left:0 !important}html:not(#mm-q):not(#mm-r) body main #references ul.mm-inner>li::before{content:"\\2022" !important;left:-24px !important}'
-       '/* owner 25 Dec 15:17: Head, Heart, Hands and the address as far apart as the references */html:not(#mm-q) body main #references li p.mm-hl{margin-top:22.3px !important}'
+       '/* owner 25 Dec 15:17: Head, Heart, Hands and the address as far apart as the references */html:not(#mm-q) body main #references li p.mm-hl{margin-top:18px !important}'
        '/* Dewey: and Montessori: the template\'s label column, inside a quotation */'
        '@media (min-width:641px){html:not(#mm-q):not(#mm-r) body main blockquote.pullquote p.mm-hanglab{padding-left:8em !important;text-indent:-8em !important}html:not(#mm-q):not(#mm-r) body main blockquote.pullquote p.mm-hanglab .mm-lab{display:inline-block;min-width:8em;text-indent:0 !important}}')

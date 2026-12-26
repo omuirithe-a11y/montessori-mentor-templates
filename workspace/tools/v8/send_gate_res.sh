@@ -18,6 +18,7 @@
 # FAULT line is allowed; height is the same at 4 s and after scrolling at 1440 and 390, with no margin over 150 px.
 set -u; Z=$1; C=$2; T=$3; W=$4; M=$5; U=$6; F=$7; A=$8; O=$9; G=/home/claude/montessori-mentor-templates/handover-2026-10-29-evening/tools-v5-fixA   # v8 (31 Oct 18:1x): chk/v6 does not exist in this session; the same check scripts from tools-v5-fixA (the only change from v7)
 SHA=$(sha256sum "$Z" | cut -d' ' -f1); SLUG=$(unzip -Z1 "$Z" | head -1 | cut -d/ -f1); bad=0
+case "$*" in *"Education Code Template"*) export MM_EDU=1;; esac
 export MM_PLACE_ALLOWED="$(cd "$(dirname "$0")/.." && pwd)/allowed/$SLUG-place.txt"   # 22 Dec 2026: images the owner placed herself
 echo "gate $(TZ=Asia/Shanghai date +%H:%M:%S) $SLUG ${SHA:0:8}"
 # 24 Dec 2026 (owner 12:01 "Implement 1 and 2"): MM_PREVIEW_MODE=1 runs every check on the preview before the owner sees it; only his sign-off (changes, confirmation) waits for the real send
@@ -59,7 +60,7 @@ _af=os.environ.get('MM_PLACE_ALLOWED','')
 if _af and os.path.exists(_af): OWN={x.split(' | ')[0].strip() for x in open(_af) if ' | ' in x and not x.startswith('#')}
 for l in sys.stdin:
     m=re.match(r'^ *\d+ GAP fault: stacked image not 30 px from the text \[image, side, px\]: (\[.*\])$',l.strip())
-    if m and all(round(x[2])==40 for x in ast.literal_eval(m.group(1))): continue   # 22 Dec: 39.9 is 40 to the pixel
+    if m and all(round(x[2])==40 or (os.environ.get('MM_EDU')=='1' and round(x[2])==36) for x in ast.literal_eval(m.group(1))): continue   # 22 Dec: 39.9 is 40 to the pixel; 26 Dec 2026 06:46: 36 is his figure between paragraphs on Education pages
     # 22 Dec 2026: an image the owner placed herself (tools/allowed/<page>-place.txt: '<image> | her words') is not held to the first-line rule
     m2=re.match(r'^ *\d+ TOP fault: image top not level with the first line capitals \[image, px off, text\]: (\[.*\])$',l.strip())
     if m2 and all(x[0] in OWN for x in ast.literal_eval(m2.group(1))): continue

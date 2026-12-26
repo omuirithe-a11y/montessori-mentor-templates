@@ -37,7 +37,12 @@ def POST_MAIN(main, s, report):
     u, v = one('p', '\u2018Why Minimal Guidance'), one('p', 'This article critiques'); u.append(s.new_tag('br'))
     for c in list(v.contents): u.append(c.extract())
     v.decompose()
-    u, v = one('p', '\u2018The historical development'), one('p', 'By Dr. Avi Abner'); u.append(s.new_tag('br'))
+    # owner 26 Dec 06:54: "this is quite a large block of text. break it into two paragraphs after  Increasing attention was directed toward ... participation in the educational process"
+    q = one('p', '\u2018The historical development'); t_ = [n for n in q.find_all(string=True) if 'educational process.' in n]; assert len(t_) == 1 and t_[0].count('educational process.') == 1
+    a_, b_ = str(t_[0]).split('educational process.'); assert b_.strip().startswith('Particular importance'); q2 = s.new_tag('p', attrs=dict(q.attrs)); q2.append(b_.lstrip())
+    for n in list(t_[0].next_siblings): q2.append(n.extract())
+    t_[0].replace_with(a_ + 'educational process.'); q.insert_after(q2)
+    u, v = one('p', 'Particular importance'), one('p', 'By Dr. Avi Abner'); u.append(s.new_tag('br'))
     for c in list(v.contents): u.append(c.extract())
     v.decompose()
     p = one('p', 'Ernst von Glasersfeld \u2018Radical'); p.find('br').decompose()

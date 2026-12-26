@@ -3,3 +3,4 @@ https://academic.oup.com/book/59684/chapter-abstract/506420970?redirectedFrom=fu
 https://core.ac.uk/download/41230723.pdf | 25 Dec: web search returns the text of the PDF at this address, "Montessori's mediation of meaning: a social semiotic perspective", Susan Feez, PhD thesis, University of Sydney, May 2007; the site shows this server a human check
 https://www.youtube.com/watch?v=iQSxP6cGXm0 | 25 Dec: YouTube's own record of the video answers 200, "Froebel, Steiner and Montessori: A Conversation in Learning Between Friends", Froebel Trust; the page itself answered 200 three times today, then 429 (too many requests)
 https://www.moteaco.org/notmaria | 25 Dec 23:59: opened in a workspace browser, 200, "Montessori Teachers Collective | Not Maria"; refused the checker once (403)
+http://ornamentalpassions.blogspot.com/2008/11/2-bloomsbury-square-wc1.html | 26 Dec 06:52: opened in the cloud browser, "2 Bloomsbury Square, WC1", the College of Preceptors

@@ -1,0 +1,21 @@
+gate 08:12:53 constructivism e3f35243
+preview mode: changes list and owner's confirmation come at the send
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 4999, "4s": 4999, "scrolled": 4999, "largest margin": [31, "H2.mm-hc-EE0000 Key Principles"]}
+  ok
+height 390: {"1s": 9181, "4s": 9181, "scrolled": 9181, "largest margin": [32, "H2.mm-hc-EE0000 Key Principles"]}
+  ok
+image sizes: 8 large images; 8 under 1600 px long side, 8 under 2900 px; smallest 229 px; missing 0
+  under 1600: 001.jpg 177x234, 002.jpg 190x234, 003.jpg 176x229, 004.jpg 190x234, 005.jpg 169x234, 006.jpg 187x234, 007.jpg 213x234, 008.jpg 177x234
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.75, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"002.jpg": 0.75, "004.jpg": 0.73, "005.jpg": 0.73, "007.jpg": 0.73} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: PLACE OK
+lines through text: 0 at 8 widths
+format: RESULT: 20 differences (words and italic/bold/underline); 40 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 16 images identical)
+links: LINKS OK (5 links, 5 confirmed by hand)
+PREVIEW FULL GATE PASSED

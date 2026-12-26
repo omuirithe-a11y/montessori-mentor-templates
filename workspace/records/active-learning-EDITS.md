@@ -26,3 +26,9 @@
 - 21:30 "also have photos beside text @150"
 - 22:42 "Your rule is one page per chat - but those four pages can be done at the same time, as they're quick formatting changes"
 - Build e2, from the Education template; menu, title and content equal to the live page. Preview sent 26 Dec.
+
+## 26 Dec 2026
+- 06:45 "I think 22 looks hood. let's try that with all education pages" (22 between lines), 06:46 "let's go with those numbers. just for education for now" (36 between paragraphs)
+- 06:50 "remove the divider above Annotated Reading List"
+- 06:52 "change the fots as folows / Socrates - red / Primary Sources - blue / Secondary Sources - blue / same for all the reading list authords. nothing in bold"
+- 06:52 "mo further edits"

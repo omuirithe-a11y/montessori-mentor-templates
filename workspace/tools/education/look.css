@@ -1,8 +1,11 @@
 /* Education template (owner 25 Dec 2026 22:18 "yes"): the look of the Education essays, from Comenius */
 /* the red line under red headings (8 Nov) and the green line under green headings (25 Dec 21:29), 16 below the letters */
 html body main section > h2:is(.mm-hc-EE0000,.mm-hc-00B050){border-bottom:1px solid currentColor !important}
-/* 12 Nov: gap between lines of quotations 20 */
-html:not(#mm-q):not(#mm-r) body main blockquote:is(*,.pullquote),html:not(#mm-q):not(#mm-r) body main blockquote:is(*,.pullquote) :is(p,cite){line-height:32px !important}
+/* 26 Dec 2026 06:45 (owner: "I think 22 looks hood. let's try that with all education pages"): 22 between lines of text, was 18; phones the same 22 */
+html body main p,html body main li,html body main div.micro-label{line-height:34px !important}
+@media (max-width:640px){html body main p,html body main li,html body main div.micro-label{line-height:33px !important}}
+/* quotations the same 22 (20 since 12 Nov), so they are never closer than the text */
+html:not(#mm-q):not(#mm-r) body main blockquote:is(*,.pullquote),html:not(#mm-q):not(#mm-r) body main blockquote:is(*,.pullquote) :is(p,cite){line-height:34px !important}
 /* 25 Dec 21:27, 21:30: images beside text 150; they open on a click (a list lay over them) */
 html:not(#mm-q):not(#mm-r) body main .mm-float .pim{height:150px !important;width:auto !important}
 html body main .mm-float{position:relative;z-index:1}

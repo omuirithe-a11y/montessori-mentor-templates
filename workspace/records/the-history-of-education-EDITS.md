@@ -4,3 +4,5 @@
 - Made on the live index.html by workspace/pages/the-history-of-education-25dec/apply.py: green line 16 below Resources and Recommended Reading; the 38 booklets 40 apart (was 31); covers beside text 150 (were 149, 197, 168, 97); the first cover below the green line.
 - Fault corrected: at 641-939 the dates of the educators broke over three lines; now two columns.
 - The entries between beige lines keep their spacing (about 35 each side of the line).
+
+26 Dec 2026: 06:45-06:46 22 between lines, 36 between paragraphs; 06:55 "remove the divider above Resources"; 06:56 "make the top of those images level with the first line of the text" (Elkind, Peter Gray; the last cover too); 06:57 "Recommended Reading - remove the divider above it and all dividers below it."; "no further edits".

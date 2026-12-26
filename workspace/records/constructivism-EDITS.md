@@ -20,3 +20,7 @@
 - 21:30 "also have photos beside text @150"
 - 22:42 "Your rule is one page per chat - but those four pages can be done at the same time, as they're quick formatting changes"
 - Build e2, from the Education template; menu, title and content equal to the live page. Preview sent 26 Dec.
+
+## 26 Dec 2026
+- 06:45, 06:46 22 between lines, 36 between paragraphs (Education pages)
+- 06:54 "History Of Pedagogy ... this is quite a large block of text. break it into two paragraphs after  Increasing attention was directed toward experience, observation, personal development, and the learner's participation in the educational process"; "no furtehr edits to that page"

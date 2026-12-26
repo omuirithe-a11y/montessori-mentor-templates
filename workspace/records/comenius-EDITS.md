@@ -22,3 +22,6 @@
 - 25 Dec 21:55 "no further edits"
 - comenius-UPLOAD.zip sent 25 Dec 22:15, sha256 eb76c20b, GATE PASSED (records/checks/comenius-gate-25dec.txt); preview build b17.
 - 25 Dec 22:19 "Comenius is uploaded" - live and checked 22:25: index.html identical to the zip, all 25 images load; original images sent. The page now builds from the Education template (build b18).
+
+## 26 Dec 2026
+- 22 between lines, 36 between paragraphs, with all Education pages (06:45, 06:46). Build b19.
