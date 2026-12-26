@@ -33,3 +33,5 @@ http://www.montessoriresources.com/ | 26 Dec 18:25: the site refuses our browser
 https://montessori.com.au/ | 26 Dec 18:25: opened in a browser run in the workspace, title "A2Z Montessori Australia"
 https://montessori-images.com/ | 26 Dec 18:25: opened in a browser run in the workspace, shop "Reading Activity Kits"
 https://www.leaderjoy.com/ | 26 Dec 18:25: opened in a browser run in the workspace, title "Montessori Material & Educational Toys Manufacturer - LEADERJOY"
+https://cloccaconcepts.blogspot.com/ | 26 Dec 19:05: opened in the cloud browser, the company's own blog, title "Clocca Concepts"
+https://www.indiamart.com/montessori-store/ | 26 Dec 19:01: opened in a browser run in the workspace, title "Montessori Store, Secunderabad - Sensorial and Geography"; the seller's own text names Montessori Stores Inc. (USA)

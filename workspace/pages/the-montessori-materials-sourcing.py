@@ -34,10 +34,10 @@ LINKS = {
  'https://www.adenamontessori.com/ius/details.php?did=1069': 'https://www.adenamontessori.com/pages/productList?categoryId=6',
  'https://catalogue.themontessoriroom.com/montessoriroomcatalogue': 'https://catalogue.themontessoriroom.com/montessoriroomcatalogue#page=9',   # Word's link opens that page (its anchor, which the helper does not read)
  'http://www.montessoriequipment.com/Default.asp?Redirected=Y': 'https://www.montessoriequipment.com/', 'http://esiiglobal.com/': 'https://educationalsoundsandimages.com/',
- 'http://www.a2zmontessori.co.nz/': 'https://montessori.com.au/', 'https://www.absorbentmontessorimaterial.com/default.asp': None, 'http://cloccaconcepts.com/products/': None, 'http://www.earlyschoolmaterials.com/': None,
+ 'http://www.a2zmontessori.co.nz/': 'https://montessori.com.au/', 'https://www.absorbentmontessorimaterial.com/default.asp': None, 'http://cloccaconcepts.com/products/': 'https://cloccaconcepts.blogspot.com/', 'http://www.earlyschoolmaterials.com/': None,
  'https://shop.hellowood.com/main.sc': None, 'http://www.hellowood.com/': None, 'http://www.julianagroup.com/': None, 'https://www.leaderjoyusa.com/': 'https://www.leaderjoy.com/', 'https://www.thematerialscompany.com/': None,
  'https://www.thematerialscompany.com/collections/geography/products/globe-with-stand-sandpaper-water': None, 'http://www.montessoriconcepts.com/index.php': None,
- 'http://www.montessoriconcepts.com/store/p285/SANDPAPER_GLOBE-LAND_%26_WATER_%28GE015%29.html': None, 'http://polaris-microsystems.com/montessori_images_shop/': 'https://montessori-images.com/', 'http://www.montessoristores.com/': None,
+ 'http://www.montessoriconcepts.com/store/p285/SANDPAPER_GLOBE-LAND_%26_WATER_%28GE015%29.html': None, 'http://polaris-microsystems.com/montessori_images_shop/': 'https://montessori-images.com/', 'http://www.montessoristores.com/': 'https://www.indiamart.com/montessori-store/',
  'http://www.prioritymontessori.com/Catalog.html': None, 'http://youngmindsatplay.com/catalog': None, 'http://www.montessori-materials.com/': None, 'http://members.verizon.net/jbartlet/': None,
  'http://www.in-printforchildren.com/': None, 'http://www.mecssoftware.com/': None}
 
