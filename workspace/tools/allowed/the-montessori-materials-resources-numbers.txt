@@ -1,0 +1,4 @@
+# the-montessori-materials-resources: every hand-set size, where it comes from (26 Dec 2026)
+height:120px | .mm-float .pim{height:120px | owner 7 Nov: images beside text 120 high, every page
+'data-gap','25' | setAttribute('data-gap','25') | owner 3 Nov 19:31 "Lines of one entry: 25 between every line": the space under every other name; owner 25 Dec 18:46, the same place on 2.3.1: "the space here looks too large"
+data-gap 40 | GAP = {31: | his Word file sets these three lines apart from the text above as it does the titles, which are 40 (owner 25 Dec 07:40-07:42)

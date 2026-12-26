@@ -1,0 +1,10 @@
+# the-montessori-materials-resources: links whose sites refuse this server, and how each was confirmed (26 Dec 2026)
+https://maitrilearning.com/pages/about-us | 26 Dec: opened in a browser run in the workspace, title "Our Story", Maitri Learning
+https://maitrilearning.com/blogs/pedagogy-blog | 26 Dec: opened in a browser run in the workspace, title "Pedagogy Blog"
+https://maitrilearning.com/blogs/pedagogy-blog/what-are-the-principles-of-the-montessori-materials | 26 Dec: cloud browser, "What is a Montessori Material?", written by Julia Volkman
+https://maitrilearning.com/blogs/pedagogy-blog/160874247-setting-up-the-environment-primary | 26 Dec: opened in a browser run in the workspace, title "Setting up the Environment (Primary)"
+https://www.youtube.com/watch?v=mHUg0Fpv_As&list=PLTy_bSvE6fyhsdpqqHRNc1jkCxhlx1LuL&index=12 | 26 Dec: cloud browser, "06 Criteria for Quality Educational Materials", playlist "Margaret Homfray", 12 of 35; the video itself was not played (YouTube asks this browser to sign in)
+https://archives.montessori-ami.org/do/5c1e173e-6bb5-4b4b-b154-4e4adb1fd43e | 26 Dec: cloud browser, "NAMTA Journal 16/1 05 Errors and their Correction (1956)", author Joosten, Albert Max
+https://archives.montessori-ami.org/do/fa5eab85-5f6d-4c23-8a0b-9a203d67fec3#mode/2up | 26 Dec: cloud browser, "Philip & Tacey Catalogue Montessori Material Primary", circa 1930, 23 pages
+https://archives.montessori-ami.org/ | 26 Dec: the archives' own pages, opened in the cloud browser, link this address as their home page; it refuses this server (bot check)
+https://amzn.to/3EtkJUw | 26 Dec: leads to amazon.com/stores/Matt-Bronsil/author/B07ZN4BGLR, his author page; Amazon refuses this server, so the page itself was not seen

@@ -120,6 +120,15 @@ if os.path.exists(_al):
 if _bh:
     faults = [f for f in faults if not (re.search(r' is (\d+) high \(beside text, at most \d+\)$', f) and int(re.search(r' is (\d+) high', f).group(1)) in _bh)]
     print('  her heights for images beside text on this page: %d-%d (%s)' % (min(_bh), max(_bh), _al))
+# 26 Dec 2026 (The Montessori Materials Resources): a line "row-wide <image file> | source" names one image that his own Word file sets
+# more than three times as wide as the smallest in its row (the museum's long label). Only that image, only this test; that the row
+# stays inside the page, the shared height and every other test still hold.
+if os.path.exists(_al):
+    for _l in open(_al, encoding='utf-8'):
+        _m = re.match(r'\s*row-wide\s+(\S+)\s*\|\s*\S', _l)
+        if _m:
+            faults = [f for f in faults if not re.search(r': ' + re.escape(_m.group(1)) + r' is \d+ wide, more than three times', f)]
+            print('  wide image in a row, as his Word file: %s (%s)' % (_m.group(1), _al))
 seen, keep = set(), []
 for f in faults:
     k = re.sub(r'^\d+: ', '', f)
