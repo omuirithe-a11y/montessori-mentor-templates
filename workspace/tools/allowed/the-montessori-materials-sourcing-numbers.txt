@@ -1,0 +1,16 @@
+# the-montessori-materials-sourcing: every hand-set size, where it comes from (26 Dec 2026)
+height:120px | .mm-float:has(img[src*="017-480"] | owner 7 Nov: images beside text 120 high, every page (the price cards, the 1913 brochure, the Metodo Montessori sheet; the logos keep the sizes he gave them in Word)
+margin-left:24px | .mm-keep > a.pdf | the template's own 24 between a title and its PDF badge
+margin-left:24px | .mm-pdfs | the template's own 24 between a title and its PDF badge, here between two badges
+margin-right:48px | .mm-num | his Word tabs between Practical Life: 16, Language: 8, Mathematics: 4, Sensorial/Culture: 7 (Word page 6: 16 to 32 points, one tab), at the page's scale
+column-gap:16px | .mm-sup | the template's 16 between things side by side; the second column starts a third of the way across, as in Word pages 9 and 10
+margin-top:35px | h2[data-gap="none"] | the template's own result on wider screens for a green heading under a row of images: 40 from the images to the capitals (data-img-gap)
+margin-top:44px | h2[data-gap="logo"] | the template's own result on phones for the green headings Prices and Manufacturers: 60 above a section heading (owner 4 Nov 07:51)
+margin-top:23px | h2[data-gap="logo"] | the same 35 below an image as the template gives Catalogues (12 of it is the logo's own margin): 40 from the image to the capitals (owner 3 Nov)
+gap:32px | .mm-two .mm-imgs | the template's 32 between an image and what stands beside it
+grid-template-columns:237px | .mm-cat | the longest name (Preschool Furniture Collection, 213) + the template's 24: one PDF column, as in Word page 7
+margin-bottom:32px | .mm-table-wrap | the template's own rule for a table: 32 from what stands under it (30 Sept, 3.1.2)
+max-height:119px | .mm-two .pim | on phones the wider of the two logos is as wide as the text at this height (342 wide); one height for both (his rule: images shown together share one height)
+column-gap:48px | .mm-nums | the same 48 between them as on one line, in two columns where the line does not fit
+margin-right:0px | .mm-nums | see column-gap
+margin-top:20px | .mm-table-wrap | 32 from the last line's letters above the table to its first line, as below it (the template's rule for a table, 30 Sept); Word has a blank line there

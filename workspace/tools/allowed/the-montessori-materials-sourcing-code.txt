@@ -1,0 +1,14 @@
+# this page's own code (26 Dec 2026). mm-page: sizes and sources in the-montessori-materials-sourcing-numbers.txt; --wh: each logo's own height as in Word, read by mm-page; mm-cols, mm-sup, mm-cat, mm-pdfs, mm-num, mm-two: his Word columns; mm-prices: the price table's width; mm-black: names Word sets black. hero: position as on The Montessori Materials, whose hero it shares
+1 | +<style id="mm-page">@media (min-width:641px){html body main .mm-float .pim{height:calc(var(--wh) * min(1px,100vw / 1000)) !important;width:auto !important}html body main .mm-float:has(img[src*="017-480"],img[src*="020-480"],img[src*="021-480"]) .pim{height:120px !important}}@media (min-width:641px){html body .toc .toc-grid.mm-toc3{grid-template-columns:1fr !important;row-gap:0 !important}}html body main .mm-keep > .mm-tsp{font-size:0 !important}html body main p .mm-keep > a.pdf{margin-left:24px !important}html body main .mm-row .pim img{display:block !important;width:100% !important;height:100% !important}html body main .mm-num{margin-right:48px;display:inline-block}@media (min-width:641px){html body main .mm-sup{display:grid;column-gap:16px;grid-template-columns:max(250px,calc(33.3% - 16px)) 1fr;text-align:left !important}}@media (max-width:720px){html body main .mm-nums{display:grid;grid-template-columns:max-content max-content;column-gap:48px}html body main .mm-nums > .mm-num{margin-right:0}}@media (max-width:640px){html body main .mm-two .pim{max-height:119px !important}html body main .mm-sup > span,html body main .mm-cols > span{display:block}html body main h2[data-gap="none"]{margin-top:35px !important}html body main h2[data-gap="logo"]{margin-top:44px !important}}@media (min-width:641px){html body main .res-entry:has(+ h2[data-gap="logo"]){display:flow-root}html body main h2[data-gap="logo"]{margin-top:23px !important}html body main .mm-float.mm-two .mm-imgs{display:flex !important;flex-direction:row !important;gap:32px}html body main .mm-cols{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(12px,calc((100vw - 641px) * .3 + 12px),120px)}html body main .mm-cols > span{width:max-content}html body main .mm-cat{display:grid;grid-template-columns:237px auto;justify-content:start}}html body main .mm-pdfs{white-space:nowrap}html body main .mm-pdfs > a.pdf + a.pdf{margin-left:24px !important}html body main table.mm-prices thead tr + tr th{text-align:left !important}html body main .mm-table-wrap:has(.mm-prices){margin-top:20px !important;margin-bottom:32px !important}html body main table.mm-prices{width:auto !important;min-width:min(100%,440px)}</style>
+1 | -<div class="hero" style="background-image:url()">
+1 | +<div class="hero" style="background-image:url();background-position:center 50%">
+3 | class mm-black
+3 | class mm-cat
+3 | class mm-cols
+3 | class mm-num
+3 | class mm-pdfs
+3 | class mm-prices
+3 | class mm-sup
+3 | class mm-two
+3 | inline style --wh (the template never reads it)
+3 | class mm-nums

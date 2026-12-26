@@ -1,0 +1,31 @@
+# the-montessori-materials-sourcing: links whose sites refuse this server, and how each was confirmed (26 Dec 2026)
+http://bigpicturescience.biz/products.html | 26 Dec: opened in a browser run in the workspace, title "Collections - Big Picture Science"
+http://montessori123.com/ | 26 Dec: opened in a browser run in the workspace, title "Montessori Materials ... Montessori 123"
+http://wasecabiomes.org/collections/all | 26 Dec: opened in a browser run in the workspace, title "Products, wasecabiomes"
+http://www.absorbentminds.co.uk/index.html | 26 Dec: opened in a browser run in the workspace, title "Absorbent Minds Montessori"
+http://www.maitrilearning.com/ | 26 Dec: opened in a browser run in the workspace, title "Montessori Materials for the Science of Reading, Maitri Learning"
+http://www.montessori-n-such.com/ | 26 Dec: opened in a browser run in the workspace, title "Montessori Materials & Supplies ... Montessori-n-Such"
+http://www.montessorioutlet.com/ | 26 Dec: opened in a browser run in the workspace, title "Montessori Outlet"
+http://www.montessoriprintshop.com/ | 26 Dec: opened in a browser run in the workspace, title "Printable Montessori Materials by Montessori Print Shop"
+http://www.pinkmontessori.com/ | 26 Dec: opened in a browser run in the workspace, title "Pink Montessori"
+https://absorbentminds.co.uk/products/nienhuis-montessori-starter-pack | 26 Dec: opened in a browser run in the workspace, title "Montessori Nienhuis Starter Pack"
+https://educationalsoundsandimages.com/ | 26 Dec: opened in a browser run in the workspace, title "Educational Sounds and Images"
+https://lordequip.com/ | 26 Dec: opened in a browser run in the workspace, title "Lord Company Montessori Equipment"
+https://montessori123.com/pages/free-materials | 26 Dec: opened in a browser run in the workspace, title "Free Materials, Montessori 123"
+https://themontessoriroom.com/pages/free-montessori-printables | 26 Dec: opened in a browser run in the workspace, title "Download Our FREE High-Quality Montessori Printables"
+https://www.lakeshorelearning.com/ | 26 Dec: opened in a browser run in the workspace, title "Teacher Supply Store, Lakeshore"
+https://www.mepiinc.com/_files/ugd/e38444_22bb63f896344993b70f2ccf5f969e29.pdf | 26 Dec: opened in a browser run in the workspace, the PDF downloaded, 8 pages, "Early Childhood ... inventory checklist"
+https://www.mepiinc.com/forms-for-program-directors | 26 Dec: opened in a browser run in the workspace, title "Forms For program directors"
+https://www.montessentials.com/montessori-toys | 26 Dec: opened in a browser run in the workspace, title "Montessori Toys, montessentials"
+https://www.montessori-n-such.com/ | 26 Dec: opened in a browser run in the workspace, title "Montessori Materials & Supplies ... Montessori-n-Such"
+https://www.montessori-spirit.com/en | 26 Dec: opened in a browser run in the workspace, opens Montessori Spirit's shop (in French here)
+https://www.montessori.org/wp-content/uploads/2019/05/Montessori-materials-list-from-Michael-Dorer.pdf | 26 Dec: opened in a browser run in the workspace, the PDF downloaded, 132 pages, "Organized and Edited by Michael Dorer"
+https://www.montessoriequipment.com/ | 26 Dec: opened in a browser run in the workspace, opens IFIT Montessori, ifitmontessori.ca
+https://www.montessoriequipment.com/IFIT-Montessori-Globe-of-Land-and-Water-p/geo-014.htm | 26 Dec: opened in a browser run in the workspace, title "Globe of Land and Water - IFIT Montessori"
+https://www.pinkmontessori.com/products/sensorial-classroom-package-1-13-premium-montessori-materials | 26 Dec: opened in a browser run in the workspace, title "Premium Classroom Sensorial Package 1 - (13 Montessori materials)"
+http://www.montessorianswers.com/links.html | 26 Dec: cloud browser, "Links - Montessori Answers", its list of Montessori Material Companies
+http://www.affordmontessori.com/ | NOT SEEN (26 Dec): the site answers with a human check, left untouched; owner told, he opens it himself
+https://www.affordmontessori.com/index.php/sandpaper-globe-land-water.html | NOT SEEN (26 Dec): human check, left untouched; the page Montessori Album also links; owner told
+https://www.affordmontessori.com/index.php/terms-and-conditions | NOT SEEN (26 Dec): human check, left untouched; owner told
+http://www.kidadvance.com/ | NOT SEEN (26 Dec): the site blocks this server; its own blog and the American Montessori Society's marketplace name this address; owner told
+https://kaybeemontessori.in/ | NOT SEEN (26 Dec): 403 here; Montessori Answers links this address; owner told
