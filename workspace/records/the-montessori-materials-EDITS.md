@@ -40,3 +40,6 @@
 - "gradually built-up reliable criteria" -> "built up" (quotation, The Discovery of the Child, p. 101).
 - When his edits are done: page.py handoff needs his words on the faces; build with photos-final; then make_final, the gate, the zip.
 - To rebuild in a new chat: Word and PDF from Drive into /home/claude/mat/src (2.5.1.docx, 2.5.1.pdf), hero into src/hero/orig.jpg; faces choices restored with page.py new mat --data faces-data/2.5.1-faces-26dec.json (its "set" holds the six hand fixes: copy its answers into the set file); menu-ref.html = the live Comenius page with The Montessori Materials linked.
+- 26 Dec 09:57 "all approved" (his answer to the preview message, which ended with the question about the faces). Pixel check after the answer: PASS. Final build f1 from photos-final, its preview identical to the approved one.
+- the-montessori-materials-UPLOAD.zip sent 26 Dec 10:12, sha256 8d7bc633, GATE PASSED (records/checks/the-montessori-materials-gate-26dec.txt). After "uploaded": check the live index.html against the zip and all images, then send the original images (build/f1/the-montessori-materials-originals.zip, 130 MB; in a new chat, the builder makes it again).
+- "answered" in review2.json must be written YYYY-MM-DD HH:MM, or the builder refuses the zip.

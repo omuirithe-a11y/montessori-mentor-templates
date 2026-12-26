@@ -1,0 +1,15 @@
+{
+ "round2": {
+  "answered": "2026-12-26 09:57",
+  "sheet": "the-montessori-materials-faces.html (mat-sheet.html)",
+  "words": "all approved"
+ },
+ "final": {
+  "answered": "2026-12-26 09:57",
+  "sheet": "the-montessori-materials-faces.html (mat-sheet.html)",
+  "words": "all approved",
+  "check": "/home/claude/mm/blur2/m_mat/sheet-check.json pass 26 Dec 2026 09:27",
+  "source": "/home/claude/mm/blur2/m_mat/images -> faces/photos-final (page names; the EXIF turn undone where the original is stored unturned)",
+  "recorded": "by page.py handoff, from review2.json \"round2\" - her words, unchanged"
+ }
+}

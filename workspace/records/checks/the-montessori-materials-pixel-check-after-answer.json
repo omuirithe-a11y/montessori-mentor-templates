@@ -1,0 +1,110 @@
+{
+ "pass": true,
+ "time": "2026-12-26 09:58",
+ "by": "separate agent",
+ "blurred_checked": [
+  "image12.png",
+  "image21.JPG",
+  "image24.JPG",
+  "image26.png",
+  "image27.png",
+  "image28.png",
+  "image29.png",
+  "image30.png"
+ ],
+ "unblurred_looked_at": [
+  {
+   "file": "image1.jpg",
+   "sha256": "8161cf9a7e01948f5feec785a88cf6f084c917fdee2d1519ff8410995c7a2644"
+  },
+  {
+   "file": "image10.JPG",
+   "sha256": "3664dfc9dbbdc829dcfc5311419757a9dc6235a07e768b32195b78331f45391e"
+  },
+  {
+   "file": "image11.jpeg",
+   "sha256": "127a23e37bb70c7c266b771630540041e6352b001e5c876294f5cc61cae8356a"
+  },
+  {
+   "file": "image13.jpg",
+   "sha256": "ca3ba57b455d6b25862949223b6e0fd40467f4362105307c265f68fe495f8523"
+  },
+  {
+   "file": "image14.JPG",
+   "sha256": "e73a22f5aa8c5f95476407fa8398d498ae3c52e5df4672fcda7033335d2a1dfb"
+  },
+  {
+   "file": "image15.jpg",
+   "sha256": "11ab4644020ec3334031316111518e3a76fa9f8ff5dc6aebe78797a4c749f14c"
+  },
+  {
+   "file": "image16.jpg",
+   "sha256": "43de3d3cdd4236fd0112d479bef4801fc775e3d4a7720fdbd0193a9a84996398"
+  },
+  {
+   "file": "image17.jpg",
+   "sha256": "62f48817de86b2152826c1cf64a304825ec75981ca93942fbc5a3bc55bc59359"
+  },
+  {
+   "file": "image18.jpg",
+   "sha256": "69de70abc79dc65d84c47022eb21c203f93febec460eb346e50f0f74ef14e3e6"
+  },
+  {
+   "file": "image19.jpg",
+   "sha256": "1c4af5086f5664d0235a3e461f111afa172a4edf0f4964bbb13040cdbd2bb27d"
+  },
+  {
+   "file": "image2.jpg",
+   "sha256": "3c6c033c5a5ded2aadf93a6c6dcb5084d0ec7032a4780701856074916599db5e"
+  },
+  {
+   "file": "image20.png",
+   "sha256": "8552457a4223d2f659d336c65abc56a69fad2cbe0717202c524ea79e24666a57"
+  },
+  {
+   "file": "image22.jpg",
+   "sha256": "6c43ed6f6362b8dfd96837b4c32fa24eee14a92cccf82cbcf5c894f8620b32b5"
+  },
+  {
+   "file": "image23.jpg",
+   "sha256": "a3a74755ab678f2116186e366f4430e4f070e7c98b9a675df1f3298d918c0f23"
+  },
+  {
+   "file": "image25.jpg",
+   "sha256": "06ea7c98b58a4052cd6c341d253226d475d6918ae94f75ddc99d5480767a4b98"
+  },
+  {
+   "file": "image3.jpg",
+   "sha256": "69448e72c893d2d09f7fe8bfa7233166168947f409f8db40806b95829b44111a"
+  },
+  {
+   "file": "image31.tif",
+   "sha256": "7d5295caca859ebe952af976bf898ae3e2c72cafc4d76c740360fe58ef5cec5e"
+  },
+  {
+   "file": "image4.jpg",
+   "sha256": "5468f61cc7acb1b2af641ee470d690bb95af0a7a1aaf2577b48a32cd459ae973"
+  },
+  {
+   "file": "image5.png",
+   "sha256": "5ecc3d702d578f12c20bbd75e8ed06c1feb21af67fdee3d579d0d10381cffc2d"
+  },
+  {
+   "file": "image6.jpg",
+   "sha256": "dfc8fa2023f9aef10cdab4e4853757c1d4580b972a2089974721b17f91b8591a"
+  },
+  {
+   "file": "image7.jpg",
+   "sha256": "8e54d4d5f5dd5ecb4085b03e0724a06fe75b902c32ac14620f7501096cbd5d2d"
+  },
+  {
+   "file": "image8.jpg",
+   "sha256": "6c2df0211ae2ae9dad3c5355ae1256ae2a562907e68245d418f7b17dff911c4c"
+  },
+  {
+   "file": "image9.jpg",
+   "sha256": "c10294636cd6858e4d91c246a542430f415665567b3eff5e80664dfccebd1478"
+  }
+ ],
+ "notes": "8 blurred files decode pixel-identical to the results in /home/claude/mm/blur2/m_mat/images that passed the second check; all 17 faces blurred. 23 unblurred files: every sha256 recomputed and matching; all looked at whole on contact sheets, with enlargements of 2, 7, 13, 17 and 31. People appear only under by_rule.json: 3-6 adult portraits, 7, 17 and 31 historical, 25 drawing, 13 one blindfolded child and one head turned away with no eye showing. Image 2 has a painted cut-out figure with no face. Image 29 (blurred set): an unlisted child behind the shelf, forehead and hair only, no eye."
+}
