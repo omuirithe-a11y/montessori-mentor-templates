@@ -1,0 +1,2 @@
+# kind | value | where it comes from
+divider>text | 30 | essay dividers 30/30; only the space under the hero's own divider is 40

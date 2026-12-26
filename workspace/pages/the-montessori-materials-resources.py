@@ -22,7 +22,8 @@ LINKS = {'https://www.montessorisociety.org.uk/Articles/4441937': 'https://monte
          'https://www.jstor.org/stable/pdf/994050.pdf?refreqid=fastly-default%3A12b6315351ce148e40d42bf36c1a693b&ab_segments=&initiator=&acceptTC=1': 'https://www.jstor.org/stable/pdf/994050.pdf'}
 TITLES = {4, 6, 11, 12, 13, 14, 17, 21, 38, 40}   # a work's title on its own line
 FLOATS = {3: 'image1.jpg', 22: 'image2.png', 41: 'image3.jpg'}   # beside the line it stands beside in Word
-GAP = {31: ' data-gap="40"', 33: ' data-gap="40"', 42: ' data-gap="40"'}   # his Word file sets these lines apart from the text above, as it does the titles (40)
+GAP = {31: ' data-gap="40"', 33: ' data-gap="40"'}   # his Word file sets these lines apart from the text above, as it does the titles (40); not the quotation under the Mattie Crumpton Hardy line (owner 26 Dec 19:40: "reduce the space under" it: the text's own line spacing)
+MATT = 'image2.png'
 ROWS = {62: 'image7.jpg', 68: 'image14.JPG', 71: 'image17.JPG'}   # rows, named by their first image
 
 
@@ -84,10 +85,32 @@ def POST_MAIN(main, s, report):
     for k in (0, 1, 2): pd[k]['data-pdf-group'] = 'a%d' % k
     main.append(BeautifulSoup('<script id="mm-pdf-group-width"></script>', 'html.parser').script)
     main.find('script', id='mm-pdf-group-width').string = "(function(){function f(){[].forEach.call(document.querySelectorAll('main [data-pdf-group]'),function(e,i){e.setAttribute('data-pdf-group',innerWidth>=1024?'a':'a'+i);});}f();window.addEventListener('resize',f,true);})();"
+    # owner 26 Dec 19:43: the photograph 150 high, "in line with the top of the line Matt\u2019s website is a wonderful source"; 19:40-19:42: dividers above all red headings except the first, Julia Volkman
+    f = next(x for x in main.select('.mm-float') if x.img['data-name'] == MATT).extract(); en = main.select('.res-entry')
+    next(x for x in main.select('p.res-desc') if x.get_text().startswith('Matt\u2019s website is a wonderful')).insert_before(f)
+    # his own new wording, owner 26 Dec 19:44: one paragraph, the description in quotation marks, upright
+    q = next(x for x in main.select('p.res-desc') if x.get_text().startswith('Matt\u2019s website is a wonderful')); q2 = q.find_next_sibling('p'); assert q2.get_text().startswith('Montessori Photos in McClure')
+    IM = 'https://www.imontesomething.com/blog/'; PH, AR = IM + 'McClurePhotos.php', IM + 'Montessori-Articles-1911-1920.php'
+    assert [y['href'] for y in q.find_all('a') + q2.find_all('a')] == [PH, AR, PH, AR]; q2.decompose()
+    q.replace_with(BeautifulSoup('<p class="res-desc" data-gap="40">Matt\u2019s website is a wonderful source of %s and %s on Montessori during the years from 1911 to 12: \u201c%s - McClure\u2019s Magazine featured many photographs of Maria Montessori\u2019s early work. Find photographs of early Montessori schools, Maria Montessori, and historical photos about Montessori here. You may also wish to %s. Due to the amount of Montessori photographs, this page may take some time to load.\u201d</p>'
+        % (A(PH, 'photos'), A(AR, 'articles'), A(PH, 'Montessori Photos in McClure\u2019s Magazine'), A(AR, 'read the articles the photographs appeared in')), 'html.parser'))
+    # owner 26 Dec 19:45: the museum in red as a heading of its own, and "visited this museum, where I took ..."
+    q = next(x for x in main.select('p.res-desc') if x.get_text().startswith('A few years ago, I was in Lausanne')); w = q.find('a'); assert w.get_text() == 'Museum of the Schools of Vaud' and w['href'].startswith('https://musee-ecoles.ch/en'), w
+    h3 = BeautifulSoup('<h3 class="material-name res-src">The </h3>', 'html.parser').h3; pv = w.previous_sibling; assert str(pv).endswith('visited the '), repr(pv)
+    pv.replace_with(str(pv)[:-4] + 'this museum'); h3.append(w.extract()); q.insert_before(h3); en = main.select('.res-entry')
+    main.select('.mm-row')[-1]['class'] = ['mm-row', 'mm-last-row']
+    for r in main.select('.mm-row'): r['data-above'] = '35'   # 40 from the bottom of the letters: the template's older script counts from the letters' tails, 5 lower (tools/fix_week_26dec.py)
+    red = [x for x in en if x.find('h3', class_='res-src')]; assert red[0].get_text().startswith('Julia Volkman')
+    for x in red[1:]:   # after a row of images the divider has its own space (mm-after-row): on phones the template's script measures the row's swipe dots, finds no text and draws the text over the images
+        after = 'mm-row' in (x.find_previous_sibling().get('class') or [])
+        x.insert_before(BeautifulSoup('<div class="beige-rule %s"></div>' % ('mm-after-row' if after else 'mm-org-rule'), 'html.parser').div)
     hr = [l['href'] for l in main.find_all('a', href=True)]
     assert len(hr) == 33 and not [x for x in hr if 'archivesdev' in x or 'refreqid' in x or '4441937' in x], (len(hr), hr)
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style: %d lines, %d entries, %d links' % (n, len(main.select('.res-entry')), len(hr)), ''))
 
 
-CSS = ('@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'   # owner 7 Nov: images beside text 120 high, every page
+CSS = ('@media (min-width:641px){html body main .mm-float .pim{height:150px !important;width:auto !important}}'   # owner 26 Dec 19:38-19:40: "make this 150", each of the three images beside the text
+       'html body main .beige-rule.mm-after-row{margin-top:40px !important;margin-bottom:31px !important}html body main .mm-after-row + .res-entry,html body main .mm-after-row + .res-entry > h3.material-name{margin-top:0 !important}'
+       '@media (min-width:641px){html body main .mm-row + .res-entry{padding-top:3px !important}html body main .mm-row.mm-last-row,html body main .mm-row.mm-last-row .mm-imgs{gap:min(76.8px,calc((100vw - 80px) * 76.8 / 1140)) !important}}@media (max-width:640px){html body main .mm-dots + .res-entry{padding-top:4px !important}}'   # owner 26 Dec 20:09: the space above and below the Fröbel text the same; the gap in the last row of three doubled
+       'html body main .beige-rule{width:100% !important;max-width:100% !important}'   # every divider the full width of the text: after a row of images the template gives it the row's own width
        'html body main .mm-row .pim img{display:block !important;width:100% !important;height:100% !important}')   # the rows' images fill their frames before they load: on phones the template measured the last row as empty and drew the footer over it

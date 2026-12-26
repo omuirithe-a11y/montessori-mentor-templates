@@ -71,6 +71,13 @@ one = s.new_tag('script'); one['id'] = 'mm-one-spacing'
 one.string = open(ONE, encoding='utf-8').read()
 head.append(one)
 
+# 26 Dec 2026 (owner 20:19-20:27, the week's corrections): images beside text 150 as on the live page and his newest rule
+# (25 Dec 21:30 "also have photos beside text @150"); on phones each caption under its own image (they were centred on the whole column)
+wk = s.new_tag('style'); wk['id'] = 'mm-week-26dec'
+wk.string = ("@media (min-width:831px){html body main#content .section .mm-float .pim{height:150px !important;width:auto !important}}"
+             "@media (max-width:640px){html body main .mm-float figure.ph{width:fit-content !important;flex:0 0 auto !important}html body main .mm-rowcap{margin-bottom:-20px !important}}")
+head.append(wk)
+
 open(out, 'w', encoding='utf-8').write(str(s))
 print('edits applied: India row caption (was %s), divider, last row gaps, San Francisco caption on four lines, '
       'captions italic, one spacing rule' % ' + '.join(gone))

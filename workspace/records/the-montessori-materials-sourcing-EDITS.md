@@ -51,3 +51,8 @@ purchases materials -> purchase materials; PDF's -> PDFs; "Elementary materials 
 - Live pages by others: Materials Co. in the American Montessori Society marketplace https://amshq.org/marketplace/page/7/ (its website link goes to the domain for sale).
 - 26 Dec 19:20, his words: "No. Don't remove them." (the twelve names and the two price-table rows): they stay, as plain text. Don't ask again.
 - Why so many: the first list's source, Montessori Album's Supplies page, was last edited 25 July 2020 and still has the same old addresses. Domain registry, 26 Dec: absorbentmontessorimaterial.com and youngmindsatplay.com not registered; mecssoftware.com registered anew 16 June 2024, in-printforchildren.com 1 Nov 2025 (lapsed again); prioritymontessori.com expired, may be renewed; julianagroup.com, jenniferbeaven.com and montessoriconcepts.com are still kept registered. Test Priority, Juliana, Heart in Hand and Montessori Concepts again before the zip is sent.
+
+## 26 Dec 19:32-19:37, his edits (builds b17-b23)
+- 19:32 "delete all of the highlighted links": 17 entries of the twelve dead suppliers removed, two price rows included (replaces 19:20 "Don't remove them").
+- 19:37 logos "all 80 high, with the top of the graphic in line with the top of the name of the company (in red)"; "the space under the green lines are inconsistent: fix this": all the same.
+- b23: windows 641 to 760 wide, the two logos of The Helpful Garden = Foresight Montessori start under the name (they covered it). Preview updated 26 Dec. He has not said "prepare for hostinger".

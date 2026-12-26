@@ -1,4 +1,9 @@
 # the-montessori-materials-resources: every hand-set size, where it comes from (26 Dec 2026)
-height:120px | .mm-float .pim{height:120px | owner 7 Nov: images beside text 120 high, every page
+height:150px | .mm-float .pim{height:150px | owner 26 Dec 19:38-19:40: "make this 150", for each of the three images beside the text
 'data-gap','25' | setAttribute('data-gap','25') | owner 3 Nov 19:31 "Lines of one entry: 25 between every line": the space under every other name; owner 25 Dec 18:46, the same place on 2.3.1: "the space here looks too large"
-data-gap 40 | GAP = {31: | his Word file sets these three lines apart from the text above as it does the titles, which are 40 (owner 25 Dec 07:40-07:42)
+data-gap 40 | GAP = {31: | his Word file sets these lines apart from the text above as it does the titles, which are 40 (owner 25 Dec 07:40-07:42)
+margin-top:40px | .beige-rule.mm-after-row | the template's 40 above a divider (owner 3 Nov 19:46)
+margin-bottom:31px | .beige-rule.mm-after-row | the template's own result for its 40 below a divider: 31 to the line of the red name, 40 to its capitals
+padding-top:3px | .mm-row + .res-entry | owner 26 Dec 20:09 the same space above and below; 20:19 "this 40/40 rule": 40 from the image to the capitals below (space_audit.py)
+padding-top:4px | .mm-dots + .res-entry | the same on phones, from the row's dots
+gap:76.8px | .mm-last-row | owner 26 Dec 20:09 "double the gap between the last row of three photos": twice the template's 38.4, scaled the same way

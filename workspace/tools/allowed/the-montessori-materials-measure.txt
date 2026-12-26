@@ -1,0 +1,2 @@
+# kind | value | where it comes from
+text>row | 20 | "Evolution of how materials have been stored." is the label of the images under it, as his 20 under Before/After

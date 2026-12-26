@@ -10,3 +10,7 @@
 - preview_check.py has a new line for one page, "row-wide <image> | source": used for the museum's long label, which his Word file sets 4.1 times as wide as the last image of its row.
 - Independent review 26 Dec 12:41: PDF badges on lines of their own at 641-700 and 800 (the template measures only the last line of a title that wraps): corrected on this page (mm-pdf-group-width), 24 after the title at 13 widths. Other Resources pages with a column of PDFs not checked for it yet. On phones the space under "Julia Volkman" above its image is the template's own (40 from text to image); left.
 - 26 Dec 12:56: preview https://claude.ai/artifact/A77ubyWqRCH3LeJPdkoy8a (build b6, index.html 335746f9), PREVIEW CHECK PASSED, full preview gate PASSED. Waiting for his edits. The page is not approved yet.
+
+## 26 Dec 19:38-20:27, his edits (builds b7-b16)
+- 19:38-19:40 "make this 150" (three images beside text); 19:40 space closed under the Mattie Crumpton Hardy line; "Historic Materials add a divider above this"; 19:41-19:42 "add dividers above all red headings" "except for the first one, Julia Volkman"; 19:43 the photo level with "Matt's website is a wonderful source"; 19:44 new wording of that passage; 19:45 red heading "The Museum of the Schools of Vaud"; 19:45 "no further edits".
+- 20:09 the same space above and below the text between the rows; "double the gap between the last row of three photos" (38.4 -> 76.8); "prepare for hostinger". Zip ec616983 sent 20:26; replaced the same evening by 55a4e5ae (rows exactly 40/40). Preview updated.

@@ -15,7 +15,7 @@ EDITS = [('required: \u2018In', 'required: \u201cIn'), ('PDF\u2019s', 'PDFs'), (
          ('Solutions:\u2019  ', 'Solutions\u2019: '), ('Solutions:\u2019 ', 'Solutions\u2019: '), ]
 TEXT_EDITS = [('required: \u2018In', 'required: \u201cIn'), ]
 KEEP_SPELLING = ['forms for program directors', 'For Early Childhood Programs', 'teacher education program', 'authorized manufacturer', 'emphasized selling']   # quoted words and published titles
-MASK_WHITE = ['logo-all-day.png', 'image3.png', 'image4.png', 'image5.png', 'image6.jpg', 'image9.jpg', 'logo-room.png', 'image12.jpg', 'image14.jpg', 'image16.jpg', 'image48.jpg', 'image8.jpg', 'image17.png', 'cards.png', 'image49.png']   # logos and objects on white (owner 13, 19 Oct)
+MASK_WHITE = ['logo-all-day.png', 'logo-everyone.png', 'logo-foresight.png', 'logo-garden.png', 'logo-album.png', 'logo-ami.png', 'logo-123.png', 'logo-room.png', 'logo-mrd.png', 'logo-essentials.png', 'logo-spirit.png', 'logo-momtessori.png', 'image48.jpg', 'cards.png', 'image49.png']   # logos and objects on white (owner 13, 19 Oct)
 G = None
 MFE = 'https://montessoriforeveryone.com/'; BR = 'https://bruinsmontessori.com/'
 LINKS = {
@@ -41,9 +41,12 @@ LINKS = {
  'http://www.prioritymontessori.com/Catalog.html': None, 'http://youngmindsatplay.com/catalog': None, 'http://www.montessori-materials.com/': None, 'http://members.verizon.net/jbartlet/': None,
  'http://www.in-printforchildren.com/': None, 'http://www.mecssoftware.com/': None}
 
-# images beside text: at the entry line they stand beside in Word. The logos keep the size he gave each in Word (points x 1140/540, the page's text width over Word's); the images his 120
-F = {41: ('logo-all-day.png', 72), 44: ('image3.png', 70), 55: ('image5.png image4.png', 89), 59: ('image6.jpg', 53), 63: ('image7.jpg', 80), 70: ('image8.jpg', 89), 74: ('image9.jpg', 99), 79: ('image10.png', 89), 82: ('logo-room.png', 89),
-     85: ('image12.jpg', 91), 88: ('image13.png', 91), 92: ('image14.jpg', 76), 95: ('image15.jpg', 91), 98: ('image16.jpg', 91), 101: ('image17.png', 91), 129: ('cards.png', 120), 165: ('image50.jpg', 120), 171: ('image51.jpg', 120)}
+# images beside text: at the entry line they stand beside in Word. Logos: all 80 high, level with the top of the red name (owner 26 Dec 19:37), their empty edges cut off (TRIM) so that the 80 is the logo itself; the other images his 120
+TRIM = {'logo-all-day.png': 'image1.png', 'logo-everyone.png': 'image3.png', 'logo-foresight.png': 'image4.png', 'logo-garden.png': 'image5.png', 'logo-album.png': 'image6.jpg', 'logo-ami.png': 'image8.jpg', 'logo-123.png': 'image9.jpg', 'logo-room.png': 'image11.png',
+        'logo-mrd.png': 'image12.jpg', 'logo-essentials.png': 'image14.jpg', 'logo-spirit.png': 'image16.jpg', 'logo-momtessori.png': 'image17.png', 'logo-chalk.png': 'image10.png', 'logo-services.png': 'image13.png'}   # the last two on their own pale ground: only the white strips at the edges come off
+LOGOS = {41, 44, 55, 59, 63, 70, 74, 79, 82, 85, 88, 92, 95, 98, 101}
+F = {41: ('logo-all-day.png', 80), 44: ('logo-everyone.png', 80), 55: ('logo-garden.png logo-foresight.png', 80), 59: ('logo-album.png', 80), 63: ('image7.jpg', 80), 70: ('logo-ami.png', 80), 74: ('logo-123.png', 80), 79: ('logo-chalk.png', 80), 82: ('logo-room.png', 80),
+     85: ('logo-mrd.png', 80), 88: ('logo-services.png', 80), 92: ('logo-essentials.png', 80), 95: ('image15.jpg', 80), 98: ('logo-spirit.png', 80), 101: ('logo-momtessori.png', 80), 129: ('cards.png', 120), 165: ('image50.jpg', 120), 171: ('image51.jpg', 120)}
 TITLES = {45, 47, 49, 51, 106, 107, 108, 109, 164, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 201}
 TIGHT = {107, 108, 109, 169, 170, 172, 173, 174, 175, 176, 177, 178, 179, 180}   # lists of titles his Word file sets at the text's own line spacing
 SEP = {}
@@ -60,7 +63,9 @@ def _made():
     a = sys.argv; f = a[a.index('--docx') + 1]; z = zipfile.ZipFile(f); d = docx.Document(f); x = z.read('word/document.xml').decode()
     def op(n):
         i = Image.open(io.BytesIO(z.read('word/media/' + n))).convert('RGBA'); w = Image.new('RGBA', i.size, 'white'); w.alpha_composite(i); return w.convert('RGB')
-    logo = op('image1.png')
+    def trim(n):   # the logo without the empty white round it
+        import numpy as np
+        i = op(n); m = (255 - np.asarray(i).astype(int)).sum(2) > (20 if n in ('image10.png', 'image13.png') else 60); f = .5 if n in ('image10.png', 'image13.png') else 0; y = np.where(m.mean(1) > f)[0]; x = np.where(m.mean(0) > f)[0]; return i.crop((int(x[0]), int(y[0]), int(x[-1]) + 1, int(y[-1]) + 1))
     box = {}
     for p in re.findall(r'<pic:pic\b.*?</pic:pic>', x, re.S):
         n = d.part.rels[re.search(r'r:embed="(\w+)"', p)[1]].target_ref.split('/')[-1]; k = int(re.search(r'\d+', n)[0])
@@ -68,7 +73,7 @@ def _made():
     assert len(box) == 15
     W = max(b[0] + b[2] for b in box.values()); H = max(b[1] + b[3] for b in box.values()); c = Image.new('RGB', (round(W) + 1, round(H) + 1), 'white')
     for n, b in box.items(): c.paste(op(n).resize((round(b[2]), round(b[3])), Image.LANCZOS), (round(b[0]), round(b[1])))
-    return {'logo-all-day.png': logo, 'cards.png': c, 'logo-room.png': op('image11.png')}
+    return dict({k: trim(v) for k, v in TRIM.items()}, **{'cards.png': c})
 
 
 def _edit(pcs):
@@ -98,7 +103,7 @@ def POST_MAIN(main, s, report):
     a = sys.argv; d = docx.Document(a[a.index('--docx') + 1]); P = d.paragraphs
     figs = {i['data-name']: i.find_parent('figure').extract() for i in main.find_all('img')}
     made = _made(); model = str(figs['image11.png'])
-    figs.pop('image11.png')
+    for n in TRIM.values(): figs.pop(n, None)
     for n, im in made.items():
         f = S(model).figure; g = f.img; g['data-name'] = n; g['src'] = _png(im); ar = im.width / im.height
         for e in [f] + f.find_all(True):
@@ -107,7 +112,7 @@ def POST_MAIN(main, s, report):
     def fig(n, h):
         f = figs.pop(n); ar = float(re.search(r'aspect-ratio:([\d.]+)', str(f))[1])
         f['style'] = '--hp:%d;--wh:%d' % (min(150 if h >= 120 else h, int(342 / ar)), h); return str(f)   # phones: never wider than the text
-    out = []; entry = None
+    out = []; entry = None; OFF = []
     def close():
         nonlocal entry
         if entry: out.append('<div class="res-entry">%s</div>' % ''.join(entry))
@@ -124,8 +129,9 @@ def POST_MAIN(main, s, report):
         if i in F:
             ns, h = F[i]; fs = ''.join(fig(n, h) for n in ns.split())
             fl = '<div class="mm-float"><div class="mm-imgs">%s</div></div>' % fs
+            if i in LOGOS: fl = fl.replace('class="mm-float"', 'class="mm-float mm-logo mm-fitlines"')   # mm-fitlines: the template's script, which lines an image up with the paragraph, leaves it alone
             if i == 129: entry = []
-            if i == 55: fl = fl.replace('class="mm-float"', 'class="mm-float mm-two"')
+            if i == 55: fl = fl.replace('class="mm-float ', 'class="mm-float mm-two ')
             if i != 171: entry.append(fl)
         txt = ''.join(x[0] for x in pcs).strip()
         if i == 280 or (i == 281 and not txt):
@@ -169,6 +175,7 @@ def POST_MAIN(main, s, report):
         if 236 <= i <= 278:
             if i == 236: k = next(j for j, x in enumerate(pcs) if x[0] == '\t')
             else: k = next(j for j, x in enumerate(pcs) if x[0] == '\t' or (i == 277 and j and not x[3]))
+            if not any(x[3] for x in pcs[:k]): OFF.append(''.join(x[0] for x in pcs[:k]).strip()); continue   # owner 26 Dec 19:32: suppliers with no working site come off
             two(name(pcs[:k]), _pieces_html([x for x in pcs[k:] if x[0] != '\t'])); continue
         if i == 283:
             L = [[]]
@@ -179,6 +186,7 @@ def POST_MAIN(main, s, report):
             for x in L:
                 if ''.join(y[0] for y in x).strip() == 'Montessori Research and Development':   # Montessori Answers gives it Montessori Software's address: its own site
                     for y in x: y[3] = 'https://www.montessorird.com/'
+                if not any(y[3] for y in x): OFF.append(''.join(y[0] for y in x).strip()); continue
                 entry.append('<p class="res-desc" data-gap="40">%s</p>' % _pieces_html(x))
             continue
         h = _pieces_html([x for x in pcs if x[0] != '\t'])
@@ -195,7 +203,9 @@ def POST_MAIN(main, s, report):
                 for c in r.cells: cs.append(_pieces_html(_edit(_runs(c.paragraphs[0], qn))))
                 rows.append(cs)
             assert len(rows) == 14
+            OFF.extend(r[0] for r in rows[2:] if '<a ' not in r[0]); rows = rows[:2] + [r for r in rows[2:] if '<a ' in r[0]]
             close(); out.append('<div class="mm-table-wrap"><table class="mm-table mm-prices"><thead><tr><th colspan="2"><span class="mm-hc-EE0000">Sandpaper Globe</span></th></tr><tr><th>Store</th><th>Price</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join('<tr><td>%s</td><td>%s</td></tr>' % tuple(r) for r in rows[1:]))
+    assert len(OFF) == 17, OFF; print('taken off:', OFF)
     close(); assert not figs or list(figs) == ['image18.png'], list(figs)
     miss = [a for a, b in EDITS if a not in SEP and not a.startswith('Solutions')]; assert not miss, miss
     main.clear(); cur = None
@@ -206,8 +216,6 @@ def POST_MAIN(main, s, report):
     # the green heading straight under a row of images: on phones the template puts the row's dots between them, takes the heading's space from the text above the images and draws it over them;
     # data-gap 'none' leaves the heading to the page's own space there (wider screens: the template's 40 below the images)
     h = next(h for h in main.select('h2') if h.get_text().startswith('Catalogues')); assert 'mm-row' in h.find_previous_sibling()['class']; h['data-gap'] = 'none'
-    # MOMtessori Life's logo is taller than its one line: the heading after it stands 40 below the logo, not 60 below the line beside it
-    next(h for h in main.select('h2') if h.get_text().startswith('Inventories'))['data-gap'] = 'logo'
     for h in main.select('h2'): h['id'] = re.sub(r'[^a-z0-9]+', '-', h.get_text().lower()).strip('-')
     main.append(S('<script id="mm-pdf-group-width"></script>').script)
     hr = [l['href'] for l in main.find_all('a', href=True)]
@@ -221,8 +229,10 @@ CSS = ('@media (min-width:641px){html body main .mm-float .pim{height:calc(var(-
        'html body main .mm-row .pim img{display:block !important;width:100% !important;height:100% !important}'
        'html body main .mm-num{margin-right:48px;display:inline-block}'
        '@media (min-width:641px){html body main .mm-sup{display:grid;column-gap:16px;grid-template-columns:max(250px,calc(33.3% - 16px)) 1fr;text-align:left !important}}'   # his Word columns: the second starts a third of the way across
-       '@media (max-width:720px){html body main .mm-nums{display:grid;grid-template-columns:max-content max-content;column-gap:48px}html body main .mm-nums > .mm-num{margin-right:0}}@media (max-width:640px){html body main .mm-two .pim{max-height:119px !important}html body main .mm-sup > span,html body main .mm-cols > span{display:block}html body main h2[data-gap="none"]{margin-top:35px !important}html body main h2[data-gap="logo"]{margin-top:44px !important}}'
-       '@media (min-width:641px){html body main .res-entry:has(+ h2[data-gap="logo"]){display:flow-root}html body main h2[data-gap="logo"]{margin-top:23px !important}html body main .mm-float.mm-two .mm-imgs{display:flex !important;flex-direction:row !important;gap:32px}html body main .mm-cols{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(12px,calc((100vw - 641px) * .3 + 12px),120px)}html body main .mm-cols > span{width:max-content}'
+       '@media (max-width:720px){html body main .mm-nums{display:grid;grid-template-columns:max-content max-content;column-gap:48px}html body main .mm-nums > .mm-num{margin-right:0}}@media (max-width:640px){html body main .mm-sup > span,html body main .mm-cols > span{display:block}html body main h2[data-gap="none"]{margin-top:35px !important}}'
+       '@media (min-width:641px){html body main .mm-float.mm-two .mm-imgs{display:flex !important;flex-direction:row !important;gap:32px}html body main .mm-cols{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(12px,calc((100vw - 641px) * .3 + 12px),120px)}html body main .mm-cols > span{width:max-content}'
        'html body main .mm-cat{display:grid;grid-template-columns:237px auto;justify-content:start}}html body main .mm-pdfs{white-space:nowrap}html body main .mm-pdfs > a.pdf + a.pdf{margin-left:24px !important}'
        'html body main table.mm-prices thead tr + tr th{text-align:left !important}html body main .mm-table-wrap:has(.mm-prices){margin-top:20px !important;margin-bottom:32px !important}'
-       'html body main table.mm-prices{width:auto !important;min-width:min(100%,440px)}')
+       'html body main table.mm-prices{width:auto !important;min-width:min(100%,440px)}'
+       '@media (min-width:641px){html body main .mm-float.mm-logo{margin-top:-20.7px !important}}@media (min-width:641px) and (max-width:760px){html body main .mm-float.mm-logo:is(.mm-two,.mm-two *){margin-top:8px !important}}@media (max-width:640px){html body main .mm-float.mm-logo .pim{max-height:80px !important}html body main .mm-two .mm-imgs figure + figure{margin-top:32px !important}}html body main .mm-logo .pim:has(img[src*="016-480"]),html body main .mm-logo .pim img[src*="016-480"]{border-radius:0 !important}'
+       'html body main .section > h2 + .res-entry > h3.material-name{margin-top:22px !important}html body main h2#prices-of-materials{margin-bottom:18px !important}html body main h2#catalogues-of-montessori-materials{margin-bottom:22px !important}')

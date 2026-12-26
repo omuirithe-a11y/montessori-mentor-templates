@@ -1,0 +1,28 @@
+gate 22:32:27 the-montessori-materials-resources 55a4e5ae
+changes checked (the owner confirms this list):
+  the space above and below each row of images is exactly 40/40, from the bottom of the letters to the image and from the image to the capitals (was 45 and 39); nothing else since the zip of 20:26
+owner's confirmation:
+  26 Dec 20:09 "After those changes have been make , prepare for hostinger"
+  26 Dec 20:19 "check all pages that have been made in the last week and correct this 40/40 rule where it's been missed"
+  26 Dec 20:27 "I expect to see updates html's for every page that was built wrong this week"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 3460, "4s": 3464, "scrolled": 3464, "largest margin": [92, "DIV.beige-rule.mm-org-rule "]}
+  ok
+height 390: {"1s": 6406, "4s": 6406, "scrolled": 6406, "largest margin": [58, "H3.material-name.res-src Julia Volkman"]}
+  ok
+image sizes: 17 large images; 2 under 1600 px long side, 4 under 2900 px; smallest 898 px; missing 0
+  under 1600: 001.jpg 699x1000, 002.jpg 898x587
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"004.jpg": 0.75, "007.jpg": 0.75, "011.jpg": 0.73, "014.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"004.jpg": 0.77, "007.jpg": 0.75, "011.jpg": 0.75, "014.jpg": 0.73} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (55a4e5ae)
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+lines through text: 0 at 8 widths
+format: RESULT: 150 differences (words and italic/bold/underline); 10 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 34 images identical)
+links: LINKS OK (31 links, 9 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/mr/gate/the-montessori-materials-resources-UPLOAD.zip (55a4e5ae) | review only: /home/claude/mr/gate/the-montessori-materials-resources-NO-COPY-PROTECTION-REVIEW-ONLY.zip

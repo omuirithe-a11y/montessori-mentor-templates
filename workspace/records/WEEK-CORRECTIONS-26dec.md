@@ -1,0 +1,15 @@
+# The week's pages measured and corrected - 26 Dec 2026
+His words: 20:19 "check all pages that have been made in the last week and correct this 40/40 rule where it's been missed"; 20:22 "correct all pages made this week so they match the rules/measurements"; 20:27 "I expect to see updates html's for every page that was built wrong this week".
+22 pages measured (tools/row_space.py, 5 widths above 640 and 390). **Eight wrong:**
+- 2.5.2 The Montessori Materials Resources: rows 45 above / 39 below -> 40/40 (build b16; zip 55a4e5ae; the zip of 20:26, ec616983, is out of date).
+- English Resources 1 and 4: first red name under the green line 51 -> 31, like the others on the page.
+- English Resources 3: five rows 45 above, three of them 60 below -> 40/40; phones: 34 under the dots of three rows -> 26.
+- English Resources 6: its two images 180 -> 150 high, 42/69 -> 40/40; the text under the first title 66 -> 25.
+- The Outdoor Environment: rows 45 (two 32) above, 33 below -> 40/40; phones: 40 under the last row -> 30.
+- The History of Education: the footer quotation broken in the wrong places -> his three lines; 33 under the hero -> 40.
+- Biography: his three edits and the caption of 21 Dec had never gone live (the live page, uploaded 24 Dec, is the older version). Finished version: rows 40/40, images beside text 150, phone captions under their own images. Zip out/biography.zip.
+**Right:** 2.5.1, 2.5.3 (b23), Active Learning, Constructivism, Comenius, The Intellectual Roots, The Three-Hour Cycle and its Resources, Anji Play, Essential Characteristics, English Resources 2, 5, 7, The Prepared Environment Resources (its other spaces are his own requests; I had first told him it was wrong).
+How: tools/fix_week_26dec.py <live pages> <out>; words, links and images of the six live pages are unchanged. Biography: pages/biography.build.sh, pages/biography-edits.py and the row rule in the page's mm-one-spacing script.
+Cause: no check measured from the bottom of the letters; the Resources template holds two scripts for the space above rows that disagree by 5 (data-above="35" gives 40). The template itself is not changed: that needs his yes.
+Now: row_space.py measures these figures on every preview (preview_looked.py refuses it otherwise); an exception needs a line in tools/allowed/<page>-measure.txt.
+When he has uploaded: compare each live index.html with the zips, look at each page.

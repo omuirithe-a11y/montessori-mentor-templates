@@ -39,6 +39,8 @@ if os.path.exists(_ps):
 else: bad.append('no page settings found at ' + _ps + ' for the numbers check')
 _o = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'overlap_check.py'), page], capture_output=True, text=True)   # 23 Dec 2026: text under an image
 if _o.returncode != 0: bad.append('text covered by an image (overlap_check.py):\n' + _o.stdout.strip())
+_o = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'row_space.py'), page], capture_output=True, text=True)   # 26 Dec 2026 (owner 20:14 "ensure it doesn't happen again"): the space above and below image rows
+if _o.returncode != 0: bad.append('space above and below image rows not the same (row_space.py):\n' + _o.stdout.strip())
 for b in bad: print('  FAULT ' + b)
 # 24 Dec 2026 (owner 12:01 "Implement 1 and 2"): the preview must already have passed the full send gate (preview_full.sh), for this exact page
 _fg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(page))), os.path.basename(os.path.dirname(os.path.abspath(page))) + '.fullgate.ok')

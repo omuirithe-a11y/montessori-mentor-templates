@@ -1,0 +1,3 @@
+# kind | value | where it comes from
+row>text | 50 | owner 24 Dec 17:36 "make it 50": under each school, before the title of the next
+text>row | 25 | a school's title above its own two images: the template's space under a title; he worked on these spaces on 24 Dec and did not ask for this one to change
