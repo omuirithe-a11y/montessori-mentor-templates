@@ -43,6 +43,9 @@ def lift(img,before,cls):
 lift('003.jpg','David Elkind, Ph.D. is currently','');lift('004.jpg','Post # 81' if 'Post # 81</a>' in s else 'Post','');lift('005.jpg','Philosophical Foundations of Education</span>','mm-edfirst')
 # 26 Dec 2026 06:45-06:46 (owner): 22 between lines, 36 between paragraphs
 for a in('37','33'):s=s.replace('data-src-step="%s"'%a,'data-src-step="34"')
+# 26 Dec 08:00, two dead links: the publisher moved the booklet; themontessorian.com.au is suspended, its article is kept by the Internet Archive (copy of 9 Feb 2026, which its own record gives as good)
+for a,b in(('https://www.communityplaythings.com/~/media/files/cpus/library/training-resources/booklets/wisdom-of-play.pdf','https://www.communityplaythings.com/-/media/files/cpus/library/literature/booklets/wisdom-of-play.ashx'),('https://themontessorian.com.au/theories-of-developmental-stages/','https://web.archive.org/web/20260209195205/https://themontessorian.com.au/theories-of-developmental-stages/')):
+    assert s.count('href="'+a+'"')==1,a;s=s.replace('href="'+a+'"','href="'+b+'"')
 # owner 26 Dec 07:50 "yes": Meyer's book is from 1939 (library catalogues and the Internet Archive page of the linked PDF), not 1900
 assert s.count('by Adolph E Meyer, 1900.')==1;s=s.replace('by Adolph E Meyer, 1900.','by Adolph E Meyer, 1939.')
 # 26 Dec: booklets 2 and 3 had each other's address (the UNESCO page is "Curriculum alignment", Lorin W. Anderson; the PDF is Alejandra Mizala's)

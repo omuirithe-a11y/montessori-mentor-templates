@@ -9,3 +9,4 @@
 
 26 Dec 07:48: all five pages live and looked at in the cloud browser. Found then: booklets 2 and 3 had each other's address; swapped, index.html sent.
 26 Dec 07:50 "yes" to checking and correcting the year of the Meyer book: 1939, was 1900. New zip sent; it holds the two swapped links too. His Word file still says 1900.
+26 Dec 08:00: all 55 links tested; two dead ones replaced (The Wisdom of Play PDF moved; The Montessorian site suspended -> Internet Archive copy, not opened by Claude: web.archive.org is blocked in its browser, he is asked to click it). Newest zip sent.
