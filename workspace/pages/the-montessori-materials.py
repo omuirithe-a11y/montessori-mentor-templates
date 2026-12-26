@@ -1,7 +1,8 @@
 # 2.5.1 The Montessori Materials - page settings (25 Dec 2026), Essay template (claude/essential-elements-plan.md)
-# Word: Drive 1LlETbxCCz5yRBupd9tJtCiGt3HQHCluG; PDF 1u-CE7v-1zdNM_Vn-FnoBheImQWnk-2sU, both of 25 Dec 19:17 (49143be5, 038bfbb3)
+# Word: Drive 1LlETbxCCz5yRBupd9tJtCiGt3HQHCluG; PDF 1u-CE7v-1zdNM_Vn-FnoBheImQWnk-2sU, both of 26 Dec 08:35 (1175b009, ee9568fb)
 import re
 GREYS_TO_INK = True
+MASK_WHITE = ['image18.jpg', 'image31.tif']   # an object on white, and an old photograph scanned on white paper: the white takes the page colour (his rule, 13, 19 Oct)
 KEEP_SPELLING = ['Materialized Abstractions', 'materialized abstraction', 'size, shape, and color', 'shapes, colors, textures']   # Montessori's own term and words inside quotations
 DROP = ['Web developer - add links']   # his note in Word to the web developer: the five links it asks for are made below
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
@@ -15,13 +16,13 @@ TEXT_EDITS = [
  ('"I hear and I forget', '\u201cI hear and I forget'), ('I do and I understand,"', 'I do and I understand,\u201d'), ('the mid 18th century', 'the mid-18th century.'),
  ('that that children', 'that children'), ('("head, heart, and hand\u201d)', '(\u201chead, heart, and hand\u201d)'), ('upon familiar.', 'upon the familiar.'),
  ('whole child -physically', 'whole child - physically'), ('intellectually- and', 'intellectually - and'),
- ('Pestalozzi, Frobel, Itard, S\u00e8guin', 'Pestalozzi, Fr\u00f6bel, Itard, S\u00e9guin'),
+ ('Pestalozzi, Frobel, Itard', 'Pestalozzi, Fr\u00f6bel, Itard'),
  ('Itard and Seguin had written', 'Itard and S\u00e9guin had written'), ('Itard and Seguin had provided', 'Itard and S\u00e9guin had provided'),
  ('p.116.', 'p. 116.'), ('p.122.', 'p. 122.'), ('p.11.', 'p. 11.'), ('p.397.', 'p. 397.'), ('p.152-3.', 'p. 152-3.'), ('P. 61.', 'p. 61.'),
  ('she found \u201dbecame', 'she found \u201cbecame'),
  ('Nuccitelli -the building', 'Nuccitelli - the building'), ('daughter- as the', 'daughter - as the'),
  ('teacher\'s principle duty', 'teacher\'s principal duty'), ('and the child.\u201c', 'and the child.\u201d'), ('own initiative. \u201d', 'own initiative.\u201d'),
- ('so forth- were', 'so forth - were'), ('had opened to door', 'had opened the door'),
+ ('gradually built-up reliable', 'gradually built up reliable'), ('so forth- were', 'so forth - were'), ('had opened to door', 'had opened the door'),
  ('choose them independent of the adult', 'choose them independently of the adult'), ('refine their sense and', 'refine their senses and'),
  ('or -in this instance- ', 'or - in this instance - '), ('. ---------------->', '.'),
  ('long history is the western', 'long history in the western'), ('didn\u00b4t', 'didn\u2019t'),
@@ -29,7 +30,7 @@ TEXT_EDITS = [
  ('apparent to the sense.', 'apparent to the sense.\u201d'), ('judgement).\u201c', 'judgement).\u201d'),
  ('these first Mathematics presentation,', 'these first Mathematics presentations,'),
  ('aged 4 1/2', 'aged 4\u00bd'), ('aged - 6 to 7', 'aged 6 to 7'), ('Mathematics, etc, and', 'Mathematics, etc., and'), ('like the bible', 'like the Bible'),
- ('the child to practice copying', 'the child to practise copying'), ('must practice with the materials', 'must practise with the materials'), ('from it. moreover', 'from it. Moreover'),
+ ('the child to practice copying', 'the child to practise copying'), ('remember to practice with the materials', 'remember to practise with the materials'), ('they can practice without', 'they can practise without'), ('which the AMI training fills the gap with the suggestion', 'which the AMI training fills with the suggestion'), ('from it. moreover', 'from it. Moreover'),
 ]
 LINKS = {'https://intelltheory.com/': 'https://en.wikipedia.org/wiki/Jean_Marc_Gaspard_Itard',   # 25 Dec: the address now opens a football betting site
          'https://amshq.org/Blog/2023-09-11': 'https://amshq.org/blog/curriculum/2023-09-11-tracing-the-spiral-curriculum/',   # the same article at its new address
@@ -46,12 +47,14 @@ def POST_MAIN(main, s, report):
         x = [e for e in main.select(sel) if T(e).startswith(start)]; assert len(x) == 1, (start, len(x)); return x[0]
     def fig(nm): return main.find('img', attrs={'data-name': nm}).find_parent('figure')
     # the caption in Word's text box, under its image as in the PDF
-    f = fig('image1.png'); f['class'] = f.get('class', []) + ['mm-cf']
+    f = fig('image1.jpg'); f['class'] = f.get('class', []) + ['mm-cf']
     f.append(B('<figcaption class="mm-cap mm-cap-below">A display of materials in the house where Maria Montessori was born, now The Casa Montessori Chiaravalle museum, in Ancona, Italy.</figcaption>'))
     # the five images of the first row in the PDF's order: Pestalozzi, Froebel, the desk, Itard, Seguin
-    row = fig('image6.jpeg').parent; old = fig('image3.jpeg').find_parent('div', class_='mm-float')
-    for nm in ('image6.jpeg', 'image5.jpeg', 'image4.jpeg', 'image3.jpeg', 'image2.jpeg'): row.append(fig(nm).extract())
-    old.decompose()
+    FIVE = ('image6.jpg', 'image5.png', 'image2.jpg', 'image4.jpg', 'image3.jpg')   # names in the Word file of 26 Dec 08:35
+    row = next(f_.parent for f_ in map(fig, FIVE) if f_.find_parent('div', class_='mm-row')); olds = [fig(nm).find_parent('div', class_='mm-float') for nm in FIVE]
+    for nm in FIVE: row.append(fig(nm).extract())
+    for o_ in olds:
+        if o_ is not None and not o_.find('img'): o_.decompose()
     # Froebel written with his o (owner 25 Dec "always use Fr\u00f6bel, everywhere")
     n = 0
     for x in list(main.find_all(string=lambda t: 'Froebel' in t)): n += x.count('Froebel'); x.replace_with(NavigableString(x.replace('Froebel', 'Fr\u00f6bel')))

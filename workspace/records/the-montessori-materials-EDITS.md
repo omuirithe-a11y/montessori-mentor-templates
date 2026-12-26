@@ -28,3 +28,15 @@
 - 2.5.1: page 1 desk image is now a DIFFERENT image (a museum classroom with desks); page 10 (Role of the Adult) is a DIFFERENT historical image (teacher at a blackboard with children: historical, so not blurred). Seguin, "Cupboard with Apparatus" and the 2.5.2 cabinet are larger versions.
 - image31.tif (1536 x 1091) is a TIF: browsers do not show it, so convert it to JPG for the page at full size.
 - Word has renamed the images again: check every image name in the settings by looking at the image. Smallest now: image20.png 829 x 500, image28.png 480 x 567; 2.5.2 image2.png 898 x 587. All large enough.
+
+## 26 Dec 2026, chat 2: built, previews checked
+- 2.5.3 The Montessori Materials Sourcing: updated by him in Drive 26 Dec 09:02 (his words 09:18), both files: Word 1gIN5PKeUWw4Ksw7LdU_HHc3UdSAMVc5P, PDF 10L05zDKiFXM4qCF963__f5su4qehuTYp. Fetch them again before building.
+- Images renamed in the settings for the Word file 1175b009; image18.jpg and image31.tif: white painted the page colour.
+- Lists of numbers: 8 between lines (the template's script made them uneven). The space above the first paragraph is its own margin (the page's padding is 0), because the first line ran under the image beside it from 831 up.
+- More typos corrected: "practice" -> "practise" twice (verbs); "Frobel" in the row's caption; "which the AMI training fills the gap with the suggestion" -> "which the AMI training fills with the suggestion".
+- Faces: 17 blurred, separate check PASS after six fixes (records/checks/the-montessori-materials-faces-26dec.txt); choices in faces-data/2.5.1-faces-26dec.json.
+- 26 Dec 09:51: preview https://claude.ai/artifact/NKs9wHzNAvJpMHkjMvMPfj (build b14, index.html d32f01d4), PREVIEW CHECK PASSED, full preview gate PASSED; faces sheet (17 faces, 8 images) sent. Waiting for his answer on the faces and his edits. Page report: records/checks/the-montessori-materials-page-26dec.txt (its faults, on build b11, are corrected in b14).
+- The spacing script now also: starts a quotation that stands below an image 40 under that image's caption. Without it the rule kept lowering the quotation's margin (it reached -6782) and at 960 the quotation ran over the paragraph.
+- "gradually built-up reliable criteria" -> "built up" (quotation, The Discovery of the Child, p. 101).
+- When his edits are done: page.py handoff needs his words on the faces; build with photos-final; then make_final, the gate, the zip.
+- To rebuild in a new chat: Word and PDF from Drive into /home/claude/mat/src (2.5.1.docx, 2.5.1.pdf), hero into src/hero/orig.jpg; faces choices restored with page.py new mat --data faces-data/2.5.1-faces-26dec.json (its "set" holds the six hand fixes: copy its answers into the set file); menu-ref.html = the live Comenius page with The Montessori Materials linked.

@@ -1,0 +1,26 @@
+FAIL
+No child's face with an eye showing was missed. 15 of 17 blurred faces are acceptable; 2 need fixing.
+
+MUST FIX
+- 27-a, about (1892,1233): the child's lower eye still shows as a faint but readable outline (lid, iris edge, lashes) through the blur. Extend the area at that edge.
+- 28-a, about (364,145): far eye's upper lash line still shows, beside a sharp piece of the spectacle frame (x 347-360, y 135-157). Extend the area over the far eye and lens.
+
+MINOR (faint, seen only when enlarged)
+- 29-a (2713,828): trace of far-eye lashes.
+- 29-c (1604,1121): trace of far-eye lid line.
+- 29-b (1603,12): soft dark smudge of far eye.
+- 24-c far eye: faint trace.
+- Image 29, about (3830,425): unlisted child behind the shelf, forehead and hair only, no eye. Not a miss; record it.
+
+STRAY PIXELS, 24 and 28: nothing visibly wrong. My own comparison, outside the face boxes plus 0.3 w, found a largest difference of 7 and 2 levels out of 255: JPEG noise.
+
+LEFT BY RULE: reasons true. 3-6 portraits of adults; 7, 17, 31 historical; 25 drawing; 13-a blindfolded; 13-b turned away, no eye.
+
+LOOKED AT: all 31 originals whole; enlarged backgrounds or edges of 13, 24, 29, 30, one area of 2, and upper parts of 1, 8, 11, 14, 22, 23. The others were seen whole only. All 17 faces enlarged, original beside full-size result. The 7 .wdp files in media could not be opened and were not checked.
+
+PASS - second check
+(replaces the FAIL on the first line, for the results made after the fixes)
+SIX FACES, original beside full-size result: 27-a, 28-a, 29-a, 29-b, 29-c, 24-c. No eye, lash, nostril or mouth line readable; faces covered; edges soft. Both MUST FIX points are cured, and the minor eye traces are gone or no longer readable.
+PIXELS, against /home/claude/mat/v1/: 13 of 17 images identical. Only 24, 27, 28 and 29 changed. Changes above 3 levels lie only round the six faces; no other face or area changed.
+MINOR, no action needed: on 28-a the far side of the spectacles and a narrow strip of background beside them are now blurred, the cost of covering the far eye. On 24-c the ends of two ceiling lights beside the face are slightly softened.
+NOTED: unlisted child in image 29, no eye showing.

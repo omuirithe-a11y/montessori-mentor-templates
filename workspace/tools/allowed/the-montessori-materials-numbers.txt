@@ -2,3 +2,4 @@
 border-bottom:1px | h2.mm-hc-EE0000{border-bottom:1px | owner 8 Nov "add that line under the red headings ... match the distance": the 1 px line on The Prepared Environment and The English Curriculum (live)
 line-height:32px | {line-height:32px | owner 12 Nov "make the gap between lines of quotations 20 on this page and in the template": the figure on The Prepared Environment (live)
 height:120px | {height:120px | his height for images beside text (120, 7 Nov), at 641-830 for the wide museum image, as for the Newton image on The Intellectual Roots of the Montessori Method (live)
+background-position:-31px | background-position:-31px center | decided 18 Oct 2026 (Drive, essential-elements-heroes/index.html, 2.5): "Phones: frame starts just left of the pink tower (background-position: -31px center at max-width 830px)"

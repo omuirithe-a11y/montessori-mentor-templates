@@ -1,0 +1,25 @@
+FAIL
+
+MUST FIX - opening paragraph, museum image and first quotation ("During many years...")
+- 1024: the quotation is 3 px under the paragraph; every other quotation is 21.
+- 960: the quotation prints over the paragraph's last word, "development."
+- 890: the image covers the end of the paragraph's first line ("tools, designed...").
+- Cause: this quotation clears the image, so the spacing script cannot move it up and keeps lowering its top margin (-3102px at 1024, -1320px at 960). The result varies between loads. Measured faulty at 860, 890, 910-960, 1000 and 1024; correct at 768, 641 and 390.
+
+TYPO
+- "all gradually built-up reliable criteria" (quotation, The Discovery of the Child, p. 101): "built up". Same in Word; check against the book.
+
+MINOR, for a decision
+- 641: "The reactions of children to" breaks short under the image beside it.
+- 641 and 768: images beside text are 180 high, except the museum image at 120. The brief says 120.
+- 390 to 768: swipe rows open with the first image centred and an empty space to its left.
+
+PASSED
+- Images: all 31 present, right image, order and way up. The changed faces (24, 27, 28, 29) are the final versions on the page.
+- Text: compared word by word with the PDF; complete and in order. All differences are listed edits or UK spelling. Headings, colours, italics, underlines and lists match.
+- 1440, 1024, 768, 641, 390: no sideways scroll, no cut-off text, no text under an image.
+
+FACES SHEET: PASS (sheet-check.json written). All 17 faces shown with original and result; captions match; all 48 pictures load.
+- Note: its introduction says "17 faces blurred on 17 images". The blurred faces are on 8 images; 17 is the number of images where any face was found.
+
+NOT CHECKED: whether the links open.
