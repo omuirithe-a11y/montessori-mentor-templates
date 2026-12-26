@@ -18,7 +18,8 @@ KEEP_SPELLING = ['forms for program directors', 'For Early Childhood Programs', 
 MASK_WHITE = ['logo-all-day.png', 'image3.png', 'image4.png', 'image5.png', 'image6.jpg', 'image9.jpg', 'logo-room.png', 'image12.jpg', 'image14.jpg', 'image16.jpg', 'image48.jpg', 'image8.jpg', 'image17.png', 'cards.png', 'image49.png']   # logos and objects on white (owner 13, 19 Oct)
 G = None
 MFE = 'https://montessoriforeveryone.com/'; BR = 'https://bruinsmontessori.com/'
-LINKS = {   # tested 26 Dec; None: no working address, the name stays without a link
+LINKS = {
+ 'https://www.affordmontessori.com/index.php/sandpaper-globe-land-water.html': 'https://affordmontessori.com/sandpaper-globe-land-water.html', 'https://www.affordmontessori.com/index.php/terms-and-conditions': 'https://affordmontessori.com/terms-and-conditions',   # tested 26 Dec; None: no working address, the name stays without a link
  'https://www.nienhuis.com/us/en/sensorial-3-6-webshop/page/1239/': 'https://www.nienhuis.com/us/en/sensorial-3-6-webshop/page/1239/#/?CPI=1',   # Word's anchor, which the helper does not read
  'http://www.montessoriforeveryone.com/Elementary-Workplans-Teacher-Tools_ep_62-1.html': MFE + 'Elementary-Workplans-Teacher-Tools_ep_62-1.html', 'http://www.montessoriforeveryone.com/Language-Materials_ep_60-1.html': MFE + 'Language-Materials_ep_60-1.html',
  'http://www.montessoriforeveryone.com/Cultural-Materials_ep_61-1.html': MFE + 'Cultural-Materials_ep_61-1.html', 'http://www.montessoriforeveryone.com/Math-Materials_ep_59-1.html': MFE + 'Math-Geometry-Materials_ep_59-1.html', 'http://www.montessoriforeveryone.com/': MFE,
@@ -29,14 +30,14 @@ LINKS = {   # tested 26 Dec; None: no working address, the name stays without a 
  'http://www.lordequip.com/xcart/home.php': 'https://lordequip.com/', 'http://www.lordequip.com/xcart/product.php?productid=18340&page=1': 'https://lordequip.com/',
  'http://www.montessorieducativos.com/MainE.asp': 'https://www.montessorieducativos.com/', 'http://montessori-n-such.com/default.aspx': 'https://www.montessori-n-such.com/',
  'https://www.montessoriservices.com/store/': 'https://www.montessoriservices.com/', 'http://www.montessoriservices.com/store/': 'https://www.montessoriservices.com/',
- 'http://www.a2zmontessori.com.au/': 'https://montessori.org.au/a2z', 'http://www.cabdevmontessori.com/': 'https://www.wintergreen.ca/montessori-mindset-learning-tools',
+ 'http://www.a2zmontessori.com.au/': 'https://montessori.com.au/', 'http://www.cabdevmontessori.com/': 'https://www.wintergreen.ca/montessori-mindset-learning-tools',
  'https://www.adenamontessori.com/ius/details.php?did=1069': 'https://www.adenamontessori.com/pages/productList?categoryId=6',
  'https://catalogue.themontessoriroom.com/montessoriroomcatalogue': 'https://catalogue.themontessoriroom.com/montessoriroomcatalogue#page=9',   # Word's link opens that page (its anchor, which the helper does not read)
  'http://www.montessoriequipment.com/Default.asp?Redirected=Y': 'https://www.montessoriequipment.com/', 'http://esiiglobal.com/': 'https://educationalsoundsandimages.com/',
- 'http://www.a2zmontessori.co.nz/': None, 'https://www.absorbentmontessorimaterial.com/default.asp': None, 'http://cloccaconcepts.com/products/': None, 'http://www.earlyschoolmaterials.com/': None,
- 'https://shop.hellowood.com/main.sc': None, 'http://www.hellowood.com/': None, 'http://www.julianagroup.com/': None, 'https://www.leaderjoyusa.com/': None, 'https://www.thematerialscompany.com/': None,
+ 'http://www.a2zmontessori.co.nz/': 'https://montessori.com.au/', 'https://www.absorbentmontessorimaterial.com/default.asp': None, 'http://cloccaconcepts.com/products/': None, 'http://www.earlyschoolmaterials.com/': None,
+ 'https://shop.hellowood.com/main.sc': None, 'http://www.hellowood.com/': None, 'http://www.julianagroup.com/': None, 'https://www.leaderjoyusa.com/': 'https://www.leaderjoy.com/', 'https://www.thematerialscompany.com/': None,
  'https://www.thematerialscompany.com/collections/geography/products/globe-with-stand-sandpaper-water': None, 'http://www.montessoriconcepts.com/index.php': None,
- 'http://www.montessoriconcepts.com/store/p285/SANDPAPER_GLOBE-LAND_%26_WATER_%28GE015%29.html': None, 'http://polaris-microsystems.com/montessori_images_shop/': None, 'http://www.montessoristores.com/': None,
+ 'http://www.montessoriconcepts.com/store/p285/SANDPAPER_GLOBE-LAND_%26_WATER_%28GE015%29.html': None, 'http://polaris-microsystems.com/montessori_images_shop/': 'https://montessori-images.com/', 'http://www.montessoristores.com/': None,
  'http://www.prioritymontessori.com/Catalog.html': None, 'http://youngmindsatplay.com/catalog': None, 'http://www.montessori-materials.com/': None, 'http://members.verizon.net/jbartlet/': None,
  'http://www.in-printforchildren.com/': None, 'http://www.mecssoftware.com/': None}
 

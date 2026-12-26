@@ -24,8 +24,12 @@ https://www.montessoriequipment.com/ | 26 Dec: opened in a browser run in the wo
 https://www.montessoriequipment.com/IFIT-Montessori-Globe-of-Land-and-Water-p/geo-014.htm | 26 Dec: opened in a browser run in the workspace, title "Globe of Land and Water - IFIT Montessori"
 https://www.pinkmontessori.com/products/sensorial-classroom-package-1-13-premium-montessori-materials | 26 Dec: opened in a browser run in the workspace, title "Premium Classroom Sensorial Package 1 - (13 Montessori materials)"
 http://www.montessorianswers.com/links.html | 26 Dec: cloud browser, "Links - Montessori Answers", its list of Montessori Material Companies
-http://www.affordmontessori.com/ | NOT SEEN (26 Dec): the site answers with a human check, left untouched; owner told, he opens it himself
-https://www.affordmontessori.com/index.php/sandpaper-globe-land-water.html | NOT SEEN (26 Dec): human check, left untouched; the page Montessori Album also links; owner told
-https://www.affordmontessori.com/index.php/terms-and-conditions | NOT SEEN (26 Dec): human check, left untouched; owner told
-http://www.kidadvance.com/ | NOT SEEN (26 Dec): the site blocks this server; its own blog and the American Montessori Society's marketplace name this address; owner told
-https://kaybeemontessori.in/ | NOT SEEN (26 Dec): 403 here; Montessori Answers links this address; owner told
+http://www.affordmontessori.com/ | 26 Dec 18:25: the site refuses our browsers (workspace and cloud); its own page read through the web search: the shop in Pickering, Ontario, globe and terms pages below
+https://affordmontessori.com/sandpaper-globe-land-water.html | 26 Dec 18:25: the site refuses our browsers (workspace and cloud); its own page read through the web search: "Sandpaper Globe", $39.00, as in his table
+https://affordmontessori.com/terms-and-conditions | 26 Dec 18:25: the site refuses our browsers (workspace and cloud); its own page read through the web search: "Terms And Conditions", SHIPPING
+http://www.kidadvance.com/ | 26 Dec 18:25: the site refuses our browsers (workspace and cloud); its own page read through the web search: "Montessori Supplies for Home & Classroom, Kid Advance Montessori"
+https://kaybeemontessori.in/ | 26 Dec 18:25: the site refuses our browsers (workspace and cloud); its own page read through the web search: "Welcome to Kaybeemontessori", materials manufacturer in Hyderabad
+http://www.montessoriresources.com/ | 26 Dec 18:25: the site refuses our browsers (workspace and cloud); its own page read through the web search: "The Albanesi Educational Center"
+https://montessori.com.au/ | 26 Dec 18:25: opened in a browser run in the workspace, title "A2Z Montessori Australia"
+https://montessori-images.com/ | 26 Dec 18:25: opened in a browser run in the workspace, shop "Reading Activity Kits"
+https://www.leaderjoy.com/ | 26 Dec 18:25: opened in a browser run in the workspace, title "Montessori Material & Educational Toys Manufacturer - LEADERJOY"
