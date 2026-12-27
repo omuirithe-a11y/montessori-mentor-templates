@@ -12,7 +12,7 @@ FIX = [
  ('The Rule of law', 'The rule of law', 1),
  ('its trust -failing to protect natural rights or governing arbitrarily- the', 'its trust - failing to protect natural rights or governing arbitrarily - the', 1),
  ('the upbringing of the Shaftesbury\'s grandson', 'the upbringing of Shaftesbury\'s grandson', 1),
- ('P.10.', 'p. 10.', 1), ('any ideas:\u2014How', 'any ideas: - How', 1),
+ ('P.10.', 'Sec. 1.', 1), ('any ideas:\u2014How', 'any ideas: - How', 1),
  ('approach to education -encompassing the mind, body, and character- was', 'approach to education - encompassing the mind, body, and character - was', 1),
  ('[ Locke in this', '[Locke in this', 1), ('Juvenal -1st\u20132nd century CE- who', 'Juvenal - 1st-2nd century CE - who', 1),
  ('and education should align', 'and that education should align', 1), ('Reggio-Emelia', 'Reggio Emilia', 1),
@@ -22,6 +22,10 @@ FIX = [
  ('engraving by P Tanj', 'engraving by P. Tanj', 1), ('after Sir G Kneller', 'after Sir G. Kneller', 1),
  ('"I think I may say', '\u201cI think I may say', 1), ('by their education."', 'by their education.\u201d', 1),
  ('"Let us then suppose', '\u201cLet us then suppose', 1), ('it ultimately derives itself."', 'it ultimately derives itself.\u201d', 1),
+ # four facts, owner 27 Dec 2026 20:06 "yes"
+ ('when Locke was aged 54', 'when Locke was aged 57', 1), ('Locke followed him into exile.', 'Locke followed him into exile in 1683.', 1),
+ ('in 1684 he was asked to provide advice on the upbringing of Shaftesbury\'s grandson, which', 'in 1684 his friends Edward and Mary Clarke asked him to provide advice on the upbringing of their son, which', 1),
+ ('Sec. 121.', 'Sec. 120.', 1),
  # a quotation miscopied in Word, put right from the book itself (Some Thoughts, sections 74 and 81)
  ('that what you, and useful and necessary for you do is reasonable in them, and that it', 'that what you do is reasonable in you, and useful and necessary for them; and that it', 1),
 ]
