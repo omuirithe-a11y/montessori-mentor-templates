@@ -19,3 +19,4 @@ When he has uploaded: compare each live index.html with the zips, look at each p
 - English Resources 3: divider above "Sourcing objects for The Sound Game"; the seven shop names 40 above (data-gap; was 25); "make this 150" (Evolution of the Alphabet); the leaf chart 71 -> 40 under the line above. "no further edits for this page" 08:24. The copy in corrected-pages-26-dec.zip is out of date.
 - English Resources 4: "no edits on this page" 08:26.
 - 08:16 "list the rules/numbers that haven't been used on all of those pages": the list was sent 08:3x; nothing on it changed yet.
+- 08:36 his rule: under a blue sub-heading the same as between lines of text, unless he asked otherwise. English Resources 3: eleven set to 25 (nine were 30, one 36, one 40); the 21 other pages already had it. Checked by tools/row_space.py (blue>text). The Essay template still says 30: changing it needs his yes.

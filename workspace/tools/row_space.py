@@ -31,7 +31,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (1440, 1280, 1024, 900, 768, 390):
         g = b.new_page(viewport={'width': w, 'height': 900}); g.goto('file://' + os.path.abspath(f)); g.evaluate("()=>document.querySelectorAll('img').forEach(i=>i.loading='eager')"); g.wait_for_timeout(4500)
-        d = g.evaluate(JS); G = d['gaps']
+        d = g.evaluate(JS); G = d['gaps']; LG = g.evaluate("()=>{const c={};document.querySelectorAll('main p').forEach(p=>{const v=parseFloat(getComputedStyle(p).lineHeight);if(!p.closest('blockquote')&&v)c[v]=(c[v]||0)+1});return +Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}") - 12   # the capitals are 12 high
         if w > 640:
             for i, (a, c, v, x, y) in enumerate(G):
                 if (a == 'row' and v < -20) or (c == 'row' and i + 1 < len(G) and G[i + 1][2] < -20): continue   # images standing beside their text, not a row
@@ -39,6 +39,7 @@ with sync_playwright() as p:
                 elif a == 'row' and c in T: hold(w, 'row>text', v, 40, y)
                 elif a == 'row' and c == 'divider': hold(w, 'row>divider', v, 40 if res else 30, x)
                 elif a.startswith('h2-green') and c in T: hold(w, 'green>text', v, 31 if res else 36, y)
+                elif a in ('title', 'h2-blue', 'head-blue') and c == 'text': hold(w, 'blue>text', v, LG, x)   # his rule, 27 Dec 08:36: the same as between lines of text
                 elif a == 'hero' and c == 'text' and not res: hold(w, 'hero>text', v, 40, y)
             for side in (0, 1):
                 V = [(r[2], r[4] or r[3]) for r in G if r[side] == 'divider' and r[1 - side] in T]

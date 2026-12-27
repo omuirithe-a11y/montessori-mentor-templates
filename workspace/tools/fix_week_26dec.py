@@ -57,3 +57,9 @@ s = s.replace('</head>', '<style id="mm-edits-27dec">@media (min-width:641px){ht
 a = "var gap=textBox(pv)[1]+30-f.querySelector('.pim').getBoundingClientRect().top;"; assert s.count(a) == 1
 s = s.replace(a, "var qi=f.querySelector('.pim').getBoundingClientRect(),rp=document.createRange(),pb=0,cc=document.createElement('canvas').getContext('2d'),sp=getComputedStyle(pv);cc.font=sp.fontWeight+' '+sp.fontSize+' '+sp.fontFamily;var ds=cc.measureText('H').fontBoundingBoxDescent;rp.selectNodeContents(pv);[].forEach.call(rp.getClientRects(),function(q){if(q.right>qi.left-24&&q.left<qi.right)pb=Math.max(pb,q.bottom-ds)});var gap=pb+40-qi.top;")
 open(f, 'w', encoding='utf-8', newline='').write(s)
+# 27 Dec 08:36, his rule: "the number under the blue sub-headings should be the same and between lines of text. unless I have specifically asked for it to be bigger/different": 25 on this page (was 30 nine times, 36, 40)
+f = f'{B}/english-resources-3/index.html'; s = open(f, encoding='utf-8', newline='').read()
+assert s.count('<p data-gap="30">') == 9; s = s.replace('<p data-gap="30">', '<p data-gap="25">')
+for a, b in (('<p>A selection of different lists.</p>', '<p data-gap="25">A selection of different lists.</p>'), ('<p class="res-desc">The following samples come from', '<p class="res-desc" data-gap="25">The following samples come from')):
+    assert s.count(a) == 1; s = s.replace(a, b)
+open(f, 'w', encoding='utf-8', newline='').write(s)
