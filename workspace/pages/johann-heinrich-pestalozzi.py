@@ -22,7 +22,11 @@ FIX = [
  ('the document a range', 'the document presents a range', 1),
  ('Pestalozzi. \u2018Him we loved', 'Pestalozzi. Him we loved', 1), ('Letters on early Education', 'Letters on Early Education', 1),
  ('De la Chalatois\u2019', 'De la Chalotais\u2019', 1), ('\u2018fables\u2019 , nearly', '\u2018fables\u2019, nearly', 1), ('a brief introduction,', 'a brief introduction.', 1),
- ('Gabriel Compayre', 'Gabriel Compayr\u00e9', 1), ('Statue : I', 'Statue: I', 0),
+ ('Gabriel Compayre', 'Gabriel Compayr\u00e9', 1), # found by the reviewer, 27 Dec
+ ('behind his transformative ideas', 'behind his trans\u00adforma\u00adtive ideas', 1),   # may break there: beside the wide street sign at 641 the line had wide holes
+ ('locations associated in the town', 'locations associated with him in the town', 1), ('charitable organisation who created', 'charitable organisation that created', 1),
+ ('One of the leading authorities on Pestalozzi, his website', 'He is one of the leading authorities on Pestalozzi; his website', 1), ('as needed, and to encourage dialogue', 'as needed, and encourage dialogue', 1),
+ ('safe and valued, he believed', 'safe and valued; he believed', 1),
 ]
 AR = 'https://archive.org/download/%s/%s.pdf'
 LINKS = {   # Word's address -> the working or lasting one
@@ -146,6 +150,7 @@ def POST_MAIN(main, s, report):
     credit('Yverdon Castle', 'Yverdon Castle', lambda u: 'By ' + A(u[0], 'Roland Walliser') + '.')
     credit('Statue', 'Statue', lambda u: 'I took this photo in Yverdon-les-Bains, in 2014.')
     credit('Grave in Birr', 'Grave in Birr', lambda u: A(u[0], 'Roland Zumbuehl') + ', ' + A(u[1], 'Birr-Grab-Pestalozzi') + ', ' + A(u[2], 'CC BY-SA 3.0') + '.')
+    c = one('p', 'This site is an excellent source'); L = c.find_all('a'); assert L[0].next_sibling == ', '; L[0].next_sibling.replace_with(' and ')
     main.smooth()
     for x in list(main.find_all(string=True)):
         if '\u00a0' in x: x.replace_with(x.replace('\u00a0', ' '))

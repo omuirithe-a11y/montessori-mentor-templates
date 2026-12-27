@@ -1,0 +1,2 @@
+PASSED
+Third look, build b6: the paragraph beside the street sign right at 641, 768 and 1440; nothing else changed since b5. First look (b4, all five widths): one layout fault and six grammar slips, all corrected. Not looked at: whether links open over the network, other browsers, real phones.
