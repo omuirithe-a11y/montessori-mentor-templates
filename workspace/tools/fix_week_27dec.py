@@ -162,6 +162,9 @@ var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty(
     # checker C, 27 Dec 10:58
     s = s.replace('o.push([base-m.actualBoundingBoxAscent,base+m.actualBoundingBoxDescent]);}', 'o.push([base-m.actualBoundingBoxAscent,base]);}')   # dividers are measured from the line of text, as his 40 is; the tails of letters made two scripts disagree by 6
     # second round of agents, 27 Dec 11:40
+    # third round, 27 Dec 12:15
+    if p in ('biography', 'the-three-hour-cycle'):
+        s = s.replace('</head>', '<style>@media (min-width:641px){html:not(#mm-1):not(#mm-2) body main#content p.mm-pdfline{text-align:justify !important}}</style></head>', 1)
     if p == 'the-montessori-materials':
         a = "if(y.matches('h1,h2,h3,h4')&&(txtCol(y)==='rgb(238, 0, 0)'"; assert s.count(a) == 1; s = s.replace(a, "if(x.matches('ol.mm-stage')&&y.matches('ol.mm-stage'))return 22;" + a)
     if p == 'the-outdoor-environment':
@@ -193,11 +196,17 @@ var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty(
         s, n = re.subn(r'<p class="mm-gl"></p>(</section><section class="section" id="references">)', r'\1', s); assert n == 1
     s = __import__('under30').set30(s)   # 27 Dec 09:44 "make it 30 everywhere"
     s = __import__('lines22').set22(s)   # 27 Dec 10:02 "use 22 everywhere. and 30 between paragraphs"
+    if p == 'english-resources-2':   # third round, 27 Dec 12:15: paragraphs of 80 letters or more
+        for a in ('Phonics always involves print', 'Phonemic awareness (sounds) must be developed', 'Phonemic awareness is the <em>specific'):
+            o = '<p data-gap="22">' + a; assert s.count(o) == 1, a; s = s.replace(o, '<p data-gap="30">' + a)
+    if p == 'english-resources-3':   # the numbered list: 22 between its lines, 30 above and below
+        i = s.index('A few other thoughts:</p><ol>'); j = s.index('</ol>', i); s = s[:i] + s[i:j].replace('</li><li>', '</li><li data-gap="22">').replace('<ol><li>', '<ol><li data-gap="30">') + s[j:]
+        a = '<p>That’s what I do anyway'; assert s.count(a) == 1; s = s.replace(a, a.replace('<p>', '<p data-gap="30">'))
     if p == 'the-three-hour-cycle-resources':   # 27 Dec 09:38 "remove Uninterrupted from the title"
         assert s.count('The Uninterrupted Three-Hour Cycle Resources') == 2; s = s.replace('The Uninterrupted Three-Hour Cycle Resources', 'The Three-Hour Cycle Resources')
     if p == 'the-prepared-environment-resources':
         # 27 Dec 09:35 "Hidden Architecture - heading to be in red"
-        o = '<span class="res-title">Hidden Architecture</span>'; assert s.count(o) == 1; s = s.replace(o, '<span class="res-title mm-hidarch">Hidden Architecture</span>').replace('</head>', '<style>html body main .res-title.mm-hidarch{color:#EE0000 !important}</style></head>', 1)
+        o = '<div class="res-item"><span class="res-title">Hidden Architecture</span>'; assert s.count(o) == 1; s = s.replace(o, '<div class="res-item" data-gap="50"><span class="res-title mm-hidarch">Hidden Architecture</span>').replace('</head>', '<style>html body main .res-title.mm-hidarch{color:#EE0000 !important}</style></head>', 1)
         s = s.replace('</body>', PAIRS + '</body>', 1)
     # 27 Dec 09:33 "in both templates, set the number as 40 above and 40 below" (table of contents; "always 40"): as in the templates
     k = 'res' if 'id="mm-top-gaps-js"' in s else 'essay'
