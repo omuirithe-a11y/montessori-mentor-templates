@@ -6,9 +6,9 @@ The rules, on one page (his answer of 27 Dec 2026, 15:58: cut down at the end of
 
 **Next pages (his words, 27 Dec 2026, 16:32: "Leave those two pages for now. The next pages to build are in Education. Build those pages in order"):** the Education pages, in number order, one at a time (claude/education-plan.md). Mixed-Age Groups (2.4.1) and its Resources (2.4.2) are left for now: don't raise them.
 
-## State, 27 Dec 2026, 18:45
-- All 63 pages have the current numbers, one menu of 63 links, and Fröbel. The 41 older ones were measured at three widths with their images (no covered text, broken image, sideways scroll or large empty space). He has not yet seen or approved the final versions.
-- **Upload files sent 27 Dec 18:56, on his words 18:48 "i need the updated files for each page":** 1-pages-UPLOAD.zip (fa17a101, sent again 19:15 with Biography complete: the first, 0a4657d1, held only 22 of its 69 images; also biography-UPLOAD.zip 27786aa9), 2-montessori-materials-3-pages-UPLOAD.zip (b4e925e9), 3-the-practical-life-curriculum-UPLOAD.zip (4e3c0106). Every earlier zip is out of date. When he says they are uploaded: compare every live index.html with the file in the zip, look whether every image loads, and that the 63 menu links open. The 22 pages of the week were opened once more with their images before sending: no faults.
+## State, 27 Dec 2026, 20:10
+- All 63 pages have the current numbers, one menu of 63 links, and Fröbel. The 41 older ones were measured at three widths with their images (no covered text, broken image, sideways scroll or large empty space). 
+- **All 63 pages are live and checked, 27 Dec 20:10** (uploaded by him, 19:45): every index.html identical to the file sent, all 4,385 images answer, all 63 menu links open. Hostinger compresses images, so a live image never has the size of the file sent. Only the old address /the-practical-life-curriculum-2/ still shows the old page: a small file that sends visitors on was sent to him again (the-practical-life-curriculum-2-UPLOAD.zip); check it when he has uploaded it.
 - The Practical Life Curriculum moves to /the-practical-life-curriculum/ (his words, 16:01): that folder complete with all its images, and a small page at the old -2 address that sends visitors on.
 - Open: School Handbook, the PDF of Austin Montessori School is dead (an expired Google address, also on the live page); no replacement found yet.
 - The finished pages (index.html, gzip) are in the repository: workspace/pages/final-27dec/<page>.html.gz. Start from these.
