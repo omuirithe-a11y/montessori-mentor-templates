@@ -21,7 +21,7 @@ Never use WebFetch or anything else that asks him for approval again and again. 
 ## 2. A new page
 1. Images with children: faces first, by claude/BLUR-METHOD-26-oct.md. Read it in full before starting.
 2. Build once from his Word file (Drive, tools/fetch_drive.py) and the right template: Essay, Education or Resources Code Template (`python3 tools/build_page.py`; command in workspace/pages/<page>.build.sh). The numbers, spacing and menu are already in the templates. Add no spacing script of its own.
-3. Check it yourself: words against the Word file, every link and where it lands, and the numbers (workspace/tools/numbers.txt) at 1440, 1024, 768, 641 and 390, once. Look at every part of the page.
+3. Check it yourself: words against the Word file, every link and where it lands, and `python3 workspace/tools/check_pages.py` with its images at 1440, 1024, 768, 641 and 390. Look at every picture it makes.
 4. One agent that did not make the page checks it once (workspace/tools/AGENTS-BRIEF.md). Correct what it finds. A second check covers only the places that changed.
 5. Send him the preview link, plain, on its own line. No copy protection in previews.
 6. Make each edit as he sends it. Write his words in workspace/records/<page>-EDITS.md. Check the changed places, update the preview.
@@ -33,6 +33,16 @@ New pages one at a time. The next is not started while he reviews one.
 
 ## 3. A change to many pages
 Try it on 2 pages, check those at computer, tablet and phone width, then do the rest. The older live pages are made by workspace/tools/update_live.py, the 22 pages of late December by fix_week_27dec.py, the menu by menu_current.py (one menu, every page).
+
+## 3b. Lessons not to repeat
+- **The order never changes:** (a) make the page; (b) run workspace/tools/check_pages.py on it, with its images; (c) look at every picture it makes; (d) correct everything; (e) run it again on what changed; (f) then one agent, once; (g) then he gets the link. The program costs almost nothing; six agent runs on 27 Dec cost about 1.4 million tokens and mostly found what the program finds.
+- **Never test a page without its images.** Download them first. An image sized by a script or by its file is not tested otherwise.
+- **A page that has passed is frozen.** If it, or a script or style it uses, changes afterwards, it has not passed any more: run the program on it again before saying so. (Culture Resources: an image was put over the text by a correction made after the page had passed.)
+- **Never correct a page while an agent is checking it.**
+- **No shared patch across many old pages.** The older pages carry several spacing scripts that work against each other. An older page that needs real work is rebuilt from the template by itself. The 41 older pages corrected on 27 Dec are frozen: tools/now_numbers.js and update_live.py are not changed again after the last run.
+- **Correct what a reader notices.** Up to 2 off is right. Don't start another round for a few pixels.
+- **A tablet row of images, an album that opens, a phone column:** open and measure them too, several loads each. One right load proves nothing when a script does the layout.
+- **Say what is known, not a guess.** On 27 Dec a cause was given to him before it had been checked, and it was wrong. When a time is going to be missed, tell him before it passes.
 
 ## 4. Working with him
 - Answer at once, briefly, only what he asked. Spacing is one bare number.

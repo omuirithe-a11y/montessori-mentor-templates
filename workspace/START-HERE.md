@@ -39,6 +39,15 @@ Three agents had used about 845,000 tokens on 31 pages, largely to find faults t
    - A rule or number he gives goes into the template immediately, when he gives it, not at the end of the day.
    - His edits are made as he sends them. They are never queued or collected.
    - For a new page: build it, check it, one agent checks it once, then he gets the link.
+6. **Lessons of 27 Dec 2026 (his words, 18:12: "add those lessons learned to the project files, so you will avoid making the same mistakes again"). The day went on correcting pages that had already been called finished.**
+   - **The order never changes:** (a) make the page; (b) run workspace/tools/check_pages.py on it, with its images; (c) look at every picture it makes; (d) correct everything; (e) run it again on what changed; (f) then one agent, once; (g) then he gets the link. The program costs almost nothing; six agent runs on 27 Dec cost about 1.4 million tokens and mostly found what the program finds.
+   - **Never test a page without its images.** Download them first. An image sized by a script or by its file is not tested otherwise.
+   - **A page that has passed is frozen.** If it, or a script or style it uses, changes afterwards, it has not passed any more: run the program on it again before saying so. (Culture Resources: an image was put over the text by a correction made after the page had passed.)
+   - **Never correct a page while an agent is checking it.**
+   - **No shared patch across many old pages.** The older pages carry several spacing scripts that work against each other. An older page that needs real work is rebuilt from the template by itself. The 41 older pages corrected on 27 Dec are frozen: tools/now_numbers.js and update_live.py are not changed again after the last run.
+   - **Correct what a reader notices.** Up to 2 off is right. Don't start another round for a few pixels.
+   - **A tablet row of images, an album that opens, a phone column:** open and measure them too, several loads each. One right load proves nothing when a script does the layout.
+   - **Say what is known, not a guess.** On 27 Dec a cause was given to him before it had been checked, and it was wrong. When a time is going to be missed, tell him before it passes.
 
 ## 2. How a page is built
 The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The most important thing to do now is to preserve this way of building pages". First used for The Prepared Environment: it was finished in one evening of edits on a live preview, after 8 builds by the old way.

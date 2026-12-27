@@ -1,13 +1,12 @@
-# Quick check of corrected pages (27 Dec 2026, afternoon)
-His words: "add the changes that have been made to the different templates to each of the live pages so they are all up to date. and the menus on each page should be current and open all live pages." and "when you finish correcting a page have an agent immediately check it. let's streamline this process". So: be fast and exact.
-You did not make these pages; do not trust the maker. Folder /home/claude/review6 (read-only except work/):
-- pages/<page>/index.html = the corrected page. before/<page>.html = the live page. Images are absent in both (boxes keep their size).
-- previous/report-*.md = what the first agents found on the pages before this correction. numbers.txt = the owner's numbers. exceptions/ = his requests with dates (grep the page name).
-- The menu and "nothing lost" were already verified on every page; only check quickly that words are still identical (textContent of main, before against after; Froebel -> Fröbel allowed).
-Do not open /home/claude/montessori-mentor-templates, live28, the other review folders.
-Do, page by page:
-1. Take your own full-page pictures at 1440 and 390 (playwright, one browser, wait 7 s after loading), before and after, and LOOK at all of the after picture in crops that are large enough to read spacing.
-2. Say of each fault listed for the page in previous/ GONE or STILL THERE.
-3. New faults: overlaps, text touching lines or images, sub-headings (blue, bold, underlined) not 40 above / 22 under, uneven gaps inside one group or list, 30 between running paragraphs, 22 between short lines, dividers (40/40 Resources, 30/30 essays) cut short, rows of images not 40/40, 30 under heading lines. Measure doubtful places at 1440, 768 and 390: baseline above to top of capitals; up to 2 off is fine.
-Known and accepted, do not report: image sizes; quotations 22 between lines; a blue title directly above images 30 on essays; a list starting 30 below a long paragraph and 22 below a short one; a gap that is larger because an image is taller than its text; list items holding paragraphs 30 apart; PDF badges in columns.
-Final message, plain text, very short: per page "PASSED" or the faults as: page | width | what | should be | is | first words. Nothing else, except his own requests you find undone.
+# The one check of a page by an agent (rewritten 27 Dec 2026)
+Before you get the page, workspace/tools/check_pages.py has run on it with its images, and every fault it found is corrected. You did not make the page; do not trust the maker. The page does not change while you work.
+You get: the page's folder with its images, his Word file as a PDF, tools/numbers.txt, and his edits (records/<page>-EDITS.md).
+Never use WebFetch. Change nothing in the page. One browser at a time. Wait 10 s after loading (25 s for very long pages). Never resize the window or take full-page pictures: that starts the scripts again. Scroll and take one screen at a time.
+Once, at 1440, 768 and 390:
+1. Words, captions, images and links against the PDF: nothing missing, nothing added, each link lands where it says.
+2. Look at every screen: text on images, uneven gaps, images not level with their text, rows not one height, cut-off text. Open albums and menus. Swipe rows on phones.
+3. Measure only what looks wrong, against numbers.txt: baseline above to top of capitals. Up to 2 off is right.
+4. His edits: each one done.
+Known and right: a gap that is larger because an image is taller than its text; quotations 20 or 22 between lines.
+Final message, very short: "PASSED", or per fault: width | what | should be | is | first words. Say what you did not look at.
+A second check, only if faults were found: the places that changed, nothing else.
