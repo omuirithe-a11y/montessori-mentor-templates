@@ -27,6 +27,16 @@ LIFT = '''<script id="mm-lift">(function(){var N=NAMES,V={},ST=document.createEl
 var q=p.getBoundingClientRect(),cv=document.createElement('canvas').getContext('2d'),w=document.createTreeWalker(document.querySelector('main'),4),n,lb=-1e9,ab=-1e9;while(n=w.nextNode()){var e=n.parentElement;if(!n.data.trim()||e.closest('figure,script,style,.toc,a.pdf'))continue;var r=document.createRange(),s=getComputedStyle(e);r.selectNodeContents(n);cv.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var d=cv.measureText('H').fontBoundingBoxDescent;
 [].forEach.call(r.getClientRects(),function(z){if(z.width<2)return;if(f.closest('.res-entry').contains(e)){lb=Math.max(lb,z.bottom-d)}if(z.right>q.left-24&&z.left<q.right&&(f.compareDocumentPosition(n)&2))ab=Math.max(ab,z.bottom-d)})}
 var up=Math.min(q.bottom-lb,q.top-ab-25);var m=Math.min(0,cur-up);if(lb>-1e8&&Math.abs(m-cur)>1){V[k]=+m.toFixed(1);put()}var d=f.closest('.res-entry').nextElementSibling;if(d&&d.matches('.beige-rule')){var e=d.getBoundingClientRect().top-Math.max(lb,p.getBoundingClientRect().bottom)-40;if(Math.abs(e)>1)d.style.setProperty('margin-top',(parseFloat(getComputedStyle(d).marginTop)-e).toFixed(1)+'px','important')}})}var n=0,t=setInterval(function(){go();if(++n>45)clearInterval(t)},400);addEventListener('load',go);addEventListener('resize',function(){[60,500,1500].forEach(function(m){setTimeout(go,m)})})})();</script>'''
+# 27 Dec 09:35 "align the edges of both rows of photos" (the two columns of school images): in each column every pair as wide as the widest; the images keep their height, the space between the two grows
+PAIRS = '''<style id="mm-pairs-css"></style><script id="mm-pairs">(function(){function go(){var st=document.getElementById('mm-pairs-css'),out='';if(innerWidth>640){var R=[].filter.call(document.querySelectorAll('main .mm-twocap + .mm-row'),function(r){return r.querySelectorAll('.pim').length===4}).map(function(r){return [].map.call(r.querySelectorAll('.pim'),function(x){return x.getBoundingClientRect().width})});
+[0,2].forEach(function(i){var W=Math.max.apply(null,R.map(function(w){return w[i]+w[i+1]}));R.forEach(function(w,k){out+='html body main .mm-row[data-pairs="'+k+'"] figure.ph.ph:nth-of-type('+(i+2)+'){margin-left:'+(W-w[i]-w[i+1]).toFixed(2)+'px !important}'})});
+[].filter.call(document.querySelectorAll('main .mm-twocap + .mm-row'),function(r){return r.querySelectorAll('.pim').length===4}).forEach(function(r,k){r.dataset.pairs=k})}if(st.textContent!==out)st.textContent=out}var n=0,t=setInterval(function(){go();if(++n>40)clearInterval(t)},300);addEventListener('load',go);addEventListener('resize',function(){[50,400,1200,3000].forEach(function(m){setTimeout(go,m)})})})();</script>'''
+RAISE = [('<div class="mm-float"><div class="mm-imgs"><figure class="ph" style="--h:180;--hp:180"><div class="pim" style="aspect-ratio:1.28571"><img alt="" class="doc-img" data-full="images/010.jpg"', '<div class="mm-float mm-raise0"><div class="mm-imgs"><figure class="ph" style="--h:180;--hp:180"><div class="pim" style="aspect-ratio:1.28571"><img alt="" class="doc-img" data-full="images/010.jpg"'),
+ ('<p>In the majority of the Montessori schools', '<p id="mm-raise-p"><span class="mm-raise"><img alt="" class="doc-img" data-full="images/010.jpg" src="images/010-480.jpg"/></span>In the majority of the Montessori schools'),
+ ('children who take great pleasure in dusting and cleaning.</p>', """children who take great pleasure in dusting and cleaning.</p><script>(function(){var p=document.getElementById('mm-raise-p'),f=document.querySelector('.mm-raise0');function go(){if(innerWidth>640){if(f.parentNode)f.parentNode.removeChild(f)}else if(!f.parentNode)p.parentNode.insertBefore(f,p)}go();addEventListener('resize',go,true)})();</script>"""),
+ ('</head>', """<style id="mm-raise-css">html body main .mm-raise{display:none}@media (min-width:641px){html body main .mm-raise{display:block;float:right;margin:-12px 0 0 32px}html body main .mm-raise img{display:block;height:120px;width:auto;aspect-ratio:1.28571;border-radius:8px;cursor:zoom-in}}</style></head>"""),
+ ('</body>', """<script id="mm-raise-js">(function(){function go(){var p=document.getElementById('mm-raise-p'),f=p&&p.querySelector('.mm-raise');if(!f||innerWidth<641)return;var cv=document.createElement('canvas').getContext('2d'),s=getComputedStyle(p);cv.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var m=cv.measureText('H'),r=document.createRange(),L=[];r.setStartAfter(f);r.setEndAfter(p.lastChild);[].forEach.call(r.getClientRects(),function(q){if(q.width>1)L.push((q.top+q.bottom)/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)});if(!L.length)return;var a=Math.min.apply(null,L)-m.actualBoundingBoxAscent,b=Math.max.apply(null,L),g=f.getBoundingClientRect(),want=Math.min(a,b-g.height),d=want-g.top;if(Math.abs(d)>0.4)f.style.setProperty('margin-top',((parseFloat(getComputedStyle(f).marginTop)||0)+d).toFixed(1)+'px','important');}
+var n=0,t=setInterval(function(){go();if(++n>40)clearInterval(t)},300);addEventListener('load',go);addEventListener('resize',function(){[60,500,1500].forEach(function(x){setTimeout(go,x)})})})();</script></body>""")]
 def css(p):
     c = C.get(p, '')
     if p in R: c += 'html body main section > h2.mm-hc-00B050,html body main h2.mm-hc-00B050{font-size:18px !important}'
@@ -96,9 +106,31 @@ var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty(
         a = '<p class="res-desc">By Katrina Myers'; assert s.count(a) == 1; s = s.replace(a, '<p class="res-desc mm-beside003">By Katrina Myers')   # room beside the raised image on tablets
         s = s.replace('</head>', '<style>@media (min-width:641px) and (max-width:1100px){html body main .mm-beside003{padding-right:112px !important}}</style></head>', 1)
         s = s.replace('</body>', LIFT.replace('NAMES', '["003-480"]') + '</body>', 1)
+    if p == 'comenius':   # 27 Dec 10:03 "Photo Credits heading in green"
+        o = '<h2 class="mm-hc-EE0000">Photo Credits</h2>'; assert s.count(o) == 1; s = s.replace(o, o.replace('EE0000', '00B050'))
+    if p == 'the-montessori-materials':   # 27 Dec 10:06 "make it red on this page" (the Table of contents heading)
+        # 27 Dec 10:12 "make these one paragraph: ..."
+        o = 'the correct place on the shelf.</p><p>And all the while,'; assert s.count(o) == 1; s = s.replace(o, 'the correct place on the shelf. And all the while,')
+        # 27 Dec 10:08 "move this photo up so it reduces the space under the quote" (image 010: its bottom level with the last line beside it)
+        for o, n in RAISE: assert s.count(o) == 1, o; s = s.replace(o, n)
+        s = s.replace('</head>', '<style id="mm-toc-red">html:not(#mm-w):not(#mm-x) body .toc-wrap p.toc-label{color:#EE0000 !important}</style></head>', 1)
+    if p == 'active-learning':   # 27 Dec 09:44 "remove the divider above references"
+        s, n = re.subn(r'<p class="mm-gl"></p>(</section><section class="section" id="references">)', r'\1', s); assert n == 1
+    s = __import__('under30').set30(s)   # 27 Dec 09:44 "make it 30 everywhere"
+    if p == 'the-three-hour-cycle-resources':   # 27 Dec 09:38 "remove Uninterrupted from the title"
+        assert s.count('The Uninterrupted Three-Hour Cycle Resources') == 2; s = s.replace('The Uninterrupted Three-Hour Cycle Resources', 'The Three-Hour Cycle Resources')
+    if p == 'the-prepared-environment-resources':
+        # 27 Dec 09:35 "Hidden Architecture - heading to be in red"
+        o = '<span class="res-title">Hidden Architecture</span>'; assert s.count(o) == 1; s = s.replace(o, '<span class="res-title mm-hidarch">Hidden Architecture</span>').replace('</head>', '<style>html body main .res-title.mm-hidarch{color:#EE0000 !important}</style></head>', 1)
+        s = s.replace('</body>', PAIRS + '</body>', 1)
+    # 27 Dec 09:33 "in both templates, set the number as 40 above and 40 below" (table of contents; "always 40"): as in the templates
+    k = 'res' if 'id="mm-top-gaps-js"' in s else 'essay'
+    if 'class="toc-label"' in s:
+        import tempfile, subprocess; d = tempfile.mkdtemp(); open(d + '/a', 'w', encoding='utf-8', newline='').write(s)
+        subprocess.check_call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'toc40.py'), k, d + '/a', d + '/b']); s = open(d + '/b', encoding='utf-8', newline='').read()
     c = css(p); return s.replace('</head>', '<style id="mm-27dec">' + c + '</style></head>', 1) if c else s
 if __name__ == '__main__':
     for p in sorted(os.listdir(A)):
         s = open(f'{A}/{p}/index.html', encoding='utf-8', newline='').read()
-        if not (css(p) or p in T or p == 'the-montessori-materials-resources'): continue
+        if not (True or css(p) or p in T or p == 'the-montessori-materials-resources' or 'class="toc-label"' in s): continue
         s = run(p, s); os.makedirs(f'{B}/{p}', exist_ok=True); open(f'{B}/{p}/index.html', 'w', encoding='utf-8', newline='').write(s); print(p)
