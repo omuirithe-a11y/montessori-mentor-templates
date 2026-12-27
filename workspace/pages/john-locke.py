@@ -42,9 +42,13 @@ def POST_MAIN(main, s, report):
         for c in F(h): e.append(c)
     esc = lambda t: t.replace('&', '&amp;')
     UP = lambda t: '<span class="mm-wordrun" style="font-style:normal !important">%s</span>' % t
-    # the three orange headings of Word: black sub-headings (his rule: orange shows as black), with the spaces of a blue one (the template's own title class)
-    for t in ('Early Life and Influences', 'Early Career and Intellectual', 'Political Exile and Major'):
-        one('p', t)['class'] = ['mm-rt']
+    # the three orange headings of Word are red (owner 27 Dec 2026 20:47 "the following headings should be in red"), each with its own section like every red heading
+    for t_, id_ in (('Early Life and Influences', 'early-life-and-influences'), ('Early Career and Intellectual Development', 'early-career-and-intellectual-development'), ('Political Exile and Major Works', 'political-exile-and-major-works')):
+        e = one('p', t_); assert T(e) == t_; sc = e.find_parent('section'); rest = list(e.next_siblings)
+        n_ = s.new_tag('section'); n_['class'] = ['section']; n_['id'] = id_
+        h = s.new_tag('h2'); h['class'] = ['mm-hc-EE0000']; h.string = t_; n_.append(h)
+        for x in rest: n_.append(x.extract())
+        e.decompose(); sc.insert_after(n_)
     # captions of the first row, each under its image
     c = one('p.centred', 'The cottage in Wrington'); row = c.find_previous_sibling(); figs = row.select('figure'); assert len(figs) == 3
     for f, t in zip(figs, ('The cottage in Wrington where Locke was born.', 'Christ Church College, Oxford', 'Anthony Ashley Cooper, 1st Earl of Shaftesbury')):
@@ -111,4 +115,6 @@ def POST_MAIN(main, s, report):
         assert n == k, (o, n)
 
 
-CSS = ''
+_Q = 'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main #early-life-and-influences .mm-row'
+CSS = ('/* owner 27 Dec 2026 20:49 "double the gaps between the first row of images": 76.8, was 38.4; on tablets 32, was 16, where the row has room for it */'
+       '@media (min-width:831px){%s,%s .mm-imgs{column-gap:76.8px !important}}@media (min-width:720px) and (max-width:830px){%s,%s .mm-imgs{column-gap:32px !important}}' % (_Q, _Q, _Q, _Q))

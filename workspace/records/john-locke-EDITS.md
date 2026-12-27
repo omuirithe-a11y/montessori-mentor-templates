@@ -2,7 +2,7 @@
 - 27 Dec 2026 19:30 "John Locke is next". 19:41 "yes" to "Can you confirm that no faces need to be blurred on 7.4 John Locke?" (pages/john-locke-noblur.json).
 - Rebuild in a new chat: Word 1eNsGLk6CXjiULPgzfPjyn9_P9STtO-uq (ba7dfe19) and PDF 1JnFC591fbIxh7k7UPy4XoOiVMZwghWUc (5ff8f0de) into /home/claude/jl/src as 7.4.docx and 7.4.pdf; /home/claude/jl/menu-ref.html = pages/final-27dec/comenius.html.gz with John Locke linked to /john-locke/. Then bash pages/john-locke.build.sh bN.
 - Folder john-locke. Title by his pattern of 25 Dec 21:50: "John Locke - / A Foundation for Modern Pedagogy" (Word: "John Locke on Education: A Foundation for Modern Pedagogy").
-- Three headings are orange in Word (Early Life and Influences; Early Career and Intellectual Development; Political Exile and Major Works): black on the page, by his rule that orange shows as black; spaced as the blue ones.
+- (No longer so, see 20:47 below: they are red.) Three headings are orange in Word (Early Life and Influences; Early Career and Intellectual Development; Political Exile and Major Works): black on the page, by his rule that orange shows as black; spaced as the blue ones.
 - Two oval portraits (images 7 and 9): the white round them takes the page colour (his rule).
 - The epitaph is one quotation, as in Word.
 - Typos: the list FIX in pages/john-locke.py. The quotation in The Role of Reason and Discipline was miscopied in Word ("that what you, and useful and necessary for you do is reasonable in them"): put right from the book, Sec. 81.
@@ -15,3 +15,7 @@
 - 27 Dec 20:06 "yes" to correcting the four facts - done (build b5): 57; "in 1683"; Edward and Mary Clarke's son; Sec. 1 and Sec. 120.
 - 27 Dec 20:26 "in future do not send me any links to new pages until an agent has reviewed and passed them": in START-HERE section 2, enforced by tools/agent_pass.py. Build b5 passed by an agent (records/checks/john-locke-agent-pass-27dec.txt). Quotations compared with the books: all of Some Thoughts, both of the Essay, the epitaph (Woolhouse), Gibbon. Isaiah Berlin: source not found.
 - For him to supply if he wants them: credits for images 5, 6, 8, 11, 13, 16. The credits for Vertue, Tanje, Verelst and Kneller (NPG) match no image clearly.
+- 27 Dec 20:47 "the following headings should be in red: Early Life and Influences / Early Career and Intellectual Development / Political Exile and Major Works" - done (build b6), with the red line, 50 above and 30 under it, as every red heading.
+- 27 Dec 20:48 "the agent doesn't need to review the changes": an agent passes a new page once, before its first link; his edits after that are checked by Claude only.
+- 27 Dec 20:49 "double the gaps between the first row of images" - done (build b7): 76.8, was 38.4; tablets 32, was 16, where there is room.
+- 27 Dec 20:51 "no further edits. after making those changes, prepare fro hostinger": john-locke-UPLOAD.zip sent 21:00, sha256 b35e265e, GATE PASSED (records/checks/john-locke-gate-27dec.txt), build b7. When he says it is uploaded: compare the live page with the zip, then send the original images (/build/b7/john-locke-originals.zip; made again by the build). Link it in the menu of the other pages with the next menu update.

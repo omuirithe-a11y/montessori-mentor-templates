@@ -35,6 +35,6 @@ def one(a):
         b.close()
     return f"{n} {w} h{H}"+(f' SCROLLS {WW}' if WW>w else '')+''.join('\n     '+x for x in ov[:8]+im[:8]+o[:8])
 if __name__=='__main__':
-    J2=[(n,w) for n in sorted(os.listdir(D)) for w in (1440,1024,768,641,390)] if len(sys.argv)<4 else [(a.split(':')[0],int(a.split(':')[1])) for a in sys.argv[3:]]
+    J2=[(n,w) for n in sorted(os.listdir(D)) if os.path.isdir(os.path.join(D,n)) for w in (1440,1024,768,641,390)] if len(sys.argv)<4 else [(a.split(':')[0],int(a.split(':')[1])) for a in sys.argv[3:]]
     with ProcessPoolExecutor(3) as ex:
         for r in ex.map(one,J2): print(r,flush=True)

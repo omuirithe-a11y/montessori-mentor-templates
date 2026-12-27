@@ -1,0 +1,32 @@
+gate 21:59:33 john-locke b35e265e
+changes checked (the owner confirms this list):
+  New page, built from his Word file 7.4 of 25 Dec 20:20 with the Education template. No faces to blur (his "yes" 19:41).
+  Title on two lines: John Locke - / A Foundation for Modern Pedagogy (his pattern of 25 Dec 21:50).
+  Typos corrected, UK spelling, short dashes; Shaftesbury portrait link changed (listed to him 20:05).
+  Four facts corrected: 57; exile in 1683; Edward and Mary Clarke's son; Sec. 1 and Sec. 120 (his "yes" 20:06).
+  Three headings red: Early Life and Influences, Early Career and Intellectual Development, Political Exile and Major Works (20:47).
+  Gaps in the first row of images doubled, 76.8 (20:49).
+owner's confirmation:
+  27 Dec 2026 20:51: "no further edits. after making those changes, prepare fro hostinger"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 10064, "4s": 10067, "scrolled": 10067, "largest margin": [36, "H2.mm-hc-EE0000 Early Career and Intellectual "]}
+  ok
+height 390: {"1s": 23814, "4s": 23814, "scrolled": 23814, "largest margin": [32, "H2.mm-hc-EE0000 Early Life and Influences"]}
+  ok
+image sizes: 18 large images; 3 under 1600 px long side, 11 under 2900 px; smallest 749 px; missing 0
+  under 1600: 006.jpg 512x892, 010.jpg 745x749, 017.jpg 1280x960
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"004.jpg": 0.75, "008.jpg": 0.77, "011.jpg": 0.77, "015.jpg": 0.75} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"004.jpg": 0.75, "008.jpg": 0.77, "011.jpg": 0.77, "015.jpg": 0.77} (limit 1.0 s)
+speed SPEED OK
+speed: reused from the earlier run on this exact zip (b35e265e)
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 7 widths
+lines through text: 0 at 8 widths
+format: RESULT: 122 differences (words and italic/bold/underline); 28 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 36 images identical)
+links: LINKS OK (28 links, 8 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/jl/send/john-locke-UPLOAD.zip (b35e265e) | review only: /home/claude/jl/send/john-locke-NO-COPY-PROTECTION-REVIEW-ONLY.zip
+SENDDONE

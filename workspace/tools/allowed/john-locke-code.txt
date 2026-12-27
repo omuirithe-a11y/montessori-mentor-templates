@@ -1,0 +1,4 @@
+# john-locke: his gaps of 27 Dec 20:49, and the upright words in quotations (as on constructivism, active-learning)
+1 | +<style id="mm-page">/* owner 27 Dec 2026 20:49 "double the gaps between the first row of images": 76.8, was 38.4; on tablets 32, was 16, where the row has room for it */@media (min-width:831px){html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main #early-life-and-influences .mm-row,html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main #early-life-and-influences .mm-row .mm-imgs{column-gap:76.8px !important}}@media (min-width:720px) and (max-width:830px){html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main #early-life-and-influences .mm-row,html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main #early-life-and-influences .mm-row .mm-imgs{column-gap:32px !important}}</style>
+3 | class mm-wordrun
+3 | inline style font-style on <span class="mm-wordrun">
