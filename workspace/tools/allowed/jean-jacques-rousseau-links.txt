@@ -1,0 +1,9 @@
+# jean-jacques-rousseau: links whose sites refuse this server, and how each was confirmed (27 Dec 2026)
+https://m-r-l.ch/a-propos/ | opened in the cloud browser 27 Dec: Maison Rousseau Littérature, À propos
+https://mn.gov/mnddc/parallels/3.html | opened in the cloud browser 27 Dec: Parallels In Time, The 17th and 18th Centuries (the quoted sentence is on it)
+https://wellcomecollection.org/works/vx8uf2b7 | opened in the cloud browser 27 Dec: The tomb of J.J. Rousseau, engraving, 1779
+https://commons.wikimedia.org/w/index.php?curid=24158 | opened in the cloud browser 27 Dec: Jean-Jacques Rousseau (painted portrait).jpg, the same picture
+https://commons.wikimedia.org/wiki/File:Jean-Jacques_ROUSSEAU_au_Panth%C3%A9on_(Lunon).jpg | opened in the cloud browser 27 Dec: File:Jean-Jacques ROUSSEAU au Panthéon (Lunon).jpg
+https://www.alltrails.com/trail/france/oise/le-sentier-des-ecrivains-abbaye-de-chaalis | web search (extended) 27 Dec: the page itself, "The Writers' Trail - Chaalis Abbey, Oise, France - 9 Reviews, Map"
+https://www.britannica.com/biography/Jean-Jacques-Rousseau | 27 Dec: not opened, the site refuses this server and the cloud browser; the address is the Britannica entry recorded for Rousseau on Wikidata (Q6527, P1417 = biography/Jean-Jacques-Rousseau)
+https://commons.wikimedia.org/wiki/File:Panth%C3%A9on,_Paris_15_August_2011.jpg | tested from here 27 Dec 21:43: 200, title "File:Panthéon, Paris 15 August 2011.jpg - Wikimedia Commons"; refused later only by the site's limit on repeated tests (429)

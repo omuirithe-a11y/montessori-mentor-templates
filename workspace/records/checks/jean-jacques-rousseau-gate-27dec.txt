@@ -1,0 +1,30 @@
+gate 23:52:41 jean-jacques-rousseau c9d83ad4
+changes checked (the owner confirms this list):
+  New page, built from his Word file 7.5 of 25 Dec 20:43 with the Education template. No faces to blur (his "yes" 21:43).
+  Title on two lines: Jean-Jacques Rousseau - / A Revolutionary Approach to Education (his pattern of 25 Dec 21:50).
+  Typos corrected, UK spelling, short dashes; dead links changed (listed to him 22:18).
+  Six facts corrected: aged 15; Confessions Book VI; Emile Book V; Sec. 40, Pg. 6; Reveries, Sixth Walk; Napoleon 1800 (22:24).
+  Gaps in the row Diderot to Rousseau 50% wider, 57.6 (22:27). Inscription centred (22:28). Statue 180, on the last line of text (22:31).
+  Les Charmettes: the museum's link changed to its present address (after his approval; told to him with the zip).
+owner's confirmation:
+  27 Dec 2026 22:46: "approved. prepare for hostinger."
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 13258, "4s": 13258, "scrolled": 13258, "largest margin": [103, "DIV.mm-float.mm-statue.mm-endline "]}
+  ok
+height 390: {"1s": 29540, "4s": 29540, "scrolled": 29540, "largest margin": [32, "H2.mm-hc-EE0000 Early Life and Influences"]}
+  ok
+image sizes: 25 large images; 8 under 1600 px long side, 17 under 2900 px; smallest 519 px; missing 0
+  under 1600: 003.jpg 1280x1471, 004.jpg 1140x1468, 006.jpg 1230x774, 009.jpg 1000x1248, 013.jpg 400x519, 016.jpg 1024x1383, 018.jpg 1012x1496, 023.jpg 382x601
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.75, "011.jpg": 0.73, "016.jpg": 0.75, "021.jpg": 0.73} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"006.jpg": 0.75, "011.jpg": 0.75, "016.jpg": 0.74, "021.jpg": 0.78} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 18 widths
+lines through text: 0 at 8 widths
+format: RESULT: 266 differences (words and italic/bold/underline); 48 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 50 images identical)
+links: LINKS OK (44 links, 8 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/jr/send/jean-jacques-rousseau-UPLOAD.zip (c9d83ad4) | review only: /home/claude/jr/send/jean-jacques-rousseau-NO-COPY-PROTECTION-REVIEW-ONLY.zip

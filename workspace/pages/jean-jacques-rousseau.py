@@ -35,6 +35,7 @@ INFED = 'https://markksmith.net/books/'   # infed.org was taken offline in 2026:
 LINKS = {   # Word's address -> the working one
  'https://infed.org/dir/welcome/jean-jacques-rousseau-on-nature-wholeness-and-education/': INFED, 'https://infed.org/dir/aboutus/': INFED,
  'http://www.allposters.com/-sp/Frontispiece-for-Emile-by-Jean-Jacques-Rousseau-1762-Posters_i1587514_.htm': 'https://commons.wikimedia.org/wiki/File:Jean-Jacques_Rousseau_Emile_ou_de_l%C3%A9ducation_Amsterdam_Jean_N%C3%A9aulme,_1762_-_BBB-458.jpg',
+ 'https://www.savoie-mont-blanc.com/en/accueil-velo-label/les-charmettes-house-of-jean-jacques-rousseau-161154/': 'https://www.explore-savoie.com/en/sit/les-charmettes-house-of-jean-jacques-rousseau-161154/',   # the same listing at its present address (the old one refuses every check)
  'https://www.flickr.com/people/97006177@N00': 'https://commons.wikimedia.org/wiki/Category:Photographs_by_Michal_Osmenda',
  'https://ia600608.us.archive.org/4/items/rousseausemileor00rousiala/rousseausemileor00rousiala.pdf': 'https://archive.org/download/rousseausemileor00rousiala/rousseausemileor00rousiala.pdf',
 }

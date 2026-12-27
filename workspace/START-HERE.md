@@ -11,7 +11,7 @@ The rules, on one page (his answer of 27 Dec 2026, 15:58: cut down at the end of
 - **All 63 pages are live and checked, 27 Dec 19:59** (uploaded by him, 19:45): every index.html identical to the file sent, all 4,385 images answer, all 63 menu links open. Hostinger compresses images, so a live image never has the size of the file sent. The old address /the-practical-life-curriculum-2/ sends visitors to the new one (uploaded and checked 20:03).
 - Open: School Handbook, the PDF of Austin Montessori School is dead (an expired Google address, also on the live page); no replacement found yet.
 - **7.4 John Locke:** done. Live and checked 27 Dec 21:36, original images sent: https://montessorimentor.co.uk/john-locke/ . Link it on the other 63 pages with the next menu update. Records: records/john-locke-EDITS.md.
-- **7.5 Jean-Jacques Rousseau:** built, passed by the agent, preview sent 27 Dec 22:18: https://claude.ai/artifact/VEhbAajS9GZrn453772AiA . He is reviewing it; six facts asked. Records and state: workspace/records/jean-jacques-rousseau-EDITS.md. After it: 7.6 Pestalozzi (claude/education-plan.md), in a new chat.
+- **7.5 Jean-Jacques Rousseau:** built, passed by the agent, preview sent 27 Dec 22:18: https://claude.ai/artifact/VEhbAajS9GZrn453772AiA . Approved 22:46, upload file sent (sha256 c9d83ad4); he uploads it. Records and state: workspace/records/jean-jacques-rousseau-EDITS.md. After it: 7.6 Pestalozzi (claude/education-plan.md), in a new chat.
 - The finished pages (index.html, gzip) are in the repository: workspace/pages/final-27dec/<page>.html.gz. Start from these.
 
 ## 1. Start of each chat
