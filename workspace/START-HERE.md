@@ -29,7 +29,7 @@ Three agents had used about 845,000 tokens on 31 pages, largely to find faults t
 1. Before a page goes to an agent, Claude measures every corrected place itself at computer, tablet and phone width (1440, 768, 390) and looks at each one.
 2. The agent checks each new page once, straight after it is made. A second check happens only if faults were found, and then only of the places that changed, never the whole page again.
 3. "Corrected" or "passed" is said only after that measurement.
-4. A question with an obvious answer is not asked (15:33, the missing space between the years and the place): it is corrected and named in one line.
+4. A question with an obvious answer is not asked (15:33, the missing space between the years and the place): it is corrected and named in one line. **If he has already asked for the work, do the next step and don't ask "shall I?"** (16:05: Claude asked whether to restart a check he had already ordered). After he stops a step to add something, do what he added and go on with the work. Only an upload file waits for his words.
 5. **His answers of 27 Dec 15:58, in force at once and always ("In future = now. starting now. and always do it"). They replace anything older in this file that says otherwise:**
    - A correction for several pages is tried on 2 pages first, those are checked, then the rest are done.
    - One page per chat. New pages are built one at a time: the next is not started while he reviews one.
