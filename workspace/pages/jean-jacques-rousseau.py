@@ -87,7 +87,7 @@ def POST_MAIN(main, s, report):
     for c in main.select('cite[data-x]'): del c['data-x']
     p = one('p', 'Published in 1762'); a = p.find('a'); assert str(a.previous_sibling).endswith('\u2018'); a.previous_sibling.replace_with('Published in 1762, '); fill(a, '<em>\u2018Emile, or On Education\u2019</em>')
     x = [t for t in one('p', 'Rousseau believed that education should').find_all(string=True) if 'opens Emile' in t][0]; i = x.index('Emile'); x.replace_with(*F(esc(str(x)[:i]) + '<em>Emile</em>' + esc(str(x)[i + 5:])))
-    p = one('blockquote p', '\u2018Ici repose'); fill(p, '\u2018Ici repose l\u2019homme de la nature et de la verit\u00e9.\u2019\u2003\u2003\u2018Here rests a man of nature and truth.\u2019')
+    p = one('blockquote p', '\u2018Ici repose'); fill(p, '<span>\u2018Ici repose l\u2019homme de la nature et de la verit\u00e9.\u2019</span> <span>\u2018Here rests a man of nature and truth.\u2019</span>'); p['class'] = p.get('class', []) + ['mm-mid2']
     p = one('p', 'In early summer'); e = p.find_all('em')[-1]; assert T(e).startswith('Vitam'); fill(e, 'Vitam Impendere Vero/Dedicate life to truth')
     e.insert_after('.')
     # Kramer: the note belongs to the quotation
@@ -144,6 +144,8 @@ def POST_MAIN(main, s, report):
     # the three quotations stand beside the bust, as in Word
     for st in ('\u201cThe eloquent', '\u201cHe is a Comp'):
         b = one('blockquote', st); b['class'] = ['pullquote', 'beside-photo']
+    # the statue stays before Crypt in the code, as in Word (the spacing script handles it there); its bottom on the last line of text (owner 27 Dec 22:31)
+    fl = main.select_one('#photo-credits .mm-float'); fl['class'] = fl['class'] + ['mm-statue', 'mm-endline']
     main.smooth()
     for x in list(main.find_all(string=True)):
         if '\u00a0' in x: x.replace_with(x.replace('\u00a0', ' '))
@@ -162,3 +164,14 @@ _E = 'html body main p.mm-pdfend'
 CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;letter-spacing:.06em;line-height:1;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important}'
        '%s .mm-bj > a.pdf{margin-left:24px !important}%s a.pdf:hover{background:#0563C1;color:#fff !important}' % ((_E,) * 5)
        + 'html body main p.mm-ragged{text-align:left !important}')   # a line of links only: justified it had wide holes
+
+# owner 27 Dec 2026 22:27 "increase the gaps between those images by 50%" (Diderot ... Rousseau): 57.6, was 38.4; on tablets 24, was 16, where the row has room for it
+_Q = 'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main #the-enlightenment .mm-row'
+CSS += ('@media (min-width:831px){%s,%s .mm-imgs{column-gap:57.6px !important}}@media (min-width:720px) and (max-width:830px){%s,%s .mm-imgs{column-gap:24px !important}}' % (_Q, _Q, _Q, _Q))
+
+# owner 27 Dec 2026 22:28 "centre this": the inscription and its translation in the middle of the page
+# owner 27 Dec 2026 22:31 "align this photo with the bottom line of text and increase the size to 180"
+_B = 'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main '
+CSS += (_B + 'p.mm-mid2{text-align:center !important;text-indent:0 !important}' + _B + 'p.mm-mid2 span{display:inline-block;margin:0 18px}@media (max-width:640px){' + _B + 'p.mm-mid2 span{margin:0}}'
+        + _B + '.mm-statue .pim{height:180px !important;width:120px !important}'
+        )
