@@ -12,3 +12,7 @@ Deleted 8 Nov 06:43 (owner: items suggested during The English Curriculum build)
 - 09:33 "in both templates, set the number as 40 above and 40 below" (table of contents; "always 40"): Resources, Essay (tools/toc40.py).
 - 09:44 "make it 30 everywhere" (under the line of a red or green heading): Resources, Education; essays by their spacing script (tools/under30.py).
 - 10:02 "use 22 everywhere. and 30 between paragraphs", 10:14 "do that now": all three templates (tools/lines22.py).
+
+## 27 Dec 2026, 10:52 (Essay) and 10:14 (all three)
+- His words, 10:52: "Put the essay pages' spacing script into the Essay Code Template, with your current numbers, for every new essay page at every width." The script mm-one-spacing (from The Three-Hour Cycle) stands before mm-toc-gaps-js; it stands aside when a page brings its own. Tested at 1440, 768, 390: The Three-Hour Cycle and Essential Characteristics come out identical to their own scripts; The Montessori Materials differs only by its own exceptions (50 above blue 2-9, 20 under "Evolution"). A new essay page needs no script of its own.
+- All three: the 22/30 rules of 10:02 completed (table cells 22, short lines 22, entries 40 apart also where an entry opens with a blue title - 3 Nov 19:32).
