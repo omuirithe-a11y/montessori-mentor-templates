@@ -13,7 +13,7 @@ C = {
  'the-montessori-materials': '@media (min-width:641px){html body main ol>li{padding-left:30px !important}}',
  'comenius': '@media (min-width:641px){html body main ul{padding-left:54px !important}html body main ul li::before{left:-30px !important}}',
  'the-outdoor-environment': '@media (min-width:641px){html body main#content blockquote{padding-top:3px !important}}',
- 'biography': '@media (min-width:641px){html body main#content{margin-top:-2px !important}}@media (min-width:831px){html body main#content .section .mm-float .pim{height:120px !important;width:auto !important}}'}
+ 'biography': '@media (min-width:641px){html body main#content{margin-top:-2px !important}}'}
 EDGES = '''<style id="mm-edges-css"></style><script id="mm-edges">(function(){function go(){var st=document.getElementById('mm-edges-css'),out='',id=0;
 if(innerWidth>640){var rows=[].slice.call(document.querySelectorAll('main .mm-row')),g=[],G=[];rows.forEach(function(r){g.push(r);var n=r.nextElementSibling;while(n&&n.matches('.mm-dots'))n=n.nextElementSibling;if(!(n&&n.matches('.mm-row'))){G.push(g);g=[]}});
 G.forEach(function(g){if(g.length<2)return;var d=g.map(function(r){var p=[].slice.call(r.querySelectorAll('.pim')),s=0;p.forEach(function(x){s+=x.getBoundingClientRect().width});return {r:r,s:s,n:p.length,b:parseFloat(r.style.gap)||38.4}}),C=g[0].parentElement.getBoundingClientRect().width,W=0;
@@ -25,7 +25,7 @@ def css(p):
     if p in Q: c += '@media (min-width:641px){html body main#content blockquote,html body main#content blockquote :is(p,cite,span.mm-attr){line-height:32px !important}}@media (max-width:640px){html body main#content blockquote,html body main#content blockquote :is(p,cite,span.mm-attr){line-height:31px !important}}'
     return c
 def run(p, s):
-    s = re.sub(r'<style id="mm-27dec">.*?</style>', '', s, flags=re.S); s = re.sub(r'<style id="mm-week-26dec">@media \(min-width:831px\)\{[^{}]*\{[^{}]*\}\}', '<style id="mm-week-26dec">', s)
+    s = re.sub(r'<style id="mm-27dec">.*?</style>', '', s, flags=re.S)
     for t in T.get(p, []):
         hit = []
         for m in re.finditer(r'<div class="res-item[^>]*>', s):

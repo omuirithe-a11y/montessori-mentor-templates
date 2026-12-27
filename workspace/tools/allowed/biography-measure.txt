@@ -1,3 +1,3 @@
 # kind | value | where it comes from
-hero>text | 62 | the same as on his live page; no words of his ask for a change
 phone | 61 | the India caption stands under the dots on phones: 40 from the caption to the text (looked at 26 Dec)
+beside | 150 | owner 27 Dec 08:56 "no, keep them at 150 and record this in the project files"
