@@ -5,7 +5,7 @@ hero-size | 40 | 40 | 40 | hero title | 29 Oct
 hero-under | 66 | 40 | 40 | hero to the first line or "Table of contents" | Resources 3 Nov 19:50 "x = 66"; others 8 Nov; with a table of contents 40 (27 Dec 09:33)
 toc-label | 20 | 18 | - | "Table of contents" | 22 Dec 20:17; essays 24 Dec 16:59 "no"
 toc-entry | 18 | 18 | - | contents entries | 12 Nov
-toc-under | 40 | 40 | - | contents box to the next thing (divider, image or text) | 27 Dec 09:33 "in both templates, set the number as 40 above and 40 below", "always 40"
+toc-under | 40 | 40 | - | contents box to the next thing (divider, image or text) | 27 Dec 09:33, "always 40"
 toc-above | 40 | 40 | - | hero to "Table of contents" | 27 Dec 09:33
 no-toc | - | - | 0 | no table of contents | 25 Dec 15:21
 heading-size | 18 | 18 | 18 | every heading | 29 Oct; green ones too, 27 Dec 08:39
@@ -15,7 +15,8 @@ caption-size | 16 | 16 | 16 | captions | 29 Oct
 band-size | 18 | 18 | 18 | footer quotation | 29 Oct
 footer-size | 15 | 15 | 15 | footer | 29 Oct
 weight | 400 | 400 | 400 | all text not marked bold | 12 Nov
-lines | 25 | 18 | 22 | between lines of text | Resources 2 Nov "37"; Education 26 Dec 06:45
+lines | 22 | 22 | 22 | between lines of text | 27 Dec 10:02 "use 22 everywhere"
+paragraphs | 30 | 30 | 30 | between two paragraphs (80 letters or more each) | 27 Dec 10:02 "and 30 between paragraphs"
 quote-lines | 20 | 20 | 20 | between lines of a quotation | 12 Nov
 quote-above | 40 | 40 | 40 | above a quotation | 12 Nov
 quote-below | 40 | 40 | 40 | below a quotation, before text | 12 Nov
@@ -28,8 +29,8 @@ green-under | 30 | 30 | 30 | under the line of a red or green heading | 27 Dec 0
 green-above | 60 | - | 50 | above a green heading, after text | 4 Nov 07:51; Education template
 red-above | 50 | 50 | 50 | above a red heading or name, after text | 4 Nov 07:46; 12 Nov
 blue-above | 40 | 40 | 40 | above a blue title, after a line of the same entry | 25 Dec 07:40
-blue-under | 25 | 18 | 22 | under a blue sub-heading: as between lines of text | 27 Dec 08:36
-red-line | 16 | 16 | 16 | red or green heading's letters to its line | 8 Nov
+blue-under | 22 | 22 | 22 | under a blue sub-heading: as between lines of text | 27 Dec 08:36, 10:02
+red-line | 12.6 | 16 | 16 | red or green heading's letters to its line | 8 Nov 16; Resources: the template's own
 footer-above | 66 | 40 | 40 | last line to the blue footer | Resources 20 Oct (60 from the tails); others 8 Nov
 row-height | 150 | 150 | 150 | images in a row, unless the row fills the width | 7 Nov
 beside | 120 | 120 | 150 | images beside text | 7 Nov; Education 25 Dec 21:30

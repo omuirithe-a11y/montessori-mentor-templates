@@ -14,7 +14,7 @@ C = {
  'the-history-of-education': '@media (min-width:641px){html body .hero h1{font-size:40px !important;font-weight:400 !important}}',
  'active-learning': '@media (min-width:641px){html body main ol>li{padding-left:30px !important}}',
  'the-montessori-materials': '@media (min-width:641px){html body main ol>li{padding-left:30px !important}}',
- 'comenius': '@media (min-width:641px){html body main ul{padding-left:54px !important}html body main ul li::before{left:-30px !important}}',
+ 'comenius': '@media (min-width:641px){html:not(#mm-u):not(#mm-v) body main ul{padding-left:54px !important}html:not(#mm-u):not(#mm-v) body main ul li::before{left:-30px !important}}',
  'the-outdoor-environment': '@media (min-width:641px){html body main#content blockquote{padding-top:3px !important}}',
  'biography': '@media (min-width:641px){html body main#content{margin-top:-2px !important}}'}
 EDGES = '''<style id="mm-edges-css"></style><script id="mm-edges">(function(){function go(){var st=document.getElementById('mm-edges-css'),out='',id=0;
@@ -117,6 +117,7 @@ var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty(
     if p == 'active-learning':   # 27 Dec 09:44 "remove the divider above references"
         s, n = re.subn(r'<p class="mm-gl"></p>(</section><section class="section" id="references">)', r'\1', s); assert n == 1
     s = __import__('under30').set30(s)   # 27 Dec 09:44 "make it 30 everywhere"
+    s = __import__('lines22').set22(s)   # 27 Dec 10:02 "use 22 everywhere. and 30 between paragraphs"
     if p == 'the-three-hour-cycle-resources':   # 27 Dec 09:38 "remove Uninterrupted from the title"
         assert s.count('The Uninterrupted Three-Hour Cycle Resources') == 2; s = s.replace('The Uninterrupted Three-Hour Cycle Resources', 'The Three-Hour Cycle Resources')
     if p == 'the-prepared-environment-resources':

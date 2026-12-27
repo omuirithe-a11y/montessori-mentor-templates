@@ -1,6 +1,6 @@
 /* The one spacing rule of the Education template (25 Dec 2026), from Comenius (approved 25 Dec 21:55); its first form: the approved One Spacing Preview, 8 Nov 2026.
    36 between blocks (30 until 26 Dec 2026 06:46, owner: "let's go with those numbers. just for education for now"), 40 round quotations and rows of images, 50 above red and green headings with their line 16 below the letters, 40 between the lines of Resources and Photo Credits, 40 under the hero and above the footer. */
-(function(){var G=36,cv=document.createElement('canvas').getContext('2d'),own=new WeakSet(),mine=false;
+(function(){var G=30,cv=document.createElement('canvas').getContext('2d'),own=new WeakSet(),mine=false;
 var RX=/^(margin|padding)-(top|bottom)$/,SP=CSSStyleDeclaration.prototype.setProperty,RP=CSSStyleDeclaration.prototype.removeProperty;
 CSSStyleDeclaration.prototype.setProperty=function(k){if(!mine&&RX.test(k)&&own.has(this))return;return SP.apply(this,arguments);};
 CSSStyleDeclaration.prototype.removeProperty=function(k){if(!mine&&RX.test(k)&&own.has(this))return '';return RP.apply(this,arguments);};

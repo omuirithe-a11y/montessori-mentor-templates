@@ -48,6 +48,7 @@ o.li=[...M.querySelectorAll('ol>li,ul>li')].filter(e=>vis(e)&&!e.closest('.toc,b
 o.beside=[...M.querySelectorAll('.mm-float,.mm-edimg')].filter(e=>cs(e).cssFloat!=='none').map(e=>{const ps=[...e.querySelectorAll('.pim')].filter(vis);if(!ps.length)return null;const t=ps[0].getBoundingClientRect();let best=null;const w=document.createTreeWalker(M,4);let n;while(n=w.nextNode()){if(!n.data.trim()||!vis(n.parentElement)||n.parentElement.closest('figure,script,style,a.pdf'))continue;const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects()){if(q.bottom<t.top-6||q.top>t.top+40||q.width<3||(q.left<t.right&&q.right>t.left))continue;const s=cs(n.parentElement);cv.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;const m=cv.measureText('H');const c=q.top+(q.height-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent;if(best===null||Math.abs(c-t.top)<Math.abs(best))best=c-t.top}}return [ps.map(z=>z.getBoundingClientRect().height),best,(e.querySelector('img')||{getAttribute:()=>''}).getAttribute('src')]}).filter(Boolean);
 o.rows=[...M.querySelectorAll('.mm-row')].filter(vis).map(r=>{const p=[...r.querySelectorAll('.pim')].filter(vis).map(e=>e.getBoundingClientRect());let n=r.nextElementSibling;while(n&&n.matches('.mm-dots'))n=n.nextElementSibling;return p.length?[Math.max(...p.map(q=>q.height)),Math.min(...p.map(q=>q.height)),p[0].left,p[p.length-1].right,r.parentElement.getBoundingClientRect().width,!!(n&&n.matches('.mm-row')),r.querySelector('img').getAttribute('src')]:null}).filter(Boolean);
 o.pdf=[...M.querySelectorAll('.res-title')].filter(vis).map(t=>{const a=t.parentElement.querySelector('a.pdf');const z=last(t);if(!a||!vis(a)||!z)return null;const q=a.getBoundingClientRect();return q.top<z.base&&q.bottom>z.cap&&q.left>z.r-1?[q.left-z.r,t.textContent.slice(0,40)]:null}).filter(Boolean);
+o.para=[...M.querySelectorAll('p')].filter(e=>vis(e)&&!e.closest('blockquote,figure,.mm-float,table,li')&&!e.matches('.mm-hanglab,.mm-gl')&&e.textContent.trim().length>=80).map(e=>{const p=e.previousElementSibling;if(!p||!p.matches('p:not(.mm-hanglab):not(.mm-gl)')||!vis(p)||p.textContent.trim().length<80)return null;const a=last(p),b=first(e);return a&&b?[b.cap-a.base,e.textContent.trim().slice(0,40)]:null}).filter(Boolean);
 o.div=[...M.querySelectorAll('.beige-rule,.mm-org-rule,.mm-rule2,.mm-rule3,p.mm-gl')].filter(e=>{const q=e.getBoundingClientRect();return q.width>5&&q.height>=1&&!e.textContent.trim()}).map(e=>{const c=cs(e);for(const v of [c.backgroundColor,c.borderTopColor]){const m=v.match(/[\d.]+/g).map(Number);if(m.length<4||m[3]>0){if(v===c.borderTopColor&&parseFloat(c.borderTopWidth)<1)continue;return m.slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join('')}}return 'none'});
 o.capt=[...M.querySelectorAll('figure')].filter(f=>f.querySelector('figcaption')&&f.querySelector('.pim')).map(f=>{const a=f.querySelector('.pim').getBoundingClientRect(),c=f.querySelector('figcaption'),r=document.createRange();r.selectNodeContents(c);const b=r.getBoundingClientRect();return a.width>2&&b.width>2?[b.left+b.width/2-a.left-a.width/2,c.textContent.trim().slice(0,40)]:null}).filter(Boolean);
 o.line=[...M.querySelectorAll('h2,p.mm-name')].filter(e=>vis(e)&&parseFloat(cs(e).borderBottomWidth)>0).map(e=>[e.getBoundingClientRect().bottom-parseFloat(cs(e).borderBottomWidth)-last(e).base,e.textContent.trim().slice(0,40)]);
@@ -57,7 +58,7 @@ T = ('text', 'list')
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (1440, 1024, 768, 390):
-        g = b.new_page(viewport={'width': w, 'height': 900}); g.goto('file://' + os.path.abspath(f)); g.evaluate("()=>document.querySelectorAll('img').forEach(i=>i.loading='eager')"); g.wait_for_timeout(6500)
+        g = b.new_page(viewport={'width': w, 'height': 900}); g.goto('file://' + os.path.abspath(f)); g.evaluate("()=>document.querySelectorAll('img').forEach(i=>i.loading='eager')"); g.wait_for_timeout(5000)
         o = g.evaluate(E2)
         for v, x in o['capt']: hold(w, 'caption-centre', v, x, 10)
         if w == 390: g.close(); continue
@@ -69,7 +70,7 @@ with sync_playwright() as p:
         if o['toc'] and L['toc-label'][0] != '-':
             if o['tocl']: hold(w, 'toc-label', o['tocl'], 'Table of contents', .4)
             for v in o['toce']: hold(w, 'toc-entry', v, 'contents entry', .4)
-            if o['toct'] is not None: hold(w, 'hero-under', o['toct'] - o['herob'], 'Table of contents')
+            if o['toct'] is not None: hold(w, 'toc-above', o['toct'] - o['herob'], 'Table of contents')
         elif G[0][0] == 'hero': hold(w, 'hero-under', G[0][2], G[0][4])
         if o['toc'] and o.get('tocb') and G[0][0] == 'hero' and G[0][1] != 'divider': hold(w, 'toc-under', G[0][2] + o['herob'] - o['tocb'], G[0][4])
         for v, x in o['lines']: hold(w, 'lines', v - 12, x)
@@ -91,6 +92,8 @@ with sync_playwright() as p:
             elif c in ('h2-blue', 'head-blue') and a in T + ('quote',): hold(w, 'blue-above', v, y)
             elif a in ('title', 'h2-blue', 'head-blue') and c in T: hold(w, 'blue-under', v, x)
             elif c == 'band': hold(w, 'footer-above', v, x)
+            
+        for v, x in o['para']: hold(w, 'paragraphs', v, x)
         for v, x in o['line']: hold(w, 'red-line', v, x)
         for hs, lv, x in o['beside']:
             if w >= 1024:
