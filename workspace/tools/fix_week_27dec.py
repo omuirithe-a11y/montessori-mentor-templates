@@ -8,6 +8,9 @@ T = {'english-resources-2': ['The Alphabetic Principle: Linking', 'The Alphabeti
      'english-resources-5': ['All About the Pink Series'], 'english-resources-6': ['Biological and Psychology Bene', 'What Learning Cursive Does for'],
      'the-montessori-materials-sourcing': ['Early Childhood materials list', 'Elementary materials list', 'Secondary materials list']}
 C = {
+ # 27 Dec 09:04 "don't align with the red company name, align with the first line of text instead" (was -20.7, level with the name)
+ # 27 Dec 09:03 "make all the logos 50 and don't magnify them"
+ 'the-montessori-materials-sourcing': '@media (max-width:999px){html body main .mm-pink{display:none !important}}@media (min-width:1000px){html body main .mm-pinkrow,html body main .mm-pinkrow + .mm-dots{display:none !important}html body main .mm-float.mm-pink{margin:7px max(0px,calc((100% - 1015px) / 2)) 0 0 !important;padding:0 !important}html body main .mm-float.mm-pink .pim{height:min(150px,calc((100vw - 760px) * .37)) !important}}@media (min-width:641px){html body main .mm-float.mm-cat200{margin:84px max(0px,calc((100% - 510px) / 2)) 0 24px !important;padding:0 !important}html body main#content .mm-float.mm-cat200:has(img) .pim.pim{height:200px !important;max-height:none !important}}@media (min-width:641px){html body main .mm-float.mm-logo,html body main .mm-float.mm-logo:is(.mm-two,.mm-two *){margin-top:16.5px !important}}html body main .mm-float.mm-logo .pim{height:50px !important;max-height:50px !important;width:auto !important;cursor:default !important;pointer-events:none !important}html body main .mm-float.mm-logo .pim img{cursor:default !important}',
  'the-history-of-education': '@media (min-width:641px){html body .hero h1{font-size:40px !important;font-weight:400 !important}}',
  'active-learning': '@media (min-width:641px){html body main ol>li{padding-left:30px !important}}',
  'the-montessori-materials': '@media (min-width:641px){html body main ol>li{padding-left:30px !important}}',
@@ -19,6 +22,11 @@ if(innerWidth>640){var rows=[].slice.call(document.querySelectorAll('main .mm-ro
 G.forEach(function(g){if(g.length<2)return;var d=g.map(function(r){var p=[].slice.call(r.querySelectorAll('.pim')),s=0;p.forEach(function(x){s+=x.getBoundingClientRect().width});return {r:r,s:s,n:p.length,b:parseFloat(r.style.gap)||38.4}}),C=g[0].parentElement.getBoundingClientRect().width,W=0;
 d.forEach(function(x){W=Math.max(W,x.s+(x.n-1)*x.b)});W=Math.min(W,C);d.forEach(function(x){x.r.dataset.edge=++id;out+='html body main .mm-row[data-edge="'+id+'"]{column-gap:'+((W-x.s)/(x.n-1)).toFixed(2)+'px !important}'})})}
 if(st.textContent!==out)st.textContent=out}var n=0,t=setInterval(function(){go();if(++n>40)clearInterval(t)},300);addEventListener('load',go);addEventListener('resize',function(){[50,400,1200,3000].forEach(function(m){setTimeout(go,m)})})})();</script>'''
+# an image that hangs below the last line of its text is raised until its bottom is level with that line, as far as the text above it allows (his words 27 Dec 08:58 "images can't align like this")
+LIFT = '''<script id="mm-lift">(function(){var N=NAMES,V={},ST=document.createElement('style');document.head.appendChild(ST);function put(){ST.textContent='@media (min-width:641px){'+N.map(function(k){return 'html body main .mm-float:has(img[src*="'+k+'"]){margin-top:'+(V[k]||0)+'px !important}'}).join('')+'}'}function go(){N.forEach(function(k){var im=document.querySelector('main img[src*="'+k+'"]');if(!im)return;var f=im.closest('.mm-float'),p=f.querySelector('.pim');if(innerWidth<=640||getComputedStyle(f).cssFloat==='none')return;var cur=V[k]||0;
+var q=p.getBoundingClientRect(),cv=document.createElement('canvas').getContext('2d'),w=document.createTreeWalker(document.querySelector('main'),4),n,lb=-1e9,ab=-1e9;while(n=w.nextNode()){var e=n.parentElement;if(!n.data.trim()||e.closest('figure,script,style,.toc,a.pdf'))continue;var r=document.createRange(),s=getComputedStyle(e);r.selectNodeContents(n);cv.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var d=cv.measureText('H').fontBoundingBoxDescent;
+[].forEach.call(r.getClientRects(),function(z){if(z.width<2)return;if(f.closest('.res-entry').contains(e)){lb=Math.max(lb,z.bottom-d)}if(z.right>q.left-24&&z.left<q.right&&(f.compareDocumentPosition(n)&2))ab=Math.max(ab,z.bottom-d)})}
+var up=Math.min(q.bottom-lb,q.top-ab-25);var m=Math.min(0,cur-up);if(lb>-1e8&&Math.abs(m-cur)>1){V[k]=+m.toFixed(1);put()}var d=f.closest('.res-entry').nextElementSibling;if(d&&d.matches('.beige-rule')){var e=d.getBoundingClientRect().top-Math.max(lb,p.getBoundingClientRect().bottom)-40;if(Math.abs(e)>1)d.style.setProperty('margin-top',(parseFloat(getComputedStyle(d).marginTop)-e).toFixed(1)+'px','important')}})}var n=0,t=setInterval(function(){go();if(++n>45)clearInterval(t)},400);addEventListener('load',go);addEventListener('resize',function(){[60,500,1500].forEach(function(m){setTimeout(go,m)})})})();</script>'''
 def css(p):
     c = C.get(p, '')
     if p in R: c += 'html body main section > h2.mm-hc-00B050,html body main h2.mm-hc-00B050{font-size:18px !important}'
@@ -49,9 +57,48 @@ def run(p, s):
         a = '<p>The second school I taught at in Beijing'; assert s.count(a) == 1; s = s.replace(a, a.replace('<p>', '<p data-gap="40">'))
         # 27 Dec 08:44 "in rows of photos like these examples, align the edges": rows that stand directly under each other take the width of the widest, by their gaps
         s = s.replace('</body>', EDGES + '</body>', 1)
+    if p == 'the-montessori-materials-sourcing':   # 27 Dec 09:01 "Title: change to  Montessori Materials - Sourcing"
+        s, n = re.subn(r'(<h1[^>]*>(?:<span[^>]*>)?)The Montessori Materials Sourcing', r'\g<1>Montessori Materials - Sourcing', s); assert n == 1
+        # 27 Dec 09:05 "move those two images so they fill that space to the right" (Pink Montessori's two, beside the price list; under 1000 wide there is no such space and they stay below)
+        m = re.search(r'<div class="mm-row"><div class="mm-imgs">((?:(?!</div></div>).)*018-480.*?019-480.*?</figure>)</div></div>', s, re.S); fl = '<div class="mm-float mm-two mm-pink mm-fitlines"><div class="mm-imgs">' + m.group(1).replace('--wh:150', '--wh:PINK') + '</div></div>'
+        s = s[:m.start()] + m.group(0).replace('class="mm-row"', 'class="mm-row mm-pinkrow"', 1) + s[m.end():]
+        b = '<div class="res-entry"><h3 class="material-name res-src"><a href="'; i = s.index('Absorbent Minds Montessori</a></h3>'); j = s.rindex(b, 0, i) + len('<div class="res-entry">'); k = s.index('</h3>', i) + 5; s = s[:k] + fl.replace('PINK', '150') + s[k:]
+        a = 'data-gap="none" id="catalogues-of-montessori-materials"'; assert s.count(a) == 1; i = s.index('</h2>', s.index(a)) + 5
+        s = s[:i] + '<script>(function(){var h=document.getElementById("catalogues-of-montessori-materials");function g(){h.setAttribute("data-gap",innerWidth>=1000?"60":"none")}g();addEventListener("resize",g,true)})();</script>' + s[i:]
+        # 27 Dec 09:06 "centre that image on the space and make it 200" (the old catalogue beside the list of catalogues)
+        s, n = re.subn(r'<div class="mm-float">(<div class="mm-imgs"><figure[^>]*><div class="pim"[^>]*><img[^>]*021-480)', r'<div class="mm-float mm-cat200 mm-fitlines">\g<1>', s); assert n == 1
+        assert s.count('Chicagoland area') == 1; s = s.replace('Chicagoland area', 'Chicago area')   # 27 Dec 09:02
+        s = re.sub(r'<title>The Montessori Materials Sourcing', '<title>Montessori Materials - Sourcing', s)
+    if p == 'english-resources-5':   # 27 Dec 09:25 "make all those images 80" (all 19 images beside text)
+        # 27 Dec 09:26 "fix the spacing under that bold heading. it's much too big": as between the lines of text
+        o = '<strong>30th Anniversary e-Book</strong></p><p class="res-desc" data-gap="41">'; assert s.count(o) == 1; s = s.replace(o, o.replace('41', '25'))
+        s = s.replace('</head>', '<style id="mm-img80">@media (min-width:641px){html body main#content .mm-float.mm-float .pim.pim,html body main .mm-float.mm-float .pim.pim.pim{height:80px !important;width:auto !important;max-height:none !important}}</style></head>', 1)
+    if p == 'english-resources-2':
+        # 27 Dec 09:15 "centre the image on the space." (the languages poster: midway between the text on its left and the column's edge, and between the lines above and below; from 900 wide)
+        o = "b=dn.querySelector('h3');var im=f.querySelector('.pim');"; assert s.count(o) == 1
+        s = s.replace(o, """W=innerWidth>=900,b=(W&&dn.querySelector('p.res-desc'))||dn.querySelector('h3');var im=f.querySelector('.pim');
+f.style.removeProperty('margin-right');if(W){var R=0,c=e.getBoundingClientRect().right;[e,e.nextElementSibling].forEach(function(x){[].forEach.call(x.querySelectorAll('h3,.res-item,p'),function(y){lines(y).forEach(function(q){R=Math.max(R,q.right)})})});
+var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty('margin-right',fr.toFixed(1)+'px','important')}""")
+        # 27 Dec 09:18 "make Phonological Awareness red make Phonemic Awareness green make Phonics orange" (the table's three headings)
+        o = '<th>Phonological Awareness</th><th>Phonemic Awareness</th><th>Phonics</th>'; assert s.count(o) == 1; s = s.replace(o, o.replace('<th>Phonological', '<th class="mm-th1">Phonological').replace('<th>Phonemic', '<th class="mm-th2">Phonemic').replace('<th>Phonics', '<th class="mm-th3">Phonics'))
+        s = s.replace('</head>', '<style id="mm-th3col">' + ''.join('html body main .mm-table th.mm-th%d{color:%s !important}' % x for x in ((1, '#EE0000'), (2, '#00B050'), (3, '#E46C0A'))) + '</style></head>', 1)
+        # 27 Dec 09:19 "repeat those colours when those terms as used as category headings below"
+        for o, k in (('<h2 data-gap="65.7">Phonological Awareness</h2>', 'mm-h1c'), ('<h2>Phonemic Awareness</h2>', 'mm-h2c'), ('<h2>Phonics</h2>', 'mm-h3c')): assert s.count(o) == 1; s = s.replace(o, o.replace('<h2', '<h2 class="%s"' % k + ('' if 'data-gap' in o else ' data-gap="40"')))
+        s = s.replace('<style id="mm-th3col">', '<style id="mm-th3col">html body main .section h2.mm-h1c{color:#EE0000 !important}html body main .section h2.mm-h2c{color:#00B050 !important}html body main .section h2.mm-h3c{color:#E46C0A !important}', 1)
+        # 27 Dec 09:20 "the line spacing seems wrong in this whole section": lists and following paragraphs stood 39 apart, the lines of text 25; now all 25
+        i = s.index('Phonological Awareness</h2>'); j = s.index('id="resources"', i); b = s[i:j]
+        b = re.sub(r'(</p>\s*)<p(?=[ >])(?![^>]*data-gap)(?!>\s*<strong>)', r'\g<1><p data-gap="25"', b); s = s[:i] + b + s[j:]
+        # 27 Dec 09:17 "change the APLC so it's not in red"
+        o = '<span class="mm-hc-EE0000">APLC</span> also'; assert s.count(o) == 1; s = s.replace(o, 'APLC also')
+    if p == 'the-montessori-materials-resources':   # 27 Dec 09:01 "and change The Montessori Materials Resources to Montessori Materials - Resources"
+        s, n = re.subn(r'(<h1[^>]*>(?:<span[^>]*>)?)The Montessori Materials Resources', r'\g<1>Montessori Materials - Resources', s); assert n == 1; s = re.sub(r'<title>The Montessori Materials Resources', '<title>Montessori Materials - Resources', s)
+        s, n = re.subn(r'<div class="mm-float">(<div class="mm-imgs"><figure[^>]*><div class="pim"[^>]*><img[^>]*003-480)', r'<div class="mm-float mm-fitlines">\g<1>', s); assert n == 1   # mm-fitlines: the template's script leaves it alone
+        a = '<p class="res-desc">By Katrina Myers'; assert s.count(a) == 1; s = s.replace(a, '<p class="res-desc mm-beside003">By Katrina Myers')   # room beside the raised image on tablets
+        s = s.replace('</head>', '<style>@media (min-width:641px) and (max-width:1100px){html body main .mm-beside003{padding-right:112px !important}}</style></head>', 1)
+        s = s.replace('</body>', LIFT.replace('NAMES', '["003-480"]') + '</body>', 1)
     c = css(p); return s.replace('</head>', '<style id="mm-27dec">' + c + '</style></head>', 1) if c else s
 if __name__ == '__main__':
     for p in sorted(os.listdir(A)):
         s = open(f'{A}/{p}/index.html', encoding='utf-8', newline='').read()
-        if not (css(p) or p in T): continue
+        if not (css(p) or p in T or p == 'the-montessori-materials-resources'): continue
         s = run(p, s); os.makedirs(f'{B}/{p}', exist_ok=True); open(f'{B}/{p}/index.html', 'w', encoding='utf-8', newline='').write(s); print(p)

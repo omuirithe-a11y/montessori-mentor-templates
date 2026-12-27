@@ -24,3 +24,11 @@ When he has uploaded: compare each live index.html with the zips, look at each p
 - 08:41 "how will you guarantee that ALL numbers are implemented in ALL pages from now on?" - promised: one list of every number, one program that measures all of them on every page, previews blocked when one is wrong, all finished pages measured again when a number is set, the program tested by breaking pages on purpose.
 - The Outdoor Environment: 08:44 "in rows of photos like these examples, align the edges" (rows that stand directly under each other take the width of the widest, by their gaps); 08:45 "delete this photo" (040, two children at a raised bed); 08:50 "no furtehr edits". Preview updated 1798336119-633a.
 - The History of Education: 08:53 "move this image up, even if it breaks the line of the text above it, because this gap has to be clsoed" (Philosophical Foundations cover beside the entry above; phones: with its own book); 08:53 "no furtehr edits".
+
+## 27 Dec, 08:57-09:27 (his words; all in tools/fix_week_27dec.py)
+- 2.5.2: 08:58 "images can't align like this" (image 003 raised, last line level); 09:01 title "Montessori Materials - Resources". No further edits (09:00).
+- 2.5.3: 09:01 title "Montessori Materials - Sourcing"; 09:02 "Chicago area"; 09:03 "make all the logos 50 and don't magnify them."; 09:04 logos level with the first line of text; 09:05 "move those two images so they fill that space to the right"; 09:06 "centre that image on the space and make it 200". No further edits.
+- English Resources 1: 09:13 "no edits to that page".
+- English Resources 2: 09:15 "centre the image on the space."; 09:17 APLC not red; 09:18 Phonological Awareness red, Phonemic Awareness green, Phonics orange (#E46C0A) in the table, 09:19 and as headings below; 09:20 "the line spacing seems wrong in this whole section" (lists and following paragraphs 25, were 39); 09:21 more space between the blue lines and above Word Reading and Spelling Assessment (40). No further edits (09:22).
+- English Resources 5: 09:25 "make all those images 80"; 09:26 "fix the spacing under that bold heading" (30th Anniversary e-Book, 25). Then "next url".
+- 09:22-09:23: copy protection was still on in the English Resources 5 preview, "ridiculous that I have to ask". Every preview link: protection off and checked BEFORE it is sent.
