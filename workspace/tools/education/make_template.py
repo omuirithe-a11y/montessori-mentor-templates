@@ -14,7 +14,7 @@ b = rd(os.path.join(R, 'workspace', 'tools', 'build_page.py'))
 badge = ''.join(eval('(' + re.search(r"css_ = \(('html body main p\.mm-pdfline.*?)\)\n", b, re.S).group(1) + ')'))
 turn = rd(os.path.join(D, 'turn.html')).strip()
 i = t.rindex('</head>'); t = t[:i] + '<style id="mm-pdfline">' + badge + '</style></head>' + t[i + 7:]
-end = turn + '<style id="mm-education">\n' + rd(os.path.join(D, 'look.css')) + '</style><script id="mm-one-spacing">\n' + rd(os.path.join(D, 'spacing.js')) + '</script><script id="mm-title-fit">\n' + rd(os.path.join(D, 'title.js')) + '</script>' + rd(os.path.join(R, 'workspace', 'tools', 'pages', 'pdf-column.html')).strip()
+end = turn + '<style id="mm-education">\n' + rd(os.path.join(D, 'look.css')) + '</style><script id="mm-one-spacing">\n' + rd(os.path.join(D, 'spacing.js')) + '</script><script id="mm-title-fit">\n' + rd(os.path.join(D, 'title.js')) + '</script>' + '<style id="mm-r150-css"></style><script id="mm-r150">\n' + rd(os.path.join(D, 'rows.js')) + '</script>' + rd(os.path.join(R, 'workspace', 'tools', 'pages', 'pdf-column.html')).strip()
 t = re.sub(r'<script id="mm-one-spacing">.*?</script>\n?', '', t, flags=re.S)   # 27 Dec 2026: the essay template has its own spacing script now; Education keeps its own below
 i = t.rindex('</body>'); t = t[:i] + end + '</body>' + t[i + 7:]
 o = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'Education Code Template.html')

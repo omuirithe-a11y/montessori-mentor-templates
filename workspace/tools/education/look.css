@@ -14,3 +14,5 @@ html body main .mm-fspacer:has(+ .mm-endline){height:0 !important}
 /* three PDF badges on one line: each 24 after what stands before it */
 html body main p.mm-pdfline .mm-bj{white-space:nowrap}
 html body main p.mm-pdfline .mm-bj > a.pdf{margin-left:24px !important}
+/* numbered lists: the text 30 from the margin (20, 22 Oct), as on the finished pages of 27 Dec */
+@media (min-width:641px){html:not(#mm-u):not(#mm-v) body main ol>li{padding-left:30px !important}}

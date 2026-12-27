@@ -1,0 +1,14 @@
+# 7.4 John Locke - his words, and the decisions made while building
+- 27 Dec 2026 19:30 "John Locke is next". 19:41 "yes" to "Can you confirm that no faces need to be blurred on 7.4 John Locke?" (pages/john-locke-noblur.json).
+- Rebuild in a new chat: Word 1eNsGLk6CXjiULPgzfPjyn9_P9STtO-uq (ba7dfe19) and PDF 1JnFC591fbIxh7k7UPy4XoOiVMZwghWUc (5ff8f0de) into /home/claude/jl/src as 7.4.docx and 7.4.pdf; /home/claude/jl/menu-ref.html = pages/final-27dec/comenius.html.gz with John Locke linked to /john-locke/. Then bash pages/john-locke.build.sh bN.
+- Folder john-locke. Title by his pattern of 25 Dec 21:50: "John Locke - / A Foundation for Modern Pedagogy" (Word: "John Locke on Education: A Foundation for Modern Pedagogy").
+- Three headings are orange in Word (Early Life and Influences; Early Career and Intellectual Development; Political Exile and Major Works): black on the page, by his rule that orange shows as black; spaced as the blue ones.
+- Two oval portraits (images 7 and 9): the white round them takes the page colour (his rule).
+- The epitaph is one quotation, as in Word.
+- Typos: the list FIX in pages/john-locke.py. The quotation in The Role of Reason and Discipline was miscopied in Word ("that what you, and useful and necessary for you do is reasonable in them"): put right from the book, Sec. 81.
+- Link changed: Shaftesbury's portrait, National Portrait Gallery (page not found) -> the same portrait, NPG 3893, https://www.npg.org.uk/collections/search/portrait/mw05714/Anthony-Ashley-Cooper-1st-Earl-of-Shaftesbury
+- Links that refuse the workspace, opened in the cloud browser 27 Dec, each on the right page: worldhistory.org Robert Boyle; Wellcome sm4b7a4m; Look and Learn (4); NPG mw03964 and mw05714.
+- To ask him: "when Locke was aged 54": he was born on 29 August 1632, so in 1689 he was 57 (56 until 29 August). Also "There is frequently more to be learn'd ..." has Sec. 121 in Word; in the Standard Ebooks edition it stands at the end of Sec. 120.
+- Education template, 27 Dec: the finished pages' row script (rows 150 high; whole row shrinks to fit at 641-830) and numbered lists at 30 were not in it; now they are (tools/education/rows.js, look.css).
+- 27 Dec 20:02: preview (build b4) https://claude.ai/artifact/AxiGcRZueWiHytv7o21qYM (slug 50a9969b-56a7-49e6-ad52-b53bfc575aaa; files /home/claude/jl/build/b4/preview). check_pages.py: no faults at five widths. One agent checked b3: one fault (a numbered line 4.5 too close on phones), corrected in the template and measured; small marks made alike.
+- ASKED HIM 27 Dec 20:05, waiting for his answer: correct four facts? (1) aged 54 -> 57; (2) "Locke followed him into exile" -> in 1683 (Aldrich; Shaftesbury fled 1682, died January 1683); (3) the 1684 request for advice came from Edward and Mary Clarke about their son, not Shaftesbury's grandson (Aldrich, his own Resources link); (4) sources of two quotations: "p. 10" -> Sec. 1, "Sec. 121" -> Sec. 120.
