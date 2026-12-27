@@ -16,3 +16,8 @@ Deleted 8 Nov 06:43 (owner: items suggested during The English Curriculum build)
 ## 27 Dec 2026, 10:52 (Essay) and 10:14 (all three)
 - His words, 10:52: "Put the essay pages' spacing script into the Essay Code Template, with your current numbers, for every new essay page at every width." The script mm-one-spacing (from The Three-Hour Cycle) stands before mm-toc-gaps-js; it stands aside when a page brings its own. Tested at 1440, 768, 390: The Three-Hour Cycle and Essential Characteristics come out identical to their own scripts; The Montessori Materials differs only by its own exceptions (50 above blue 2-9, 20 under "Evolution"). A new essay page needs no script of its own.
 - All three: the 22/30 rules of 10:02 completed (table cells 22, short lines 22, entries 40 apart also where an entry opens with a blue title - 3 Nov 19:32).
+
+## 27 Dec 2026, 13:10: all live pages brought to the templates; one current menu
+- "add the changes that have been made to the different templates to each of the live pages so they are all up to date. and the menus on each page should be current and open all live pages." 60 pages live (27 Dec 13:15). tools/update_live.py (41 older pages; now_numbers.js holds the numbers on pages whose own scripts are older), tools/menu_current.py (one menu, 63 links: the 60 live and the three Montessori Materials pages; also in the three templates), tools/froebel.py (his 25 Dec 11:01).
+- Image sizes on older pages were not changed: they are not in the templates.
+- 13:23 "After all 60 pages have been updated to match the templates, have agents check each": seven agents, brief in /home/claude/review5/BRIEF.md.

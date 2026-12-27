@@ -197,10 +197,13 @@ var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty(
     s = __import__('under30').set30(s)   # 27 Dec 09:44 "make it 30 everywhere"
     s = __import__('lines22').set22(s)   # 27 Dec 10:02 "use 22 everywhere. and 30 between paragraphs"
     if p == 'english-resources-2':   # third round, 27 Dec 12:15: paragraphs of 80 letters or more
-        for a in ('Phonics always involves print', 'Phonemic awareness (sounds) must be developed', 'Phonemic awareness is the <em>specific'):
+        for a in ('Phonics always involves print', 'Phonemic awareness (sounds) must be developed', 'Phonemic awareness is the <em>specific', 'Phonics is teaching what those sounds'):
             o = '<p data-gap="22">' + a; assert s.count(o) == 1, a; s = s.replace(o, '<p data-gap="30">' + a)
+    if p == 'biography':   # the signature: in the middle on tablets too
+        s = s.replace('</head>', '<style>@media (min-width:641px) and (max-width:830px){html:not(#mm-1):not(#mm-2):not(#mm-3) body main#content .mm-row:has(img[src*="034-"]),html:not(#mm-1):not(#mm-2):not(#mm-3) body main#content .mm-row:has(img[src*="034-"]) .mm-imgs{justify-content:center !important;overflow:visible !important}}</style></head>', 1)
     if p == 'english-resources-3':   # the numbered list: 22 between its lines, 30 above and below
         i = s.index('A few other thoughts:</p><ol>'); j = s.index('</ol>', i); s = s[:i] + s[i:j].replace('</li><li>', '</li><li data-gap="22">').replace('<ol><li>', '<ol><li data-gap="30">') + s[j:]
+        s = s.replace('</head>', '<style>@media (min-width:641px){html body main .mm-float:has(img[src*="001-480"]){position:relative;top:4px}}</style></head>', 1)
         a = '<p>That’s what I do anyway'; assert s.count(a) == 1; s = s.replace(a, a.replace('<p>', '<p data-gap="30">'))
     if p == 'the-three-hour-cycle-resources':   # 27 Dec 09:38 "remove Uninterrupted from the title"
         assert s.count('The Uninterrupted Three-Hour Cycle Resources') == 2; s = s.replace('The Uninterrupted Three-Hour Cycle Resources', 'The Three-Hour Cycle Resources')
@@ -218,4 +221,5 @@ if __name__ == '__main__':
     for p in sorted(os.listdir(A)):
         s = open(f'{A}/{p}/index.html', encoding='utf-8', newline='').read()
         if not (True or css(p) or p in T or p == 'the-montessori-materials-resources' or 'class="toc-label"' in s): continue
-        s = run(p, s); os.makedirs(f'{B}/{p}', exist_ok=True); open(f'{B}/{p}/index.html', 'w', encoding='utf-8', newline='').write(s); print(p)
+        s = run(p, s); import menu_current, froebel; s = froebel.fix(menu_current.set_menu(s, p, menu_current.base(open(A + '/the-montessori-materials/index.html', encoding='utf-8').read())), p)   # 27 Dec 13:10 the current menu; Fröbel
+        os.makedirs(f'{B}/{p}', exist_ok=True); open(f'{B}/{p}/index.html', 'w', encoding='utf-8', newline='').write(s); print(p)
