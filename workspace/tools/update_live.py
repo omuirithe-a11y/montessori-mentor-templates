@@ -7,10 +7,25 @@ TPL = set('books-by-montessori books-of-interest picture-books resources website
 RES = set('culture-resources curriculum-scope-and-sequence-resources essential-elements-resources mathematics-resources practical-life-resources sensorial-resources the-role-of-the-adult-resources observations-for-teachers staff school-handbook beginning-of-the-year-for-teachers classroom-management'.split())
 CARD = {'home', 'play'}
 OWN = {'the-english-curriculum', 'the-prepared-environment'}
-TOP = ('html body .hero h1{font-weight:400 !important}html body .mc-band p,html body .mc-band p.mc-by{font-weight:400 !important}@media (min-width:641px){html body .toc-wrap{max-width:1220px;padding-left:var(--gutter,40px) !important;padding-right:var(--gutter,40px) !important}}html body main .mm-cbody > p,html body main .mm-cbody li{margin-top:0 !important;margin-bottom:0 !important}html body main .mm-cbody > .micro-label:not(:first-child){margin-top:18px !important;margin-bottom:0 !important}@media (max-width:640px){html body .toc .toc-grid{row-gap:0 !important}}'
-       + 'html body .site-foot .site-foot-in{padding-top:32px !important}')
+TOP = ('html body .hero h1{font-weight:400 !important}html body .mc-band p,html body .mc-band p.mc-by{font-weight:400 !important}@media (min-width:641px){html body .toc-wrap{max-width:1220px;padding-left:var(--gutter,40px) !important;padding-right:var(--gutter,40px) !important}}html:not(#mm-n1) body main#content .mm-albums-c .mm-cbody > p,html:not(#mm-n1) body main#content .mm-albums-c .mm-cbody li{margin-top:0 !important;margin-bottom:0 !important}html:not(#mm-n1) body main#content .mm-albums-c .mm-cbody > .micro-label:not(:first-child){margin-top:18px !important;margin-bottom:0 !important}@media (max-width:640px){html body .toc .toc-grid{row-gap:0 !important}}'
+       + '@media (min-width:641px){html body .site-foot .site-foot-in{padding-top:17.625px !important;padding-bottom:17.625px !important}}html body .site-name{font-weight:400 !important}html body main a.pdf{white-space:nowrap !important;flex:none !important}html body main .res-item > .res-title{min-width:0 !important;flex:0 1 auto !important}')
 BAND = '<p>“I obtained most surprising results through their application, but I must confess that,</p><p><span class="mm-l2">while my efforts showed themselves in the intellectual progress of my pupils, a peculiar form of exhaustion prostrated me.</span><br class="mm-br"> It was as if I gave to them some vital force from within me.”</p><p class="mc-by">- Maria Montessori.</p>'
-KEEP = {'why-this-website': {'Lynne Lawrence, Megan Tyne': 22}, 'the-prepared-environment': {'In Asia there are quite a few': 40, 'In Japan, Matsumoto': 30}}   # his 8 Nov 07:03
+KEEP = {'why-this-website': {'Lynne Lawrence, Megan Tyne': 22, 'Many Montessori organisations like': 40, 'I can’t help but feel': 40, "I can't help but feel": 40, 'Environments must have the full age range': 22, 'Includes one AMI trained teacher': 22},
+        'culture-resources': {'‘This article examines': 22, 'A Child-Directed Music Curriculum': 40, 'Bringing Art to the Elementary Classroom': 40},
+        'curriculum-scope-and-sequence-resources': dict.fromkeys(['Many Rivers', 'Magnolia', 'Houston Peace', 'Anchorage', 'OMS', 'Amherst', 'Alexander Graham Bell', 'International School of Billund'], 50),
+        'the-culture-curriculum': {'◦': 22, 'Put one flower into': 22},
+        'play-varieties-and-characteristics': {'This is the meaning of the wor': 20, 'Antonyms: Labour': 22},
+        'classroom-management': {'Right:': 30, 'Responsibility:': 22}, 'parent-resources': {'Independence': 22},
+        'mathematics-resources': {'For those who prefer to digest': 40}}
+EXTRA = {'play-varieties-and-characteristics': '@media (min-width:641px){html body main p:not(.mm-ctr):not(.mm-cap){text-align:justify}}',
+         'the-culture-curriculum': '@media (max-width:640px){html body main .mm-twocap span{display:block !important}}',
+         'the-practical-life-curriculum-2': 'html body main .mm-pdfin.mm-pdfflow{row-gap:24px !important}',
+         'the-mathematics-curriculum': 'html body main .mm-pdf-r figure.mm-cf > .mm-cap{white-space:normal !important;line-height:20px !important}',
+         'the-prepared-environment': '@media (max-width:640px){html body main figure:has(img[src*="020-480"]){margin-top:24px !important}}',
+         'the-english-curriculum': '@media (max-width:640px){html body main div > p.mm-hc-0445B3:first-child{border-top:26px solid transparent !important}html body main div > p.mm-hc-008F00:first-child,html body main div > p.mm-hc-00B050:first-child{border-top:20px solid transparent !important}}',
+         'the-story-of-san-lorenzo': 'html body main .mm-float figure.ph figcaption{display:block !important;text-align:center !important;width:0 !important;min-width:100% !important;position:static !important;transform:none !important}html body main .mm-cap-two span{display:block !important;text-align:center !important}@media (max-width:830px){html body main .mm-float figure.ph{width:max-content !important;margin-left:auto !important;margin-right:auto !important}}',
+         'a-montessori-journey': 'html body main hr.formula-divider{border:0 !important;height:2px !important;background:#D9C9AB !important}',
+         'mathematics-resources': '@media (min-width:641px) and (max-width:830px){html body main .mm-float:has(img[src*="003-480"]){float:none !important;margin:0 auto 24px !important}}@media (min-width:641px) and (max-width:900px){html body main .mm-tiles{flex-wrap:nowrap !important;gap:16px !important}html body main .mm-tiles img{width:calc((100% - 64px)/5) !important;height:auto !important;aspect-ratio:1}}@media (max-width:830px){html body main .mm-book{text-align:left !important}}'}
 def css(k):
     H = 'html:not(#mm-n1):not(#mm-n2):not(#mm-n3):not(#mm-n4):not(#mm-n5) body '
     f = lambda sel, d: ','.join(H + x for x in sel.split('|')) + '{' + d + '}'
@@ -26,6 +41,7 @@ def css(k):
             + f('main#content *:not(strong):not(b):not(td):not(th):not(.ref-label):not(strong *):not(b *):not(.micro-label):not(.micro-label *):not(.lbl-bold):not(.lbl-bold *)|.toc-wrap *|.mc-band *|.hero *', 'font-weight:400 !important') + '</style>')
 NAMES = {'marginTop': 'margin-top', 'marginBottom': 'margin-bottom', 'paddingTop': 'padding-top', 'paddingBottom': 'padding-bottom'}
 def through(s):
+    s = s.replace("setProperty('font-size','20px','important')", "setProperty('font-size',innerWidth>640?'18px':'17px','important')")
     # the older pages' scripts write style.marginTop=... directly, which nothing can stop; the same through setProperty, which mm-now-numbers can refuse
     def one(m):
         e = m.group(2); d = 0
@@ -47,7 +63,11 @@ def update(s, n, BASE):
     if 'id="mm-band"' not in s: s = s.replace('</head>', re.search(r'<style id="mm-band">.*?</style>', ess, re.S).group(0) + '</head>', 1)
     if ".mc-band .mm-l2'" not in s:
         i = ess.index(".mc-band .mm-l2'"); s = s.replace('</body>', ess[ess.rindex('<script', 0, i):ess.index('</script>', i) + 9] + '</body>', 1)
-    if n in CARD: return s
+    if not re.search(r'html body \.mc-band\s*\{background', s) and not re.search(r'(?<![\w.-])\.mc-band\s*\{background', s):   # pages that had no quotation in the footer: its blue band too
+        s = s.replace('<style id="mm-band">', '<style>html body .mc-band{background:#1E4D7B !important;padding:40px 40px 30px !important;text-align:center;margin-top:40px !important}html body .mc-band p{max-width:860px;margin:0 auto !important;font-size:18px !important;line-height:40px !important;font-style:italic !important;color:#fff !important;text-align:center !important;text-indent:0 !important;text-wrap:balance}html body .mc-band p.mc-by{margin-top:0 !important;font-style:normal !important;color:#DCE6F0 !important;letter-spacing:.04em}@media (max-width:640px){html body .mc-band{padding:40px 24px 30px !important}html body .mc-band p,html body .mc-band p.mc-by{font-size:17px !important;line-height:38px !important}}.mc-band ~ footer{margin-top:0 !important;border-top:0 !important}</style><style id="mm-band">', 1); print('band css', n)
+    if n in CARD: return s.replace('</head>', '<style>' + TOP + '</style></head>', 1)
+    s = s.replace('</head>', '<style>' + EXTRA.get(n, '') + '</style></head>', 1) if n in EXTRA else s
+    if n == 'sensorial-resources': s = s.replace('</a><span>Unabridged</span>', '</a> <span style="margin-left:24px">Unabridged</span>', 1)
     if n == 'books-of-interest':   # a book's title and author, then the text about it: lines of one entry (22), however long the title is
         s, k = re.subn(r'(<p class="res-desc)("[^>]*>(?:<a [^>]*>)?<em>(?:(?!</p>).)*?</p>\s*<p class="res-desc)(")', r'\1 mm-tlist\2 mm-tlist\3', s, flags=re.S); print('books', k)
     if n in TPL:   # as on this week's Resources pages: green headings 18, the title 400
@@ -57,11 +77,11 @@ def update(s, n, BASE):
         s = lines22.set22(open(b, encoding='utf-8', newline='').read())
         s = s.replace('g>30&&g<46', 'g>30&&g<40').replace('isNaN(g)||g<46', 'isNaN(g)||g<40')   # a 40 he asked for on the page stays (4 Nov 07:06 the authors, 25 Dec 07:40)
         if n == 'books-by-montessori':
-            for a, b2 in (('<p>By Silvana', '<p data-gap="40">By Silvana'),): assert s.count(a) == 1; s = s.replace(a, b2)
+            for a, b2 in (('<h2 class="mm-hc-EE0000" data-gap="40">The Montessori Foundation', '<h2 class="mm-hc-EE0000" data-gap="50">The Montessori Foundation'), ('<p>By Silvana', '<p data-gap="40">By Silvana'), ('<p>By Mario M. Montessori, S', '<p data-gap="40">By Mario M. Montessori, S'), ('<p>One of the first things I', '<p data-gap="22">One of the first things I')): assert s.count(a) == 1; s = s.replace(a, b2)
             s, k = re.subn(r'(\((?:1909|1936)\)</span>(?:(?!</div>).)*</div>(?:<div class="mm-float">(?:(?!<p).)*)?\s*<p class="res-desc)(")', r'\1 mm-tlist\2 data-gap="22"', s, flags=re.S); print('titles', k)
             s = s.replace('</head>', '<style>html body main #the-montessori-bibliography-online > h2{position:relative;top:5px}</style></head>', 1)
         if n == 'picture-books':
-            assert s.count('<p>Far left, from') == 1; s = s.replace('<p>Far left, from', '<p data-gap="40">Far left, from')
+            pass
         return s
     if n in OWN:   # built from the Essay template with his requests of 12 Nov in its own spacing script: the template's changes themselves, as on this week's essays
         import subprocess, tempfile
@@ -72,7 +92,7 @@ def update(s, n, BASE):
         i = s.index('>The Blue Series<', s.index('<main')); j = max(s.rindex('<p ', 0, i), s.rfind('<p>', 0, i), s.rfind('<div ', 0, i)); e = s.index('>', j)
         tag = s[j:e]; s = s[:j] + (tag.replace('class="', 'class="mm-clr ', 1) if 'class="' in tag else tag + ' class="mm-clr"') + s[e:]; s = s.replace('</head>', '<style>@media (min-width:641px){html body main p.mm-clr{clear:left !important}}</style></head>', 1)
     k = 'R' if n in RES else 'E'
-    j = open(HERE + '/now_numbers.js', encoding='utf-8').read().replace('@KIND@', k).replace('@KEEP@', __import__('json').dumps(KEEP.get(n, {}), ensure_ascii=False)).replace('@DOWN@', '1' if n == 'the-montessori-curriculum' else '0').replace('@PDFL@', '12' if n in ('why-this-website', 'essential-elements') else '0').replace('@LONG@', str({'staff': 150}.get(n, 80)))
+    j = open(HERE + '/now_numbers.js', encoding='utf-8').read().replace('@KIND@', k).replace('@KEEP@', __import__('json').dumps(KEEP.get(n, {}), ensure_ascii=False)).replace('@DOWN@', '1' if n == 'the-montessori-curriculum' else '0').replace('@PDFL@', '12' if n in ('why-this-website', 'essential-elements') else '40' if n == 'the-mathematics-curriculum' else '0').replace('@LONG@', str({'staff': 150}.get(n, 80)))
     s = through(s)
     s = re.sub(r'(<img\b[^>]*?\salt=")[^"]+(")', r'\1\2', s)   # his rule of 28 and 30 Oct: no image descriptions
     i = s.rindex('</head>'); s = s[:i] + css(k) + s[i:]
