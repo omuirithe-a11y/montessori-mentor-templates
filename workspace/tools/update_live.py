@@ -75,6 +75,9 @@ def update(s, n, BASE):
     if n == 'a-montessori-journey':   # his word of 27 Dec 15:33: a space between the years and the place
         s, k = re.subn(r'(<div class="sub-label lbl-blue"><span>[^<]*?)\s*</span><span>', r'\1</span> <span>', s); print('years', k)
     if n == 'the-sensorial-curriculum':
+        # 27 Dec, 18:38: the old scripts laid the whole page out again whenever some of its 209 images arrived; every image has a fixed box, so nothing needs it
+        s = s.replace('<head>', "<head><script>addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG')e.stopImmediatePropagation();},true);</script>", 1); assert "tagName==='IMG')e.stopImmediate" in s
+        k = "function run0(){[].forEach.call(document.querySelectorAll('main [data-gap]')"; assert s.count(k) == 1; s = s.replace(k, k.replace('{', '{return;', 1))   # the older spacing script: mm-now-numbers sets every one of these spaces, so its long search did nothing but hold the page up
         s, k = re.subn(r'<br/>(<strong>Other possible subsets)', r'<br/><span style="display:block;height:18px"></span>\1', s); print('subsets', k)
     if n == 'the-english-curriculum':   # phones: the columns stand under each other, so 40 above the title of the next one
         s = s.replace('</main>', '</main><script>(function(){function f(){[].forEach.call(document.querySelectorAll("main .mm-cols3 > div + div > p:first-child,main .mm-cols2 > div + div > p:first-child"),function(p){if(innerWidth<641)p.setAttribute("data-gap","40");else if(p.__g===undefined){p.__g=p.getAttribute("data-gap");}else if(p.__g===null)p.removeAttribute("data-gap");});}f();addEventListener("resize",f);})();</script>', 1)
@@ -108,6 +111,8 @@ def update(s, n, BASE):
         tag = s[j:e]; s = s[:j] + (tag.replace('class="', 'class="mm-clr ', 1) if 'class="' in tag else tag + ' class="mm-clr"') + s[e:]; s = s.replace('</head>', '<style>@media (min-width:641px){html body main p.mm-clr{clear:left !important}}</style></head>', 1)
     k = 'R' if n in RES else 'E'
     j = open(HERE + '/now_numbers.js', encoding='utf-8').read().replace('@KIND@', k).replace('@KEEP@', __import__('json').dumps(KEEP.get(n, {}), ensure_ascii=False)).replace('@DOWN@', '1' if n == 'the-montessori-curriculum' else '0').replace('@PDFL@', '12' if n in ('why-this-website', 'essential-elements', 'the-practical-life-curriculum-2') else '40' if n == 'the-mathematics-curriculum' else '0').replace('@LONG@', str({'staff': 150}.get(n, 80)))
+    if n == 'the-sensorial-curriculum':   # this page's own script centres the images beside their text; two scripts placing them never came to rest
+        k = "querySelectorAll('.mm-set,.mm-g2c')"; assert j.count(k) == 1; j = j.replace(k, "querySelectorAll('.mm-g2c')")
     s = through(s)
     s = re.sub(r'(<img\b[^>]*?\salt=")[^"]+(")', r'\1\2', s)   # his rule of 28 and 30 Oct: no image descriptions
     i = s.rindex('</head>'); s = s[:i] + css(k) + s[i:]
