@@ -1,0 +1,2 @@
+PASSED
+At 1440, 1024, 768, 641 and 390: list gaps 40; quotations and Crypt credit normal word spaces; cross gone from images/018; other gaps unchanged; three rows swiped, all 15 images stop in the middle. First report (build b4): four faults, all corrected in b6. Not looked at: the other album images, menus other than Education, links over the network.

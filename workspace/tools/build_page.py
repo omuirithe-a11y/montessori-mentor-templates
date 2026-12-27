@@ -1155,6 +1155,8 @@ def main():
             if deg: im = im.rotate(-deg, expand=True)
             report.append(('photo turned as in Word', name, '%g degrees' % deg))
         origs.append((k, name))
+        for l_, t_, r_, b_ in S.get('WIPE', {}).get(name, []):   # 27 Dec 2026 (7.5): a screenshot's stray mark on the white round a picture painted white (pixels of the Word image; the original keeps it)
+            im = im.copy(); im.paste((255, 255, 255), (l_, t_, r_, b_)); report.append(('photo', k, name + ' stray mark painted out'))
         # 22 Oct 2026 (preferences: "photos of objects on a white background have the white masked, always"; book covers and
         # pages keep their white): the white joined to the picture's edge painted the page colour (tools/mask_white.py,
         # from the records repository) for the photos the page settings name in MASK_WHITE; any other photo with a mostly

@@ -25,8 +25,7 @@ BAD=$(sha256sum -c FINGERPRINTS.txt 2>/dev/null | grep -vc ": OK"); BAD8=$(cd to
 cp FINGERPRINTS.txt "$M/"; cp tools/v8/FINGERPRINTS.txt "$M/tools/v8/"
 cd "$R" && git add -A && git commit -q -m "$MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01TK2yJvF3NhLKpn9GUhVUFc" || { echo "COMMIT FAILED: nothing to commit or commit refused"; exit 1; }
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" || { echo "COMMIT FAILED: nothing to commit or commit refused"; exit 1; }
 git push -q 2>&1 | tail -2
 L=$(git rev-parse HEAD); O=$(git ls-remote origin -h refs/heads/main | cut -f1)
 [ "$L" = "$O" ] && echo "PUSHED AND READ BACK: GitHub main = ${L:0:7}" || { echo "PUSH NOT CONFIRMED: local ${L:0:7}, GitHub ${O:0:7}"; exit 1; }
