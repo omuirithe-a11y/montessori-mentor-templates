@@ -25,6 +25,10 @@ FIX = [
  ('pure delight, which need in', 'pure delight, which I need in', 1), ('that one sees more at my age', 'that one sees no more at my age', 1),
  ('one- eyed', 'one-eyed', 1), ('Sinancourt', 'Senancour', 1),
  ('vulnerable-child child fallacy', 'vulnerable-child fallacy', 1), ('different from -and in many ways opposite to- that', 'different from - and in many ways opposite to - that', 1),
+ # facts, owner 27 Dec 2026 22:24 "correct facts 1,2,3,5, and 6. #4 use the section and page number"
+ ('the ages of 13 and 16 Rousseau', 'the ages of 13 and 15 Rousseau', 1), ('1728, at the age of 16', '1728, at the age of 15', 1),
+ ('Benjamin Franklin, Napoleon Bonaparte, Marie Antoinette', 'Benjamin Franklin, Marie Antoinette', 1),
+ ('a grateful nation\u201d. The inscription', 'a grateful nation\u201d. (Napoleon Bonaparte visited the empty tomb in 1800.) The inscription', 1),
  ('referencing Locks', 'referencing Locke', 1), ('where where', 'where', 1), ('Rousseau Transparency and', 'Rousseau: Transparency and', 1),
 ]
 INFED = 'https://markksmith.net/books/'   # infed.org was taken offline in 2026: its editor's page says so and leads to the saved articles
@@ -72,11 +76,11 @@ def POST_MAIN(main, s, report):
     p = one('blockquote p', 'Diderot:'); fill(p, '<span class="mm-lab">' + UP('Diderot:') + ' </span>\u201cHe who does not want to reason is a fanatic; he who cannot is a fool; he who dares not is a slave.\u201d')
     # sources on their own line, as Word prints them
     p = one('blockquote p', '"Dare I expound'); fill(p, '\u201cDare I expound the greatest, most important, and most useful rule in all of education? It is not to gain time but to lose it.\u201d'); p.insert_after(F('<cite>- Rousseau, <em>\u2018Emile\u2019</em>, Book II.</cite>')[0])
-    p = one('blockquote p', '\u201cDo not be afraid'); fill(p, '\u201cDo not be afraid to educate your women as women; teach them a woman\u2019s business, that they be modest, that they may know how to manage their house and look after their family.\u201d'); p.insert_after(F('<cite>- Rousseau, <em>\u2018Emile\u2019</em>, Book III.</cite>')[0])
+    p = one('blockquote p', '\u201cDo not be afraid'); fill(p, '\u201cDo not be afraid to educate your women as women; teach them a woman\u2019s business, that they be modest, that they may know how to manage their house and look after their family.\u201d'); p.insert_after(F('<cite>- Rousseau, <em>\u2018Emile\u2019</em>, Book V.</cite>')[0])
     for a_, b_ in (('\u201cWe know nothing', '\u201cWe know nothing'), ('\u201cIf ever a child', '\u201cIf ever a child')):
         p = one('blockquote p', a_); x = p.find_all(string=True)[-1]; t = re.sub(r'(\u2019\.|\.\u2019)\s*$', '.\u201d', str(x)); assert t != str(x); x.replace_with(t)
-    cs = {'- Rousseau, Confessions, Pg. 39': '- Rousseau, <em>\u2018Confessions\u2019</em>, Pg. 39.', '- Rousseau, Confessions, Book II': '- Rousseau, <em>\u2018Confessions\u2019</em>, Book II.', '- Rousseau, from his': '- Rousseau, from his Preface to <em>\u2018Emile, or Education\u2019</em>.',
-          '- \u2018Thoughts Concerning': '- <em>\u2018Thoughts Concerning Education\u2019</em>, Pg. 6. (1693)', '- Confessions, Book I': '- <em>\u2018Confessions\u2019</em>, Book I.', '- Rousseau, \u2018Confessions': '- Rousseau, <em>\u2018Confessions\u2019</em>, Pg. 66.'}
+    cs = {'- Rousseau, Confessions, Pg. 39': '- Rousseau, <em>\u2018Confessions\u2019</em>, Pg. 39.', '- Rousseau, Confessions, Book II': '- Rousseau, <em>\u2018Confessions\u2019</em>, Book VI.', '- Rousseau, from his': '- Rousseau, from his Preface to <em>\u2018Emile, or Education\u2019</em>.',
+          '- \u2018Thoughts Concerning': '- <em>\u2018Thoughts Concerning Education\u2019</em>, Sec. 40, Pg. 6. (1693)', '- Confessions, Book I': '- <em>\u2018Confessions\u2019</em>, Book I.', '- Rousseau, \u2018Confessions': '- Rousseau, <em>\u2018Confessions\u2019</em>, Pg. 66.'}
     for k in cs:
         c = [x for x in main.select('blockquote cite') if T(x).startswith(k) and not x.get('data-x')]; assert len(c) >= 1, k
         fill(c[0], cs[k]); c[0]['data-x'] = '1'
@@ -94,6 +98,7 @@ def POST_MAIN(main, s, report):
         m = re.match(r'^(.*?)\s*- \u2018(The Social Contract|Confessions),\u2019 (Pg\. \d+)\.?$', T(p))
         if not m: assert T(p) == 'On teaching music', T(p); continue
         fill(p, '<em>%s</em> ' % esc(re.sub(r'([a-z])$', r'\1.', m[1])) + NW('- \u2018%s\u2019,' % m[2]) + ' ' + NW(m[3] + '.'))
+    p = one('p', 'I have never believed', sec); L = p.select('.mm-wordrun'); assert len(L) == 2 and T(L[1]) == 'Pg. 67.'; L[0].string = '- \u2018Reveries of the Solitary Walker\u2019,'; L[1].string = 'Sixth Walk.'
     for st, src in (('\u201cRousseau was unhappy', 'Stendhal.'), ('\u201cThe eloquent', 'Casanova.'), ('\u201cHe is a Composition', 'David Hume.')):
         p = one('blockquote p', st); fill(p, esc(re.sub(r'\s*- (Stendhal|Casanova|David Hume)\.?$', '', T(p))) + ' ' + NW('- ' + src))
     # Note 2
