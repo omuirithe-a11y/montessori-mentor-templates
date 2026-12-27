@@ -162,6 +162,9 @@ var fr=(c-R-im.getBoundingClientRect().width)/2;if(R&&fr>20)f.style.setProperty(
     # checker C, 27 Dec 10:58
     s = s.replace('o.push([base-m.actualBoundingBoxAscent,base+m.actualBoundingBoxDescent]);}', 'o.push([base-m.actualBoundingBoxAscent,base]);}')   # dividers are measured from the line of text, as his 40 is; the tails of letters made two scripts disagree by 6
     # second round of agents, 27 Dec 11:40
+    if p == 'biography':   # 27 Dec 14:23 "yes": the quotation that is on the live page and not in his Word file
+        a = 'Montessori felt differently,</p>'; assert s.count(a) == 1
+        s = s.replace(a, 'Montessori felt differently, “I had a strange feeling which made me announce emphatically that here was the opening of an undertaking of which the whole world would one day speak.”</p>')
     # third round, 27 Dec 12:15
     if p in ('biography', 'the-three-hour-cycle'):
         s = s.replace('</head>', '<style>@media (min-width:641px){html:not(#mm-1):not(#mm-2) body main#content p.mm-pdfline{text-align:justify !important}}</style></head>', 1)

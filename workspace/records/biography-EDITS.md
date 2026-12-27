@@ -18,3 +18,5 @@ the images like every other caption on the page.
    Captions are italic, as in her Word file and PDF. The one caption her PDF does not draw is left off the page.
 
 6. 27 Dec 08:56 - images beside the text: "no, keep them at 150 and record this in the project files". 150 on this page, not the 120 of 7 November. Don't change it.
+
+7. 27 Dec 14:23 - "yes": the quotation "I had a strange feeling ... one day speak." put back after "Montessori felt differently," (it is on the live page, not in his Word file).

@@ -6,16 +6,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = set('books-by-montessori books-of-interest picture-books resources websites'.split())     # built from the present Resources template
 RES = set('culture-resources curriculum-scope-and-sequence-resources essential-elements-resources mathematics-resources practical-life-resources sensorial-resources the-role-of-the-adult-resources observations-for-teachers staff school-handbook beginning-of-the-year-for-teachers classroom-management'.split())
 CARD = {'home', 'play'}
+OWN = {'the-english-curriculum', 'the-prepared-environment'}
+TOP = ('html body .hero h1{font-weight:400 !important}html body .mc-band p,html body .mc-band p.mc-by{font-weight:400 !important}@media (min-width:641px){html body .toc-wrap{max-width:1220px;padding-left:var(--gutter,40px) !important;padding-right:var(--gutter,40px) !important}}html body main .mm-cbody > p,html body main .mm-cbody li{margin-top:0 !important;margin-bottom:0 !important}html body main .mm-cbody > .micro-label:not(:first-child){margin-top:18px !important;margin-bottom:0 !important}@media (max-width:640px){html body .toc .toc-grid{row-gap:0 !important}}'
+       + 'html body .site-foot .site-foot-in{padding-top:32px !important}')
+BAND = '<p>“I obtained most surprising results through their application, but I must confess that,</p><p><span class="mm-l2">while my efforts showed themselves in the intellectual progress of my pupils, a peculiar form of exhaustion prostrated me.</span><br class="mm-br"> It was as if I gave to them some vital force from within me.”</p><p class="mc-by">- Maria Montessori.</p>'
+KEEP = {'why-this-website': {'Lynne Lawrence, Megan Tyne': 22}, 'the-prepared-environment': {'In Asia there are quite a few': 40, 'In Japan, Matsumoto': 30}}   # his 8 Nov 07:03
 def css(k):
-    H = 'html:not(#mm-n1):not(#mm-n2) body '
+    H = 'html:not(#mm-n1):not(#mm-n2):not(#mm-n3):not(#mm-n4):not(#mm-n5) body '
     f = lambda sel, d: ','.join(H + x for x in sel.split('|')) + '{' + d + '}'
-    TXT = 'main#content p:not(.mm-gl):not(.mm-cap):not(.mm-twocap)|main#content li|main#content .micro-label|main#content .sub-label|main#content .res-item|main#content .res-title|main#content h3|main#content h2|main#content h4|main#content table td|main#content table th'
+    TXT = 'main#content p:not(.mm-gl):not(.mm-cap):not(.mm-twocap)|main#content li|main#content .micro-label|main#content .sub-label|main#content .res-item|main#content .res-title|main#content h3|main#content h2|main#content h4|main#content table td|main#content table th|main#content .ref-label|main#content .ref-desc|main#content .mm-bda|main#content .mm-bda *|main#content .mm-lblrow|main#content #visual-list > div|main#content #visual-list > div *'
     def size(a, b, q, bandl, lab):
         return (f(TXT, 'font-size:%spx !important;line-height:%spx !important' % (a, b)) + f('main#content blockquote|main#content blockquote p|main#content blockquote cite|main#content blockquote span.mm-attr', 'font-size:%spx !important;line-height:%spx !important' % (a, q))
             + f('main#content figcaption|main#content .mm-cap', 'font-size:16px !important') + f('.mc-band p|.mc-band p.mc-by', 'font-size:%spx !important' % a) + f('.site-foot-in|.site-foot-in a|.site-foot-in span', 'font-size:15px !important')
             + f('.toc-wrap .toc-label', 'font-size:%spx !important' % lab) + f('.toc-wrap li|.toc-wrap a', 'font-size:%spx !important' % a))
     return ('<style id="mm-now-css">/* 27 Dec 2026, owner 13:10: the sizes and lines of the templates (18, 22 between lines, 20 in quotations, captions 16, footer 15; 400 unless marked bold) */'
             + '@media (min-width:641px){' + size(18, 34, 32, 40, 20 if k == 'R' else 18) + '}@media (max-width:640px){' + size(17, 33, 31, 36, 19 if k == 'R' else 18) + '}'
+            + f('main#content p *:not(a.pdf):not(sup):not(sub):not(.mm-cap)|main#content li *:not(a.pdf):not(sup):not(sub):not(.mm-cap)|main#content .sub-label *|main#content .micro-label *', 'font-size:inherit !important')
+            + '@media (min-width:641px){' + f('.hero h1', 'font-size:40px !important') + '}' + TOP
             + f('main#content *:not(strong):not(b):not(td):not(th):not(.ref-label):not(strong *):not(b *):not(.micro-label):not(.micro-label *):not(.lbl-bold):not(.lbl-bold *)|.toc-wrap *|.mc-band *|.hero *', 'font-weight:400 !important') + '</style>')
 NAMES = {'marginTop': 'margin-top', 'marginBottom': 'margin-bottom', 'paddingTop': 'padding-top', 'paddingBottom': 'padding-bottom'}
 def through(s):
@@ -33,15 +40,39 @@ def through(s):
 def update(s, n, BASE):
     s = froebel.fix(menu_current.set_menu(s, n, BASE), n)
     s = s.replace('https://montessoriworld.org/info/Margaret-Homfray.html', 'https://www.montessoriworld.org/about-montessoriworld')   # dead link found 25 Dec (The English Curriculum)
+    m = re.search(r'(<(aside|div) class="mc-band">)(.*?)(</\2>)', s, re.S)   # the footer quotation in his three lines (20 Oct), on every page
+    ess = open(HERE + '/../../Essay Code Template.html', encoding='utf-8').read()
+    if m: s = s[:m.start(3)] + BAND + s[m.end(3):]
+    else: s = s.replace('<footer class="site-foot"', '<aside class="mc-band">' + BAND + '</aside><footer class="site-foot"', 1)
+    if 'id="mm-band"' not in s: s = s.replace('</head>', re.search(r'<style id="mm-band">.*?</style>', ess, re.S).group(0) + '</head>', 1)
+    if ".mc-band .mm-l2'" not in s:
+        i = ess.index(".mc-band .mm-l2'"); s = s.replace('</body>', ess[ess.rindex('<script', 0, i):ess.index('</script>', i) + 9] + '</body>', 1)
     if n in CARD: return s
     if n == 'books-of-interest':   # a book's title and author, then the text about it: lines of one entry (22), however long the title is
         s, k = re.subn(r'(<p class="res-desc)("[^>]*>(?:<a [^>]*>)?<em>(?:(?!</p>).)*?</p>\s*<p class="res-desc)(")', r'\1 mm-tlist\2 mm-tlist\3', s, flags=re.S); print('books', k)
-    if n in TPL:
+    if n in TPL:   # as on this week's Resources pages: green headings 18, the title 400
+        s = s.replace('</head>', '<style id="mm-now-css">html body main section > h2.mm-hc-00B050,html body main h2.mm-hc-00B050{font-size:18px !important}@media (max-width:640px){html body main section > h2.mm-hc-00B050,html body main h2.mm-hc-00B050{font-size:17px !important}}html body .hero h1{font-weight:400 !important}</style></head>', 1)
         import subprocess, tempfile
         a, b = tempfile.mktemp(), tempfile.mktemp(); open(a, 'w', encoding='utf-8', newline='').write(under30.set30(s)); subprocess.run([sys.executable, HERE + '/toc40.py', 'res', a, b], check=True)
-        return lines22.set22(open(b, encoding='utf-8', newline='').read())
+        s = lines22.set22(open(b, encoding='utf-8', newline='').read())
+        s = s.replace('g>30&&g<46', 'g>30&&g<40').replace('isNaN(g)||g<46', 'isNaN(g)||g<40')   # a 40 he asked for on the page stays (4 Nov 07:06 the authors, 25 Dec 07:40)
+        if n == 'books-by-montessori':
+            for a, b2 in (('<p>By Silvana', '<p data-gap="40">By Silvana'),): assert s.count(a) == 1; s = s.replace(a, b2)
+            s, k = re.subn(r'(\((?:1909|1936)\)</span>(?:(?!</div>).)*</div>(?:<div class="mm-float">(?:(?!<p).)*)?\s*<p class="res-desc)(")', r'\1 mm-tlist\2 data-gap="22"', s, flags=re.S); print('titles', k)
+            s = s.replace('</head>', '<style>html body main #the-montessori-bibliography-online > h2{position:relative;top:5px}</style></head>', 1)
+        if n == 'picture-books':
+            assert s.count('<p>Far left, from') == 1; s = s.replace('<p>Far left, from', '<p data-gap="40">Far left, from')
+        return s
+    if n in OWN:   # built from the Essay template with his requests of 12 Nov in its own spacing script: the template's changes themselves, as on this week's essays
+        import subprocess, tempfile
+        a, b = tempfile.mktemp(), tempfile.mktemp(); open(a, 'w', encoding='utf-8', newline='').write(under30.set30(s)); subprocess.run([sys.executable, HERE + '/toc40.py', 'essay', a, b], check=True)
+        s = lines22.set22(open(b, encoding='utf-8', newline='').read())
+        return re.sub(r'(<img\b[^>]*?\salt=")[^"]+(")', r'\1\2', s).replace('</head>', '<style>' + TOP + '</style></head>', 1)
+    if n == 'the-montessori-curriculum':   # The Blue Series starts under the image of the Pink Series, not over it
+        i = s.index('>The Blue Series<', s.index('<main')); j = max(s.rindex('<p ', 0, i), s.rfind('<p>', 0, i), s.rfind('<div ', 0, i)); e = s.index('>', j)
+        tag = s[j:e]; s = s[:j] + (tag.replace('class="', 'class="mm-clr ', 1) if 'class="' in tag else tag + ' class="mm-clr"') + s[e:]; s = s.replace('</head>', '<style>@media (min-width:641px){html body main p.mm-clr{clear:left !important}}</style></head>', 1)
     k = 'R' if n in RES else 'E'
-    j = open(HERE + '/now_numbers.js', encoding='utf-8').read().replace('@KIND@', k).replace('@KEEP@', '{}').replace('@LONG@', str({'staff': 150}.get(n, 80)))
+    j = open(HERE + '/now_numbers.js', encoding='utf-8').read().replace('@KIND@', k).replace('@KEEP@', __import__('json').dumps(KEEP.get(n, {}), ensure_ascii=False)).replace('@DOWN@', '1' if n == 'the-montessori-curriculum' else '0').replace('@PDFL@', '12' if n in ('why-this-website', 'essential-elements') else '0').replace('@LONG@', str({'staff': 150}.get(n, 80)))
     s = through(s)
     s = re.sub(r'(<img\b[^>]*?\salt=")[^"]+(")', r'\1\2', s)   # his rule of 28 and 30 Oct: no image descriptions
     i = s.rindex('</head>'); s = s[:i] + css(k) + s[i:]
