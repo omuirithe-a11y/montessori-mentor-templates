@@ -1,0 +1,3 @@
+PASSED
+Agent review of build b5, 27 Dec 2026: text by program against the Word PDF, every screen at 1440, 1024, 768, 641, 390, all numbers, 18 images open and close, menu, six heroes. No faults.
+Not faults: "- Sec." parted from its number at 768/390; images without a clear credit: the two open books, the Two Treatises title page, the medal, Locke's residence, the church interior.

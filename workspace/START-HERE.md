@@ -10,7 +10,7 @@ The rules, on one page (his answer of 27 Dec 2026, 15:58: cut down at the end of
 - All 63 pages have the current numbers, one menu of 63 links, and Fröbel. The 41 older ones were measured at three widths with their images (no covered text, broken image, sideways scroll or large empty space). 
 - **All 63 pages are live and checked, 27 Dec 19:59** (uploaded by him, 19:45): every index.html identical to the file sent, all 4,385 images answer, all 63 menu links open. Hostinger compresses images, so a live image never has the size of the file sent. The old address /the-practical-life-curriculum-2/ sends visitors to the new one (uploaded and checked 20:03).
 - Open: School Handbook, the PDF of Austin Montessori School is dead (an expired Google address, also on the live page); no replacement found yet.
-- **7.4 John Locke:** preview with him since 27 Dec 20:02, https://claude.ai/artifact/AxiGcRZueWiHytv7o21qYM ; four facts corrected 20:10 (build b5), waiting for his edits (records/john-locke-EDITS.md). Then 7.5 J.J. Rousseau.
+- **7.4 John Locke:** preview with him since 27 Dec 20:02, https://claude.ai/artifact/AxiGcRZueWiHytv7o21qYM ; four facts corrected (build b5), passed by an agent 20:45, waiting for his edits (records/john-locke-EDITS.md). Then 7.5 J.J. Rousseau.
 - The finished pages (index.html, gzip) are in the repository: workspace/pages/final-27dec/<page>.html.gz. Start from these.
 
 ## 1. Start of each chat
@@ -29,9 +29,9 @@ Never use WebFetch or anything else that asks him for approval again and again. 
 1. Images with children: faces first, by claude/BLUR-METHOD-26-oct.md. Read it in full before starting.
 2. Build once from his Word file (Drive, tools/fetch_drive.py) and the right template: Essay, Education or Resources Code Template (`python3 tools/build_page.py`; command in workspace/pages/<page>.build.sh). The numbers, spacing and menu are already in the templates. Add no spacing script of its own.
 3. Check it yourself: words against the Word file, every link and where it lands, and `python3 workspace/tools/check_pages.py` with its images at 1440, 1024, 768, 641 and 390. Look at every picture it makes.
-4. One agent that did not make the page checks it once (workspace/tools/AGENTS-BRIEF.md). Correct what it finds. A second check covers only the places that changed.
-5. Send him the preview link, plain, on its own line. No copy protection in previews.
-6. Make each edit as he sends it. Write his words in workspace/records/<page>-EDITS.md. Check the changed places, update the preview.
+4. An agent that did not make the page reviews it at all five widths (workspace/tools/AGENTS-BRIEF.md). Correct what it finds, then an agent reviews the corrected version, until its report begins PASSED.
+5. **No link to him until an agent has reviewed and passed that exact version** (his words, 27 Dec 2026, 20:26: "in future do not send me any links to new pages until an agent has reviewed and passed them"). Record the report with `python3 workspace/tools/agent_pass.py record PAGE_DIR REPORT.txt`; `agent_pass.py check PAGE_DIR` must print AGENT PASS OK, then the link goes, plain, on its own line. No copy protection in previews.
+6. Make each edit as he sends it. Write his words in workspace/records/<page>-EDITS.md. Check the changed places, have an agent pass them, then update the preview.
 7. A rule or number he gives goes into the template at once, and into numbers.txt.
 8. **The upload file only when he says "prepare for hostinger".** Not at "no further edits", not at an approval. Don't mention it or ask. Then: workspace/pages/pe-final/make_final.py, copy protection on, the gate must pass, send the zip with the page's address.
 9. When he says it is uploaded: compare the live page with the zip, then send the original images.
@@ -42,7 +42,7 @@ New pages one at a time. The next is not started while he reviews one.
 Try it on 2 pages, check those at computer, tablet and phone width, then do the rest. The older live pages are made by workspace/tools/update_live.py, the 22 pages of late December by fix_week_27dec.py, the menu by menu_current.py (one menu, every page).
 
 ## 3b. Lessons not to repeat
-- **The order never changes:** (a) make the page; (b) run workspace/tools/check_pages.py on it, with its images; (c) look at every picture it makes; (d) correct everything; (e) run it again on what changed; (f) then one agent, once; (g) then he gets the link. The program costs almost nothing; six agent runs on 27 Dec cost about 1.4 million tokens and mostly found what the program finds.
+- **The order never changes:** (a) make the page; (b) run workspace/tools/check_pages.py on it, with its images; (c) look at every picture it makes; (d) correct everything; (e) run it again on what changed; (f) then an agent, again after corrections, until it says PASSED; (g) then he gets the link. The program costs almost nothing; six agent runs on 27 Dec cost about 1.4 million tokens and mostly found what the program finds.
 - **Never test a page without its images.** Download them first. An image sized by a script or by its file is not tested otherwise.
 - **A page that has passed is frozen.** If it, or a script or style it uses, changes afterwards, it has not passed any more: run the program on it again before saying so. (Culture Resources: an image was put over the text by a correction made after the page had passed.)
 - **Before sending only some of the images of a page, compare the files themselves with the live ones, not their names.** Biography (27 Dec): the live page was an older version, and the same numbers were different images. He found it by asking about the numbering.
