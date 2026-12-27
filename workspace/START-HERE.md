@@ -22,6 +22,8 @@ The website is montessorimentor.co.uk. The pages are built from the owner's Word
 **Never use the web-fetch tool (WebFetch), on any page, for any reason (24 Dec 2026, his words: "This has to fucking stop", "Asking a hundred fucking times for permissions when you could ask once").** It asks him for approval each time. Links are tested with curl in the workspace, then with a browser run in the workspace, then in the cloud browser. Enforced: tools/link_gate.py refuses a link confirmed with WebFetch on or after 24 Dec 2026.
 3. First reply: one line saying whether set-up passed, then the answer to his message. Don't send a list of files read, and don't send a report.
 
+**Next pages (his words, 27 Dec 2026, 16:32: "Leave those two pages for now. The next pages to build are in Education. Build those pages in order"):** the Education pages, in number order, one at a time (claude/education-plan.md). Mixed-Age Groups (2.4.1) and its Resources (2.4.2) are left for now: don't raise them.
+
 The references check belongs at the end of a chat, not here (section 8): it checks this file's own references, which only change when this file changes.
 
 ## 1c. Checking without wasting time or tokens (his words, 27 Dec 2026, 15:36: "to correct mistakes that have already been passed by you. this really is quite frustrating"; 15:40: "add this to the project notes")
