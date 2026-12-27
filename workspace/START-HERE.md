@@ -7,9 +7,10 @@ The rules, on one page (his answer of 27 Dec 2026, 15:58: cut down at the end of
 **Next pages (his words, 27 Dec 2026, 16:32: "Leave those two pages for now. The next pages to build are in Education. Build those pages in order"):** the Education pages, in number order, one at a time (claude/education-plan.md). Mixed-Age Groups (2.4.1) and its Resources (2.4.2) are left for now: don't raise them.
 
 ## State, 27 Dec 2026, 18:45
-- All 63 pages have the current numbers, one menu of 63 links, and Fröbel. The 41 older ones were measured at three widths with their images (no covered text, broken image, sideways scroll or large empty space). The week's 22 passed the agents before the menu and Fröbel were added. He has not yet seen or approved the final versions.
-- **Nothing is uploaded. No upload file, and no word about one, until he says "prepare for hostinger".** Every zip sent on or before 26 Dec is out of date. To make the files again: live pages into live27/, then `update_live.py live27 live28`; the week's pages with `fix_week_27dec.py in27 out27` (records/WEEK-CORRECTIONS-26dec.md says how). Copy protection must be on.
+- All 63 pages have the current numbers, one menu of 63 links, and Fröbel. The 41 older ones were measured at three widths with their images (no covered text, broken image, sideways scroll or large empty space). He has not yet seen or approved the final versions.
+- **Upload files sent 27 Dec 18:56, on his words 18:48 "i need the updated files for each page":** 1-pages-UPLOAD.zip (0a4657d1), 2-montessori-materials-3-pages-UPLOAD.zip (b4e925e9), 3-the-practical-life-curriculum-UPLOAD.zip (4e3c0106). Every earlier zip is out of date. When he says they are uploaded: compare every live index.html with the file in the zip, look whether every image loads, and that the 63 menu links open. The 22 pages of the week were opened once more with their images before sending: no faults.
 - The Practical Life Curriculum moves to /the-practical-life-curriculum/ (his words, 16:01): that folder complete with all its images, and a small page at the old -2 address that sends visitors on.
+- Open: School Handbook, the PDF of Austin Montessori School is dead (an expired Google address, also on the live page); no replacement found yet.
 - The finished pages (index.html, gzip) are in the repository: workspace/pages/final-27dec/<page>.html.gz. Start from these.
 
 ## 1. Start of each chat
