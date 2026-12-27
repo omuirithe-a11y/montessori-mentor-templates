@@ -13,3 +13,9 @@ How: tools/fix_week_26dec.py <live pages> <out>; words, links and images of the 
 Cause: no check measured from the bottom of the letters; the Resources template holds two scripts for the space above rows that disagree by 5 (data-above="35" gives 40). The template itself is not changed: that needs his yes.
 Now: row_space.py measures these figures on every preview (preview_looked.py refuses it otherwise); an exception needs a line in tools/allowed/<page>-measure.txt.
 When he has uploaded: compare each live index.html with the zips, look at each page.
+
+## 27 Dec, his review
+- 08:19 "take copy/paste protection off while I'm reviewing the pages": previews without it (/home/claude/pvw); the pages for upload keep it. Never put a protected page in a preview.
+- English Resources 3: divider above "Sourcing objects for The Sound Game"; the seven shop names 40 above (data-gap; was 25); "make this 150" (Evolution of the Alphabet); the leaf chart 71 -> 40 under the line above. "no further edits for this page" 08:24. The copy in corrected-pages-26-dec.zip is out of date.
+- English Resources 4: "no edits on this page" 08:26.
+- 08:16 "list the rules/numbers that haven't been used on all of those pages": the list was sent 08:3x; nothing on it changed yet.

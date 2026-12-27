@@ -42,3 +42,18 @@ c = open(f'{A}/comenius/index.html', encoding='utf-8', newline='').read()   # th
 st = re.search(r'<style id="mm-band">.*?</style>', c, re.S).group(0); js = [x for x in re.findall(r'<script[^>]*>.*?</script>', c, re.S) if ".mc-band .mm-l2'" in x]; assert len(js) == 1
 s = s.replace('</head>', st + '<style id="mm-hero-space">@media (min-width:641px){html body main > .section:first-child{padding-top:7px}}</style></head>', 1).replace('</body>', js[0] + '</body>')
 os.makedirs(f'{B}/{p}', exist_ok=True); open(f'{B}/{p}/index.html', 'w', encoding='utf-8', newline='').write(s); print(p)
+
+# 27 Dec 08:19, his words: "English Resources 3 - add a divider above sourcing objects for the sound game"
+f = f'{B}/english-resources-3/index.html'; s = open(f, encoding='utf-8', newline='').read()
+a = '<div class="res-entry"><h3 class="material-name res-src">Sourcing objects for The Sound Game</h3>'; assert s.count(a) == 1
+open(f, 'w', encoding='utf-8', newline='').write(s.replace(a, '<div class="beige-rule mm-org-rule"></div>' + a))
+# 27 Dec 08:22 "increase the spacing above each of these blue names" (the seven shops, 25 -> 40, his figure above blue titles); 08:23 "make this 150"
+# (Evolution of the Alphabet, was 120); 08:24 "reduce the space above this image" (the leaf chart: 71 -> 40 below the last line that stands over it)
+f = f'{B}/english-resources-3/index.html'; s = open(f, encoding='utf-8', newline='').read()
+assert s.count('<p class="res-desc mm-shop">') == 7
+s = s.replace('<p class="res-desc mm-shop">', '<p class="res-desc mm-shop" data-gap="40">')
+s = s.replace('</head>', '<style id="mm-edits-27dec">@media (min-width:641px){html body main #mm-namc.mm-float .mm-imgs .pim{height:150px !important;max-height:none !important;width:auto !important}}</style></head>', 1)
+# the chart keeps its bottom level with the last line (his 24 Dec 08:32); the title and the chart move up together
+a = "var gap=textBox(pv)[1]+30-f.querySelector('.pim').getBoundingClientRect().top;"; assert s.count(a) == 1
+s = s.replace(a, "var qi=f.querySelector('.pim').getBoundingClientRect(),rp=document.createRange(),pb=0,cc=document.createElement('canvas').getContext('2d'),sp=getComputedStyle(pv);cc.font=sp.fontWeight+' '+sp.fontSize+' '+sp.fontFamily;var ds=cc.measureText('H').fontBoundingBoxDescent;rp.selectNodeContents(pv);[].forEach.call(rp.getClientRects(),function(q){if(q.right>qi.left-24&&q.left<qi.right)pb=Math.max(pb,q.bottom-ds)});var gap=pb+40-qi.top;")
+open(f, 'w', encoding='utf-8', newline='').write(s)
