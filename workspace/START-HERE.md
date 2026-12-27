@@ -8,8 +8,7 @@ The rules, on one page (his answer of 27 Dec 2026, 15:58: cut down at the end of
 
 ## State, 27 Dec 2026, 19:59
 - All 63 pages have the current numbers, one menu of 63 links, and Fröbel. The 41 older ones were measured at three widths with their images (no covered text, broken image, sideways scroll or large empty space). 
-- **All 63 pages are live and checked, 27 Dec 19:59** (uploaded by him, 19:45): every index.html identical to the file sent, all 4,385 images answer, all 63 menu links open. Hostinger compresses images, so a live image never has the size of the file sent. Only the old address /the-practical-life-curriculum-2/ still shows the old page: a small file that sends visitors on was sent to him again (the-practical-life-curriculum-2-UPLOAD.zip); check it when he has uploaded it.
-- The Practical Life Curriculum moves to /the-practical-life-curriculum/ (his words, 16:01): that folder complete with all its images, and a small page at the old -2 address that sends visitors on.
+- **All 63 pages are live and checked, 27 Dec 19:59** (uploaded by him, 19:45): every index.html identical to the file sent, all 4,385 images answer, all 63 menu links open. Hostinger compresses images, so a live image never has the size of the file sent. The old address /the-practical-life-curriculum-2/ sends visitors to the new one (uploaded and checked 20:03).
 - Open: School Handbook, the PDF of Austin Montessori School is dead (an expired Google address, also on the live page); no replacement found yet.
 - The finished pages (index.html, gzip) are in the repository: workspace/pages/final-27dec/<page>.html.gz. Start from these.
 
