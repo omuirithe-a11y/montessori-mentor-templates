@@ -19,3 +19,4 @@
 - 27 Dec 20:48 "the agent doesn't need to review the changes": an agent passes a new page once, before its first link; his edits after that are checked by Claude only.
 - 27 Dec 20:49 "double the gaps between the first row of images" - done (build b7): 76.8, was 38.4; tablets 32, was 16, where there is room.
 - 27 Dec 20:51 "no further edits. after making those changes, prepare fro hostinger": john-locke-UPLOAD.zip sent 21:00, sha256 b35e265e, GATE PASSED (records/checks/john-locke-gate-27dec.txt), build b7. When he says it is uploaded: compare the live page with the zip, then send the original images (/build/b7/john-locke-originals.zip; made again by the build). Link it in the menu of the other pages with the next menu update.
+- 27 Dec 21:34 "done" (uploaded): live and checked 21:36, index.html identical to the zip, all 42 images load; original images sent.
