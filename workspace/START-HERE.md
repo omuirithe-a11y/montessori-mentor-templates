@@ -24,6 +24,20 @@ The website is montessorimentor.co.uk. The pages are built from the owner's Word
 
 The references check belongs at the end of a chat, not here (section 8): it checks this file's own references, which only change when this file changes.
 
+## 1c. Checking without wasting time or tokens (his words, 27 Dec 2026, 15:36: "to correct mistakes that have already been passed by you. this really is quite frustrating"; 15:40: "add this to the project notes")
+Three agents had used about 845,000 tokens on 31 pages, largely to find faults that Claude should have found itself or had caused.
+1. Before a page goes to an agent, Claude measures every corrected place itself at computer, tablet and phone width (1440, 768, 390) and looks at each one.
+2. The agent checks each new page once, straight after it is made. A second check happens only if faults were found, and then only of the places that changed, never the whole page again.
+3. "Corrected" or "passed" is said only after that measurement.
+4. A question with an obvious answer is not asked (15:33, the missing space between the years and the place): it is corrected and named in one line.
+5. **His answers of 27 Dec 15:58, in force at once and always ("In future = now. starting now. and always do it"). They replace anything older in this file that says otherwise:**
+   - A correction for several pages is tried on 2 pages first, those are checked, then the rest are done.
+   - One page per chat. New pages are built one at a time: the next is not started while he reviews one.
+   - A page built from a finished template is checked at five widths (1440, 1024, 768, 641, 390), once.
+   - A rule or number he gives goes into the template immediately, when he gives it, not at the end of the day.
+   - His edits are made as he sends them. They are never queued or collected.
+   - For a new page: build it, check it, one agent checks it once, then he gets the link.
+
 ## 2. How a page is built
 The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The most important thing to do now is to preserve this way of building pages". First used for The Prepared Environment: it was finished in one evening of edits on a live preview, after 8 builds by the old way.
 
@@ -32,7 +46,7 @@ The owner, 8-9 Nov 2026: "this process is much quicker than 46 builds"; "The mos
 
    **Never send him a preview without looking at it first.** 21 Dec 2026, after a Biography preview went to him with every caption missing and a signature strip drawn 654 px wide that pushed a photo off the edge of its row: "this can't happen again". So before the link goes to him, `python3 workspace/tools/preview_check.py <preview folder> <build log>` must print PREVIEW CHECK PASSED. It opens the page at 1440, 1024, 768, 641 and 390 and fails on script errors, a page that scrolls sideways, an image wider than its column or past the edge of a row that is not a swipe row, a row whose images are not all one height, an image over his height figures (120 beside text, 150 in a row on computers; 180 from 641 to 830), one image in a row more than three times the width of the smallest, a caption the build placed that is not on the page, and a missing hero, menu panel or copyright line. Run it again after every set of his edits, before the new link goes to him. It is a gate, not a rule: if it fails, the preview does not go. It also writes a picture of the whole page at 1440 and at 390 into /home/claude/preview-check/ and names them at the end: **open those pictures and look at them before the link goes to him.** Measuring is not looking - on 21 Dec a caption measured right and sat to the right of its row instead of under it. **Second half of the gate (21 Dec 2026, after Resources 2 went to him half looked at - his words: "why the fuck do i have to fucking ask you again and again to fucking check it"):** when nothing measured is wrong, the check ends PREVIEW CHECK NOT YET PASSED and cuts the whole page at 1440 and 390 into numbered pieces (/home/claude/preview-check/pieces/). Open every piece, write looked.txt there - one line per piece, what it shows and any fault - and run `python3 workspace/tools/preview_looked.py <page>`. Only its PREVIEW CHECK PASSED lets the link go; it fails if a piece has no line or the page changed after the pieces were cut. After his edits, run the check without the build log (the caption count belongs to the fresh build).
 3. **He edits on the live preview.**
-   - Queue each edit as he sends it (one line back: what is queued, for which page). Make them all together when he says (12 Nov: "no. i don't want to wait a few minutes between edits"; "make those changes now", "finished. go"). If he says an edit is also for the template, queue it for the template too; otherwise it is for the page only (12 Nov: "when I want them to be included as changes to the essay template I'll say so").
+   - Make each edit on the preview as he sends it (27 Dec 15:58; older words about queueing are withdrawn).
    - Every question about something visible comes with the preview open.
    - Answers are bare numbers: "The space between those two paragraphs is 29". One number only (12 Nov: "stop with thr two cunitn mesaurements"). A gap between lines of text is from the bottom of the letters to the top of the next line's capitals (lines 36 apart in 18 px text is a gap of 24). Don't explain measuring methods, and don't quote phone figures.
    - Write his words for each edit in workspace/records/<page>-EDITS.md.
