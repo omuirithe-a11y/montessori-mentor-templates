@@ -225,4 +225,5 @@ if __name__ == '__main__':
         s = open(f'{A}/{p}/index.html', encoding='utf-8', newline='').read()
         if not (True or css(p) or p in T or p == 'the-montessori-materials-resources' or 'class="toc-label"' in s): continue
         s = run(p, s); import menu_current, froebel; s = froebel.fix(menu_current.set_menu(s, p, menu_current.base(open(A + '/the-montessori-materials/index.html', encoding='utf-8').read())), p)   # 27 Dec 13:10 the current menu; Fröbel
+        s = s.replace('the-practical-life-curriculum-2', 'the-practical-life-curriculum')   # his words, 27 Dec 16:01
         os.makedirs(f'{B}/{p}', exist_ok=True); open(f'{B}/{p}/index.html', 'w', encoding='utf-8', newline='').write(s); print(p)
