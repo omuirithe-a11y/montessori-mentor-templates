@@ -324,6 +324,7 @@ for _n in msig:
 def _shape_ok(_n, _bb):
     _a = _mar.get(_n)
     if not _a: return True
+    if round(TURN.get(_n, (0,))[0]) % 180 == 90: _a = 1 / _a   # 27 Dec 2026 (7.6): a picture turned a quarter in Word stands upright in the PDF
     _b = (_bb[2] - _bb[0]) / (_bb[3] - _bb[1]) if _bb[3] > _bb[1] else None
     if not _b: return True
     return max(_a / _b, _b / _a) <= 1.6

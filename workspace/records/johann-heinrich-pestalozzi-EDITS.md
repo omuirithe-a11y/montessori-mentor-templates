@@ -1,0 +1,12 @@
+# 7.6 Johann Heinrich Pestalozzi - his words, and the decisions made while building
+- 27 Dec 2026 23:09 "7.6 Pestalozzi". 23:12 "no faces to be blurred in any page in the education section." (one record for the whole section: pages/education-noblur.json; the build tool takes it with the Education template. Never ask again.)
+- Rebuild in a new chat: Word 1J7JWo7eDquMKp-FSd3o_JtYA4WdeuryW (133e3696) and PDF 1aSRWgGAKXu7drtWGfqUOjmblNA2h2XPE (ff378bda) into /home/claude/pz/src as 7.6.docx and 7.6.pdf; /home/claude/pz/menu-ref.html = pages/final-27dec/comenius.html.gz with John Locke linked to /john-locke/, Jean-Jacques Rousseau to /jean-jacques-rousseau/ and Johann Pestalozzi to /johann-heinrich-pestalozzi/. Then bash pages/johann-heinrich-pestalozzi.build.sh bN.
+- Folder johann-heinrich-pestalozzi. Title by his pattern of 25 Dec 21:50: "Johann Heinrich Pestalozzi - / The Father of Pedagogy".
+- Typos: the list FIX in pages/johann-heinrich-pestalozzi.py.
+- Resources: every blue title is an entry, 40 between entries, its description 22 under it. The two dark lines of Word left out (no line directly above a red heading, his rule of 12 Nov). Linked red names stay red, as in Word.
+- Four headings with years: one form, "1774 - 1780", 24 after the name. Photo Credits: one form for all lines (label, credit, full stop).
+- The plaque's translation is one text, the plaque beside it at Word's place (1024 and wider), 150 high.
+- The oval portrait (image30.jpg): the white round it takes the page colour.
+- Build tool (convert_curriculum.py): an image turned a quarter in Word was not found in the PDF and was left off the page (here the second image of the first row). Corrected.
+- Links changed: infed.org (page not found since 2026) -> its editor's page https://markksmith.net/books/ , as on 7.5. Google Drive: Word's address asks for a sign-in -> the folder itself, open to everyone. Lessons on Objects: archived copy -> the same page at Roehampton's present address. Three Internet Archive PDFs: the lasting addresses.
+- Links that refuse the workspace: aboutswitzerland opened in the cloud browser, right. YouTube confirmed by its title. Not opened: Britannica, HathiTrust, Taylor & Francis (Joseph Neef), SSRN (Krouglov). Facebook (Roland Walliser) asks for a sign-in.

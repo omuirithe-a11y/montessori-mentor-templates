@@ -198,10 +198,12 @@ def main():
         except Exception as _e: sys.exit('Refused: --no-blur record %s cannot be read (%s).' % (a.no_blur, _e))
         if not str(_nb.get('words', '')).strip() or not str(_nb.get('said', '')).strip():
             sys.exit('Refused: --no-blur record has no owner\'s words ("words") or no time they were said ("said").')
-        if _nb.get('page') != a.folder:
+        # 27 Dec 2026 23:12, his words "no faces to be blurred in any page in the education section.": one record for the whole section (pages/education-noblur.json), only with the Education template
+        _all = _nb.get('section') == 'education' and a.template == 'education'
+        if not _all and _nb.get('page') != a.folder:
             sys.exit('Refused: --no-blur record is for page "%s", not "%s".' % (_nb.get('page'), a.folder))
         _h = _hl.sha256(open(a.docx, 'rb').read()).hexdigest()
-        if _nb.get('docx_sha256') != _h:
+        if not _all and _nb.get('docx_sha256') != _h:
             sys.exit('Refused: the Word file is not the one the --no-blur record names (record %s, file %s).' % (str(_nb.get('docx_sha256'))[:16], _h[:16]))
         report_noblur_ = ('faces', 'no blurring - the owner\'s words', '"%s" (%s); Word file %s' % (_nb['words'], _nb['said'], _h[:16]))
     # 25 Oct 2026: the faces lock closed - a page with photos is never built from unblurred copies, and never before the user's
