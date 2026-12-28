@@ -14,3 +14,4 @@
 - He has a Word file of steps (sent 28 Dec 14:00) for adding text himself in Hostinger: a later index.html overwrites what he adds, so compare the live page before any new upload.
 - 28 Dec 14:08 "yes": Victor Hugo 1809 to 1813, ages 7 to 11. Build b6, looked at, preview updated, same address. Asked him next: Place de l'Église -> Place du Fort? Waiting.
 - 28 Dec 14:12 "yes/ good catch.": "in the Place de l'Église" -> "on the Place du Fort". Build b7, preview updated. No question open.
+- 28 Dec 14:18-14:24, all in build b14 (looked at, preview updated): "Death and Burial - photo = in line with the bottom of the text" (template's mm-endline; 120 high on computers, 150 would reach the paragraph above: told him); "Photo Credits - green"; "add dividers between each of the different elements in Resources - Articles, etc." (replaces his changes of 14:19-14:22). 14:24 "no further edits". No upload file until he says "prepare for hostinger".

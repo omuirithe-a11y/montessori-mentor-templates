@@ -3,6 +3,7 @@
 import re, copy
 TITLE_LINES = ('Jean-Marc Itard -', 'The Father of Special Education')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
+FOUR_RULES_OFF = ['dividers']   # the dividers of this page are set below, with his changes of 28 Dec 14:19-14:22
 MASK_WHITE = ['image11.png']   # the three portraits and arrows stand on white (his rule, 13, 19 Oct)
 KEEP_SPELLING = ['Master of Science Program', 'to generalize her ideas']   # a published title page; inside a quotation
 
@@ -139,14 +140,18 @@ def POST_MAIN(main, s, report):
     for c in list(m.contents): pv.append(c.extract())
     m.decompose()
     # ---- 50 between entries without a divider; a beige line between the red names (28 Dec 10:52, 11:36, 12:17)
-    reds = ['George Humphrey', 'Harlan Lane', 'Édouard Séguin,', 'Maria Montessori, The', 'Gay, Y.', 'Frith, U.', 'Roger Shattuck,', 'Rita Kramer']
-    for st in reds: before(one('p', st))
+    # his words, 28 Dec 14:24: "add dividers between each of the different elements in Resources - Articles, etc." (replaces 14:19-14:22)
+    lines = ['George Humphrey', 'Harlan Lane', 'Édouard Séguin,', 'Maria Montessori, The', 'Gay, Y.', 'Frith, U.', 'Roger Shattuck,',
+             '‘Jean-Marc Gaspard Itard’', 'Jean Mark Gaspard', 'Feral Child:', 'When Wolves Cry', 'The case of Victor', 'An episode of', '‘Jean-Marc G. Itard', '‘Jean Marc Gaspard Itard, Pi', '‘Jean Itard and his influence',
+             'Rita Kramer', '‘Nature in Education', 'The Forbidden Experiment -', 'The Child of Nature', 'Looking Into the', 'Jean Itard: The first']   # and Adrienne Rich, Word's own line
+    for st in lines: before(one('p', st))
     for nm in ('A History of Developmental Disabilities', 'Gerald Lee Gutek'): sec(nm).find_previous_sibling('section').append(F('<p class="mm-gl"> </p>')[0])
-    for st in ('Report on the Progress', '‘Jean-Marc Gaspard Itard’', 'Jean Mark Gaspard', 'Feral Child:', 'When Wolves Cry', 'The case of Victor', 'An episode of', '‘Jean-Marc G. Itard', '‘Jean Marc Gaspard Itard, Pi', '‘Jean Itard and his', '‘Nature in Education',
-               'The Forbidden Experiment -', 'The Child of Nature', 'Looking Into the', 'Jean Itard: The first'): one('p', st)['data-above'] = '50'
+    one('p', 'Report on the Progress')['data-above'] = '50'
     for st in ('In which she discusses',): one('p', st)
+    # his words, 28 Dec 14:18: "Death and Burial - photo = in line with the bottom of the text": 120 high on computers, so that it does not reach the paragraph above
+    f = sec('Death and Burial').select_one('.mm-float'); f['class'] = f['class'] + ['mm-tomb', 'mm-endline']   # the template's own class for this (25 Dec, Comenius)
     r = sec('Photo Credits')
-    r.h2['class'] = ['mm-hc-EE0000']   # Word's other red (FF0000): the same red heading, with its line and the space above it
+    r.h2['class'] = ['mm-hc-00B050']   # his words, 28 Dec 14:20: "Photo Credits - green"
     sec('Resources - Books')['class'] = sec('Resources - Books')['class'] + ['mm-clear']   # its line stood against the image of the tomb
     for a in r.select('a'):
         if T(a).startswith('http'): a['class'] = ['mm-url']; a.find_parent('p')['class'] = ['mm-src']
@@ -186,3 +191,4 @@ CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.
 CSS += '@media (min-width:1000px){' + _B + 'section.mm-clear{padding-top:26px !important}}'   # its line stands clear of the image of the tomb
 CSS += '@media (min-width:641px) and (max-width:830px){' + _g('mm-single') + '{justify-content:center !important;padding-left:0 !important;padding-right:0 !important}}'
 CSS += _B + '.mm-bj wbr{display:none}'   # (1801/1806) stays in one piece (the reviewer, 28 Dec)
+CSS += '@media (min-width:831px){' + _R + '.mm-float.mm-tomb .pim{height:120px !important;width:auto !important}}'
