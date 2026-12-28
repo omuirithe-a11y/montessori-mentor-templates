@@ -1,0 +1,10 @@
+PASSED
+Build b6 (/home/claude/de/build/b6/preview), compared with b4 at 1440, 1024, 768, 641, 390.
+1. "students practise the habits": done
+2. "both the evangelical piety ... and also his father's": done
+3. "The Magazine of the National Endowment for the Humanities", both places: done
+4. 390: "Schoolroom 1" is followed directly by "Baidu Wiki"; the drawing stands after the Schoolroom 2 quotation, before "Dewey in China 1": done
+Photo Credits looked at on every screen at all five widths: no fault seen. At 641 and wider the drawing has not moved.
+Nothing else changed: the visible text differs only in the four places of 1-3; link addresses and image files are the same; positions and sizes are the same to 1 px, apart from the moved drawing at 390.
+Still open from the first report, for him to decide (not faults): "Although far from the traditional authoritarian figure, Dewey also rejected"; Glenmore caption 1892, credit 1893; "Photo on Dewey in China In:"; caption breaks after "c." (1440, 641); "me." alone in the footer quotation (641).
+Not looked at again on screen: the unchanged parts (compared by text and measurement only). Not tested: links, accuracy of quotations and dates.

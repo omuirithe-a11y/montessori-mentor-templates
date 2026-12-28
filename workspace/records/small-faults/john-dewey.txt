@@ -1,0 +1,15 @@
+# john-dewey, b6: small faults, they stop nothing; fix in the template between pages
+link did not answer (403), test it when the page is live: https://brocku.ca/MeadProject/Dewey/Dewey_1907/Dewey_1907_toc.html
+link did not answer (403), test it when the page is live: https://brocku.ca/MeadProject/Dewey/Dewey_1910a/Dewey_1910_a.html
+link did not answer (403), test it when the page is live: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1284&context=eandc
+link did not answer (403), test it when the page is live: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?params=/context/eandc/article/1037/&path_info=06._Wang_John_Dewey_as_a_Learner_in_China.pdf
+link did not answer (403), test it when the page is live: https://kids.britannica.com/kids/article/Langston-Hughes/390039
+link did not answer (000), test it when the page is live: https://partiallyexaminedlife.com/tag/john-dewey/
+link did not answer (403), test it when the page is live: https://philarchive.org/archive/RALJDE-4
+link did not answer (403), test it when the page is live: https://quod.lib.umich.edu/b/bhl/x-hs4925/HS4925?lasttype=boolean;lastview=reslist;med=1;resnum=1;size=50;sort=relevance;start=1;subview=detail;view=entry;rgn1=ic_all;q1=DEWEY+
+link did not answer (403), test it when the page is live: https://quod.lib.umich.edu/b/bhl/x-hs5485/hs5485
+link did not answer (000), test it when the page is live: https://web.archive.org/web/20171110062047/http://www.nytimes.com/learning/general/onthisday/bday/1020.html
+link did not answer (000), test it when the page is live: https://www.johndeweysociety.org/
+link did not answer (000), test it when the page is live: https://www.johndeweysociety.org/dewey-studies/files/2017/01/Chronology-of-John-Dewey.pdf
+link did not answer (000), test it when the page is live: https://www.johndeweysociety.org/resources/links-to-deweys-publications-available-online/
+link did not answer (403), test it when the page is live: https://www.ucls.uchicago.edu/about-lab/history
