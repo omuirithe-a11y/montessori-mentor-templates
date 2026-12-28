@@ -36,3 +36,4 @@ NO questions on quotations.
 - 28 Dec 22:03 "increase the gap between the photos in the annie besant row by 50%": 58 -> 86 at 1440 (tablets under 831: the row fills the width, as before). 22:04 "The spire of Zur Uhlandshöhe can be seen in the background. start this sentence on a new line": done. Build b20.
 - 28 Dec 22:06 The First Waldorf Kindergarten "double the gap between those two photos": 38 -> 77. 22:06-22:07 the dividers above Rudolf Steiner (The Story of My Life), Blog Posts and Nana Göbel removed. Build b21.
 - 28 Dec 22:08 "no further edits". Preview build b21, PREVIEW PASSED a595e9d3. No upload file until he says "prepare for hostinger".
+- 28 Dec 22:14 "looks good. prepare for hostinger": rudolf-steiner-UPLOAD.zip sent (sha256 71b34ae0, build b21). When he says it is uploaded: python3 tools/live_same.py rudolf-steiner UPLOAD.zip, test the open links again, send the original images (build/b21/rudolf-steiner-originals.zip).
