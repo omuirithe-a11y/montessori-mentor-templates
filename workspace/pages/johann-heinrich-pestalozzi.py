@@ -22,7 +22,10 @@ FIX = [
  ('the document a range', 'the document presents a range', 1),
  ('Pestalozzi. \u2018Him we loved', 'Pestalozzi. Him we loved', 1), ('Letters on early Education', 'Letters on Early Education', 1),
  ('De la Chalatois\u2019', 'De la Chalotais\u2019', 1), ('\u2018fables\u2019 , nearly', '\u2018fables\u2019, nearly', 1), ('a brief introduction,', 'a brief introduction.', 1),
- ('Gabriel Compayre', 'Gabriel Compayr\u00e9', 1), # found by the reviewer, 27 Dec
+ ('Gabriel Compayre', 'Gabriel Compayr\u00e9', 1), # the six facts, his "yes" of 28 Dec 07:50 (the fourth is in POST_MAIN)
+ ('in 1765 (aged 20)', 'in 1765 (aged 19)', 1), ('orphaned after the Napoleonic Wars', 'orphaned after the French invasion that year', 1),
+ ('through the story of a fictional family, providing', 'through fourteen letters, providing', 1), ('between the ages of 5 and 7', 'between the ages of six and eight', 1), ('- Swansong. (1826)', '- Swan Song. (1826)', 1),
+ # found by the reviewer, 27 Dec
  ('behind his transformative ideas', 'behind his trans\u00adforma\u00adtive ideas', 1),   # may break there: beside the wide street sign at 641 the line had wide holes
  ('locations associated in the town', 'locations associated with him in the town', 1), ('charitable organisation who created', 'charitable organisation that created', 1),
  ('One of the leading authorities on Pestalozzi, his website', 'He is one of the leading authorities on Pestalozzi; his website', 1), ('as needed, and to encourage dialogue', 'as needed, and encourage dialogue', 1),
@@ -127,7 +130,8 @@ def POST_MAIN(main, s, report):
     title('Reports on the', BL('Reports on the Establishment of an Institution for the Education of Children of the Poor.') + ' 1775-1778', root=bp)
     title('Letters on Early', BL('Letters on Early Education.') + ' 1826', (0, 1, 2), root=bp)
     ab = bp.find_next_sibling('section'); assert T(ab.h2) == 'Arthur Br\u00fchlmeier'; ab['id'] = 'books-by-arthur-bruhlmeier'
-    title('Pestalozzi and the Educ', BL('Pestalozzi and the Educationalization of the World.') + ' 2010', root=ab)
+    n_ = [x for x in ab.select('p') if T(x).startswith('Pestalozzi and the Educ')]; assert len(n_) == 1; n_[0].decompose()   # by Daniel Troehler, not Bruehlmeier (his "yes", 28 Dec 07:50)
+    ab.insert_after(F('<section class="section" id="books-by-daniel-trohler"><h2 class="mm-hc-EE0000">Daniel Tr\u00f6hler</h2><p class="mm-rt">' + BL('Pestalozzi and the Educationalization of the World.') + ' 2013</p></section>')[0])
     u = one('p', 'Head, Heart', ab).a['href']; title('Head, Heart', BL('Head, Heart and Hand. Education in the spirit of Pestalozzi.') + ' ' + A(u, '2010'), root=ab)
     title('Pestalozzi and Pestalozzianism', BL('Pestalozzi and Pestalozzianism: Life, Educational Principles, and Methods.') + ' 1859', (0,))
     u = one('p', '\u2018Lessons on Objects').a['href']; title('\u2018Lessons on Objects', BL('Lessons on Objects, As given to children between the ages of 5 and 7, in a Pestalozzian School at Cheam, Surrey.') + ' 1861 ' + A(u, 'here'))
