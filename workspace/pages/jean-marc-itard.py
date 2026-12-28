@@ -124,7 +124,7 @@ def POST_MAIN(main, s, report):
     p = one('p', 'The case of Victor of Aveyron was')
     p = one('p', 'Editor of ‘The Montessori'); fill(p, 'Editor of <span class="mm-hc-0432FF">‘The Montessori Method - The Origins of an Educational Innovation, Including an Abridged and Annotated Edition of Maria Montessori’s The Montessori Method’</span>, has this to say in his introduction:')
     p = one('p', 'Abstract'); p.u.insert_after(' ')
-    q_ = one('p', '‘Placing the'); q_.append(' '); [q_.append(c.extract()) for c in list(p.contents)]; p.decompose()   # one paragraph (his words, 28 Dec 18:42)
+    [t_.decompose() for t_ in p.select('span.mm-t')]; q_ = one('p', '‘Placing the'); q_.append(' '); [q_.append(c.extract()) for c in list(p.contents)]; p.decompose()   # one paragraph (his words, 28 Dec 18:42)
     for e in p.select('.mm-t'): e.decompose()
     ENTRIES = ['An Historical Account', 'Report on the Progress', 'George Humphrey', 'Harlan Lane', 'Édouard Séguin,', 'Maria Montessori, The', 'Gay, Y.', 'Frith, U.', 'Roger Shattuck,',
                'Feral Child:', 'When Wolves Cry', '‘Nature in Education', 'The Forbidden Experiment -', 'The Child of Nature', 'Looking Into the']
