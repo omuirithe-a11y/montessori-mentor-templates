@@ -59,6 +59,9 @@ def POST_MAIN(main, s, report):
     BL = lambda t: '<span class="mm-hc-0432FF">%s</span>' % t
     for a in main.select('a[href]'):
         if a['href'] in LINKS: a['href'] = LINKS[a['href']]
+    for r in main.select('.mm-row'):   # owner 28 Dec 07:55: the rows of 3 or 4
+        k = len(r.select('img'))
+        if k in (3, 4): r['class'] = r['class'] + ['mm-gap%d' % k]
     # ---- the essay
     e = one('p', 'He introduced the concept'); em = e.find_all('em'); h = e.decode_contents()
     h2 = h.replace('\u2018<em>Anschauung</em>,\u2019 (a', '\u2018<em>Anschauung</em>\u2019 (a').replace('<em>anschauung</em>', '<em>Anschauung</em>').replace('\u2018<em>intuition\u2019</em>', '\u2018<em>intuition</em>\u2019').replace('<em>sense</em> <em>perception</em>', '<em>sense perception</em>')
@@ -114,7 +117,7 @@ def POST_MAIN(main, s, report):
     p = one('p', '\u2018Pestalozzi wrote 239', pi); a = p.find('a'); assert a.next_sibling == '\u2019'; a.next_sibling.replace_with('.\u2019'); p['class'] = ['mm-ragged']   # its long address: justified, the line above it had wide holes
     # no beige line directly above a red heading (his rule, 12 Nov)
     g = main.select('p.mm-gl'); assert len(g) == 2
-    for x in g: x.decompose()
+    dividers = [x.extract() for x in g]
     c = one('p', 'Based at Yverdon'); u = c.select('a')[0]['href']; c['class'] = ['mm-pdfend']
     fill(c, 'Based at Yverdon-les-Bains (in French only), they\u2019ve created a walking tour of the locations associated in the town, ' + BL('\u2018In The Footsteps of ') + '<span class="mm-bj">' + BL('Pestalozzi\u2019.') + B(u) + '</span>')
     h_ = one('h2', 'James Andrews'); h_.br.decompose()
@@ -158,6 +161,24 @@ def POST_MAIN(main, s, report):
     main.smooth()
     for x in list(main.find_all(string=True)):
         if '\u00a0' in x: x.replace_with(x.replace('\u00a0', ' '))
+    # owner 28 Dec 07:58 "in this section increase the space above each of the blue sub-headings" (Descriptions of Pestalozzi): 60, was 40
+    k = 0; sec = one('h2', 'Descriptions of Pestalozzi').find_parent('section')
+    while not T(sec).startswith('Resources - Online'):
+        for x in sec.find_all(['h2', 'p'], recursive=False):
+            if 'mm-hc-0432FF' in x.get('class', []) or 'mm-rt' in x.get('class', []): x['data-above'] = '60'; k += 1
+        sec = sec.find_next_sibling('section')
+    assert k == 7, k
+    # owner 28 Dec 07:59 "remove the red lines from the resources section": every red name from Resources - Online on
+    k = 0
+    while sec is not None:
+        for x in sec.find_all('h2', recursive=False):
+            if 'mm-hc-EE0000' in x['class']: x['class'] = x['class'] + ['mm-noline']; k += 1
+        sec = sec.find_next_sibling('section')
+    assert k > 15, k
+    # owner 28 Dec 08:00 "add a divider above Pestalozzi International"
+    one('h2', 'Pestalozzi International').find_parent('section').find_previous_sibling('section').append(dividers[0])
+    # owner 28 Dec 08:00 "add a divider above Centre of Information and Research on Pestalozzi"
+    one('h2', 'Centre of Information').find_parent('section').find_previous_sibling('section').append(dividers[1])
     # quotation marks all curly; the marks that Word sets inside or outside the italics stand together
     for t in list(main.find_all(string=True)):
         if t.parent.name != 'script' and '"' in t:
@@ -179,6 +200,15 @@ CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{disp
        + 'html body main p.mm-rt{text-align:left !important}'
        + 'html body main h2.mm-hc-EE0000 a{color:inherit !important}'   # a linked red name stays red, as in Word
        + _B + 'p.mm-verse{text-align:left !important;text-indent:0 !important}'
-       + '@media (min-width:1024px){' + _B + '.mm-float.mm-plaque{margin-right:calc(58% - 103px) !important}}'   # Word stands the plaque beside its translation, 42% across
+       + '@media (min-width:1024px){' + _B + '.mm-float.mm-plaque{margin-right:calc(58% - 137px) !important}}'   # Word stands the plaque beside its translation, 42% across
        + _B + '.mm-float.mm-two .mm-imgs{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;gap:24px !important}'
        + _B + 'h2 .mm-yr{margin-left:20px;white-space:nowrap}' + _B + 'p:is(.mm-ragged,.mm-hanglab){text-align:left !important}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:6px}')
+
+_B2 = 'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main '
+# owner 28 Dec 2026 07:55 "rows with 3 or 4 photos : increase the gap by 50%": 57.6, was 38.4 (48 at 1024, was 32); on tablets 24, was 16, where the row has room for it
+_R = _B2.replace('body main', ':not(#mm-v) body main').replace(' :not', ':not')
+_g = lambda k: _R + '.mm-row.' + k + ',' + _R + '.mm-row.' + k + ' .mm-imgs'
+CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1000px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
+        '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
+        + _B2 + '.mm-float.mm-plaque .pim{height:200px !important;width:137px !important}'   # owner 07:56 "make the memorial plaque 200 high"
+        + _B2 + 'section > h2.mm-noline{border-bottom:0 !important}')   # owner 07:59
