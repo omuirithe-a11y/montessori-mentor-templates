@@ -7,10 +7,16 @@ KEEP_SPELLING = ['the power of judgment', 'Why does the Civilization of To-day',
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
 FIX = [
- ('non-sectarian educational movements Founded by', 'non-sectarian educational movement. Founded by', 1), ('1900’s', '1900s', 1), ('fields of Architecture (', 'fields of architecture (', 1),
+ ('non-sectarian educational movements Founded by', 'non-sectarian educational movement. Founded by', 1), ('1900’s', '1900s', 1), ('Born on 25 February 1861 in the village', 'Born on 25 February 1861 (the plaque on the house gives the 27th, the day Steiner himself said he was baptised) in the village', 1),   # his words, 28 Dec 21:26
+ ('what would become homeopathic remedies', 'what would become anthroposophic medicine', 1),   # his yes, 28 Dec 21:28
+ ('of the Waldorf-Astoria Cigarette Factory.', 'of the Waldorf-Astoria Cigarette Factory. Emil Molt is on the far left, holding his hat in his hand.', 1),   # his yes, 21:29: the half of the caption that Word's text box hides
+ ('Remaining with the same child for seven years allows', 'Remaining with the same children for up to eight years allows', 1),   # his yes, 21:31
+ ('A 2020 meta-analysis concluded that both systems foster creativity but differ in outcomes: Montessori students excel in math, while Waldorf pupils thrive in social skills.', 'No large study has yet compared the two systems directly, but each has been measured against traditional schooling: a review of 32 studies in 2023 found modest but meaningful benefits for Montessori pupils, both academic and social, and a review of 30 studies in 2026 found that Waldorf pupils also did better overall, though by a small margin.', 1),   # his yes, 21:32
+ ('Steiner worked as the editor of Goethe’s scientific writings for the Weimar Edition (the complete works of Goethe) and during this time he developed his understanding of Goethean science and wrote “Goethe the Scientist” (1883), where', 'Steiner edited Goethe’s scientific writings and wrote the introductions later published in English as “Goethe the Scientist”, where', 1),   # his words, 21:35
+ ('fields of Architecture (', 'fields of architecture (', 1),
  ('Molt was a student of Steiner since first hearing him speak in 1904, invited', 'Molt, a student of Steiner since first hearing him speak in 1904, invited', 1),
  ('half-days on Wednesday and Saturdays', 'half-days on Wednesdays and Saturdays', 1), ('Thinking and Judgment', 'Thinking and Judgement', 1), ('reenactments', 're-enactments', 1),
- ('the Brown Stairs), Waldorf toys', 'the Brown Stairs); Waldorf toys', 1), ('students excel in math,', 'students excel in maths,', 1), ('designed by Stenier', 'designed by Steiner', 1), ('of Steines’s', 'of Steiner’s', 1),
+ ('the Brown Stairs), Waldorf toys', 'the Brown Stairs); Waldorf toys', 1), ('designed by Stenier', 'designed by Steiner', 1), ('of Steines’s', 'of Steiner’s', 1),
  ('Have a list of over ', 'Have a list of ', 1), ('and, to and behold,', 'and, lo and behold,', 1), ('and what in to be their', 'and what is to be their', 1), ('(books, essay, plays', '(books, essays, plays', 1),
  ('based on “soul economy”, they', 'based on “soul economy”), they', 1), ('foundation for this process”, writes.', 'foundation for this process.”', 1), ('crocheting in Waldorf', 'crocheting in Waldorf.', 1),
  ('Lecture 1, 1919, pp. 23.', 'Lecture 1, 1919, p. 23.', 1), (', Pg. 33,', ', p. 33,', 2), (', P. 26.', ', p. 26.', 1), ('pg.117.', 'p. 117.', 1), ('environment-everything', 'environment - everything', 1), ('new contexts.“', 'new contexts.”', 1),

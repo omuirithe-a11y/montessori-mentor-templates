@@ -17,3 +17,9 @@
 NO questions on quotations.
 - 28 Dec 2026 21:23: preview sent (build b8, PREVIEW PASSED 889917e5, agent PASSED): https://claude.ai/artifact/GRWeRrYY5Ai3dGZbmw3AFG (slug 7ce53330-61b9-479f-a530-5a1b7ba6222f, version 1798467796-d3b3). Published with publish_files, all 185 files; an edit of the text alone: publish index.html only. Question 1 (the date of birth) asked with it.
 - The agent's first report found two faults, corrected in b8: two rows of four ran past the text; the hanging indent of the two sayings at 641.
+- 28 Dec 21:26, question 1 answered, his words: "Born on 25 February 1861 (the plaque on the house gives the 27th, the day Steiner himself said he was baptised) in the village of Kraljevec". Build b9. Question 2 (homeopathic remedies) asked next.
+- 28 Dec 21:28-21:35, all six questions answered:
+  2 "yes": anthroposophic medicine. 3 "yes": the caption's second sentence, "Emil Molt is on the far left, holding his hat in his hand." 4 "yes": "Remaining with the same children for up to eight years". 5 "yes": the sentence on the reviews of 2023 (Randolph et al., pmc PMC10406168) and 2026 (Suggate et al., epub.uni-regensburg.de/83193) in place of the 2020 meta-analysis.
+  6 his words: "Steiner edited Goethe's scientific writings and wrote the introductions later published in English as "Goethe the Scientist", where he laid out Goethe's methodology and its philosophical implications."
+- 28 Dec 21:37: build b10 with all six answers, preview updated (version 1798468632-c0e6).
+- 28 Dec 21:36, his note on the eight years: the Volksschule in Stuttgart already had eight grades (6 to 14). Checked: Württemberg required seven years (Bundesarchiv, Akten der Reichskanzlei, 18 Jan 1938; bpb Zeitleiste), towns could extend it to eight (Württemberg school law); whether Stuttgart had is not found. The Waldorf school itself opened with eight grades. Not on the page; told him.
