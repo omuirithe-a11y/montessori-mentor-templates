@@ -4,7 +4,7 @@ import re, copy
 TITLE_LINES = ('Rudolf Steiner', 'Waldorf Education and Anthroposophy')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
-NO_DIVIDER_ABOVE = ['Millennial Child']   # his words, 28 Dec 21:55
+NO_DIVIDER_ABOVE = ['Millennial Child', 'Rudolf Steiner', 'Blog Posts', 'Nana Göbel']   # his words, 28 Dec 21:55, 22:06, 22:07
 KEEP_SPELLING = ['the power of judgment', 'Why does the Civilization of To-day', 'Effects on Civilization of the new', 'Steiner emphasizes the need for adequate']   # quoted words and titles
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
@@ -219,6 +219,7 @@ def POST_MAIN(main, s, report):
     for z in sec('Steiner-Waldorf schools around the world').select('.mm-row'): z['class'] = [c for c in z['class'] if not c.startswith('mm-gap')] + ['mm-world']   # rows under each other: the same left and right edges (27 Dec 08:44)
     for k, c in ((62, 'mm-ha'), (71, 'mm-hb'), (75, 'mm-hc'), (85, 'mm-hd')): r = fig(k).find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-half', c]   # his words, 28 Dec 21:55-21:56: "reduce the gap between the welsh school by half", Costa Rica, Germany, Australia the same
     r = fig(8).find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-besant']   # his words, 28 Dec 22:03: "increase the gap between the photos in the annie besant row by 50%"
+    r = fig(46).find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-kinder']   # his words, 28 Dec 22:06: "double the gap between those two photos"
     # phones: the two images of a pair stand by themselves in the swipe row, each with the caption; a row's caption stands below its dots
     js_ = s.new_tag('script'); js_.string = "(function(){if(window.innerWidth>640)return;document.querySelectorAll('main figure.mm-pair').forEach(function(f){var q=f.querySelectorAll('.pim'),g=f.cloneNode(false),c=f.querySelector('figcaption').cloneNode(true),d=q[0].parentNode;f.insertBefore(q[0],d);g.appendChild(q[1]);g.appendChild(c);d.remove();f.after(g)});document.querySelectorAll('main .mm-rowcaption').forEach(function(e){e.setAttribute('data-above','30')})})()"
     main.append(js_)
@@ -276,3 +277,5 @@ CSS += '@media (min-width:641px){' + _B + 'p.mm-twosay{padding-left:170px !impor
 CSS += '@media (min-width:831px){' + _R + '.mm-row.mm-world.mm-half{justify-content:center !important}' + ''.join(_R + '.mm-row.mm-world.%s,' % c + _R + '.mm-row.mm-world.%s .mm-imgs{column-gap:calc(min(1140px,100vw - 80px) * %s) !important}' % (c, k) for c, k in (('mm-ha', .03406), ('mm-hb', .03511), ('mm-hc', .03487), ('mm-hd', .03591))) + '}'   # half of what stood between them
 _r = lambda v: _R + '.mm-row.mm-gap4.mm-besant,' + _R + '.mm-row.mm-gap4.mm-besant .mm-imgs{column-gap:%s !important}' % v
 CSS += '@media (min-width:831px) and (max-width:1199px){' + _r('calc((100vw - 80px) * .0505)') + '}@media (min-width:1200px){' + _r('min(86.4px,7.03vw)') + '}'
+_k = lambda v: _R + '.mm-row.mm-kinder,' + _R + '.mm-row.mm-kinder .mm-imgs{column-gap:%s !important}' % v
+CSS += '@media (min-width:641px) and (max-width:830px){' + _k('32px') + '}@media (min-width:831px){' + _k('min(76.8px,calc((100vw - 80px) * .06737))') + '}'

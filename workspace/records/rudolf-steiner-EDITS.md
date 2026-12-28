@@ -34,3 +34,5 @@ NO questions on quotations.
 - 28 Dec 21:56 "no further edits". No upload file until he says "prepare for hostinger".
 - 28 Dec 22:02 "Remove the dash from this and all titles om education": title "Rudolf Steiner / Waldorf Education and Anthroposophy". Build b19. The live pages: records/QUEUE-quotations-30.md.
 - 28 Dec 22:03 "increase the gap between the photos in the annie besant row by 50%": 58 -> 86 at 1440 (tablets under 831: the row fills the width, as before). 22:04 "The spire of Zur Uhlandshöhe can be seen in the background. start this sentence on a new line": done. Build b20.
+- 28 Dec 22:06 The First Waldorf Kindergarten "double the gap between those two photos": 38 -> 77. 22:06-22:07 the dividers above Rudolf Steiner (The Story of My Life), Blog Posts and Nana Göbel removed. Build b21.
+- 28 Dec 22:08 "no further edits". Preview build b21, PREVIEW PASSED a595e9d3. No upload file until he says "prepare for hostinger".
