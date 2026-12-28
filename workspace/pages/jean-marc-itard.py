@@ -12,7 +12,8 @@ FIX = [
  ('Nevertheless. although', 'Nevertheless, although', 1), ('and tactile stimulation and emphasized', 'and tactile stimulation, and emphasized', 1),
  ('lost sight of her and from July 1811, Victor lived with Madam Guérin', 'lost sight of her, and from July 1811 Victor lived with Madame Guérin', 1),
  ('for the Deaf, where remained until', 'for the Deaf, where he remained until', 1), ('in1828', 'in 1828', 1),
- ('famous Victor -Victor Hugo- between the ages of 10 and 13 lived', 'famous Victor - Victor Hugo - between the ages of 10 and 13, lived', 1),
+ ('famous Victor -Victor Hugo- between the ages of 10 and 13 lived', 'famous Victor - Victor Hugo - between the ages of 7 and 11, lived', 1), ('is that from 1812 to 1815 another', 'is that from 1809 to 1813 another', 1),   # his "yes", 28 Dec 14:08
+
  ('Itard’s his work marked', 'Itard’s work marked', 1), ('modern otology -the branch', 'modern otology - the branch', 1), ('diseases of the ear- and', 'diseases of the ear - and', 1),
  ('of pneumothorax and made', 'of pneumothorax, and made', 1), ('Tourettes syndrome', 'Tourette’s syndrome', 1),
  ('English translations e.g., ', 'English translations, e.g. ', 1), ('History Of Methods', 'History of Methods', 1), ('child-cantered', 'child-centred', 1), ('Boy of Averyon', 'Boy of Aveyron', 1),
