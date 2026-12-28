@@ -25,6 +25,9 @@ FIX = [
  ('a series interesting', 'a series of interesting', 1), ('inspired new a design', 'inspired a new design', 1), ('Froebel’s’ Gifts', 'Froebel’s Gifts', 1), ('(10 minute)', '(10-minute)', 1),
  ('Realm, by George', 'Realm’, by George', 0), ('Thuringer Forest', 'Thuringian Forest', 1), ('Frederich and Luise', 'Friedrich and Luise', 1), ('Fröbels Course', 'Fröbel’s Course', 1),
  ('(3edonation)', '(3rd donation)', 1), ('(4edon)', '(4th donation)', 1), ('Castle in 1930', 'Castle in 1830', 1),   # the date is printed under the engraving: "Das Schloss von Yverdon um 1830"
+ # found by the reviewer, 28 Dec
+ ('and fabric cutting and a page', 'and fabric cutting’, and a page', 1), ('with Fröbel, as does', 'with Fröbel, as is', 1), (', has some advice on', ' has some advice on', 1), ('community, and nature and he strove', 'community, and nature, and he strove', 1),
+ (', by Tina Bruce', ', by Tina Bruce.', 1), (', by Patsy Stafford', ', by Patsy Stafford.', 1), ('Marenholtz-Buelow', 'Marenholtz-Bülow', 1),
  ('Evelyn Lawrence. ', 'Evelyn Lawrence, ', 1),
 ]
 AR = 'https://archive.org/download/%s/%s.pdf'
@@ -170,6 +173,12 @@ def POST_MAIN(main, s, report):
         h2 = re.sub(r'</em>\.? ((?:18|19|20)\d\d)', r'</em>. \1', h2); fill(p, h2.strip())
     for st, en in (('Froebel USA', 'Resources'), ('EBSCO', 'Bibliography'), ('The Froebel Trust', 'Reading list')):
         p = one('p', st, b); u = p.a['href']; p.attrs.pop('style', None); p['class'] = ['mm-src']; fill(p, '<span class="mm-lab"><span class="mm-hc-EE0000">%s</span> </span><a href="%s" rel="noopener" target="_blank">%s</a>' % (st, u, en))
+    p = one('p', 'The Education of Man, translated', b); h = p.decode_contents(); assert h.endswith('</a> 1826'); fill(p, h[:-5] + '. 1826')
+    p = one('p', 'Tamar Zinguer', b); a = p.a['href']; fill(p, 'Tamar Zinguer, <em>Architecture in Play: Intimations of Modernism in Architectural Toys</em>. 2015, reviewed <a href="%s" rel="noopener" target="_blank">here</a>' % a)
+    one('p', 'The Voice of Early').append('.')
+    p = one('p', 'There is a wonderfully'); x = p.find(string=re.compile('reads, “$')); x.replace_with(str(x)[:-1]); p.em.insert(0, '“')
+    x = [e for e in main.select('p') if T(e).startswith('“Even in death')][0].find_all(string=True)[-1]; assert str(x) == '’'; x.replace_with('\u200a’')
+    r7 = one('p', 'Friedrich Fröbel’s Course of').find_next('div', class_='mm-row'); r7['class'] = r7['class'] + ['mm-gap7']
     f = b.select_one('.mm-float'); b.h2.insert_after(f.extract())   # beside the first lines, as in Word
     p = one('p', 'There are many detailed', b); p['data-above'] = '40'
     # photo credits
@@ -230,6 +239,7 @@ CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{disp
        + 'html body main p.mm-rt{text-align:left !important}' + _B + 'p:is(.mm-src,.mm-hanglab){text-align:left !important}' + _B + 'a.mm-url{overflow-wrap:anywhere}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:0}' + _B + 'p.mm-src .mm-lab{display:inline-block !important;min-width:150px !important}')
 _R = _B.replace('body main', ':not(#mm-v) body main').replace(' :not', ':not')
 _g = lambda k: _R + '.mm-row.' + k + ',' + _R + '.mm-row.' + k + ' .mm-imgs'
-CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1000px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
+CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1200px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
         '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
+        '@media (min-width:831px){' + _g('mm-gap7') + '{column-gap:min(38.4px,3.125vw) !important}}@media (max-width:640px){' + _g('mm-gap7') + '{column-gap:10px !important}}'   # the same gaps as the row of seven under it
         + _B + 'section > h2.mm-noline{border-bottom:0 !important}')

@@ -1,0 +1,2 @@
+PASSED
+Changed places at all five widths right; quick look over the whole page at 1440 and 390: no new fault. (First review of build b6: 5 faults and a list of words, corrected in b8.)
