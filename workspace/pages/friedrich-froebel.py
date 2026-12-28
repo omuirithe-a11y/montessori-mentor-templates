@@ -270,14 +270,13 @@ def POST_MAIN(main, s, report):
             y, c = re.subn(r'(?<=\. )((?:18|19|20)\d\d)\b|^(\s*)((?:18|19|20)\d\d)\b', lambda m: '(%s)' % m[1] if m[1] else '%s(%s)' % (m[2], m[3]), str(x))
             if c: x.replace_with(y); k += c
     print('brackets', k, [T(e) for e in sec('Resources - Books').select('p')]); assert k == 12, k
+    # his words, 28 Dec 11:53, on the row of five under "Kommt, lasst uns ...": "increase the gap between these photos by 50%"
+    r = [e for e in main.select('blockquote') if T(e).startswith('“Kommt')][0].find_next('div', class_='mm-row'); assert len(r.select('img')) == 5; r['class'] = r['class'] + ['mm-gap5']
+    # his words, 28 Dec 11:55, with two pictures (Froebel at MIT ... Who was Froebel): "make the spacing above those blue headings 50"
+    L = main.select('p.mm-rt'); i0 = [k for k, e in enumerate(L) if T(e).startswith('Froebel at MIT')][0]; i1 = [k for k, e in enumerate(L) if T(e).startswith('Who was Froebel and')][0]; assert i1 - i0 == 8, (i0, i1)
+    for e in L[i0:i1 + 1]: e['data-above'] = '50'
     # his words, 28 Dec 11:41: 75 above Irene Lilley
     one('p', 'Irene Lilley')['data-above'] = '75'
-    # his words, 28 Dec 11:40, on the lines Cover, 13, 17 ... in Photo Credits: "reduce this gap" (30 -> 22, as between lines of text)
-    k = 0
-    for e in main.select('p.mm-hanglab'):
-        q = e.find_previous_sibling('p')
-        if q is not None and 'mm-hanglab' in (q.get('class') or []): e['data-above'] = '22'; k += 1
-    print('hanglab', k)
     # his words, 28 Dec 10:41: centred in Word, so centred on the page
     q = one('blockquote', '“Kommt'); q['class'] = q['class'] + ['mm-mid']
     # the green and red names from Resources on: no red lines, as he set it on 7.6 (28 Dec 07:59)
@@ -310,6 +309,10 @@ CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{disp
        + 'html body main p.mm-rt{text-align:left !important}' + _B + 'p:is(.mm-src,.mm-hanglab){text-align:left !important}' + _B + 'a.mm-url{overflow-wrap:anywhere}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:0}' + _B + 'p.mm-src .mm-lab{display:inline-block !important;min-width:150px !important}')
 _R = _B.replace('body main', ':not(#mm-v) body main').replace(' :not', ':not')
 _g = lambda k: _R + '.mm-row.' + k + ',' + _R + '.mm-row.' + k + ' .mm-imgs'
+CSS += _g('mm-gap5') + '{column-gap:min(57.6px,4.6875vw) !important}@media (max-width:830px){' + _g('mm-gap5') + '{column-gap:24px !important}}@media (max-width:640px){' + _g('mm-gap5') + '{column-gap:15px !important}}'   # 28 Dec 11:53
+CSS += '@media (min-width:641px) and (max-width:830px){' + _R + '.mm-row.mm-gap5 .pim{height:calc((100vw - 176px)/4.54) !important;width:auto !important}}@media (min-width:831px) and (max-width:959px){' + _R + '.mm-row.mm-gap5 .pim{height:min(150px,calc((81.25vw - 80px)/4.54)) !important;width:auto !important}}'   # tablets: the five fill the column with the wider gap
+# his words, 28 Dec 11:57, on Cover, 13, 17 ... in Photo Credits: "i meant between the numbers and the text" (not between the lines): the links 24 from the longest label
+CSS += '@media (min-width:641px){' + _R + 'p.mm-hanglab{padding-left:66px !important;text-indent:-66px !important}' + _R + 'p.mm-hanglab .mm-lab{min-width:66px !important;text-indent:0 !important;margin-right:0 !important}}'
 CSS += _R + '.mm-float.mm-desk .pim{height:220px !important;width:auto !important}'   # 28 Dec 11:38
 CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1200px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
         '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
