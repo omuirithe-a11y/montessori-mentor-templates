@@ -13,3 +13,4 @@
 - Small fault, left: at 1440 the green line of Resources - Books passes 5 px under the image of the tomb.
 - He has a Word file of steps (sent 28 Dec 14:00) for adding text himself in Hostinger: a later index.html overwrites what he adds, so compare the live page before any new upload.
 - 28 Dec 14:08 "yes": Victor Hugo 1809 to 1813, ages 7 to 11. Build b6, looked at, preview updated, same address. Asked him next: Place de l'Église -> Place du Fort? Waiting.
+- 28 Dec 14:12 "yes/ good catch.": "in the Place de l'Église" -> "on the Place du Fort". Build b7, preview updated. No question open.

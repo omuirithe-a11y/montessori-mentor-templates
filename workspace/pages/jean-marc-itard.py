@@ -22,7 +22,7 @@ FIX = [
  ('In the section ', 'The section ', 1), (', has a very useful summary', ' has a very useful summary', 1), ('all medically-trained', 'all medically trained', 1),
  ('special needs -physical, mental, and psychological- led', 'special needs - physical, mental, and psychological - led', 1), ('mate- rials', 'materials', 1),
  ('Poetry Centre have a', 'Poetry Center has a', 1), ('Itard’s account of in his book', 'Itard’s account in his book', 1), ('M. Humphrey).', 'M. Humphrey.)', 1),
- ('19th Century painting, Unknown author', '19th-century painting, unknown author', 1), ('Remi-Coudrain', 'Rémi Coudrain', 1), ('Place d’Èglise', 'Place de l’Église', 1), ('Saint Sernin (now', 'Saint-Sernin (now', 1),
+ ('19th Century painting, Unknown author', '19th-century painting, unknown author', 1), ('Remi-Coudrain', 'Rémi Coudrain', 1), ('in the Place d’Èglise', 'on the Place du Fort', 1), ('Saint Sernin (now', 'Saint-Sernin (now', 1),
  ('included opposite the Adrienne Rich poem above', 'beside the entry on Adrienne Rich’s poem above', 1),   # the poem itself is not on the page
 ]
 def LINK(u):
