@@ -24,3 +24,5 @@
   10:53 caption "A sample of Fröbel's handwriting".
 - 28 Dec 10:58, on the distance between the blue sections of Resources - Articles (40): "increase the 40 to 50". Done there, 14 places, measured 50 at 1440, 768 and 390: build b21, preview updated. Music, Fröbel's Gifts/Architecture and Books still have 40: asked him; waiting.
 - 10:59 he asked which image has the Alamy watermark: 083, the East German stamp (image number KXHT0F).
+- 28 Dec 11:07-11:11: he sent the Alamy stamp (KXHT0F) with the watermark taken off by phototune.ai and asked to use it. Not used. He says he has a licence and can reach his Alamy account later: put in the file he downloads from Alamy, nothing else. Until then the watermarked one stays in the preview only: it must be replaced or taken off before "prepare for hostinger". Wikimedia's copies of the stamp were deleted (designer's copyright).
+- 11:11 "I have updated page in Drive. use that page, with the image that I've added": looked 11:12, the newest there is Word ce060f94 (10:42) and PDF 4e687730 (10:39), same words and images as before. Told him.
