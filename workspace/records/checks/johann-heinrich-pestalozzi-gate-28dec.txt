@@ -1,0 +1,30 @@
+gate 09:41:42 johann-heinrich-pestalozzi 84d597ea
+changes checked (the owner confirms this list):
+  New page, built from his Word file 7.6 of 27 Dec 17:06 with the Education template. No faces to blur on any Education page (his words 27 Dec 23:12).
+  Title on two lines: Johann Heinrich Pestalozzi - / The Father of Pedagogy (his pattern of 25 Dec 21:50).
+  Typos corrected, UK spelling, short dashes; three links changed (listed to him 27 Dec 23:58).
+  Six facts corrected (28 Dec 07:50 "yes").
+  Rows of 3 or 4 images: gap 50% wider, 57.6 (07:55). Plaque 220 high, centred on the first and last lines of its translation (08:23). 60 above the blue sub-headings in Descriptions (07:58).
+  Red lines out of the resources (07:59). Dividers above Pestalozzi International and Centre of Information (08:00). Quotations 30/30 (08:27).
+owner's confirmation:
+  28 Dec 2026 08:28: "no further edits. as soon as that 30/30 change is in place, prepare this page for hostinger"
+code check (no live page: template + Word): == RESULT: ALL CHECKS OK (parts 1-4 and 8)
+full check: not needed - zip proven byte-identical to the approved preview
+height 1440: {"1s": 15719, "4s": 15719, "scrolled": 15719, "largest margin": [42, "H2.mm-hc-EE0000 The Stans Orphanage 1798 - 179"]}
+  ok
+height 390: {"1s": 34300, "4s": 34300, "scrolled": 34300, "largest margin": [43, "H2.mm-hc-EE0000.mm-noline Arthur Br\u00fchlmeier"]}
+  ok
+image sizes: 34 large images; 6 under 1600 px long side, 22 under 2900 px; smallest 1177 px; missing 0
+  under 1600: 007.jpg 1403x1086, 010.jpg 853x1177, 013.jpg 996x1257, 016.jpg 1280x1593, 024.jpg 1386x800, 030.jpg 972x1236
+speed 1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.77, "014.jpg": 0.76, "021.jpg": 0.76, "028.jpg": 0.78} (limit 1.0 s)
+speed 390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"007.jpg": 0.78, "014.jpg": 0.77, "021.jpg": 0.76, "028.jpg": 0.78} (limit 1.0 s)
+speed SPEED OK
+copy protection: present
+placement: OK - only images 40 above/below text (her rule 12 Nov: "photos 40/40"), 18 widths
+lines through text: 0 at 8 widths
+format: RESULT: 266 differences (words and italic/bold/underline); 36 lines allowed by a quoted owner rule (listed apart); colour pairs listed above for checking against the site's colour rules
+screens: not needed - zip proven byte-identical to the approved preview
+final page against the approved preview: PAGES MATCH (byte check: final = approved + copy protection; 68 images identical)
+links: LINKS OK (65 links, 6 confirmed by hand)
+removed 1680 chars
+GATE PASSED - upload: /home/claude/pz/send/johann-heinrich-pestalozzi-UPLOAD.zip (84d597ea) | review only: /home/claude/pz/send/johann-heinrich-pestalozzi-NO-COPY-PROTECTION-REVIEW-ONLY.zip

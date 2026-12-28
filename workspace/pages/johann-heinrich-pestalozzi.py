@@ -72,7 +72,7 @@ def POST_MAIN(main, s, report):
     lines = [p] + [x for x in p.find_next_siblings('p')]; assert len(lines) == 9, len(lines)
     fill(p, '<br/>'.join(esc(T(x)) for x in lines)); p['class'] = ['mm-verse']
     for x in lines[1:]: x.decompose()
-    p.insert_before(fl.extract()); fl['class'] = fl['class'] + ['mm-plaque']
+    p.insert_before(fl.extract()); fl['class'] = fl['class'] + ['mm-plaque', 'mm-vmid']
     # his own description: a quotation with its source, as the others
     p = one('p', '\u201cWhen I see him'); ul = p.find_next_sibling('ul')
     q = F('<blockquote class="pullquote"><p>\u201cWhen I see him with my eyes I feel he is a poor devil; and when I hear people talk of him I believe he is trying to empty the sea with a spoon.\u201d ' + UP('More than once he quotes Lavater, his old friend, now dead, who knew only too well his carelessness but also his abilities:') + ' \u201cI would not trust him to look after my henhouse,\u201d he had said; \u201cbut if I were king I would make him my first counsellor.\u201d</p><cite>- Silber, K., <em>\u2018Pestalozzi - The Man and His Work\u2019</em>. (1960)</cite></blockquote>')[0]
@@ -200,7 +200,7 @@ CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{disp
        + 'html body main p.mm-rt{text-align:left !important}'
        + 'html body main h2.mm-hc-EE0000 a{color:inherit !important}'   # a linked red name stays red, as in Word
        + _B + 'p.mm-verse{text-align:left !important;text-indent:0 !important}'
-       + '@media (min-width:1024px){' + _B + '.mm-float.mm-plaque{margin-right:calc(58% - 137px) !important}}'   # Word stands the plaque beside its translation, 42% across
+       + '@media (min-width:1024px){' + _B + '.mm-float.mm-plaque{margin-right:calc(58% - 151px) !important}}'   # Word stands the plaque beside its translation, 42% across
        + _B + '.mm-float.mm-two .mm-imgs{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;gap:24px !important}'
        + _B + 'h2 .mm-yr{margin-left:20px;white-space:nowrap}' + _B + 'p:is(.mm-ragged,.mm-hanglab){text-align:left !important}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:6px}')
 
@@ -210,5 +210,5 @@ _R = _B2.replace('body main', ':not(#mm-v) body main').replace(' :not', ':not')
 _g = lambda k: _R + '.mm-row.' + k + ',' + _R + '.mm-row.' + k + ' .mm-imgs'
 CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1000px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
         '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
-        + _B2 + '.mm-float.mm-plaque .pim{height:200px !important;width:137px !important}'   # owner 07:56 "make the memorial plaque 200 high"
+        + _B2 + '.mm-float.mm-plaque .pim{height:220px !important;width:151px !important}'   # owner 08:23 "make the plaque 220 high, centred on the first and last lines of the memorial"
         + _B2 + 'section > h2.mm-noline{border-bottom:0 !important}')   # owner 07:59

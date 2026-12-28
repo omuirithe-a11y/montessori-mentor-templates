@@ -1,0 +1,7 @@
+# johann-heinrich-pestalozzi: links whose sites refuse this server, and how each was confirmed (28 Dec 2026)
+https://www.aboutswitzerland.eda.admin.ch/en/the-global-heritage-of-johann-heinrich-pestalozzi-the-father-of-modern-education | opened in the cloud browser 27 Dec: The global heritage of Johann Heinrich Pestalozzi - the father of modern education
+https://papers.ssrn.com/sol3/Delivery.cfm/7168519.pdf?abstractid=7168519&mirid=1 | web search (extended) 28 Dec: SSRN's own page for paper 7168519, Krouglov, Bridging Industry, Intellect, and Humanity, 32 pages; the PDF itself not opened
+https://www.tandfonline.com/doi/epdf/10.1080/17597536.2020.1864983 | 28 Dec: Crossref's record of this DOI is Brooks, Joseph Neef (1770-1854), Language & History; the page itself refuses this server and the cloud browser
+https://babel.hathitrust.org/cgi/pt?id=hvd.32044019625011&seq=1 | 28 Dec: HathiTrust's own catalogue service gives this volume, Letters on early education (1827), Full view; the reader page refuses this server and the cloud browser
+https://upload.wikimedia.org/wikipedia/commons/2/29/Pestalozzi_and_elementary_education%2C_%28IA_pestalozzielemen00compiala%29.pdf | 28 Dec: Wikimedia Commons' own service gives this file at this address, 162 pages; refused only by the site's limit on repeated tests (429)
+https://www.britannica.com/biography/Johann-Heinrich-Pestalozzi | 28 Dec: NOT confirmed, the site refuses this server and the cloud browser; his own link from the Word file, told to him with the zip
