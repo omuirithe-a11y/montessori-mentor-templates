@@ -183,6 +183,7 @@ def POST_MAIN(main, s, report):
     for st in ('John Dewey (1859-1952)', 'The Dewey Experiment'): one('p', st)['class'] = ['mm-rt']
     for nm in ('The John Dewey Society', 'Langston Hughes'): sec(nm).find_previous_sibling('section').append(F('<p class="mm-gl"> </p>')[0])   # a beige line between the red names (28 Dec 10:52)
     sec('Legacy and Influence').h2['data-above'] = '50'
+    p = one('p', 'After a brief interlude as a schoolteacher'); fill(p, 'After three years as a schoolteacher in Pennsylvania and Vermont, Dewey went to Johns Hopkins University in 1882 to study philosophy and psychology, and received his doctorate in 1884. He spent the following decade teaching philosophy at the universities of Michigan and Minnesota (where his daughter Evelyn was born). During these years, first as a student and then as a professor, he came under three major influences:')   # his words, 28 Dec 19:38-19:42
     # ---- Photo Credits
     for nm in ('Schoolroom 1', 'Schoolroom 2', 'TIME Magazine cover'): sec(nm).select('p')[0]['data-above'] = '22'
     s1, s2 = sec('Schoolroom 1'), sec('Schoolroom 2'); q = s2.blockquote; q['class'] = q['class'] + ['beside-photo']   # one section, so that the drawing's text runs round it
