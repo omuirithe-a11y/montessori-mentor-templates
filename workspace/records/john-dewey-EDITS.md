@@ -17,3 +17,4 @@
 - Montessori and Dewey, found 28 Dec: Dewey presided at her welcome at Carnegie Hall 8 Dec 1913 (Chronology; Kramer p. 194). Alice and Evelyn Dewey met her in Rome 31 Jan 1914 (Staring & Aldridge); John was in New York (Chronology). Schools of To-Morrow (1915) discusses Montessori at length: https://www.gutenberg.org/ebooks/48906
 - 28 Dec 19:49 "yes": the Glenmore caption says 1893 (University of Chicago archive apf1-02137). Build b8.
 - 28 Dec 19:50 "use that": the teacher sentences in The Laboratory School. Typo: "Photo of Dewey in China, in:". Build b9, preview updated. Asked next: the Gibbon article, three times.
+- 28 Dec 19:52 "keep all three as they are not my lists": the Gibbon article stays three times. No question open.
