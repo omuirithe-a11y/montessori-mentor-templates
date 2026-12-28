@@ -1,6 +1,7 @@
 """four_rules.py (28 Dec 2026, owner 12:17 "add those four to all three"): run by build_page.py on every page, all three templates, after the page's own settings.
 1. 50 between the entries of a Resources section without dividers: in the templates' own spacing scripts (fifty).
-2. Dividers between the entries (red names) of the other Resources sections, never beside a red or green line (his words 28 Dec 10:47-10:55).
+2. Dividers above the red names: REMOVED as a rule (his words, 28 Dec 2026 21:54: "remove the rule about adding dividers above red headings ... it's simpler if I ask for the dividers"). A new page gets
+   no divider except those in his Word file and those he asks for. The pages already built with the rule keep theirs: KEEP_DIVIDERS = True in their settings (Fröbel, Séguin, Dewey, Steiner).
 3. Brackets round the date of a book: "Title. 1967" -> "Title. (1967)" (his words 11:39).
 4. A quotation or line centred in the Word file is centred on the page (his words 10:41).
 A page's settings can leave one out: FOUR_RULES_OFF = ['dividers', 'brackets', 'centre']. What a page already has is never added twice."""
@@ -20,7 +21,7 @@ def groups(main):
 def apply(main, s, report, docx, kind, S):
     off = S.get('FOUR_RULES_OFF', []); gl = lambda: BeautifulSoup('<p class="mm-gl"> </p>', 'html.parser').p
     G = groups(main) if kind != 'resources' else [[x] for x in (main.find_all('section') or [main])]
-    if 'dividers' not in off:
+    if S.get('KEEP_DIVIDERS') and 'dividers' not in off:   # 28 Dec 21:54: no longer a rule; only the pages already built with it
         k = 0
         if kind == 'resources':
             for h in main.select('.res-entry > h3.material-name:first-child'):

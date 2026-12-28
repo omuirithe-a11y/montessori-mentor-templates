@@ -3,6 +3,7 @@
 import re, copy
 TITLE_LINES = ('John Dewey -', 'Education as Life Itself')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
+KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 KEEP_SPELLING = ['research center not only', 'Self-Realization as the Moral Ideal']   # a published title
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks

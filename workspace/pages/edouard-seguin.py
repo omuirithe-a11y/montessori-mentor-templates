@@ -3,6 +3,7 @@
 import re, copy
 TITLE_LINES = ('Édouard Séguin -', 'Pioneer of Special Education')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
+KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
 FIX = [

@@ -3,6 +3,7 @@
 import re, copy
 TITLE_LINES = ('Friedrich Fröbel -', 'Originator of the Kindergarten')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
+KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 MASK_WHITE = ['image12.jpg', 'image14.jpg', 'image13.jpg', 'image21.png', 'image67.jpg', 'image68.jpg', 'image73.jpg', 'image72.jpg', 'image71.jpg', 'image74.jpg', 'image84.jpeg']   # objects on white (his rule, 4, 13, 19 Oct)
 KEEP_SPELLING = ['itself is organized']   # inside a quotation
 

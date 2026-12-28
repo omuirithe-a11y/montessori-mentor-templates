@@ -28,3 +28,4 @@ NO questions on quotations.
 - 28 Dec 21:49 "Death of Rudolf Steiner - change to Death and Burial"; "this doesn't seem centred" (the epitaph, German and English): centred. Build b13, preview updated with these and both captions.
 - 28 Dec 21:50 "missing divider above The Wikipedia page on Waldorf Education ...": added. Build b14, preview updated with all edits from 21:45 on.
 - 28 Dec 21:52 "move the first two lines so they're below the Paull section" (What is Waldorf Education?, The Original Waldorf School): under the divider that closes the Paull entries. Build b15.
+- 28 Dec 21:54 "remove the rule about adding dividers above red headings. don't change anything on this page unless I ask you to": KEEP_DIVIDERS in the settings, page unchanged (b16 = b15).

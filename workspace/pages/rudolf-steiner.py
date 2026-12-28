@@ -3,6 +3,7 @@
 import re, copy
 TITLE_LINES = ('Rudolf Steiner -', 'Waldorf Education and Anthroposophy')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
+KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 KEEP_SPELLING = ['the power of judgment', 'Why does the Civilization of To-day', 'Effects on Civilization of the new', 'Steiner emphasizes the need for adequate']   # quoted words and titles
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
