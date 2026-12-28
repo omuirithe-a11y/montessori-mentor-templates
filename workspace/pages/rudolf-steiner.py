@@ -4,6 +4,7 @@ import re, copy
 TITLE_LINES = ('Rudolf Steiner -', 'Waldorf Education and Anthroposophy')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
+NO_DIVIDER_ABOVE = ['Millennial Child']   # his words, 28 Dec 21:55
 KEEP_SPELLING = ['the power of judgment', 'Why does the Civilization of To-day', 'Effects on Civilization of the new', 'Steiner emphasizes the need for adequate']   # quoted words and titles
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
@@ -216,6 +217,7 @@ def POST_MAIN(main, s, report):
     p = one('p', 'Program and schedule'); fl = fig(55).find_parent('div', class_='mm-float'); p.find_next_sibling('p').insert_before(fl.extract())
     h = sec('Steiner-Waldorf schools around the world').h2; h['class'] = h['class'] + ['mm-midhead']
     for z in sec('Steiner-Waldorf schools around the world').select('.mm-row'): z['class'] = [c for c in z['class'] if not c.startswith('mm-gap')] + ['mm-world']   # rows under each other: the same left and right edges (27 Dec 08:44)
+    for k, c in ((62, 'mm-ha'), (71, 'mm-hb'), (75, 'mm-hc'), (85, 'mm-hd')): r = fig(k).find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-half', c]   # his words, 28 Dec 21:55-21:56: "reduce the gap between the welsh school by half", Costa Rica, Germany, Australia the same
     # phones: the two images of a pair stand by themselves in the swipe row, each with the caption; a row's caption stands below its dots
     js_ = s.new_tag('script'); js_.string = "(function(){if(window.innerWidth>640)return;document.querySelectorAll('main figure.mm-pair').forEach(function(f){var q=f.querySelectorAll('.pim'),g=f.cloneNode(false),c=f.querySelector('figcaption').cloneNode(true),d=q[0].parentNode;f.insertBefore(q[0],d);g.appendChild(q[1]);g.appendChild(c);d.remove();f.after(g)});document.querySelectorAll('main .mm-rowcaption').forEach(function(e){e.setAttribute('data-above','30')})})()"
     main.append(js_)
@@ -270,3 +272,4 @@ _C = _R + '.mm-rowcaption'
 CSS += _C + '{text-align:center !important;font-size:16px !important;line-height:1.3 !important;color:var(--ink)}' + _B + '.mm-float.mm-clearline{margin-bottom:0 !important}'
 CSS += '@media (min-width:831px){' + _R + '.mm-row.mm-world,' + _R + '.mm-row.mm-world .mm-imgs{column-gap:12px !important}' + _R + '.mm-row.mm-world{justify-content:space-between !important;padding-left:0 !important;padding-right:0 !important}' + _R + '.mm-row.mm-world .pim{height:min(150px,calc((100vw - 80px) * .1316)) !important}}'
 CSS += '@media (min-width:641px){' + _B + 'p.mm-twosay{padding-left:170px !important;text-indent:-170px !important}' + _B + 'p.mm-twosay .mm-lab{text-indent:0 !important}}'
+CSS += '@media (min-width:831px){' + _R + '.mm-row.mm-world.mm-half{justify-content:center !important}' + ''.join(_R + '.mm-row.mm-world.%s,' % c + _R + '.mm-row.mm-world.%s .mm-imgs{column-gap:calc(min(1140px,100vw - 80px) * %s) !important}' % (c, k) for c, k in (('mm-ha', .03406), ('mm-hb', .03511), ('mm-hc', .03487), ('mm-hd', .03591))) + '}'   # half of what stood between them

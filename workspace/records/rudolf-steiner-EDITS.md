@@ -29,3 +29,6 @@ NO questions on quotations.
 - 28 Dec 21:50 "missing divider above The Wikipedia page on Waldorf Education ...": added. Build b14, preview updated with all edits from 21:45 on.
 - 28 Dec 21:52 "move the first two lines so they're below the Paull section" (What is Waldorf Education?, The Original Waldorf School): under the divider that closes the Paull entries. Build b15.
 - 28 Dec 21:54 "remove the rule about adding dividers above red headings. don't change anything on this page unless I ask you to": KEEP_DIVIDERS in the settings, page unchanged (b16 = b15).
+- 28 Dec 21:55 "remove the divider above Millennial Child": done, build b17. 21:55 "Steiner-Waldorf schools around the world" (no instruction with it): asked him what he wants there.
+- 28 Dec 21:55-21:56 "reduce the gap between the welsh school by half", "same for costa rice and germany", "and australia": Nant-y-Cwm, Nosara, Überlingen (the row of one German school) and Willunga: half the gap at 831 and wider, the rows centred. (The message "Steiner-Waldorf schools around the world" of 21:55 named the section.) Build b18.
+- 28 Dec 21:56 "no further edits". No upload file until he says "prepare for hostinger".

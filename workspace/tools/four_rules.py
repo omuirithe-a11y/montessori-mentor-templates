@@ -32,6 +32,7 @@ def apply(main, s, report, docx, kind, S):
                 for x in g[1:]:
                     h = x.find('h2')
                     if h is None or 'mm-hc-EE0000' not in cls(h) or 'mm-noline' not in cls(h): continue
+                    if T(h) in S.get('NO_DIVIDER_ABOVE', []): continue   # taken away by him on this page
                     pv = x.find_previous_sibling('section'); kids = [c for c in pv.find_all(recursive=False) if T(c) or c.find('img') or 'mm-gl' in cls(c)]
                     if not kids or 'mm-gl' in cls(kids[-1]) or kids[-1].name == 'h2': continue   # already there, or straight under a heading's line
                     pv.append(gl()); k += 1
