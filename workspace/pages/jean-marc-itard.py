@@ -148,11 +148,10 @@ def POST_MAIN(main, s, report):
     for nm in ('A History of Developmental Disabilities', 'Gerald Lee Gutek'): sec(nm).find_previous_sibling('section').append(F('<p class="mm-gl"> </p>')[0])
     one('p', 'Report on the Progress')['data-above'] = '50'
     for st in ('In which she discusses',): one('p', st)
-    # his words, 28 Dec 14:18: "Death and Burial - photo = in line with the bottom of the text": 120 high on computers, so that it does not reach the paragraph above
+    # his words, 28 Dec 14:18: "Death and Burial - photo = in line with the bottom of the text" ; "150" (28 Dec 16:26)
     f = sec('Death and Burial').select_one('.mm-float'); f['class'] = f['class'] + ['mm-tomb', 'mm-endline']   # the template's own class for this (25 Dec, Comenius)
     r = sec('Photo Credits')
     r.h2['class'] = ['mm-hc-00B050']   # his words, 28 Dec 14:20: "Photo Credits - green"
-    sec('Resources - Books')['class'] = sec('Resources - Books')['class'] + ['mm-clear']   # its line stood against the image of the tomb
     for a in r.select('a'):
         if T(a).startswith('http'): a['class'] = ['mm-url']; a.find_parent('p')['class'] = ['mm-src']
     on = False
@@ -188,7 +187,5 @@ CSS += '@media (min-width:641px) and (max-width:830px){' + _R + '.mm-row.mm-gap5
 CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1200px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
         '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
         + _B + 'section > h2.mm-noline{border-bottom:0 !important}')
-CSS += '@media (min-width:1000px){' + _B + 'section.mm-clear{padding-top:26px !important}}'   # its line stands clear of the image of the tomb
 CSS += '@media (min-width:641px) and (max-width:830px){' + _g('mm-single') + '{justify-content:center !important;padding-left:0 !important;padding-right:0 !important}}'
 CSS += _B + '.mm-bj wbr{display:none}'   # (1801/1806) stays in one piece (the reviewer, 28 Dec)
-CSS += '@media (min-width:831px){' + _R + '.mm-float.mm-tomb .pim{height:120px !important;width:auto !important}}'
