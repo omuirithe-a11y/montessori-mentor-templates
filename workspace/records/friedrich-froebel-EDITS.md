@@ -1,0 +1,11 @@
+# 7.7 Friedrich Fröbel - his words, and the decisions made while building
+- 28 Dec 2026 08:55 "7.7 Fröbel".
+- Rebuild in a new chat: Word 1IRQM75-B0asyUYxhk9cu_uH0uewYX7QS (e78785f8) and PDF 1Vy14oTJt5-u5HokJhSQJWT1dlKGmF9wZ (93b39de5) into /home/claude/fr/src as 7.7.docx and 7.7.pdf; /home/claude/fr/menu-ref.html = pages/final-27dec/comenius.html.gz with John Locke (/john-locke/), Jean-Jacques Rousseau (/jean-jacques-rousseau/), Johann Pestalozzi (/johann-heinrich-pestalozzi/) and Friedrich Fröbel (/friedrich-froebel/) linked. Then bash pages/friedrich-froebel.build.sh bN.
+- Folder friedrich-froebel. Title by his pattern of 25 Dec 21:50: "Friedrich Fröbel - / Originator of the Kindergarten".
+- No faces blurred (27 Dec 23:12). Fröbel in his own text; published titles, names of organisations and quoted words keep Froebel.
+- Typos: the list FIX in pages/friedrich-froebel.py. The caption "Yverdon Castle in 1930" -> 1830: the date is printed under the engraving itself.
+- As he set them on 7.6 (28 Dec): rows of 3 or 4 images 50% wider apart; no red lines in the resources. In resources every title is an entry, 40 between entries, its description 22 under it.
+- Word's one caption over two images "Yverdon Castle in 1830 and today." divided between the two; "Keilhau Free Fröbel School" under the school.
+- Links changed: vdoc.pub (gone, domain for sale) -> the same book at the Internet Archive; Froebelian principles and Singing with Young Children (addresses on his own computer) -> the Froebel Trust's pages; Stiny's chapter (expired address, led to the notes) -> the chapter's PDF at MIT; bundesarchiv.de (page gone) -> its English home page; two web.archive.org copies of Roehampton -> the same books at Roehampton's present address; three Internet Archive PDFs -> lasting addresses.
+- Links that refuse the workspace: outdooractive, dawnrigby.com and the BBF catalogue and picture library opened in the cloud browser, right; YouTube confirmed by title. Not opened: MIT Press (both; confirmed by search), Nursery World, Carnegie Mellon's PDF (server does not answer from here; the course's other PDFs are in the search index), Scribd's text, picswiss.ch answers now and then.
+- Image 083 (the East German stamp) carries the watermark of the image agency Alamy.

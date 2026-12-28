@@ -1,0 +1,235 @@
+# 7.7 Friedrich Froebel - page settings (28 Dec 2026), Education template
+# Word: Drive 1IRQM75-B0asyUYxhk9cu_uH0uewYX7QS (e78785f8...); PDF 1Vy14oTJt5-u5HokJhSQJWT1dlKGmF9wZ (93b39de5...)
+import re, copy
+TITLE_LINES = ('Friedrich Fröbel -', 'Originator of the Kindergarten')   # his pattern, 25 Dec 21:50
+CAPTIONS_FROM_WORD = True
+MASK_WHITE = ['image12.jpg', 'image14.jpg', 'image13.jpg', 'image21.png', 'image67.jpg', 'image68.jpg', 'image73.jpg', 'image72.jpg', 'image71.jpg', 'image74.jpg', 'image84.jpeg']   # objects on white (his rule, 4, 13, 19 Oct)
+KEEP_SPELLING = ['itself is organized']   # inside a quotation
+
+# (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the Fröbel spelling and the curly marks
+FIX = [
+ ('connection to nature. but also', 'connection to nature, but also', 1), ('nature because a source of wisdom and inspiration and this', 'nature became a source of wisdom and inspiration, and this', 1),
+ ('‘‘The Education of Man’, P. 8.', '‘The Education of Man’, Pg. 8.', 1), ('Edition, p. 40.', 'Edition, Pg. 40.', 1), ('Pg. 40. 1896.', 'Pg. 40. 1896', 1), ('Moore, p.116.', 'Moore, Pg. 116.', 1), ('of Man’, p. 55', 'of Man’, Pg. 55', 1), (', p. 88', ', Pg. 88', 1),
+ ('the 500km from', 'the 500 km from', 1), ('less than 80km', 'less than 80 km', 1), ('weeks) and after a fortnight', 'weeks), and after a fortnight', 1),
+ ('hands -intellectual, emotional, and physical development- aligned', 'hands - intellectual, emotional, and physical development - aligned', 1),
+ ('at the University in Gottingen and Berlin', 'at the universities in Göttingen and Berlin', 1), ('The he shouted', 'Then he shouted', 1), ('institution be called.”', 'institution be called.’”', 1),
+ ('fostered creativity, problem-solving, and developed', 'fostered creativity and problem-solving, and developed', 1), ('at this stage.. It', 'at this stage. It', 1), ('all that is good.', 'all that is good.”', 1),
+ ('teach and educate.“', 'teach and educate.”', 1), ('who he trained as skilled guides who nurture', 'whom he trained as skilled guides to nurture', 1),
+ ('methods -and the radical', 'methods - and the radical', 1), ('Julius Fröbel- as a threat', 'Julius Fröbel - as a threat', 1), ('and the monarchy and in August 1851 they', 'and the monarchy, and in August 1851 they', 1),
+ ('unemployment in Germany. Marienthal', 'unemployment in Germany, Marienthal', 1), ('there were. [...]. Here', 'there were. [...] Here', 1), ('Frederic Fröbel’s birthday', 'Friedrich Fröbel’s birthday', 1),
+ (' i.e. Fröbel invented', ', i.e. Fröbel invented', 1), ('Froebel.web', 'Froebel Web', 1), ('umderneath', 'underneath', 1), ('Kommt lasst uns', 'Kommt, lasst uns', 1), ('Come let us live', 'Come, let us live', 1),
+ ('Inus, the second', 'Thus, the second', 1), ('incarnate-Hegel for tots--and', 'incarnate - Hegel for tots - and', 1),
+ ('‘House above the cellar,’ which', '‘House above the cellar’, which', 1), ('of a kindergarten is now a', 'of a kindergarten, is now a', 1), ('14.1-kilometer', '14.1-kilometre', 1), ('linear meters', 'linear metres', 1),
+ (', and have an informative', ', and has an informative', 1), ('for the use by students', 'for use by students', 1), ('Sonntagsblatt“', 'Sonntagsblatt”', 1), ('“ (Friedrich Fröbel’s weekly', '” (Friedrich Fröbel’s weekly', 1),
+ ('website have detailed', 'website has detailed', 1), (', and have this to say', ', and has this to say', 1), ('including a the', 'including the', 1), ('how Froebel the intended they', 'how Froebel intended they', 1),
+ ('a series interesting', 'a series of interesting', 1), ('inspired new a design', 'inspired a new design', 1), ('Froebel’s’ Gifts', 'Froebel’s Gifts', 1), ('(10 minute)', '(10-minute)', 1),
+ ('Realm, by George', 'Realm’, by George', 0), ('Thuringer Forest', 'Thuringian Forest', 1), ('Frederich and Luise', 'Friedrich and Luise', 1), ('Fröbels Course', 'Fröbel’s Course', 1),
+ ('(3edonation)', '(3rd donation)', 1), ('(4edon)', '(4th donation)', 1), ('Castle in 1930', 'Castle in 1830', 1),   # the date is printed under the engraving: "Das Schloss von Yverdon um 1830"
+ ('Evelyn Lawrence. ', 'Evelyn Lawrence, ', 1),
+]
+AR = 'https://archive.org/download/%s/%s.pdf'
+UR = 'https://ursecure.roehampton.ac.uk/digital-collection/froebel-archive/%s/index.html'
+def LINK(u):   # Word's address -> the working or lasting one
+    if u.startswith('file:') and 'froebelian-principles' in u: return 'https://www.froebel.org.uk/about-us/froebelian-principles'   # an address on his own computer
+    if u.startswith('file:') and 'Singing' in u: return 'https://files.froebel.org.uk/production/documents/pamphlets/FT_Singing-with-young-children_pamphlet_Nov25.pdf'   # the same pamphlet on the Trust's site
+    if u.startswith('https://vdoc.pub/'): return 'https://archive.org/details/isbn_9780024035455'   # the site is gone (domain for sale): the same book, Roopnarine and Johnson, at the Internet Archive
+    if 'silverchair.com' in u: return 'https://direct.mit.edu/books/oa-monograph/chapter-pdf/2232969/c000500_9780262370653.pdf'   # Word's address expires and led to the notes; this is the chapter
+    if u.startswith('http://www.bundesarchiv.de'): return 'https://www.bundesarchiv.de/en/'
+    if 'web.archive.org' in u and 'froebel-songs-games' in u: return UR % 'froebel-songs-games'
+    if 'web.archive.org' in u and 'pedagogics-kindergarten' in u: return UR % 'pedagogics-kindergarten'
+    if 'motherplaynurser00froe' in u: return AR % (('motherplaynurser00froe',) * 2)
+    if 'autobiographyoff00fruoft' in u: return AR % (('autobiographyoff00fruoft',) * 2)
+    if 'in.ernet.dli.2015.168719' in u: return 'https://archive.org/download/in.ernet.dli.2015.168719/2015.168719.Mother-Play-And-Nursery-Songs-Poetry-Music-And-Pictures.pdf'
+    return re.sub(r'\?utm_source=.*$', '', u)
+
+
+def POST_MAIN(main, s, report):
+    from bs4 import BeautifulSoup, NavigableString
+    F = lambda h: list(BeautifulSoup(h, 'html.parser').contents)
+    T = lambda e: re.sub(r'\s+', ' ', e.get_text().replace('\u2409', ' ').replace('–', '-')).strip()
+    def one(sel, start, root=main, k=1):
+        x = [p for p in root.select(sel) if T(p).startswith(start)]; assert len(x) == k, (start, len(x)); return x[0]
+    def fill(e, h):
+        e.clear()
+        for c in F(h): e.append(c)
+    def sec(name, k=1, i=0):
+        x = [h.find_parent('section') for h in main.select('h2') if T(h) == name]; assert len(x) == k, (name, len(x)); return x[i]
+    for a in main.select('a[href]'): a['href'] = LINK(a['href'])
+    for a in main.select('a.mm-nou'): a['class'] = [c for c in a['class'] if c != 'mm-nou']
+    for x in main.select('span.mm-wcol'):   # red and blue by their class
+        m = re.search(r'(EE0000|0432FF)', x.get('style', ''), re.I)
+        if m: x['class'] = ['mm-hc-' + m[1].upper()]; del x['style']
+    for x in main.select('a > span.mm-wcol'): x.unwrap()   # links in one colour
+    for r in main.select('.mm-row'):   # as he set it on 7.6, 28 Dec 07:55: the rows of 3 or 4
+        k = len(r.select('img'))
+        if k in (3, 4): r['class'] = r['class'] + ['mm-gap%d' % k]
+    main.smooth()
+    # curly marks everywhere; the words themselves unchanged
+    for bl in main.select('p,h2,li,figcaption,cite'):
+        if bl.find(['p', 'cite']) is not None: continue
+        prev = ' '
+        for t in list(bl.find_all(string=True)):
+            v = str(t).replace('\u00a0', ' '); o = ''
+            for i, c in enumerate(v):
+                if c in '\'"':
+                    op = prev in ' (\u2018\u201c[-' or prev.isspace(); c = {'"': '\u201c\u201d', "'": '\u2018\u2019'}[c][0 if op else 1]
+                o += c; prev = c
+            if o != str(t): t.replace_with(o)
+    # ---- Fröbel in his own text; published titles, names of organisations and quoted words keep their spelling
+    KEEP = ['Froebel Web', 'Froebel.web', 'Froebel College', 'Reminiscences of Froebel', 'Autobiography of Friedrich Froebel', 'Froebel Gifts website', 'Froebel 101', 'Taisce Froebel']
+    names = ('Resources - Quotations',)
+    allsec = main.select('section'); green = [i for i, x in enumerate(allsec) if x.h2 is not None and T(x.h2) == 'Resources - Quotations'][0]
+    own = []
+    for x in allsec[:green]: own += [e for e in x.select('p,h2,figcaption,td,th') if e.find_parent('blockquote') is None]
+    own = [e for e in own if not T(e).startswith('‘All that Middendorf')]
+    own += main.select('figcaption')
+    own += [c for c in main.select('cite') if T(c).startswith('- Friedrich Froebel')]
+    for st in ('A selection from the book', 'Froebel’s reflections after', 'The house where Froebel', 'The Froebel House in Griesheim', 'There is a wonderfully detailed', 'In June 1817', 'Frôbel moved here', 'Based in Maynooth', 'Resources - Froebel’s Gifts', 'The archive of the BBF',
+               'Online exhibition based', 'The Pestalozzi-Fröbel Association', 'Photo of the house', 'The Froebel Table', 'Froebel’s grave', 'Friedrich Froebel, Father of Kindergarten'): own.append(one('p,h2', st))
+    # the Froebel Gifts paragraph: his own sentences after the quotation
+    for e in own:
+        for t in list(e.find_all(string=True)):
+            if t.find_parent('a') is not None and T(t.find_parent('a')).startswith(('Bad-Lieb', 'Reminis')): continue
+            v = str(t)
+            if T(e).startswith('Friedrich Froebel, Father'): v = v.replace('associated with Froebel', 'associated with Fröbel')
+            elif T(e).startswith('Based in Maynooth'): v = v.replace('linked to Froebel are', 'linked to Fröbel are')
+            else:
+                for i, k in enumerate(KEEP): v = v.replace(k, '\x00%d\x00' % i)
+                v = re.sub('Froebel|Frôbel|Frobel', 'Fröbel', v)
+                for i, k in enumerate(KEEP): v = v.replace('\x00%d\x00' % i, k)
+            if v != str(t): t.replace_with(v)
+    p = one('p', '‘Researching the Froebel'); n = 0
+    for t in p.find_all(string=True):
+        if 'All of the Froebel Gift' in t: t.replace_with(t.replace('All of the Froebel Gift', 'All of the Fröbel Gift')); n += 1
+    assert n == 1
+    # ---- the essay
+    p = one('p', 'He returned to Thuringia'); h = p.decode_contents()
+    h2 = h.replace('‘<em>Care, Playing and Activity Institute’ </em>in', '<em>‘Care, Playing and Activity Institute’</em> in').replace('(<em>“Institute where small children are occupied”),</em>', '(<em>“Institute where small children are occupied”</em>),'); assert h2.count('</em>),') == 1 and 'Institute’</em> in' in h2; fill(p, h2)
+    c = one('cite', '- Autobiography of'); c.em.unwrap()
+    p = one('p', 'In the United States, National'); [e.unwrap() for e in p.find_all('em') if T(e) == 'and']; n = one('p', 'In the United States, National').find(string=re.compile(r'^ i\.e\.')); assert n
+    # his death: two paragraphs as in Word, the narrator upright, the quoted words in italics
+    a = one('p', '‘All that Middendorf'); q = one('blockquote', '“Even in death'); E = lambda t: '<em>%s</em>' % t
+    was = re.sub(r'\W', '', T(a) + T(q))
+    fill(a, '‘All that Middendorf told her of Froebel’s death and his funeral must be read in her <em>“Reminiscences.”</em> Nothing more touching and at the same time more elevating can be imagined: ' + E('“As a child, Friedrich Froebel, the friend of children and the apostle of child-happiness, fell asleep. Without a struggle and without pain ended a life which never for a moment had had an egotistical thought but which had been entirely dedication to mankind and childhood.”'))
+    b = F('<p>' + E('“Even in death,”') + ' Middendorf told her, ' + E('“no trace of pain was to be seen on Froebel’s face. A holy earnestness and inward cheerfulness shone from it. It was as if his gaze had turned inwards and had only left a sweet and happy smile. The countenance showed an extraordinary tenderness; the lips were slightly opened as if the mouth wanted to speak of the secrets of the other world: ‘I now see in light, what I have seen indistinctly till now. Believe and follow the truth, it guides you to freedom and to bliss,’”') + ' and softly she added, once more, ' + E('“Thus I, too, should wish to die.”') + '’</p>')[0]
+    assert re.sub(r'\W', '', T(a) + T(b)) == was; q.replace_with(b)
+    # Weston: the quotation in double marks, as the others
+    q = one('blockquote p', '‘His views on'); t = q.find(string=True); t.replace_with('“' + str(t)[1:]); t = q.find_all(string=True)[-1]; assert str(t).rstrip().endswith('splendidly!’'); t.replace_with(str(t).rstrip() + '”')
+    # ---- resources: each title an entry, 40 between entries, its description 22 under it, the badges beside its last word
+    def entry(start, root=main, k=1, i=0, title_end=None):
+        x = [p for p in root.select('p,h2') if T(p).startswith(start)]; assert len(x) == k, (start, len(x)); p = x[i]
+        if p.name == 'h2':
+            p.name = 'p'; bl = 'mm-hc-0432FF' in p.get('class', [])
+            if bl:
+                sp = s.new_tag('span', attrs={'class': 'mm-hc-0432FF'})
+                for c in list(p.contents): sp.append(c.extract())
+                p.append(sp)
+        for z in ('style', 'data-tabx'): p.attrs.pop(z, None)
+        us = [a for a in p.select('a') if T(a) == 'PDF']; hs = [a['href'] for a in us]
+        for a in us: a.extract()
+        for e in p.select('.mm-lab,.mm-t'):
+            if not T(e): e.decompose()
+        for e in p.select('.mm-hc-0432FF'):
+            if not T(e): e.decompose()
+        for z in p.find_all('br'): z.decompose()
+        ts = [t for t in p.find_all(string=True) if t.strip()]; ts[-1].replace_with(ts[-1].rstrip()); ts[0].replace_with(ts[0].lstrip()) if len(ts) > 1 else None
+        for t in list(p.find_all(string=True)):
+            if not t.strip() and t.next_sibling is None and t.parent is p: t.extract()
+        p['class'] = ['mm-rt'] + (['mm-pdfend'] if hs else [])
+        if hs:
+            t = [t for t in p.find_all(string=True) if t.strip()][-1]; m = re.match(r'^(.*?)(\S+)$', str(t), re.S); word = NavigableString(m[2])
+            node, w = t.parent, word
+            while node is not p:
+                c = s.new_tag(node.name, attrs={k_: (list(v) if isinstance(v, list) else v) for k_, v in node.attrs.items()}); c.append(w); w = c; node = node.parent
+            t.replace_with(m[1]); bj = s.new_tag('span', attrs={'class': 'mm-bj'}); bj.append(w)
+            for u in hs: bj.append(s.new_tag('a', attrs={'class': 'pdf', 'href': u, 'rel': 'noopener', 'target': '_blank'})); bj.contents[-1].string = 'PDF'
+            bj.append(s.new_tag('span', attrs={'class': 'mm-e'}))   # as on 7.6: keeps the template's column script off the badges
+            p.append(bj)
+        return p
+    p = one('p', 'Taisce Froebel PDF'); u = p.select_one('a.pdf')['href']; fill(p, '<span class="mm-hc-0432FF">Taisce Froebel</span> <a href="%s">PDF</a>' % u); entry('Taisce Froebel PDF')
+    p = one('p', 'Friedrich Fröbel’s Course of'); fill(p, '<span class="mm-hc-0432FF">Friedrich Fröbel’s Course of Paper-Cutting.</span> 1889')
+    for st in ('Froebel Archive Digital Collection', 'Berlin Legacy of', 'Friedrich Fröbel’s Course of', 'Friedrich Froebel: The Inventor', 'Friedrich Froebel, Father', 'Impressions of Keilhau', 'A Froebelian Practice Guidance Paper', '‘EYFS Best', 'The Giant Whose', 'Friedrich Froebel - His life',
+               'The importance of play for', 'Learning Through Play', 'The Voice of Early', 'Froebel’s Theory of Play', 'Revisiting Friedrich', 'Froebel, Steiner and', 'Some implications', 'Friedrich Froebel: a path', 'Froebel’s Songs and Games', 'The Songs and Music', 'Mother-Play And', 'Theory to Practice',
+               'Songs, Rhymes and', 'A Froebelian Approach', 'Froebel Gifts: What', 'Froebel Kindergarten Gift 2', '‘Fröbel and the Gifts', 'The Seed-Bed', 'A Froebelian practice guidance paper', 'Can you learn the design', 'Original kindergarten', 'Froebel at MIT', 'Shape Grammars: Seven', 'Shape Grammars - Kind',
+               '‘Inheriting', 'Can You Learn the Design', 'Froebel Kindergarten Gifts -', 'Learning By Doing', 'Froebel’s’ Gifts', 'Who was Froebel', 'The Education of Man, translated', 'Autobiography of Friedrich Froebel, translated', 'Pedagogics of', 'Irene Lilley', 'Norman Brosterman, ', 'Peter Weston, ', 'Joe Frost', 'Evelyn Lawrence', 'Tina Bruce, ', 'Helen Tovey', 'Joachim Liebschner, ', 'Tamar Zinguer'): entry(st)
+    e = entry('Course of paper-plaiting', k=2, i=0)
+    p = one('p', '‘EYFS Best'); t = p.find(string=re.compile('‘')); t.replace_with(t.replace('‘', '', 1))
+    # the marks of titles in one colour with the title
+    p = one('p', '‘Inheriting'); us = [a['href'] for a in p.select('a')]; assert len(us) == 2; fill(p, '<span class="mm-hc-0432FF">‘Inheriting Froebel’s Gifts’</span> is <a href="%s" rel="noopener" target="_blank">Episode 492</a> of ‘99percentinvisible’, a podcast focused on <a href="%s" rel="noopener" target="_blank">architecture and design</a>.' % tuple(us))
+    p = one('p', 'A chapter from'); u = p.a['href']; fill(p, 'A chapter from the book ‘<a href="%s" rel="noopener" target="_blank">Shapes of Imagination: Calculating in Coleridge’s Magical Realm</a>’, by George Stiny.' % u)
+    p = one('p', 'The Froebel Gifts website'); x = p.select_one('.mm-hc-EE0000'); x.string = 'Froebel Gifts'; x.insert_after(' ')
+    p = one('p', '‘‘The leading'); p.em.decompose(); t = p.find(string=True); t.replace_with('‘' + str(t).lstrip('‘'))
+    p = one('p', 'Fröbel moved here'); t = p.find_all(string=True)[-1]; assert str(t).strip() == ','; t.replace_with('.')
+    p = one('p', 'Promotes research')
+    # the Pestalozzi-Fröbel Association begins an entry of its own
+    p = one('p', 'The Pestalozzi-Fröbel Association'); p['class'] = ['mm-rt']; p.span.string = T(p.span); p.span.insert_after(' ')
+    # books: the year after the title, one form
+    b = sec('Resources - Books')
+    for p in b.select('p'):
+        h = p.decode_contents(); h2 = re.sub(r'<span class="mm-t">\s*</span>', ' ', h); h2 = re.sub(r'\s+</em>', '</em> ', h2); h2 = re.sub(r'[\s\u00a0]+', ' ', h2)
+        h2 = re.sub(r'</em>\.? ((?:18|19|20)\d\d)', r'</em>. \1', h2); fill(p, h2.strip())
+    for st, en in (('Froebel USA', 'Resources'), ('EBSCO', 'Bibliography'), ('The Froebel Trust', 'Reading list')):
+        p = one('p', st, b); u = p.a['href']; p.attrs.pop('style', None); p['class'] = ['mm-src']; fill(p, '<span class="mm-lab"><span class="mm-hc-EE0000">%s</span> </span><a href="%s" rel="noopener" target="_blank">%s</a>' % (st, u, en))
+    f = b.select_one('.mm-float'); b.h2.insert_after(f.extract())   # beside the first lines, as in Word
+    p = one('p', 'There are many detailed', b); p['data-above'] = '40'
+    # photo credits
+    r = sec('Photo Credits')
+    for nm in ('Friedrich and Luise', 'Frederich and Luise', 'Friedrich Fröbels Course', 'Friedrich Fröbel’s Course', 'Course of paper-plaiting'):
+        for h in [h for h in main.select('h2,p') if T(h).startswith(nm)]:
+            q = h.find_parent('section')
+            if q is r or q in r.find_all_previous('section'): continue
+            h.name = 'p'; h['class'] = ['mm-rt']; inner = h.decode_contents(); fill(h, '<span class="mm-hc-0432FF">%s</span>' % inner)
+            for c in list(q.contents): r.append(c.extract())
+            q.decompose()
+    for st in ('The Froebel Table', 'The Fröbel Table', 'Professor Francis', 'By Lynn J.'):
+        for p in main.select('p'):
+            if T(p).startswith(st) and not st.startswith('The'): p['data-above'] = '22'   # belongs to the entry above it, as in Word
+    for a in r.select('a'):
+        if T(a).startswith('http'): a['class'] = ['mm-url']
+    p = [p for p in r.select('p') if 'Luise' in T(p)][0].find_next_sibling('p'); p['data-above'] = '22'
+    # the table in Word's colours: red numbers, blue headings
+    tb = main.select_one('table')
+    for c, q in [(c, 'mm-hc-0432FF') for c in tb.select('th')] + [(x.td, 'mm-hc-EE0000') for x in tb.select('tbody tr')]: fill(c, '<span class="%s">%s</span>' % (q, T(c)))
+    # one caption over two images in Word: its words divided between the two
+    c = one('figcaption', 'Yverdon Castle in 1930'); f1 = c.find_parent('figure').find_previous_sibling('figure'); x = s.new_tag('figcaption'); x.string = 'Yverdon Castle in 1930'; f1.append(x); c.string = 'and today.'
+    # the school's name under the school, not under the plaque beside it
+    c = one('figcaption', 'Keilhau Free'); f1 = c.find_parent('figure').find_previous_sibling('figure'); f1.append(c.extract())
+    for x in main.select('cite .mm-t, blockquote .mm-t'): x.replace_with(' ')
+    main.smooth()
+    for c in main.select('cite'):
+        for y in list(c.find_all(string=True)): y.replace_with(re.sub(r'\s+', ' ', str(y)))
+    # Word's line above Resources - Fröbel Locations: 30 above and below, inside the section before it
+    g = main.select('p.mm-gl'); assert len(g) == 1; sec('Rita Kramer').append(g[0].extract())
+    # the green and red names from Resources on: no red lines, as he set it on 7.6 (28 Dec 07:59)
+    on = False; k = 0
+    for h in main.select('h2'):
+        if T(h) == 'Resources - Quotations': on = True
+        if on and 'mm-hc-EE0000' in h.get('class', []): h['class'] = h['class'] + ['mm-noline']; k += 1
+    assert k > 12, k
+    ids = {}
+    for x in main.select('section[id]'):
+        i = x['id'].replace('fr-bel', 'froebel'); ids[i] = ids.get(i, 0) + 1; x['id'] = i if ids[i] == 1 else '%s-%d' % (i, ids[i])
+    main.smooth()
+    bad = []
+    for o, w, k in FIX:
+        n = 0
+        for t in list(main.find_all(string=True)):
+            if t.parent.name != 'script' and o in t: n += t.count(o); t.replace_with(t.replace(o, w))
+        if n != k: bad.append((o, n))
+    assert not bad, bad
+
+
+# an entry with its badges, and the rows of 3 or 4, as on 7.6
+_E = 'html body main p.mm-pdfend'
+_B = 'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main '
+CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;letter-spacing:.06em;line-height:1;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important}'
+       '%s .mm-bj > a.pdf{margin-left:24px}%s a.pdf:hover{background:#0563C1;color:#fff !important}' % ((_E,) * 5)
+       + _B + 'table td:first-child{white-space:nowrap}'
+       + '@media (min-width:641px){' + _B + 'section > ul{padding-left:54px !important}' + _B + 'section > ul > li::before{left:-30px !important}}'   # dash lists: 24, dash, 24, word (21 Oct)
+       + '@media (max-width:640px){' + _B + '.mm-float figure.ph{width:fit-content !important;flex:0 0 auto !important}}'   # a caption stands under the middle of its image, phones too (26 Dec)
+       + 'html body main p.mm-rt{text-align:left !important}' + _B + 'p:is(.mm-src,.mm-hanglab){text-align:left !important}' + _B + 'a.mm-url{overflow-wrap:anywhere}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:0}' + _B + 'p.mm-src .mm-lab{display:inline-block !important;min-width:150px !important}')
+_R = _B.replace('body main', ':not(#mm-v) body main').replace(' :not', ':not')
+_g = lambda k: _R + '.mm-row.' + k + ',' + _R + '.mm-row.' + k + ' .mm-imgs'
+CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1000px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
+        '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
+        + _B + 'section > h2.mm-noline{border-bottom:0 !important}')
