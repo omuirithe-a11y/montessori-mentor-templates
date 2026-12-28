@@ -14,3 +14,4 @@
 - Told him: the East German stamp carries Alamy's watermark; the same YouTube video (T4bUNv8DJ34) is listed twice under Fröbel's Gifts/Architecture.
 - 28 Dec 10:13, his answers: (1) "change"; (2) "more than 300 children and 25 adults"; (3) "which section is this from?" (told him: Influence of Pestalozzi; open, waiting for his answer); (4) "don't change" (Wright: "a few years later" stays, don't ask again); (5) "change". Done in build b9 (only those words differ from b8), looked at, preview updated, same address.
 - 28 Dec 10:18, his new text for the paragraph "He returned to Thuringia in 1816 ..." (answers fact 3): in, word for word, build b10, looked at, preview updated. Asked him: the last sentence in the past too ("referred to", "he was dissatisfied", "sought")? Waiting.
+- 28 Dec 10:21 "yes": the three verbs in the past ("referred to", "was dissatisfied", "sought"). Build b11, looked at, preview updated (version in the artifact's history). No question open.
