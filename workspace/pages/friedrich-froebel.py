@@ -275,6 +275,12 @@ def POST_MAIN(main, s, report):
     # his words, 28 Dec 11:55, with two pictures (Froebel at MIT ... Who was Froebel): "make the spacing above those blue headings 50"
     L = main.select('p.mm-rt'); i0 = [k for k, e in enumerate(L) if T(e).startswith('Froebel at MIT')][0]; i1 = [k for k, e in enumerate(L) if T(e).startswith('Who was Froebel and')][0]; assert i1 - i0 == 8, (i0, i1)
     for e in L[i0:i1 + 1]: e['data-above'] = '50'
+    # his words, 28 Dec 12:13, on Friedrich Fröbel’s Course of Paper-Cutting and Course of paper-plaiting in Photo Credits: "make the spacing under the captions 40 also, and make the spacing above the two captions 50"
+    k = 0
+    for e in main.select('p.mm-hanglab'):
+        q = e.find_previous_sibling('p')
+        if 'mm-rt' in (q.get('class') or []): q['data-above'] = '50'; e['data-above'] = '40'; k += 1
+    assert k == 2, k
     # his words, 28 Dec 11:41: 75 above Irene Lilley
     one('p', 'Irene Lilley')['data-above'] = '75'
     # his words, 28 Dec 10:41: centred in Word, so centred on the page
