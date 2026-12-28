@@ -30,6 +30,7 @@ FIX = [
  (', by Tina Bruce', ', by Tina Bruce.', 1), (', by Patsy Stafford', ', by Patsy Stafford.', 1), ('Marenholtz-Buelow', 'Marenholtz-Bülow', 1),
  # facts, his answers of 28 Dec 10:13
  ('On August 24, 1850', 'On August 4, 1850', 1), ('an event with 300 children and more than 25 children', 'an event with more than 300 children and 25 adults', 1), 
+ ('to this day as the Fröbel School', 'to this day as the Free Fröbel School', 1),   # his words, 28 Dec 10:44
  ('Evelyn Lawrence. ', 'Evelyn Lawrence, ', 1),
 ]
 AR = 'https://archive.org/download/%s/%s.pdf'
@@ -112,6 +113,13 @@ def POST_MAIN(main, s, report):
     h2 = h.replace('‘<em>Care, Playing and Activity Institute’ </em>in', '<em>‘Care, Playing and Activity Institute’</em> in').replace('(<em>“Institute where small children are occupied”),</em>', '(<em>“Institute where small children are occupied”</em>),'); assert h2.count('</em>),') == 1 and 'Institute’</em> in' in h2; fill(p, h2)
     # his new text of 28 Dec 10:18
     u = p.a['href']; fill(p, 'He returned to Thuringia in 1816 and the following year opened a school in Keilhau for children aged 7+ (which exists to this day, now named the Keilhau Free Fröbel School) and spent the next 15 years teaching, refining his philosophy and writing: in 1826 he published <em>‘The Education of Man.’</em> In 1831 he moved to Switzerland (the Keilhau school stayed open under Barop) but five years later he returned to Germany and in 1837 he opened a <em>‘Care, Playing and Activity Institute’</em> in Bad Blankenburg, which he referred to as a <em>Kleinkinderbeschäftigungsanstalt</em> (<em>“Institute where small children are occupied”</em>), but for some reason he was dissatisfied with this snappy label and sought another. The story is told <a href="%s" rel="noopener" target="_blank">by his friend Barop</a>:' % u)
+    # his words, 28 Dec 10:32: the house "in line with the second paragraph"
+    p = one('p', 'Fröbel’s formal education'); fl = one('figcaption', 'The house where').find_parent('div', class_='mm-float'); p.insert_before(fl.extract())
+    # his updated PDF of 28 Dec 10:39: five sub-headings are red headings now
+    for st in ('Early Life and Influences', 'Influence of Pestalozzi', 'The Development of the Kindergarten', 'Fröbel’s Educational Philosophy', 'Influence and Legacy'):
+        h = sec(st).h2; assert 'mm-hc-0432FF' in h['class'], h; h['class'] = ['mm-hc-EE0000']
+    # his words, 28 Dec 10:36: "The curriculum centred on ..." a new paragraph
+    p = one('p', 'Fröbel stressed the importance'); h = p.decode_contents(); i = h.index(' The curriculum centred on hands-on'); q = F('<p></p>')[0]; fill(q, h[i + 1:]); fill(p, h[:i]); p.insert_after(q)
     c = one('cite', '- Autobiography of'); c.em.unwrap()
     p = one('p', 'In the United States, National'); [e.unwrap() for e in p.find_all('em') if T(e) == 'and']; n = one('p', 'In the United States, National').find(string=re.compile(r'^ i\.e\.')); assert n
     # his death: two paragraphs as in Word, the narrator upright, the quoted words in italics
@@ -203,16 +211,34 @@ def POST_MAIN(main, s, report):
     # the table in Word's colours: red numbers, blue headings
     tb = main.select_one('table')
     for c, q in [(c, 'mm-hc-0432FF') for c in tb.select('th')] + [(x.td, 'mm-hc-EE0000') for x in tb.select('tbody tr')]: fill(c, '<span class="%s">%s</span>' % (q, T(c)))
+    # his words, 28 Dec 10:35: the source link on the last line of the table, at the right margin
+    p = one('p', 'Source'); u = p.a['href']; assert T(p) == 'Source'; c = tb.select('tbody tr')[-1].find_all('td')[-1]; c['class'] = ['mm-src-end']; c.append(' '); c.append(F('<a href="%s" rel="noopener" target="_blank">Source</a>' % u)[0]); p.decompose()
     # one caption over two images in Word: its words divided between the two
-    c = one('figcaption', 'Yverdon Castle in 1930'); f1 = c.find_parent('figure').find_previous_sibling('figure'); x = s.new_tag('figcaption'); x.string = 'Yverdon Castle in 1930'; f1.append(x); c.string = 'and today.'
+    c = one('figcaption', 'Yverdon Castle in 1930'); f1 = c.find_parent('figure').find_previous_sibling('figure'); x = s.new_tag('figcaption'); x.string = 'Yverdon Castle in 1930 ...'; f1.append(x); c.string = '... and today.'   # his words, 28 Dec 10:33
     # the school's name under the school, not under the plaque beside it
     c = one('figcaption', 'Keilhau Free'); f1 = c.find_parent('figure').find_previous_sibling('figure'); f1.append(c.extract())
     for x in main.select('cite .mm-t, blockquote .mm-t'): x.replace_with(' ')
     main.smooth()
     for c in main.select('cite'):
         for y in list(c.find_all(string=True)): y.replace_with(re.sub(r'\s+', ' ', str(y)))
-    # Word's line above Resources - Fröbel Locations: 30 above and below, inside the section before it
-    g = main.select('p.mm-gl'); assert len(g) == 1; sec('Rita Kramer').append(g[0].extract())
+    # his words, 28 Dec 10:42: "A selection from the book - divider above this section"; "Rita Kramer - add divider above, remove divider below" (Word's line)
+    g = main.select('p.mm-gl'); assert len(g) == 1; g = g[0].extract(); sec('Rita Kramer').find_previous_sibling('section').append(g)
+    one('p', 'A selection from the book').insert_before(copy.copy(g))
+    # his words, 28 Dec 10:52: "in the resources sections, add dividers between all elements/categories/organisations/etc (i.e. in red) but do not place a divider below or above a red or green line"
+    on = False; k = 0
+    for x in main.select('section'):
+        h = x.h2
+        if h is not None and T(h) == 'Resources - Quotations': on = True
+        if not on: continue
+        pv = x.find_previous_sibling('section')
+        if h is not None and 'mm-hc-EE0000' in h['class'] and x.find(True) is h and not (len(pv.find_all(True, recursive=False)) == 1 and pv.h2 is not None and 'mm-hc-00B050' in pv.h2['class']):
+            last = pv.find_all(True, recursive=False)[-1]
+            if 'mm-gl' not in last.get('class', []): pv.append(copy.copy(g)); k += 1
+    p = one('p', 'The Pestalozzi-Fröbel Association'); p.insert_before(copy.copy(g)); print('dividers added', k + 1)
+    # his words, 28 Dec 10:53: a caption under the image of the letters
+    fg = sec('Resources - Articles').select('.mm-float figure'); assert len(fg) == 1; x = s.new_tag('figcaption'); x.string = 'A sample of Fröbel’s handwriting'; fg[0].append(x)
+    # his words, 28 Dec 10:41: centred in Word, so centred on the page
+    q = one('blockquote', '“Kommt'); q['class'] = q['class'] + ['mm-mid']
     # the green and red names from Resources on: no red lines, as he set it on 7.6 (28 Dec 07:59)
     on = False; k = 0
     for h in main.select('h2'):
@@ -237,7 +263,7 @@ _E = 'html body main p.mm-pdfend'
 _B = 'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u) body main '
 CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;letter-spacing:.06em;line-height:1;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important}'
        '%s .mm-bj > a.pdf{margin-left:24px}%s a.pdf:hover{background:#0563C1;color:#fff !important}' % ((_E,) * 5)
-       + _B + 'table td:first-child{white-space:nowrap}'
+       + _B + 'blockquote.mm-mid,' + _B + 'blockquote.mm-mid p{text-align:center !important;text-indent:0 !important}' + _B + 'table td:first-child{white-space:nowrap}' + _B + 'table td.mm-src-end{position:relative;padding-right:64px !important}' + _B + 'table td.mm-src-end a{position:absolute;right:0;bottom:auto}'
        + '@media (min-width:641px){' + _B + 'section > ul{padding-left:54px !important}' + _B + 'section > ul > li::before{left:-30px !important}}'   # dash lists: 24, dash, 24, word (21 Oct)
        + '@media (max-width:640px){' + _B + '.mm-float figure.ph{width:fit-content !important;flex:0 0 auto !important}}'   # a caption stands under the middle of its image, phones too (26 Dec)
        + 'html body main p.mm-rt{text-align:left !important}' + _B + 'p:is(.mm-src,.mm-hanglab){text-align:left !important}' + _B + 'a.mm-url{overflow-wrap:anywhere}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:0}' + _B + 'p.mm-src .mm-lab{display:inline-block !important;min-width:150px !important}')

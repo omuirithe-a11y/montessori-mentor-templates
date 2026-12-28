@@ -22,13 +22,13 @@ quote-above | 30 | 30 | 30 | above a quotation | 28 Dec 08:27; 40 until then
 quote-below | 30 | 30 | 30 | below a quotation, before text | 28 Dec 08:27; 40 until then
 row-above | 40 | 40 | 40 | above a row of images | 11 Nov
 row-below | 40 | 40 | 40 | below a row of images, before text | 11 Nov
-row-divider | 40 | 30 | 30 | a row of images to a divider | 26 Dec; essays 11 Nov
-divider-above | 40 | 30 | 30 | text to a divider | 3 Nov 19:46; essays 11 Nov
-divider-below | 40 | 30 | 30 | a divider to text | 3 Nov 19:46; essays 11 Nov
-green-under | 30 | 30 | 30 | under the line of a red or green heading | 27 Dec 09:44 "make it 30 everywhere"
+row-divider | 30 | 30 | 30 | a row of images to a divider | 28 Dec 10:47 "no exceptions. 30 above/under every line"
+divider-above | 30 | 30 | 30 | text to a divider | 28 Dec 10:47 "no exceptions. 30 above/under every line"
+divider-below | 30 | 30 | 30 | a divider to text | 28 Dec 10:47 "no exceptions. 30 above/under every line"
+green-under | 30 | 30 | 30 | under the line of a red or green heading, a red heading under it too | 28 Dec 10:47 "no exceptions. 30 above/under every line"
 green-above | 60 | - | 50 | above a green heading, after text | 4 Nov 07:51; Education template
 red-above | 50 | 50 | 50 | above a red heading or name, after text | 4 Nov 07:46; 12 Nov
-blue-above | 40 | 40 | 40 | above a blue title, after a line of the same entry | 25 Dec 07:40
+blue-above | 40 | 40 | 40 | above every blue title or sub-heading, always, after a quotation too | 25 Dec 07:40; 28 Dec 10:34 "make that space 40 always"
 blue-under | 22 | 22 | 22 | under a blue sub-heading: as between lines of text | 27 Dec 08:36, 10:02
 red-line | 12.6 | 16 | 16 | red or green heading's letters to its line | 8 Nov 16; Resources: the template's own
 footer-above | 66 | 40 | 40 | last line to the blue footer | Resources 20 Oct (60 from the tails); others 8 Nov

@@ -1762,9 +1762,9 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
       
       for(var k=0;k<3;k++){var rr=r.getBoundingClientRect(),up=bounds(a)[1],dn=bounds(n)[0];
         var mt=parseFloat(r.style.marginTop)||0,mb=parseFloat(r.style.marginBottom)||0;
-        r.style.setProperty('margin-top',(mt+40-(rr.top-up)).toFixed(2)+'px','important');   /* 3 Nov 2026 (owner 19:46): dividers 40 above / 40 below (was 30 / 30) */
+        r.style.setProperty('margin-top',(mt+30-(rr.top-up)).toFixed(2)+'px','important');   /* 3 Nov 2026 (owner 19:46): dividers 40 above / 40 below (was 30 / 30) *//* 28 Dec 2026 (owner 10:47): 30 above and under every line, no exceptions */
         rr=r.getBoundingClientRect();
-        r.style.setProperty('margin-bottom',(mb+40-(dn-rr.bottom)).toFixed(2)+'px','important');}
+        r.style.setProperty('margin-bottom',(mb+30-(dn-rr.bottom)).toFixed(2)+'px','important');}
     });if(window.__mmCentre)window.__mmCentre();}
   window.__mmOrgRun=run;window.addEventListener('load',function(){run();setTimeout(run,500);setTimeout(run,1400);});
   document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG'&&e.target.closest('main')){clearTimeout(run.i);run.i=setTimeout(function(){var r=document.querySelector('main').getBoundingClientRect(),m=window.__mmSize;if(m&&Math.abs(r.width-m[0])<=1&&Math.abs(r.height-m[1])<=1)return;(window.__mmOrgRun||run)();},50);}},true);      /* 27 Oct 2026 (owner agreement 15:14): measure again when each image loads - on phones a photo box has no height until its picture arrives */
@@ -1777,7 +1777,7 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
      blue headings 40 above / 25 below (a heading under a beige line: 40 from the line)
      bold lines 40 above / 25 below (3 Nov 2026, owner 1 Nov 14:45 and 3 Nov 17:42; was 40 / 40); numbered lines that start in bold 40 above
      underlined lines 40 above / 15 below
-     beige lines 40 / 40 (3 Nov 2026, owner 19:46; was 30 / 30) */
+     beige lines 30 / 30 (28 Dec 2026, owner 10:47; was 40 / 40) */
 (function(){
   function nz(t){return t.replace(/\s+/g,' ').trim();}
   function share(el,test){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,a=0,b=0;while((n=w.nextNode())){var s=n.nodeValue.replace(/\s/g,'');if(!s)continue;a+=s.length;if(test(n.parentElement))b+=s.length;}return a?b/a:0;}
@@ -1789,10 +1789,10 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
   function set(el,v){if(el&&!el.hasAttribute('data-gap'))el.setAttribute('data-gap',String(v));}
   function rule(el){return el&&el.matches&&el.matches('.mm-org-rule,.beige-rule,p.mm-gl');}
   function run(){var m=document.querySelector('main');if(!m)return;
-    [].forEach.call(m.querySelectorAll('.mm-org-rule,p.mm-gl'),function(r){if(!r.hasAttribute('data-rule-gap'))r.setAttribute('data-rule-gap','40');   /* 3 Nov 2026 (owner 19:46): 40 / 40 */});
+    [].forEach.call(m.querySelectorAll('.mm-org-rule,p.mm-gl'),function(r){if(!r.hasAttribute('data-rule-gap'))r.setAttribute('data-rule-gap','30');/* 28 Dec 2026 (owner 10:47): 30 above and under every line, no exceptions */   /* 3 Nov 2026 (owner 19:46): 40 / 40 */});
     [].forEach.call(m.querySelectorAll('h2'),function(h){if(h.closest('.res-entry'))return;var c=getComputedStyle(h).color;if(c!=='rgb(4, 50, 255)')return;var lk=h.querySelector('a[href^="/"]');
       var s=h.parentElement&&h.parentElement.tagName==='SECTION'&&h.parentElement.firstElementChild===h?h.parentElement:h,pv=s.previousElementSibling;
-      if(rule(pv)){if(!pv.hasAttribute('data-rule-gap-below'))pv.setAttribute('data-rule-gap-below','40');}else set(h,lk?50:40);   /* 4 Nov 2026 (owner 07:33 "above these three = 50"; 11:16 "Yes change the template now and in GitHub"): a blue heading that leads to a page, 50 below the text above (was 40); other blue headings keep 40 */
+      if(rule(pv)){if(!pv.hasAttribute('data-rule-gap-below'))pv.setAttribute('data-rule-gap-below','30');}else set(h,lk?50:40);   /* 4 Nov 2026 (owner 07:33 "above these three = 50"; 11:16 "Yes change the template now and in GitHub"): a blue heading that leads to a page, 50 below the text above (was 40); other blue headings keep 40 */
       set(next(h),22);});
     /* 2 Nov 2026 (owner 16:08): a green heading with no beige line straight above it stands 51 below the text above, as one entry below the next */
     /* 3 Nov 2026 (owner 20:52): "Headings: every heading stands 40 below the text above it, whatever its colour" (was green headings only) */
@@ -1817,7 +1817,7 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
     function para(e){return e&&e.matches('p')&&!e.matches('.mm-gl,.mm-hanglab,.mm-twocap,.mm-tlist')&&!onlyBlue(e)&&share(e,bold)<0.9&&share(e,under)<0.9&&nz(e.textContent);}
     function blueFirst(e){var w=document.createTreeWalker(e,4),n;while((n=w.nextNode()))if(n.data.trim())return getComputedStyle(n.parentElement).color==='rgb(4, 50, 255)';return false;}   /* agents 27 Dec: a paragraph that opens with its blue title keeps the 40 it was given */
     function onlyBlue(e){return share(e,function(x){return getComputedStyle(x).color==='rgb(4, 50, 255)';})>=0.9;}
-    /* 28 Dec 2026 (owner 08:27): quotations 30/30, was 40/40; next to a row of images the row's own 40 stays, and a figure of its own in the page settings stays */[].forEach.call(m.querySelectorAll('blockquote'),function(q){var pv=q.previousElementSibling,nx=q.nextElementSibling;if(q.getAttribute('data-gap')==='40'&&!(pv&&pv.matches('.mm-row,.mm-float')))q.setAttribute('data-gap','30');if(nx&&nx.matches('p:not(.mm-gl),ul,ol,blockquote')&&!nx.querySelector('.pim')&&nx.getAttribute('data-gap')==='40')nx.setAttribute('data-gap','30');});
+    /* 28 Dec 2026 (owner 08:27): quotations 30/30, was 40/40; next to a row of images the row's own 40 stays, and a figure of its own in the page settings stays */[].forEach.call(m.querySelectorAll('blockquote'),function(q){var pv=q.previousElementSibling,nx=q.nextElementSibling;if(q.getAttribute('data-gap')==='40'&&!(pv&&pv.matches('.mm-row,.mm-float')))q.setAttribute('data-gap','30');if(nx&&nx.matches('p:not(.mm-gl),ul,ol,blockquote')&&!nx.querySelector('.pim')&&!blueFirst(nx)/* 28 Dec 2026 (owner 10:34): 40 above a blue title always */&&nx.getAttribute('data-gap')==='40')nx.setAttribute('data-gap','30');});
     [].forEach.call(m.querySelectorAll('p'),function(e){if(e.closest('blockquote,figure,.mm-float,table'))return;var pv=e.previousElementSibling;while(pv&&pv.matches('.mm-float,script'))pv=pv.previousElementSibling;if(!para(e)||!para(pv))return;var g=parseFloat(e.getAttribute('data-gap'));
       if(e.closest('.res-entry')){if(nz(e.textContent).length<80||nz(pv.textContent).length<80)return;if((g===40&&blueFirst(e))||e.matches('.mm-cl')&&pv.matches('.mm-cl')){if(e.matches('.mm-cl'))e.setAttribute('data-gap','22');return;}if(isNaN(g)||g<46)e.setAttribute('data-gap','30');}else if(e.matches('.mm-cl')&&pv.matches('.mm-cl'))e.setAttribute('data-gap','22');else if(isNaN(g)||(g>30&&g<46))e.setAttribute('data-gap',nz(e.textContent).length<80&&nz(pv.textContent).length<80?'22':'30');/* agents 27 Dec: short lines one under the other are lines (22), not paragraphs */});
     /* agents 27 Dec 2026: between entries 40 (owner 3 Nov 19:32) also where an entry opens with a blue title or follows a plain paragraph; blue lines on their own outside an entry 40 (25 Dec 07:40) */
@@ -1981,7 +1981,7 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
     for(var e=x.parentElement;e&&e!==m.parentElement;e=e.parentElement)e.style.setProperty('margin-top','0px','important');
     /* 27 Dec 2026 (owner 09:33: "in both templates, set the number as 40 above and 40 below"): the contents box 40 under the top image, and 40 from its last entry to the next thing - a divider or the text (was 66) */
     if(n){fit(n,hb,40);var dv=[].filter.call(document.querySelectorAll('.beige-rule,.mm-org-rule'),function(r){return r.getClientRects().length&&getComputedStyle(r).visibility!=='hidden'&&(n.compareDocumentPosition(r)&4)&&(r.compareDocumentPosition(x)&4);})[0];
-      if(dv){for(var q=0;q<4;q++){var lb=lastBase(n);if(lb===null)break;var dd=40-(dv.getBoundingClientRect().top-lb);if(Math.abs(dd)<0.05)break;dv.style.setProperty('margin-top',((parseFloat(getComputedStyle(dv).marginTop)||0)+dd).toFixed(2)+'px','important');}}
+      if(dv){for(var q=0;q<4;q++){var lb=lastBase(n);if(lb===null)break;var dd=30-(dv.getBoundingClientRect().top-lb);if(Math.abs(dd)<0.05)break;dv.style.setProperty('margin-top',((parseFloat(getComputedStyle(dv).marginTop)||0)+dd).toFixed(2)+'px','important');}}
       else fit(x,function(){return lastBase(n);},40);}else fit(x,hb);
     /* 3 Nov 2026 (owner 21:03, "40" - live preview of 30 / 40): a row of images straight under text (no divider between) stands 40 below the baseline of the text's last line */
     [].forEach.call(m.querySelectorAll('.mm-row'),function(r){var host=(r.parentElement&&r.parentElement.classList.contains('res-entry')&&r.parentElement.firstElementChild===r)?r.parentElement:r;
