@@ -1,0 +1,14 @@
+# 7.8 Jean-Marc Itard - his words, and the decisions made while building
+- 28 Dec 2026 13:46 "7.8 Itard". Word 155HuMTU-QFcixBfw0hLRKE1J63XcWUR3 (5e52bfbd), PDF 1LpUNJg8IZEYMRwoMX0AgVz6vernnkloa (208732f0), into /home/claude/it/src as 7.8.docx and 7.8.pdf, then bash pages/jean-marc-itard.build.sh bN.
+- Folder jean-marc-itard. No faces blurred (27 Dec 23:12).
+- The full text of Adrienne Rich's poem "Meditations for a Savage Child" (1973, in copyright) is not on the page: Claude does not reproduce it. Kept: his introduction, its title, his note, the statue image, the link to the recording. Told him 28 Dec; he asked about a setting (none) and other ways (book link, a description in our own words, or the publisher's permission). Don't lecture about it again.
+- Because the poem is not there, "included opposite the Adrienne Rich poem above" reads "beside the entry on Adrienne Rich's poem above".
+- Typos: the list FIX in pages/jean-marc-itard.py. Dividers between red names, 50 between the other entries, brackets round book dates (his rules of 28 Dec).
+- "podcast, ‘Mind Changers’ Case Study" -> "podcast ‘Mind Changers’, Case Study".
+- Links changed: Nature in Education PDF (404) -> the same lecture at imontessori.bg; intelltheory.com (now opens a betting site) -> the same page at jplucker.org.
+- Links that do not answer from the workspace: voca.arizona.edu (503, its server is down; in the search index, right poem and reading), rit.edu, nytimes.com, upload.wikimedia.org, monografias.com, educomunicacion.es (the last two confirmed by search).
+- 28 Dec 14:07: preview (build b5) https://claude.ai/artifact/F9RvEtqihZw7AsxzqwBtZV (slug 728d3f63-bd77-4c2a-b141-f2d77f966438, version 1798441610-b1c4). The agent found one fault in b4 (the date (1801/1806) split over two lines), corrected, passed b5 (records/checks/jean-marc-itard-agent-pass-28dec.txt).
+- Asked him 28 Dec, waiting: Victor Hugo's dates on the street, 1812 to 1815, ages 10 to 13 -> 1809 to 1813, ages 7 to 11? (12 impasse des Feuillantines, June 1809 to December 1813.) Still to ask after that: "Place de l'Église" (Aveyron Tourism says place du Fort).
+- Told him: the still of Truffaut and the boy (image9.jpg) carries a faint picture-agency watermark.
+- Small fault, left: at 1440 the green line of Resources - Books passes 5 px under the image of the tomb.
+- He has a Word file of steps (sent 28 Dec 14:00) for adding text himself in Hostinger: a later index.html overwrites what he adds, so compare the live page before any new upload.

@@ -1,0 +1,4 @@
+PASSED
+b5 differs from b4 by one CSS rule only (.mm-bj wbr{display:none}); images identical.
+"(1801/1806)" and its three PDF badges stand together on one line at 1440, 1024, 768, 641 and 390; the screen around it is right, nothing cut off, no sideways scroll.
+Looked at nothing else in b5; the rest rests on the check of b4 (its notes still stand).
