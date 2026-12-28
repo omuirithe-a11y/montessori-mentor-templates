@@ -237,6 +237,14 @@ def POST_MAIN(main, s, report):
     p = one('p', 'The Pestalozzi-Fröbel Association'); p.insert_before(copy.copy(g)); print('dividers added', k + 1)
     # his words, 28 Dec 10:53: a caption under the image of the letters
     fg = sec('Resources - Articles').select('.mm-float figure'); assert len(fg) == 1; x = s.new_tag('figcaption'); x.string = 'A sample of Fröbel’s handwriting'; fg[0].append(x)
+    # his words, 28 Dec 10:58, on the distance between the blue sections of Resources - Articles: "increase the 40 to 50"
+    x = sec('Resources - Articles'); k = 0
+    while x.h2 is None or T(x.h2) != 'Resources - Music, Songs, Finger-Plays, etc.':
+        for e in x.select('p.mm-rt'):
+            if k: e['data-above'] = '50'
+            k += 1
+        x = x.find_next_sibling('section')
+    assert k == 15, k
     # his words, 28 Dec 10:41: centred in Word, so centred on the page
     q = one('blockquote', '“Kommt'); q['class'] = q['class'] + ['mm-mid']
     # the green and red names from Resources on: no red lines, as he set it on 7.6 (28 Dec 07:59)

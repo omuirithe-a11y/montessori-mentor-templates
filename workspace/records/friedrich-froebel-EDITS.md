@@ -22,3 +22,5 @@
   10:47 "no exceptions. 30 above/under every line." (all three templates: tools/lines30.py; tried on four finished pages, 30/30 at 1440, 768, 390).
   10:52 "in the resources sections, add dividers between all elements/categories/organisations/et (i.e. in red) but do not place a divider below or above a red or green line": 17 added, 19 in all. Not between the three red names in the short list in Books (told him).
   10:53 caption "A sample of Fröbel's handwriting".
+- 28 Dec 10:58, on the distance between the blue sections of Resources - Articles (40): "increase the 40 to 50". Done there, 14 places, measured 50 at 1440, 768 and 390: build b21, preview updated. Music, Fröbel's Gifts/Architecture and Books still have 40: asked him; waiting.
+- 10:59 he asked which image has the Alamy watermark: 083, the East German stamp (image number KXHT0F).
