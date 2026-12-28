@@ -138,7 +138,7 @@ def POST_MAIN(main, s, report):
     # ---- captions of the text boxes, as in Word
     cap(4, 'Aged 4, with his sister Leopoldine'); cap(18, 'The first purpose-built Waldorf School, <a href="https://germanhistorydocs.org/en/weimar-germany-1918-1933/students-of-the-waldorf-school-in-stuttgart-1927" rel="noopener" target="_blank">Stuttgart</a>, 1923. The spire of Zur Uhlandshöhe can be seen in the background.')
     cap(31, 'Handwork Class in the first Waldorf School, Stuttgart, c. 1920'); cap(70, 'Villingen-Schwenningen, Germany')
-    pair(15, 16, 'Restaurant Zur Uhlandshöhe in Stuttgart, which became the first Waldorf School, 1919.'); pair(59, 60, 'Barcelona, Spain'); pair(67, 68, 'Berlin, Germany.')
+    pair(15, 16, 'Restaurant Zur Uhlandshöhe in Stuttgart,<br/>which became the first Waldorf School.'); pair(59, 60, 'Barcelona, Spain'); pair(67, 68, 'Berlin, Germany.')
     for n, h in ((62, 'Nant-y-Cwm, Clynderwen, Wales.'), (71, 'Nosara, Costa Rica'), (75, 'Überlingen, Germany'), (81, 'Nairobi, Kenya.'), (85, 'Willunga, Australia')): rowcap(n, h)
     fig(52).decompose()   # the same image twice, one on top of the other in Word
     m9 = copy.copy(fig(9)); fig(56).insert_before(m9); z = m9.find_parent('div', class_='mm-row'); z['class'] = ['mm-row', 'mm-gap4']   # the model stands in both rows in Word
@@ -208,7 +208,10 @@ def POST_MAIN(main, s, report):
             if st not in ('Before the opening', 'For more on', 'Exterior photos'): i = [k for k in p.select('a') if T(k) == 'PDF']; entry(T(p)[:40], p.parent, k=1) if i or p.name == 'h2' else p.__setitem__('class', ['mm-rt'])
             for a in aud: p.append(a)
             if not first(p): p['data-above'] = '50'
-    p = one('p', 'The Wikipedia page'); p['data-above'] = '50'
+    # his words, 28 Dec 21:52: "move the first two lines so they're below the Paull section"
+    n = one('p', 'Rudolf Steiner, A neo'); g = n.find_previous_sibling(); assert 'mm-gl' in g['class']
+    p1, p2 = one('p', 'What is Waldorf Education?'), one('p', '‘The Original Waldorf'); g.insert_after(p1.extract()); p1.insert_after(p2.extract()); p1.attrs.pop('data-above', None); p2['data-above'] = '50'; n['data-above'] = '50'
+    p = one('p', 'The Wikipedia page'); before(p)   # his words, 28 Dec 21:50: "missing divider above The Wikipedia page"
     p = one('p', 'Program and schedule'); fl = fig(55).find_parent('div', class_='mm-float'); p.find_next_sibling('p').insert_before(fl.extract())
     h = sec('Steiner-Waldorf schools around the world').h2; h['class'] = h['class'] + ['mm-midhead']
     for z in sec('Steiner-Waldorf schools around the world').select('.mm-row'): z['class'] = [c for c in z['class'] if not c.startswith('mm-gap')] + ['mm-world']   # rows under each other: the same left and right edges (27 Dec 08:44)
@@ -235,6 +238,9 @@ def POST_MAIN(main, s, report):
             if t.parent.name != 'script' and o in t: n += t.count(o); t.replace_with(t.replace(o, w))
         if n != k: bad.append((o, n))
     assert not bad, bad
+    d = sec('Death of Rudolf Steiner'); d.h2.string = 'Death and Burial'; d['id'] = 'death-and-burial'   # his words, 28 Dec 21:49
+    d.blockquote['class'] = d.blockquote['class'] + ['mm-mid']   # "this doesn't seem centred", 21:49: the epitaph
+    c = one('figcaption', 'August 1919'); fill(c, T(c).replace(' Emil Molt', '<br/>Emil Molt'))   # his words, 28 Dec 21:45: "Start a new line from the words Emil Molt"
 
 
 

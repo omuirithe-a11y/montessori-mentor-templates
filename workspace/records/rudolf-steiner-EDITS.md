@@ -23,3 +23,8 @@ NO questions on quotations.
   6 his words: "Steiner edited Goethe's scientific writings and wrote the introductions later published in English as "Goethe the Scientist", where he laid out Goethe's methodology and its philosophical implications."
 - 28 Dec 21:37: build b10 with all six answers, preview updated (version 1798468632-c0e6).
 - 28 Dec 21:36, his note on the eight years: the Volksschule in Stuttgart already had eight grades (6 to 14). Checked: Württemberg required seven years (Bundesarchiv, Akten der Reichskanzlei, 18 Jan 1938; bpb Zeitleiste), towns could extend it to eight (Württemberg school law); whether Stuttgart had is not found. The Waldorf school itself opened with eight grades. Not on the page; told him.
+- 28 Dec 21:45 "Start a new line from the words Emil Molt" (caption of August 1919). Build b11, preview updated.
+- 28 Dec 21:46-21:47 "Restaurant Zur Uhlandshöhe in Stuttgart, / which became the first Waldorf School." "same two lines" (the year 1919 is gone from the caption). Build b12, preview updated with both captions.
+- 28 Dec 21:49 "Death of Rudolf Steiner - change to Death and Burial"; "this doesn't seem centred" (the epitaph, German and English): centred. Build b13, preview updated with these and both captions.
+- 28 Dec 21:50 "missing divider above The Wikipedia page on Waldorf Education ...": added. Build b14, preview updated with all edits from 21:45 on.
+- 28 Dec 21:52 "move the first two lines so they're below the Paull section" (What is Waldorf Education?, The Original Waldorf School): under the divider that closes the Paull entries. Build b15.
