@@ -37,3 +37,4 @@ NO questions on quotations.
 - 28 Dec 22:06 The First Waldorf Kindergarten "double the gap between those two photos": 38 -> 77. 22:06-22:07 the dividers above Rudolf Steiner (The Story of My Life), Blog Posts and Nana Göbel removed. Build b21.
 - 28 Dec 22:08 "no further edits". Preview build b21, PREVIEW PASSED a595e9d3. No upload file until he says "prepare for hostinger".
 - 28 Dec 22:14 "looks good. prepare for hostinger": rudolf-steiner-UPLOAD.zip sent (sha256 71b34ae0, build b21). When he says it is uploaded: python3 tools/live_same.py rudolf-steiner UPLOAD.zip, test the open links again, send the original images (build/b21/rudolf-steiner-originals.zip).
+- 28 Dec 22:18 "done" (uploaded). Live and checked 22:19: index.html identical, all 184 images answer; original images sent. 19 links refuse automatic checks (records/small-faults, links/rudolf-steiner.json).
