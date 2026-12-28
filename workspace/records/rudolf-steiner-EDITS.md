@@ -32,3 +32,5 @@ NO questions on quotations.
 - 28 Dec 21:55 "remove the divider above Millennial Child": done, build b17. 21:55 "Steiner-Waldorf schools around the world" (no instruction with it): asked him what he wants there.
 - 28 Dec 21:55-21:56 "reduce the gap between the welsh school by half", "same for costa rice and germany", "and australia": Nant-y-Cwm, Nosara, Überlingen (the row of one German school) and Willunga: half the gap at 831 and wider, the rows centred. (The message "Steiner-Waldorf schools around the world" of 21:55 named the section.) Build b18.
 - 28 Dec 21:56 "no further edits". No upload file until he says "prepare for hostinger".
+- 28 Dec 22:02 "Remove the dash from this and all titles om education": title "Rudolf Steiner / Waldorf Education and Anthroposophy". Build b19. The live pages: records/QUEUE-quotations-30.md.
+- 28 Dec 22:03 "increase the gap between the photos in the annie besant row by 50%": 58 -> 86 at 1440 (tablets under 831: the row fills the width, as before). 22:04 "The spire of Zur Uhlandshöhe can be seen in the background. start this sentence on a new line": done. Build b20.

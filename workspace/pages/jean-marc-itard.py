@@ -1,7 +1,7 @@
 # 7.8 Jean-Marc Itard - page settings (28 Dec 2026), Education template
 # Word: Drive 155HuMTU-QFcixBfw0hLRKE1J63XcWUR3 (5e52bfbd...); PDF 1LpUNJg8IZEYMRwoMX0AgVz6vernnkloa (208732f0...)
 import re, copy
-TITLE_LINES = ('Jean-Marc Itard -', 'The Father of Special Education')   # his pattern, 25 Dec 21:50
+TITLE_LINES = ('Jean-Marc Itard', 'The Father of Special Education')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 FOUR_RULES_OFF = ['dividers']   # the dividers of this page are set below, with his changes of 28 Dec 14:19-14:22
 MASK_WHITE = ['image11.png']   # the three portraits and arrows stand on white (his rule, 13, 19 Oct)

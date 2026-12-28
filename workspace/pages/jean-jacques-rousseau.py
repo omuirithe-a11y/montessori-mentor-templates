@@ -1,7 +1,7 @@
 # 7.5 Jean-Jacques Rousseau - page settings (27 Dec 2026), Education template
 # Word: Drive 1HLipZ00WUOG1tuInWkySgcxILmxSW69n (a5d4d994...); PDF 1EHCEX1IYxmy06YJQE39jF371k8AbbCv8 (4db66a3b...)
 import re
-TITLE_LINES = ('Jean-Jacques Rousseau -', 'A Revolutionary Approach to Education')   # his pattern, 25 Dec 21:50
+TITLE_LINES = ('Jean-Jacques Rousseau', 'A Revolutionary Approach to Education')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 MASK_WHITE = ['image22.png']   # the coloured engraving stands on white: the white takes the page colour (his rule, 13, 19 Oct)
 WIPE = {'image22.png': [(974, 0, 1006, 28)]}   # the screenshot's closing cross, on the white beside the engraving

@@ -1295,7 +1295,7 @@ def main():
     def s1(pat, rep, txt):
         k = len(re.findall(pat, txt, re.S)); assert k == 1, (pat, k); return re.sub(pat, lambda m: rep, txt, flags=re.S)
     _tl = S.get('TITLE_LINES')   # 25 Dec 2026 (owner 21:50 "Line 1 full name, Line 2 Sub-title"): the lines of the page's title; Word's own title stays in --title, to find where the text starts
-    _th, a.title = ('<br/>'.join(_tl), ' '.join(_tl)) if _tl else (a.title, a.title)
+    _th, a.title = ('<br/>'.join(_tl), ' - '.join(_tl)) if _tl else (a.title, a.title)
     t = s1(r'<title>.*?</title>', '<title>%s | Montessori Mentor</title>' % a.title, t)
     _tp = re.search(r'<div class="hero"[^>]*background-position:([^;"]+)', t)   # 21 Oct (5.3): with no --hero-pos the template's own hero position stays
     hp_ = a.hero_pos or (_tp.group(1).strip() if _tp else '')

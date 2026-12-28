@@ -1,7 +1,7 @@
 # 7.4 John Locke - page settings (27 Dec 2026), Education template
 # Word: Drive 1eNsGLk6CXjiULPgzfPjyn9_P9STtO-uq (ba7dfe19...); PDF 1JnFC591fbIxh7k7UPy4XoOiVMZwghWUc (5ff8f0de...)
 import re
-TITLE_LINES = ('John Locke -', 'A Foundation for Modern Pedagogy')   # his pattern, 25 Dec 21:50: line 1 full name, line 2 sub-title
+TITLE_LINES = ('John Locke', 'A Foundation for Modern Pedagogy')   # his pattern, 25 Dec 21:50: line 1 full name, line 2 sub-title
 CAPTIONS_FROM_WORD = True
 MASK_WHITE = ['image7.jpg', 'image9.jpg']   # the two oval portraits stand on white: the white takes the page colour (his rule, 13, 19 Oct)
 

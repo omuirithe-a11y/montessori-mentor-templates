@@ -1,7 +1,7 @@
 # 7.10 John Dewey - page settings (28 Dec 2026), Education template
 # Word: Drive 1jwspN4M6C1kQGmR2JM4OTJYB-rjHdcju (d967f070...); PDF 1vpX2e_jVDJ-iKRlIaAlXqlVRIvKd1E4E (22a7f498...)
 import re, copy
-TITLE_LINES = ('John Dewey -', 'Education as Life Itself')   # his pattern, 25 Dec 21:50
+TITLE_LINES = ('John Dewey', 'Education as Life Itself')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 KEEP_SPELLING = ['research center not only', 'Self-Realization as the Moral Ideal']   # a published title

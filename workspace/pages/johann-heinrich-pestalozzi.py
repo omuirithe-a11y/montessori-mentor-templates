@@ -1,7 +1,7 @@
 # 7.6 Johann Heinrich Pestalozzi - page settings (27 Dec 2026), Education template
 # Word: Drive 1J7JWo7eDquMKp-FSd3o_JtYA4WdeuryW (133e3696...); PDF 1aSRWgGAKXu7drtWGfqUOjmblNA2h2XPE (ff378bda...)
 import re
-TITLE_LINES = ('Johann Heinrich Pestalozzi -', 'The Father of Pedagogy')   # his pattern, 25 Dec 21:50
+TITLE_LINES = ('Johann Heinrich Pestalozzi', 'The Father of Pedagogy')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 CAPTION = {'image2.jpg': 'Carolinum Z\u00fcrich'}   # Word's caption; the PDF draws it a little lower than the others
 MASK_WHITE = ['image30.jpg']   # the oval portrait stands on white: the white takes the page colour (his rule, 13, 19 Oct)

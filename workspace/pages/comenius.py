@@ -1,7 +1,7 @@
 # 7.3 Comenius - page settings (25 Dec 2026), Essay template, as the other Education essays
 # Word: Drive 1A0i6TqWqagziizz9tKSt897EX2U7A1Rg (de4e58f6...); PDF 10tYkqSKeGK8lpivPGKaAfQ3PYD_rooYF (338dd37c...)
 import os, re
-TITLE_LINES = ('John Amos Comenius -', 'The Father of Modern Education')   # owner 25 Dec 21:50
+TITLE_LINES = ('John Amos Comenius', 'The Father of Modern Education')   # owner 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 
 # typos corrected (owner 27 Oct: correct all typos; listed for him)

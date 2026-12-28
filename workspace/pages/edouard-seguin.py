@@ -1,7 +1,7 @@
 # 7.9 Édouard Séguin - page settings (28 Dec 2026), Education template
 # Word: Drive 1bvPenRGuJm3p0SIzqJaJb6uV62Su5aZ6 (863edcef...); PDF 1aktB7dhHIpq4Oz0KBUWDUJDEWCOe7fBP (b9e7f6a0...)
 import re, copy
-TITLE_LINES = ('Édouard Séguin -', 'Pioneer of Special Education')   # his pattern, 25 Dec 21:50
+TITLE_LINES = ('Édouard Séguin', 'Pioneer of Special Education')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 

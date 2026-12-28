@@ -1,7 +1,7 @@
 # 7.11 Rudolf Steiner - page settings (28 Dec 2026), Education template. Records: records/rudolf-steiner-EDITS.md
 # Word: Drive 1F0zybyuv5B5O8E2BLaZBJSeNaftg6HE8 (3fffc5cb...); PDF 1SFQuHNefcgYr5yUKDeSBRS0507CzHVR6 (75535327...)
 import re, copy
-TITLE_LINES = ('Rudolf Steiner -', 'Waldorf Education and Anthroposophy')   # his pattern, 25 Dec 21:50
+TITLE_LINES = ('Rudolf Steiner', 'Waldorf Education and Anthroposophy')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
 NO_DIVIDER_ABOVE = ['Millennial Child']   # his words, 28 Dec 21:55
@@ -138,7 +138,7 @@ def POST_MAIN(main, s, report):
         for c in r.select('figcaption'): c.decompose()
         r['class'] = r['class'] + ['mm-hascap']; r.insert_after(F('<div class="mm-rowcaption" data-above="10">%s</div>' % h)[0])
     # ---- captions of the text boxes, as in Word
-    cap(4, 'Aged 4, with his sister Leopoldine'); cap(18, 'The first purpose-built Waldorf School, <a href="https://germanhistorydocs.org/en/weimar-germany-1918-1933/students-of-the-waldorf-school-in-stuttgart-1927" rel="noopener" target="_blank">Stuttgart</a>, 1923. The spire of Zur Uhlandshöhe can be seen in the background.')
+    cap(4, 'Aged 4, with his sister Leopoldine'); cap(18, 'The first purpose-built Waldorf School, <a href="https://germanhistorydocs.org/en/weimar-germany-1918-1933/students-of-the-waldorf-school-in-stuttgart-1927" rel="noopener" target="_blank">Stuttgart</a>, 1923.<br/>The spire of Zur Uhlandshöhe can be seen in the background.')
     cap(31, 'Handwork Class in the first Waldorf School, Stuttgart, c. 1920'); cap(70, 'Villingen-Schwenningen, Germany')
     pair(15, 16, 'Restaurant Zur Uhlandshöhe in Stuttgart,<br/>which became the first Waldorf School.'); pair(59, 60, 'Barcelona, Spain'); pair(67, 68, 'Berlin, Germany.')
     for n, h in ((62, 'Nant-y-Cwm, Clynderwen, Wales.'), (71, 'Nosara, Costa Rica'), (75, 'Überlingen, Germany'), (81, 'Nairobi, Kenya.'), (85, 'Willunga, Australia')): rowcap(n, h)
@@ -218,6 +218,7 @@ def POST_MAIN(main, s, report):
     h = sec('Steiner-Waldorf schools around the world').h2; h['class'] = h['class'] + ['mm-midhead']
     for z in sec('Steiner-Waldorf schools around the world').select('.mm-row'): z['class'] = [c for c in z['class'] if not c.startswith('mm-gap')] + ['mm-world']   # rows under each other: the same left and right edges (27 Dec 08:44)
     for k, c in ((62, 'mm-ha'), (71, 'mm-hb'), (75, 'mm-hc'), (85, 'mm-hd')): r = fig(k).find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-half', c]   # his words, 28 Dec 21:55-21:56: "reduce the gap between the welsh school by half", Costa Rica, Germany, Australia the same
+    r = fig(8).find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-besant']   # his words, 28 Dec 22:03: "increase the gap between the photos in the annie besant row by 50%"
     # phones: the two images of a pair stand by themselves in the swipe row, each with the caption; a row's caption stands below its dots
     js_ = s.new_tag('script'); js_.string = "(function(){if(window.innerWidth>640)return;document.querySelectorAll('main figure.mm-pair').forEach(function(f){var q=f.querySelectorAll('.pim'),g=f.cloneNode(false),c=f.querySelector('figcaption').cloneNode(true),d=q[0].parentNode;f.insertBefore(q[0],d);g.appendChild(q[1]);g.appendChild(c);d.remove();f.after(g)});document.querySelectorAll('main .mm-rowcaption').forEach(function(e){e.setAttribute('data-above','30')})})()"
     main.append(js_)
@@ -273,3 +274,5 @@ CSS += _C + '{text-align:center !important;font-size:16px !important;line-height
 CSS += '@media (min-width:831px){' + _R + '.mm-row.mm-world,' + _R + '.mm-row.mm-world .mm-imgs{column-gap:12px !important}' + _R + '.mm-row.mm-world{justify-content:space-between !important;padding-left:0 !important;padding-right:0 !important}' + _R + '.mm-row.mm-world .pim{height:min(150px,calc((100vw - 80px) * .1316)) !important}}'
 CSS += '@media (min-width:641px){' + _B + 'p.mm-twosay{padding-left:170px !important;text-indent:-170px !important}' + _B + 'p.mm-twosay .mm-lab{text-indent:0 !important}}'
 CSS += '@media (min-width:831px){' + _R + '.mm-row.mm-world.mm-half{justify-content:center !important}' + ''.join(_R + '.mm-row.mm-world.%s,' % c + _R + '.mm-row.mm-world.%s .mm-imgs{column-gap:calc(min(1140px,100vw - 80px) * %s) !important}' % (c, k) for c, k in (('mm-ha', .03406), ('mm-hb', .03511), ('mm-hc', .03487), ('mm-hd', .03591))) + '}'   # half of what stood between them
+_r = lambda v: _R + '.mm-row.mm-gap4.mm-besant,' + _R + '.mm-row.mm-gap4.mm-besant .mm-imgs{column-gap:%s !important}' % v
+CSS += '@media (min-width:831px) and (max-width:1199px){' + _r('calc((100vw - 80px) * .0505)') + '}@media (min-width:1200px){' + _r('min(86.4px,7.03vw)') + '}'

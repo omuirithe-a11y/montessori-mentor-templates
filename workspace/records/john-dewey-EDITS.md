@@ -19,3 +19,4 @@
 - 28 Dec 19:50 "use that": the teacher sentences in The Laboratory School. Typo: "Photo of Dewey in China, in:". Build b9, preview updated. Asked next: the Gibbon article, three times.
 - 28 Dec 19:52 "keep all three as they are not my lists": the Gibbon article stays three times. No question open.
 - He returns to 7.10 on 29 Dec (28 Dec 20:31). Preview b9 passed its check.
+- 28 Dec 22:02: the dash is out of the title (all Education titles); preview edited directly (version 1798470172-cb25), settings changed too.
