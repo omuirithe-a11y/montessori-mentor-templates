@@ -1113,6 +1113,7 @@ def main():
         report.append(('text', 'a name line (the template\'s mm-name) with the beige line before it, as on the live page', st_))
     if S.get('POST_MAIN'):   # 31 Oct 2026 (8.1, owner 21:45 "Ok" to fixing the first-build faults in the build settings): a page's own
         S['POST_MAIN'](main_el, s, report)   # function in its settings file, run on the converted text area; it must use only the template's own classes (the code check proves it)
+    import four_rules; four_rules.apply(main_el, s, report, a.docx, 'resources' if a.template == 'resources' else 'essay', S)   # 28 Dec 2026 (owner 12:17 "add those four to all three")
     for sec in main_el.find_all('section'):
         if not sec.get_text().strip() and not sec.find('img'): sec.decompose()
     # 28 Oct 2026, owner: image descriptions (alt text) "are not necessary anymore"; 30 Oct 12:26 "yes" to removing the rule everywhere (replaces the 21 Oct rule "every photo
