@@ -1,0 +1,5 @@
+# friedrich-froebel, b34: small faults, they stop nothing; fix in the template between pages
+link did not answer (403), test it when the page is live: https://alsobooksbooks.com/products/q316?variant=41834533879958
+link did not answer (000), test it when the page is live: https://scripta.bbf.dipf.de/viewer/image/477176917/44/
+link did not answer (000), test it when the page is live: https://scripta.bbf.dipf.de/viewer/image/477176917/7/LOG_0000/
+link did not answer (000), test it when the page is live: https://scripta.bbf.dipf.de/viewer/image/477179320/5/LOG_0000/

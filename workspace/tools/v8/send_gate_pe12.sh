@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # send_gate_pe12.sh (12 Nov 2026): send_gate_pe.sh with one change - placement: a stacked image 40 from the text is her 12 Nov rule ("photos 40/40", The Prepared Environment), not a fault; every other placement fault still stops the gate
 # send_gate_pe.sh (8 Nov 2026, owner: "yes - this page being built using the preview you just created is the priority. nothingmust be allowed to prevent that from happeing or even slow that from happening"): send_gate_nolive.sh for The Prepared Environment with two changes only:
 #  1. 'spacing against the PDF' is replaced by the one spacing rule check against the approved preview (<zip>.one.txt from pe-final/onecheck.js, all widths, last line RESULT: ALL OK) - owner "yes" to replacing it

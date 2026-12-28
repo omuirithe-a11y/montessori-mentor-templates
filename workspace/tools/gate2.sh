@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # gate2.sh - the answer clock, stronger version (20 Oct 2026, user's items 9 and 10)
 #   start <kind>         start the clock for a question of <kind> (design | status | rule); loads its source list
 #   run <source> <cmd..> run a search command; the log line (time, source, command, size of result) is written here, not typed

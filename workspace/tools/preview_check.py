@@ -1,3 +1,4 @@
+import sys; sys.exit("RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b).")
 #!/usr/bin/env python3
 """Preview check (21 Dec 2026). A built page is never sent to the owner before this passes.
 

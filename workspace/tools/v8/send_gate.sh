@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # send_gate.sh v5 <cand.zip> <checks dir> <template.html> <live index.html> <full-check file> <allowed-fault regex or NONE> <out dir>
 # v4 (29 Oct 19:5x): tools from this folder (the 28 Oct report-folder paths do not exist in new sessions); <zip>.changes.txt printed;
 # click speed (speed_check.py); copy protection must be present; makes <slug>-UPLOAD.zip and <slug>-NO-COPY-PROTECTION-REVIEW-ONLY.zip

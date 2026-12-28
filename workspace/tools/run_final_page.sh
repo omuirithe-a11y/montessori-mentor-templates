@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # 24 Dec 2026: the six checks run in parallel (each writes its own file; echo lines may come in any order)
 # run_final_page.sh DIR PAGE BUILD TEMPLATE : run_final.sh for any page (23 Dec 2026, first used for The Moveable Alphabet, Essay template)
 set -u; D=$1; P=$2; B=$3; TPL="$4"; R=/home/claude/montessori-mentor-templates

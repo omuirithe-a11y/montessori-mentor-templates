@@ -261,6 +261,7 @@ def POST_MAIN(main, s, report):
     i = main.select_one('img[data-name="image82.jpg"]'); i['data-name'] = 'two-stamps.jpg'
     i['src'] = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join('/home/claude/mm/pages/friedrich-froebel-images', 'two-stamps.jpg'), 'rb').read()).decode()
     i.parent['style'] = 'aspect-ratio:%.5f' % (953 / 409)
+    r = i.find_parent('div', class_='mm-row'); r['class'] = r['class'] + ['mm-wide3']   # 28 Dec 13:15: found by preview_gate.py on tablets
     # his words, 28 Dec 11:38: "make Frobel's desk 220"
     i = main.select_one('img[data-name="image85.jpg"]'); i.find_parent('div', class_='mm-float')['class'] = ['mm-float', 'mm-desk']
     # his words, 28 Dec 11:39: "add brackets around all book dates"
@@ -319,6 +320,9 @@ CSS += _g('mm-gap5') + '{column-gap:min(57.6px,4.6875vw) !important}@media (max-
 CSS += '@media (min-width:641px) and (max-width:830px){' + _R + '.mm-row.mm-gap5 .pim{height:calc((100vw - 176px)/4.54) !important;width:auto !important}}@media (min-width:831px) and (max-width:959px){' + _R + '.mm-row.mm-gap5 .pim{height:min(150px,calc((81.25vw - 80px)/4.54)) !important;width:auto !important}}'   # tablets: the five fill the column with the wider gap
 # his words, 28 Dec 11:57, on Cover, 13, 17 ... in Photo Credits: "i meant between the numbers and the text" (not between the lines): the links 24 from the longest label
 CSS += '@media (min-width:641px){' + _R + 'p.mm-hanglab{padding-left:66px !important;text-indent:-66px !important}' + _R + 'p.mm-hanglab .mm-lab{min-width:66px !important;text-indent:0 !important;margin-right:0 !important}}'
+# 28 Dec 13:15 (preview_gate.py): at tablet width the row of the stamps ran 15 past the edge until a script had fitted it; now it fits from the start
+CSS += '@media (min-width:641px) and (max-width:830px){' + _R + '.mm-row.mm-wide3 .pim{height:calc((100vw - 130px)/5.11) !important;width:auto !important}' + _g('mm-wide3') + '{column-gap:24px !important;padding-left:0 !important;padding-right:0 !important;justify-content:center !important;overflow:visible !important}}'
+CSS += '@media (min-width:831px) and (max-width:1000px){' + _R + '.mm-row.mm-wide3 .pim{height:min(150px,calc((90.625vw - 82px)/5.11)) !important;width:auto !important}}'
 CSS += _R + '.mm-float.mm-desk .pim{height:220px !important;width:auto !important}'   # 28 Dec 11:38
 CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1200px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
         '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'

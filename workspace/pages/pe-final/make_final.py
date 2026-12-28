@@ -1,3 +1,4 @@
+import sys; sys.exit("RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b).")
 """make_final.py <b8 zip> <approved page index.html (fin)> <out zip>
 8 Nov 2026 (owner: "this page being built using the preview you just created is the priority"): the upload zip = b8's zip (the same Word file, photos and
 template) with its index.html replaced by the approved One Spacing Preview page (version 10, with the one spacing script), copy protection put back

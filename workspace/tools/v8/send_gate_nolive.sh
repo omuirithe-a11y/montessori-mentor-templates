@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # send_gate_nolive.sh <cand.zip> <checks dir> <template.html> <Word .docx> <menu reference index.html> </address/> <full-check file> <allowed-fault regex or NONE> <out dir>
 # 1 Nov 2026: send_gate.sh v8 for a page with NO live version (owner 31 Oct 21:08: "the code check compares the page's code with the
 # Resources Code Template and its words with the Word file, instead of with a live page"). The ONLY change from v8: the code check is

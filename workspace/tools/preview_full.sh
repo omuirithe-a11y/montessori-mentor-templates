@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # preview_full.sh DIR PAGE BUILD TEMPLATE  (24 Dec 2026, owner 12:01 "Implement 1 and 2")
 # 1: the final checks (height and speed at 1440 and 390, code, format, lines, place, links) run on every preview build, not only before the zip.
 # 2: one gate - the preview passes the same send gate the zip must pass (in preview mode: only the owner's sign-off waits).

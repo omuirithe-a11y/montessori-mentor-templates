@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # send_gate_res.sh (22 Dec 2026): send_gate_pe12.sh for Resources pages. One change: the essay one-spacing-rule check (<zip>.one.txt) is replaced by
 #  the measured comparison with the approved preview (<zip>.compare.txt from tools/compare_pages.py, last line PAGES MATCH), because the one spacing
 #  rule is for Essay pages only - owner 21 Dec: "all resources page should follow the resources template. was that unclear?"

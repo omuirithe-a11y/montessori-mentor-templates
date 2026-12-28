@@ -1,0 +1,18 @@
+# friedrich-froebel: links whose sites refuse this server, and how each was confirmed (28 Dec 2026)
+https://bibliothekskatalog.bbf.dipf.de/cgi-bin/koha/opac-detail.pl?biblionumber=735669 | opened in the cloud browser 28 Dec: the catalogue record; its bot check refuses this server
+https://dawnrigby.com/blog/f/theory-to-practice-froebel%E2%80%99s-songs-and-rhymes | opened in the cloud browser 28 Dec: the blog post; refuses this server
+https://direct.mit.edu/books/oa-monograph/5489/Shapes-of-ImaginationCalculating-in-Coleridge-s | web search 28 Dec: MIT Press, Shapes of Imagination, George Stiny; the page refuses this server
+https://direct.mit.edu/books/oa-monograph/chapter-pdf/2232969/c000500_9780262370653.pdf | web search 28 Dec: MIT Press chapter 5 of Shapes of Imagination; the PDF itself not opened, the site refuses this server
+https://pictura.bbf.dipf.de/viewer/image/146427_89350651-53ec-4421-a21b-1561384935de/1/ | opened in the cloud browser 28 Dec: the picture library page; its bot check refuses this server
+https://upload.wikimedia.org/wikipedia/commons/7/78/The_songs_and_music_of_Friedrich_Froebel%27s_Mother_play_%28Mutter_und_kose_Lieder%29_%28IA_cu31924031387107%29.pdf | 28 Dec: Wikimedia Commons' own page for this file opens and gives this exact address; refused only by the site's limit on repeated tests (429)
+https://upload.wikimedia.org/wikipedia/commons/c/ce/Autobiography_of_Friedrich_Froebel_%28IA_autobiographyoff00froeiala%29.pdf | 28 Dec: Wikimedia Commons' own service gives this file at this address, 184 pages; refused only by the site's limit on repeated tests (429)
+https://www.andrew.cmu.edu/course/48-747/subFrames/lecture/KindergartenGrammars.pdf | web search (extended) 28 Dec: the search index holds this exact PDF, 48-747 Shape Grammars, Kindergarten Grammars; the server does not answer from here
+https://www.nurseryworld.co.uk/content/features/eyfs-best-practice-all-about-friedrich-froebel/ | web search (extended) 28 Dec: this exact page, EYFS Best Practice: All about ... Friedrich Froebel, 5 April 2011; refuses this server
+https://www.outdooractive.com/en/route/hiking-trail/thueringer-wald/circular-hike-friedrich-froebel-bad-blankenburg/21917678/ | opened in the cloud browser 28 Dec: Circular hike - "Friedrich Fröbel" - Bad Blankenburg
+https://www.youtube.com/watch?v=-hUkkvqYEuM | 28 Dec: YouTube's own service gives Froebel Gifts: What Froebel intended and why it got so confusing, Froebel USA
+https://www.youtube.com/watch?v=Hdx0hDmrF0k | 28 Dec: YouTube's own service gives Froebel at MIT - Modern design education based on 19th century block play, Froebel USA
+https://www.youtube.com/watch?v=iQSxP6cGXm0 | 28 Dec: YouTube's own service gives Froebel, Steiner and Montessori: A Conversation in Learning Between Friends, Froebel Trust
+https://www.youtube.com/watch?v=qC91n3Yl80w | 28 Dec: YouTube's own service gives Froebel 101 Original Kindergarten ECE Method Pedagogy Inspired the Bauhaus Bucky Fuller Wright Eames, Froebel USA
+https://www.youtube.com/watch?v=Cu-xTcMcjIA | 28 Dec: YouTube's own service gives Froebel Kindergarten Gift 2 with Norman Brosterman Scott Bultman, Froebel USA
+https://www.youtube.com/watch?v=T4bUNv8DJ34 | 28 Dec: YouTube's own service gives Can You Learn the Design DNA of Frank Lloyd Wright with Froebel Blocks?, Froebel USA
+https://www.youtube.com/watch?v=LNBzmCKLNdU | 28 Dec: YouTube's own service gives Froebel Kindergarten Gifts Early Childhood Education History of Toys, Froebel USA

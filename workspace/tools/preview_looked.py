@@ -1,3 +1,4 @@
+import sys; sys.exit("RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b).")
 """preview_looked.py <page index.html>: the second half of the preview check (21 Dec 2026, owner: "why the fuck do i have to
 fucking ask you again and again to fucking check it"). Passes only when looked.txt names every piece the check cut, each with a line
 of what it shows, and the page is byte for byte the page the pieces were cut from. Ends PREVIEW CHECK PASSED or PREVIEW CHECK FAILED."""

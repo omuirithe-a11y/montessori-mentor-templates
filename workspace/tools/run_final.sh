@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RETIRED 28 Dec 2026 (owner 13:00): small faults never delay a page. Use tools/preview_gate.py on the preview and tools/make_upload.py for the upload file (START-HERE section 1b)."; exit 1
 # run_final.sh N B : final upload zip + checks for English Resources N from build B (as done for Resources 1, 22 Dec)
 set -u; N=$1; B=$2; P=english-resources-$N; R=/home/claude/montessori-mentor-templates; D=/home/claude/r$N
 mkdir -p $D/final && cd $D/final && rm -rf u *.txt
