@@ -7,6 +7,9 @@ KEEP_SPELLING = ['research center not only', 'Self-Realization as the Moral Idea
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
 FIX = [
+ ('Their primary responsibility was to guide', 'The teacher’s primary responsibility was to guide', 1), ('Although far from the traditional authoritarian figure, Dewey also rejected', 'This was far from the traditional authoritarian figure, but Dewey also rejected', 1),   # "use that", 28 Dec 19:50
+ ('Photo on Dewey in China In:', 'Photo of Dewey in China, in:', 1),
+ ('At the Glenmore School of Philosophy in 1892', 'At the Glenmore School of Philosophy in 1893', 1),   # his yes, 28 Dec 19:49; the archive that holds it says 1893
  ('students practice the habits', 'students practise the habits', 1), ('but also his father’s', 'and also his father’s', 1), ('The Magazine for the National Endowment', 'The Magazine of the National Endowment', 2),
  ('Dewey had spoken”-', 'Dewey had spoken” -', 1), ('apf1- 02137', 'apf1-02137', 1),
  ('drove his his philosophical', 'drove his philosophical', 1), ('dynamic processes. a lesson', 'dynamic processes, a lesson', 1), ('“miseducative:” they', '“miseducative”: they', 1),
