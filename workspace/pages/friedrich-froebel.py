@@ -28,6 +28,8 @@ FIX = [
  # found by the reviewer, 28 Dec
  ('and fabric cutting and a page', 'and fabric cutting’, and a page', 1), ('with Fröbel, as does', 'with Fröbel, as is', 1), (', has some advice on', ' has some advice on', 1), ('community, and nature and he strove', 'community, and nature, and he strove', 1),
  (', by Tina Bruce', ', by Tina Bruce.', 1), (', by Patsy Stafford', ', by Patsy Stafford.', 1), ('Marenholtz-Buelow', 'Marenholtz-Bülow', 1),
+ # facts, his answers of 28 Dec 10:13
+ ('On August 24, 1850', 'On August 4, 1850', 1), ('an event with 300 children and more than 25 children', 'an event with more than 300 children and 25 adults', 1), 
  ('Evelyn Lawrence. ', 'Evelyn Lawrence, ', 1),
 ]
 AR = 'https://archive.org/download/%s/%s.pdf'
@@ -173,7 +175,7 @@ def POST_MAIN(main, s, report):
         h2 = re.sub(r'</em>\.? ((?:18|19|20)\d\d)', r'</em>. \1', h2); fill(p, h2.strip())
     for st, en in (('Froebel USA', 'Resources'), ('EBSCO', 'Bibliography'), ('The Froebel Trust', 'Reading list')):
         p = one('p', st, b); u = p.a['href']; p.attrs.pop('style', None); p['class'] = ['mm-src']; fill(p, '<span class="mm-lab"><span class="mm-hc-EE0000">%s</span> </span><a href="%s" rel="noopener" target="_blank">%s</a>' % (st, u, en))
-    p = one('p', 'The Education of Man, translated', b); h = p.decode_contents(); assert h.endswith('</a> 1826'); fill(p, h[:-5] + '. 1826')
+    p = one('p', 'The Education of Man, translated', b); h = p.decode_contents(); assert h.endswith('</a> 1826'); fill(p, h[:-5] + '. 1887')   # his "change", 28 Dec 10:13
     p = one('p', 'Tamar Zinguer', b); a = p.a['href']; fill(p, 'Tamar Zinguer, <em>Architecture in Play: Intimations of Modernism in Architectural Toys</em>. 2015, reviewed <a href="%s" rel="noopener" target="_blank">here</a>' % a)
     one('p', 'The Voice of Early').append('.')
     p = one('p', 'There is a wonderfully'); x = p.find(string=re.compile('reads, “$')); x.replace_with(str(x)[:-1]); p.em.insert(0, '“')
