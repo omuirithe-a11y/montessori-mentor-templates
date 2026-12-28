@@ -137,6 +137,8 @@ def POST_MAIN(main, s, report):
     fig(52).decompose()   # the same image twice, one on top of the other in Word
     m9 = copy.copy(fig(9)); fig(56).insert_before(m9); z = m9.find_parent('div', class_='mm-row'); z['class'] = ['mm-row', 'mm-gap4']   # the model stands in both rows in Word
     # ---- the essay
+    for k in (17, 41): r = fig(k).find_parent('div', class_='mm-row'); r['class'] = ['mm-row']   # too wide for the larger gap: inside the text margins
+    ra = sec('The Role of the Adult'); ra.blockquote.insert_before(ra.select_one('.mm-float').extract())   # beside the quotation, as in Word
     x = [p for p in sec('Criticisms').select('p') if T(p).startswith('Montessori and Waldorf')][0]; n = s.new_tag('section', attrs={'class': 'section', 'id': 'montessori-and-waldorf'}); c = sec('Criticisms')
     n.append(F('<h2 class="mm-hc-EE0000">Montessori and Waldorf</h2>')[0]); after = [z for z in x.find_next_siblings()]; x.span.decompose(); x.br.decompose(); n.append(x.extract())
     for z in after: n.append(z.extract())
@@ -254,3 +256,4 @@ CSS += _B + 'h2.mm-midhead{text-align:center !important}' + _B + '.mm-twosay .mm
 _C = _R + '.mm-rowcaption'
 CSS += _C + '{text-align:center !important;font-size:16px !important;line-height:1.3 !important;color:var(--ink)}' + _B + '.mm-float.mm-clearline{margin-bottom:0 !important}'
 CSS += '@media (min-width:831px){' + _R + '.mm-row.mm-world,' + _R + '.mm-row.mm-world .mm-imgs{column-gap:12px !important}' + _R + '.mm-row.mm-world{justify-content:space-between !important;padding-left:0 !important;padding-right:0 !important}' + _R + '.mm-row.mm-world .pim{height:min(150px,calc((100vw - 80px) * .1316)) !important}}'
+CSS += '@media (min-width:641px){' + _B + 'p.mm-twosay{padding-left:170px !important;text-indent:-170px !important}' + _B + 'p.mm-twosay .mm-lab{text-indent:0 !important}}'

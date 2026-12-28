@@ -15,3 +15,5 @@
 5. Montessori and Waldorf: "A 2020 meta-analysis concluded that both systems foster creativity but differ in outcomes: ... maths ... social skills". Not found (searched 28 Dec). The 2020 study in his own Resources (Aljabreen) is a comparative analysis of the three models, not a meta-analysis.
 6. Steiner and Goethe: "for the Weimar Edition ... and wrote 'Goethe the Scientist' (1883)". The work of 1883-1897 was for Kürschner's Deutsche National-Litteratur; the Weimar Edition was 1890-1897 (rsarchive.org GA 1 and GA 1f). "Goethe the Scientist" is the English title of those introductions.
 NO questions on quotations.
+- 28 Dec 2026 21:23: preview sent (build b8, PREVIEW PASSED 889917e5, agent PASSED): https://claude.ai/artifact/GRWeRrYY5Ai3dGZbmw3AFG (slug 7ce53330-61b9-479f-a530-5a1b7ba6222f, version 1798467796-d3b3). Published with publish_files, all 185 files; an edit of the text alone: publish index.html only. Question 1 (the date of birth) asked with it.
+- The agent's first report found two faults, corrected in b8: two rows of four ran past the text; the hanging indent of the two sayings at 641.
