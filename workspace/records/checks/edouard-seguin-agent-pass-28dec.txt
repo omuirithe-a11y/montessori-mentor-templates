@@ -1,0 +1,10 @@
+PASSED
+Diff b3-b4 (index.html only; images identical): exactly the asked changes, nothing else:
+- "Jean-Marc Itard" (Early Life)
+- "Édouard Séguin" as red name in Resources - Books
+- full stop after "Wikimedia Commons"
+- data-above="50" on the 4 entries of Resources.
+Looked at Resources - Books, Resources and Photo Credits at 1440, 768, 390: all right. Resources gaps now 50 at 1440, 1024, 768 (measured); on the phone they grew too and are even. No sideways scrolling.
+check_numbers.py still ends NUMBERS FAULT (3): it holds three of these entries to "paragraphs 30". That is the checker not knowing the 50 rule, not a fault of the page.
+Small, not a fault: at 390 the source "p.91/92." breaks after the slash ("p.91/" then "92.").
+Not looked at: the rest of b4, which the diff shows unchanged apart from "Jean-Marc Itard"; that line was not viewed.

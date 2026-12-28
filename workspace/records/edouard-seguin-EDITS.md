@@ -1,0 +1,14 @@
+# 7.9 Édouard Séguin - his words, and the decisions made while building
+- 28 Dec 2026 16:33 "I'll check the itard file later. For now start on the next page" (started in the chat of 7.8, at his word). Word 1bvPenRGuJm3p0SIzqJaJb6uV62Su5aZ6 (863edcef), PDF 1aktB7dhHIpq4Oz0KBUWDUJDEWCOe7fBP (b9e7f6a0), into /home/claude/se/src as 7.9.docx and 7.9.pdf, then bash pages/edouard-seguin.build.sh bN.
+- Folder edouard-seguin. No faces blurred (27 Dec 23:12).
+- Typos: the list FIX in pages/edouard-seguin.py. "Seguin" -> "Séguin" in his own text; titles and quotations keep theirs. Dates of the sources in brackets.
+- Link: "Wikipedia" (Photo Credits) held a file name, not an address -> the file's page on Wikimedia Commons.
+- Quotations compared with the whole text of Idiocy (1866; the 1907 edition he links), New Facts and Remarks (lecture of 15 Oct 1869, published 1870; archive.org) and the 1856 article:
+  - right: "In the year 1801 ..." (1856), "Training and education begin ..." (Idiocy).
+  - "Not one idiot in a thousand ..." is in Idiocy, not in New Facts; a few words differ (Idiocy: "not one in a thousand"; "not one in a hundred who has not been made"; "two-thirds of a man; and"; "young women and men").
+  - "The first test of a teacher ..." Idiocy has "respect of individuality is the first test of the fitness of a teacher"; the second sentence is not there.
+  - not found in the book named: "Idiocy is not an incurable malady", "The idiot is not a being devoid of intelligence", "To make the child useful", "The child is not a vessel to be filled".
+  - no source given, not found in the three: "First, make the child perceive", "Every human being has the right". Not checked (French, 1846): "the education of the senses".
+- Dates to ask about: Idiocy is 1866 (the French book is 1846); New Facts 1870; his medical degree 1861 (Word: 1862).
+- 28 Dec 16:52: preview (build b4) https://claude.ai/artifact/VxTcPxjvWgAM6sGncKFJci (slug ea7e3061-e233-40ce-8c20-1bf010faa86b, version 1798451541-997a). The agent found three small faults in b3, corrected, passed b4 (records/checks/edouard-seguin-agent-pass-28dec.txt).
+- Asked him first: the four quotations not found in the books named - take them off? Then, one at a time: the source and words of "Not one idiot in a thousand" and "The first test of a teacher"; the two without a source; the dates 1866/1870/1861.
