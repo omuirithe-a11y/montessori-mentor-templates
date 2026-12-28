@@ -245,6 +245,39 @@ def POST_MAIN(main, s, report):
             k += 1
         x = x.find_next_sibling('section')
     assert k == 15, k
+    # his words, 28 Dec 11:36: "make it 50 in all resources sections without dividers": Music and Books too (Articles above); the sections with dividers keep 40
+    for nm, end, kn in (('Resources - Music, Songs, Finger-Plays, etc.', 'Resources - Fröbel’s Gifts', 6), ('Resources - Books', 'Photo Credits', 16)):
+        x = sec(nm); k = 0
+        while x.h2 is None or not T(x.h2).startswith(end):
+            assert not x.select('p.mm-gl')
+            for e in x.select('p'):
+                if 'mm-rt' in e.get('class', []) or 'mm-src' in e.get('class', []) or e.get('data-above') == '40':
+                    if k: e['data-above'] = '50'
+                    k += 1
+            x = x.find_next_sibling('section')
+        print('fifty', nm, k); assert k == kn, (nm, k)
+    # his words, 28 Dec 11:37: "did you only add one stamp?": his whole picture of the two stamps, as he sent it
+    import base64, os
+    i = main.select_one('img[data-name="image82.jpg"]'); i['data-name'] = 'two-stamps.jpg'
+    i['src'] = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join('/home/claude/mm/pages/friedrich-froebel-images', 'two-stamps.jpg'), 'rb').read()).decode()
+    i.parent['style'] = 'aspect-ratio:%.5f' % (953 / 409)
+    # his words, 28 Dec 11:38: "make Frobel's desk 220"
+    i = main.select_one('img[data-name="image85.jpg"]'); i.find_parent('div', class_='mm-float')['class'] = ['mm-float', 'mm-desk']
+    # his words, 28 Dec 11:39: "add brackets around all book dates"
+    k = 0
+    for e in sec('Resources - Books').select('p') + [one('p', 'Friedrich Fröbel’s Course of Paper-Cutting. 1889')]:
+        for x in e.find_all(string=re.compile(r'\b(18|19|20)\d\d\b')):
+            y, c = re.subn(r'(?<=\. )((?:18|19|20)\d\d)\b|^(\s*)((?:18|19|20)\d\d)\b', lambda m: '(%s)' % m[1] if m[1] else '%s(%s)' % (m[2], m[3]), str(x))
+            if c: x.replace_with(y); k += c
+    print('brackets', k, [T(e) for e in sec('Resources - Books').select('p')]); assert k == 12, k
+    # his words, 28 Dec 11:41: 75 above Irene Lilley
+    one('p', 'Irene Lilley')['data-above'] = '75'
+    # his words, 28 Dec 11:40, on the lines Cover, 13, 17 ... in Photo Credits: "reduce this gap" (30 -> 22, as between lines of text)
+    k = 0
+    for e in main.select('p.mm-hanglab'):
+        q = e.find_previous_sibling('p')
+        if q is not None and 'mm-hanglab' in (q.get('class') or []): e['data-above'] = '22'; k += 1
+    print('hanglab', k)
     # his words, 28 Dec 10:41: centred in Word, so centred on the page
     q = one('blockquote', '“Kommt'); q['class'] = q['class'] + ['mm-mid']
     # the green and red names from Resources on: no red lines, as he set it on 7.6 (28 Dec 07:59)
@@ -277,6 +310,7 @@ CSS = ('%s{text-align:left !important}%s .mm-bj{white-space:nowrap}%s a.pdf{disp
        + 'html body main p.mm-rt{text-align:left !important}' + _B + 'p:is(.mm-src,.mm-hanglab){text-align:left !important}' + _B + 'a.mm-url{overflow-wrap:anywhere}' + _B + 'p.mm-pdfend .mm-e{display:inline-block;width:0}' + _B + 'p.mm-src .mm-lab{display:inline-block !important;min-width:150px !important}')
 _R = _B.replace('body main', ':not(#mm-v) body main').replace(' :not', ':not')
 _g = lambda k: _R + '.mm-row.' + k + ',' + _R + '.mm-row.' + k + ' .mm-imgs'
+CSS += _R + '.mm-float.mm-desk .pim{height:220px !important;width:auto !important}'   # 28 Dec 11:38
 CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.6875vw) !important}}@media (min-width:1200px){' + _g('mm-gap4') + '{column-gap:min(57.6px,4.6875vw) !important}}'
         '@media (min-width:720px) and (max-width:830px){' + _g('mm-gap3') + '{column-gap:24px !important}}'
         '@media (min-width:831px){' + _g('mm-gap7') + '{column-gap:min(38.4px,3.125vw) !important}}@media (max-width:640px){' + _g('mm-gap7') + '{column-gap:10px !important}}'   # the same gaps as the row of seven under it
