@@ -1,13 +1,16 @@
 # 7.10 John Dewey - page settings (28 Dec 2026), Education template
-# Word: Drive 1jwspN4M6C1kQGmR2JM4OTJYB-rjHdcju (d967f070...); PDF 1vpX2e_jVDJ-iKRlIaAlXqlVRIvKd1E4E (22a7f498...)
+# Word: Drive 1jwspN4M6C1kQGmR2JM4OTJYB-rjHdcju (6d4bd3a2, 29 Dec 09:14; before: d967f070); PDF 1vpX2e_jVDJ-iKRlIaAlXqlVRIvKd1E4E (cec230b0, 29 Dec; before: 22a7f498)
 import re, copy
 TITLE_LINES = ('John Dewey', 'Education as Life Itself')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
 KEEP_DIVIDERS = True   # built while dividers above red names were a rule (removed 28 Dec 21:54): this page keeps them
-KEEP_SPELLING = ['research center not only', 'Self-Realization as the Moral Ideal']   # a published title
+KEEP_SPELLING = ['popularizing of the gospel', 'research center not only', 'Self-Realization as the Moral Ideal']   # a published title
 
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
 FIX = [
+ # his Word file of 29 Dec: marks left from copying, and typos
+ ('“For a moment the two had seemed', 'For a moment the two had seemed', 1), ('Montessori’s quarrels.’”', 'Montessori’s quarrels.’', 1), ('the Deweys argued with it.”', 'the Deweys argued with it.', 1),
+ ('three major influences::', 'three major influences:', 1), ('much more complimentary In 1915', 'much more complimentary. In 1915', 1),
  ('Their primary responsibility was to guide', 'The teacher’s primary responsibility was to guide', 1), ('Although far from the traditional authoritarian figure, Dewey also rejected', 'This was far from the traditional authoritarian figure, but Dewey also rejected', 1),   # "use that", 28 Dec 19:50
  ('Photo on Dewey in China In:', 'Photo of Dewey in China, in:', 1),
  ('At the Glenmore School of Philosophy in 1892', 'At the Glenmore School of Philosophy in 1893', 1),   # his yes, 28 Dec 19:49; the archive that holds it says 1893
@@ -120,7 +123,7 @@ def POST_MAIN(main, s, report):
     p = one('p', 'The practical testing'); e = p.select('em')[-1]; assert T(e) == 'The School and Society:’'; e.string = 'The School and Society'; e.insert_after('’:')
     c = [x for x in main.select('cite') if 'Public and Its' in T(x)][0]; fill(c, '- <em>The Public and Its Problems</em>. (1927)')
     c = [x for x in main.select('cite') if 'Neatby' in T(x)][0]; fill(c, '- Hilda M. Neatby, ‘<em>So Little for the Mind</em>’. (1953), pp. 22-23.')
-    c = [x for x in main.select('cite') if 'Common Faith' in T(x)][0]; fill(c, '- <em>A Common Faith</em>.')
+    c = [x for x in main.select('cite') if 'Common Faith' in T(x)][0]; fill(c, '- <em>A Common Faith</em>. (1934)')
     # ---- images: each beside the section it stands beside in Word
     R, P2, S2, K, O = (sec(n) for n in ('Reading List and Online Resources', 'Primary Works', 'Secondary Sources: Biographies and Commentaries', 'Key Scholarly Articles', 'Online Resources'))
     f = sec('Death and Burial').select('.mm-float'); assert len(f) == 2; R.h2.insert_after(f[1].extract())
@@ -130,13 +133,15 @@ def POST_MAIN(main, s, report):
         a = [x for x in p.select('a') if T(x) == i]; us = [x['href'] for x in p.select('a') if T(x) == 'PDF']; h = '<span class="mm-hc-0432FF"><em>%s</em></span>' % i
         if a: h = '<a href="%s" rel="noopener" target="_blank">%s</a>' % (a[0]['href'].replace('&', '&amp;'), h)
         fill(p, by + h + '. (%s)' % y + ''.join('<a href="%s">PDF</a>' % u.replace('&', '&amp;') for u in us)); entry(T(p)[:30].replace('PDF', ''), p.parent)
+    x = [x for x in P2.select('p') if T(x).startswith('Schools of Tomorrow')][0]; fill(x, 'Schools of To-morrow')   # its own title; printed 1915, his Word file has 1913
     for i, y in (('The School and Society', '1900'), ('The Child and the Curriculum', '1902'), ('How We Think', '1910, revised edition 1933'), ('Democracy and Education: An Introduction to the Philosophy of Education', '1916'),
-                 ('Experience and Education', '1938'), ('Logic: The Theory of Inquiry', '1938'), ('Letters from China and Japan', '1920')):
+                 ('Experience and Education', '1938'), ('Logic: The Theory of Inquiry', '1938'), ('Letters from China and Japan', '1920'), ('Schools of To-morrow', '1915')):
         p = [x for x in P2.select('p') if T(x).startswith(i)][0]; au = [x['href'] for x in p.select('a') if T(x) == 'Audiobook']; title(p, i, y)
         for u in au: p.select_one('.mm-bj .mm-e').insert_before(F('<a class="mm-audio" href="%s" rel="noopener" target="_blank">Audiobook</a>' % u)[0])
     for by, i, y in (('J. Martin, ', 'The Education of John Dewey: A Biography', '2002'), ('G. L. Gutek, ', 'The Montessori Method: The Origins of an Educational Innovation', '2004'),
                      ('L. A. Cremin, ', 'The Transformation of the School: Progressivism in American Education, 1876-195.', '1961'), ('D. J. Simpson (Ed.), ', 'John Dewey and the Art of Teaching: Toward Reflective Practice', '2013'),
-                     ('S. M. Fishman &amp; L. McCarthy, ', 'John Dewey and the Challenge of Classroom Practice', '1998')):
+                     ('S. M. Fishman &amp; L. McCarthy, ', 'John Dewey and the Challenge of Classroom Practice', '1998'),
+                     ('Michael Knoll, ', 'Beyond Rhetoric: New Perspectives on John Dewey’s Pedagogy', '2022')):
         p = [x for x in S2.select('p') if T(x).startswith(by[:8])][0]; assert i in T(p), T(p); title(p, i, y, by)
     p = one('p', 'J. Dewey, “The Need'); u = p.a['href']; fill(p, 'J. Dewey, “<a href="%s" rel="noopener" target="_blank"><em>The Need for a Philosophy of Education</em></a>” in Later Works, Vol. 9. (1933)' % u); p['class'] = ['mm-rt']
     entry('John Dewey’s Experience and Nature')
@@ -183,11 +188,10 @@ def POST_MAIN(main, s, report):
     for q in ('Links to Dewey’s', 'Works by John Dewey in eBook', 'Works by or about'): one('p', q)['data-above'] = '50'
     for p in main.select('p'):
         if T(p).startswith('Works by John Dewey at'): p['data-above'] = '50'
-    for st in ('The Child and the', 'How We Think.', 'Democracy and Education: An', 'Experience and Education. (', 'Logic: The', 'Letters from China', 'G. L. Gutek', 'L. A. Cremin', 'D. J. Simpson', 'S. M. Fishman', 'John Dewey’s Experience and Nature'): one('p', st)['data-above'] = '50'
+    for st in ('The Child and the', 'How We Think.', 'Democracy and Education: An', 'Experience and Education. (', 'Logic: The', 'Letters from China', 'Schools of To-morrow. (', 'Michael Knoll', 'G. L. Gutek', 'L. A. Cremin', 'D. J. Simpson', 'S. M. Fishman', 'John Dewey’s Experience and Nature'): one('p', st)['data-above'] = '50'
     for st in ('John Dewey (1859-1952)', 'The Dewey Experiment'): one('p', st)['class'] = ['mm-rt']
     for nm in ('The John Dewey Society', 'Langston Hughes'): sec(nm).find_previous_sibling('section').append(F('<p class="mm-gl"> </p>')[0])   # a beige line between the red names (28 Dec 10:52)
     sec('Legacy and Influence').h2['data-above'] = '50'
-    p = one('p', 'After a brief interlude as a schoolteacher'); fill(p, 'After three years as a schoolteacher in Pennsylvania and Vermont, Dewey went to Johns Hopkins University in 1882 to study philosophy and psychology, and received his doctorate in 1884. He spent the following decade teaching philosophy at the universities of Michigan and Minnesota (where his daughter Evelyn was born). During these years, first as a student and then as a professor, he came under three major influences:')   # his words, 28 Dec 19:38-19:42
     # ---- Photo Credits
     for nm in ('Schoolroom 1', 'Schoolroom 2', 'TIME Magazine cover'): sec(nm).select('p')[0]['data-above'] = '22'
     s1, s2 = sec('Schoolroom 1'), sec('Schoolroom 2'); q = s2.blockquote; q['class'] = q['class'] + ['beside-photo']   # one section, so that the drawing's text runs round it
