@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build command for John Dewey (7.10), Education template. Usage: bash pages/john-dewey.build.sh bN
-# Word: Drive 1jwspN4M6C1kQGmR2JM4OTJYB-rjHdcju (6d4bd3a2, 29 Dec 09:14; before: d967f070); PDF 1vpX2e_jVDJ-iKRlIaAlXqlVRIvKd1E4E (cec230b0, 29 Dec; before: 22a7f498) into /home/claude/de/src as 7.10.docx, 7.10.pdf
+# Word: Drive 1jwspN4M6C1kQGmR2JM4OTJYB-rjHdcju (111c93eb, 29 Dec 09:34); PDF 1vpX2e_jVDJ-iKRlIaAlXqlVRIvKd1E4E (7cf6640f, 29 Dec 09:34) into /home/claude/de/src as 7.10.docx, 7.10.pdf
 # menu-ref.html: pages/john-dewey-menu.py. Images not blurred (owner 27 Dec 23:12)
 set -e
 cd /home/claude/mm

@@ -48,6 +48,22 @@ def POST_MAIN(main, s, report):
         x = [h.find_parent('section') for h in main.select('h2') if T(h) == name]; assert len(x) == 1, (name, len(x)); return x[0]
     def before(e, *cl):   # a beige line
         g = F('<p class="mm-gl"> </p>')[0]; e.insert_before(g)
+    # 29 Dec: the converter makes two columns beside each pair of images; the text goes back into the page as it was, the pair becomes one float (his new layout of the photos)
+    def pairs():
+        st = main.select('.mm-set.mm-col'); assert len(st) == 2, len(st); out = []
+        for q, k in zip(st, 'ab'):
+            g = q.select('figure'); assert len(g) == 2; d = F('<div class="mm-float mm-pair mm-in-%s"><div class="mm-imgs"></div></div>' % k)[0]
+            for x in g: x['class'] = ['ph']; x['style'] = '--h:180;--hp:180'; d.div.append(x.extract())
+            tx = [c.extract() for c in q.select_one('.mm-text').find_all(recursive=False)]; sc = q.parent; assert sc.name == 'section'
+            if tx[0].name == 'h2':
+                n = s.new_tag('section', attrs={'class': 'section', 'id': tx[0]['id']}); del tx[0]['id']; sc.insert_after(n); q.decompose()
+                for c in tx: n.append(c)
+                [c for c in tx if T(c).startswith('Works by John Dewey in eBook')][0].insert_before(d)
+            else:
+                u = s.new_tag('ul')
+                for c in tx[:7]: li = s.new_tag('li'); [li.append(z.extract()) for z in list(c.contents)]; u.append(li)
+                assert T(tx[7]).startswith('They also recommend'); d['class'] = d['class'] + ['mm-vmid']; q.replace_with(d); d.insert_after(u); u.insert_after(tx[7])
+    pairs()
     for a in main.select('a[href]'): a['href'] = LINK(a['href'])
     for a in main.select('a.mm-nou'): a['class'] = [c for c in a['class'] if c != 'mm-nou']
     for x in main.select('span.mm-wcol'):
@@ -126,8 +142,10 @@ def POST_MAIN(main, s, report):
     c = [x for x in main.select('cite') if 'Common Faith' in T(x)][0]; fill(c, '- <em>A Common Faith</em>. (1934)')
     # ---- images: each beside the section it stands beside in Word
     R, P2, S2, K, O = (sec(n) for n in ('Reading List and Online Resources', 'Primary Works', 'Secondary Sources: Biographies and Commentaries', 'Key Scholarly Articles', 'Online Resources'))
-    f = sec('Death and Burial').select('.mm-float'); assert len(f) == 2; R.h2.insert_after(f[1].extract())
-    f = P2.select('.mm-float'); assert len(f) == 3; one('p', 'G. L. Gutek').insert_before(f[2].extract())
+    # 29 Dec 09:35 (his new layout of the photos): two pairs side by side, the others beside the entries they stand beside in Word; mm-in-N = the room to the right of them, as in his PDF
+    f = P2.select('.mm-float'); assert len(f) == 1; f[0]['class'] = ['mm-float', 'mm-in-c']
+    f = [x.find_parent(class_='mm-float') for x in main.select('.pim') if x.get('style') in ('aspect-ratio:1.12923', 'aspect-ratio:0.75000') and T(x.find_parent('section').h2).startswith('Dewey (1859')]; assert len(f) == 2
+    for x, st, k in zip(f, ('John Dewey (1859-1952)', 'John Dewey as a Learner'), 'de'): one('p', st).insert_before(x.extract()); x['class'] = ['mm-float', 'mm-in-' + k]
     # ---- titles
     def title(p, i, y, by='', after=''):   # a blue title in italics, the date in brackets, its links kept
         a = [x for x in p.select('a') if T(x) == i]; us = [x['href'] for x in p.select('a') if T(x) == 'PDF']; h = '<span class="mm-hc-0432FF"><em>%s</em></span>' % i
@@ -238,3 +256,6 @@ CSS += ('@media (min-width:831px){' + _g('mm-gap3') + '{column-gap:min(57.6px,4.
 CSS += '@media (min-width:641px) and (max-width:830px){' + _g('mm-single') + '{justify-content:center !important;padding-left:0 !important;padding-right:0 !important}}'
 CSS += _B + 'a.mm-audio{margin-left:24px}'
 CSS += _B + 'h2.mm-hc-EE0000 a{color:#EE0000 !important}'   # a red heading that is a link is red in Word
+# 29 Dec: the photos of the reference section stand in from the right edge as in his PDF (the share of the column to the right of each)
+CSS += '@media (min-width:831px){' + ''.join(_B + '.mm-float.mm-in-%s{margin-right:%s%% !important}' % (k, v) for k, v in (('a', '11.3'), ('b', '9.5'), ('c', '14'), ('d', '10'), ('e', '15'))) + '}' + _B + '.mm-float.mm-pair .mm-imgs{display:flex !important;flex-wrap:nowrap !important;column-gap:min(56px,4.9vw) !important}'
+CSS += '@media (max-width:830px){' + _B + '.mm-float.mm-pair .mm-imgs{column-gap:20px !important}' + _B + '.mm-float.mm-pair + ul > li{text-align:left !important}' + _B + '.mm-float.mm-pair ~ p{text-align:left !important}}'   # tablets: at the right edge, so that the text beside them is not squeezed
