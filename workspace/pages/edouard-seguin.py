@@ -17,6 +17,10 @@ FIX = [
  ('The American Association of Intellectual', 'The American Association on Intellectual', 1), ('biography of Seguin, covering', 'biography of Séguin, covering', 1), ('documents about Seguin, offering', 'documents about Séguin, offering', 1),
  ('on Seguin’s attempt', 'on Séguin’s attempt', 1), ('., ', '. ', 1),
  ('““If the idiot', '“If the idiot', 1), ('Concerning Idiocy,’ p. 13', 'Concerning Idiocy, p. 13', 1),   # 29 Dec, his new file
+ # 29 Dec 09:39 "correct those three sources"
+ ('Idiocy and Its Treatment by the Physiological Method, p. 203. (1846)', 'Traitement moral, hygiène et éducation des idiots, p. 203. (1846)', 1),
+ ('New Facts and Remarks Concerning Idiocy, pp. 74-75. (1866)', 'Idiocy: and its Treatment by the Physiological Method, pp. 74-75. (1866)', 1),
+ ('New Facts and Remarks Concerning Idiocy, p. 502. (1846)', 'Traitement moral, hygiène et éducation des idiots, p. 502. (1846)', 1),
  # his answers of 28 Dec 19:06 ("1 to 4 yes"), not yet in his Word file
  ('when in 1862 he received', 'when in 1861 he received', 1), ('For the remaining thirty years of his life he worked', 'For the thirty years he lived in America he worked', 1),
 ]
