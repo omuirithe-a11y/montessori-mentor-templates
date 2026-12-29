@@ -212,10 +212,12 @@ def POST_MAIN(main, s, report):
     sec('Legacy and Influence').h2['data-above'] = '50'
     # ---- Photo Credits
     for nm in ('Schoolroom 1', 'Schoolroom 2', 'TIME Magazine cover'): sec(nm).select('p')[0]['data-above'] = '22'
-    s1, s2 = sec('Schoolroom 1'), sec('Schoolroom 2'); q = s2.blockquote; q['class'] = q['class'] + ['beside-photo']   # one section, so that the drawing's text runs round it
-    for c in list(s2.contents): s1.append(c.extract())
-    s2.decompose()
-    js_ = s.new_tag('script'); js_.string = "(function(){if(window.innerWidth>640)return;var a=document.getElementById('schoolroom-1'),f=a&&a.querySelector('.mm-float');if(f)a.appendChild(f)})()"; s1.insert_after(js_)   # phones: the drawing after the two credits, not between a title and its credit (the reviewer)
+    # 29 Dec 09:47: the portrait drawing goes down to the empty space at the end of the page, centred in it, 200 high; the last credits are one section, so that their text runs round it
+    d = sec('Schoolroom 1').select_one('.mm-float').extract(); d['class'] = ['mm-float', 'mm-in-f']; z = sec('TIME Magazine cover'); z.h2.insert_after(d)
+    for x in [x for x in z.find_next_siblings('section')]:
+        for c in list(x.contents): z.append(c.extract())
+        x.decompose()
+    js_ = s.new_tag('script'); js_.string = "(function(){if(window.innerWidth>640)return;var f=document.querySelector('.mm-in-f');if(f)f.parentElement.appendChild(f)})()"; z.insert_after(js_)   # phones: after the last credit
     for e in main.select('#photo-credits ~ section span.mm-wcol'): e.unwrap()
     a = [a for a in main.select('a') if T(a).startswith('https://')]
     for x in a: x['class'] = ['mm-url']; x.find_parent('p')['class'] = ['mm-src']
@@ -259,3 +261,7 @@ CSS += _B + 'h2.mm-hc-EE0000 a{color:#EE0000 !important}'   # a red heading that
 # 29 Dec: the photos of the reference section stand in from the right edge as in his PDF (the share of the column to the right of each)
 CSS += '@media (min-width:831px){' + ''.join(_B + '.mm-float.mm-in-%s{margin-right:%s%% !important}' % (k, v) for k, v in (('a', '11.3'), ('b', '9.5'), ('c', '14'), ('d', '10'), ('e', '15'))) + '}' + _B + '.mm-float.mm-pair .mm-imgs{display:flex !important;flex-wrap:nowrap !important;column-gap:min(56px,4.9vw) !important}'
 CSS += '@media (max-width:830px){' + _B + '.mm-float.mm-pair .mm-imgs{column-gap:20px !important}' + _B + '.mm-float.mm-pair + ul > li{text-align:left !important}' + _B + '.mm-float.mm-pair ~ p{text-align:left !important}}'   # tablets: at the right edge, so that the text beside them is not squeezed
+CSS += _B + '.mm-float.mm-in-a .pim{height:min(200px,calc((100vw - 72px) / 1.49)) !important;width:auto !important}'   # 29 Dec 09:45 "make them 200 high" (typewriter photo and book cover); narrow phones: as high as the pair fits
+CSS += _B + '.mm-float:is(.mm-in-e,.mm-in-f) .pim{height:200px !important;width:auto !important}'   # 29 Dec 09:46 and 09:47: both drawings 200 high
+CSS += '@media (min-width:831px){' + _B + '.mm-float.mm-in-f{margin-right:max(0px,calc(50% - 465px)) !important;translate:0 -64px}}'   # centred, both ways, in the empty space beside the last credits (measured: the longest line there is 792 wide)
+CSS += _B + '.mm-float.mm-in-f ~ p{text-align:left !important}'   # the credits beside the drawing: no stretched lines
