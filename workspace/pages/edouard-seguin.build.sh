@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build command for Édouard Séguin (7.9), Education template. Usage: bash pages/edouard-seguin.build.sh bN
-# Word: Drive 1bvPenRGuJm3p0SIzqJaJb6uV62Su5aZ6 (863edcef...); PDF 1aktB7dhHIpq4Oz0KBUWDUJDEWCOe7fBP (b9e7f6a0...) into /home/claude/se/src as 7.9.docx, 7.9.pdf
+# Word: Drive 1bvPenRGuJm3p0SIzqJaJb6uV62Su5aZ6 (19764b25...); PDF 1aktB7dhHIpq4Oz0KBUWDUJDEWCOe7fBP (7b0128b9...) into /home/claude/se/src as 7.9.docx, 7.9.pdf
 # menu-ref.html: pages/edouard-seguin-menu.py. Images not blurred (owner 27 Dec 23:12)
 set -e
 cd /home/claude/mm

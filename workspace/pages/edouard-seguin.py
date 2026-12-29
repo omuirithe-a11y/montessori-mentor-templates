@@ -1,5 +1,5 @@
 # 7.9 Édouard Séguin - page settings (28 Dec 2026), Education template
-# Word: Drive 1bvPenRGuJm3p0SIzqJaJb6uV62Su5aZ6 (863edcef...); PDF 1aktB7dhHIpq4Oz0KBUWDUJDEWCOe7fBP (b9e7f6a0...)
+# Word: Drive 1bvPenRGuJm3p0SIzqJaJb6uV62Su5aZ6 (19764b25..., his update of 29 Dec 07:45); PDF 1aktB7dhHIpq4Oz0KBUWDUJDEWCOe7fBP (7b0128b9...)
 import re, copy
 TITLE_LINES = ('Édouard Séguin', 'Pioneer of Special Education')   # his pattern, 25 Dec 21:50
 CAPTIONS_FROM_WORD = True
@@ -8,14 +8,17 @@ KEEP_DIVIDERS = True   # built while dividers above red names were a rule (remov
 # (old, new, how many times): typos corrected (owner 27 Oct: correct all typos). Run after the curly marks
 FIX = [
  ('a classmate of Jean Marc Itard', 'a classmate of Jean-Marc Itard', 1),
- ('develo pment', 'development', 1), ('cognitive abilities and integrate into society', 'cognitive abilities and integrate them into society', 1),
- ('Seguin’s pioneering work', 'Séguin’s pioneering work', 1), ('Seguin pioneered the concept', 'Séguin pioneered the concept', 1), ('does Seguin’s declaration that, ', 'does Séguin’s declaration that ', 1),
+ ('cognitive abilities and integrate into society', 'cognitive abilities and integrate them into society', 1),
+ ('Seguin’s work began', 'Séguin’s work began', 1), ('Seguin pioneered the concept', 'Séguin pioneered the concept', 1),
  ('stage which each child was at', 'stage which each child is at', 1), ('acquire vocational skills and acquire a measure', 'acquire vocational skills and a measure', 1),
- ('three stages -', 'three stages - ', 1), ('make him judge’', 'make him judge”', 1), ('explicitly give it. title', 'explicitly give it a title', 1), ('her “greatest teacher:”', 'her “greatest teacher”:', 1),
- ('our schools.“', 'our schools.”', 1), ('One is that -in presenting', 'One is that in presenting', 1), ('after she has opened', 'after she had opened', 1),
+ ('explicitly give it. title', 'explicitly give it a title', 1), ('her “greatest teacher:”', 'her “greatest teacher”:', 1),
+ ('our schools.“', 'our schools.”', 1), ('One is that -in presenting', 'One is that in presenting', 1),
  ('daily life -the spade, wheelbarrow, hammer- to', 'daily life - the spade, wheelbarrow, hammer - to', 1), ('a method which -contrary to what was done in the schools- led', 'a method which - contrary to what was done in the schools - led', 1),
  ('The American Association of Intellectual', 'The American Association on Intellectual', 1), ('biography of Seguin, covering', 'biography of Séguin, covering', 1), ('documents about Seguin, offering', 'documents about Séguin, offering', 1),
  ('on Seguin’s attempt', 'on Séguin’s attempt', 1), ('., ', '. ', 1),
+ ('““If the idiot', '“If the idiot', 1), ('Concerning Idiocy,’ p. 13', 'Concerning Idiocy, p. 13', 1),   # 29 Dec, his new file
+ # his answers of 28 Dec 19:06 ("1 to 4 yes"), not yet in his Word file
+ ('when in 1862 he received', 'when in 1861 he received', 1), ('For the remaining thirty years of his life he worked', 'For the thirty years he lived in America he worked', 1),
 ]
 def LINK(u):
     if u.startswith('H'): return 'https://commons.wikimedia.org/wiki/File:H%C3%B4pital_Royal_de_Bic%C3%AAtre,_Paris;_panoramic_view_with_gardens_Wellcome_L0003004.jpg'   # Word held the title of the file in place of its address
@@ -87,20 +90,21 @@ def POST_MAIN(main, s, report):
             p.append(bj)
         return p
     sec('Death and Burial').h2['class'] = ['mm-hc-EE0000']   # Word's other red (FF0000)
+    # 29 Dec: this quotation is upright in Word and its source a dash list there; it is a quotation as all the others
+    p = one('p', '“The right of all to education'); u = p.find_next_sibling('ul'); assert T(u).startswith('Idiocy: and its')
+    q = F('<blockquote class="pullquote"><p></p><cite></cite></blockquote>')[0]; q.p.string = T(p); q.cite.string = '- ' + T(u); u.decompose(); p.replace_with(q)
     # ---- the sources of the quotations: one space, the date in brackets
     for c in main.select('cite'):
         for e in c.select('.mm-t'): e.replace_with(' ')
         c.smooth()
         t = [x for x in c.find_all(string=True) if x.strip()][-1]; y = re.sub(r'[\s.]*\(?(1[89]\d\d)\)?\s*$', r'. (\1)', str(t)); t.replace_with(y.replace('?.', '?'))
-    c = [x for x in main.select('cite') if 'p.12/' in T(x)][0]; fill(c, '- ‘New Facts and Remarks Concerning Idiocy’, p.12/15. (1866)')
-    c = [x for x in main.select('cite') if 'Origin Of The' in T(x)][0]; fill(c, '- ‘Origin Of The Treatment And Training Of Idiots’. (1856)')
-    c = [x for x in main.select('cite') if 'p.202' in T(x)][0]; fill(c, '- Édouard Séguin, New Facts and Remarks Concerning Idiocy, p.202. (1866)')
+    c = [x for x in main.select('cite') if 'Origin Of The' in T(x)][0]; fill(c, '- Origin Of The Treatment And Training Of Idiots. (1856)')
     # ---- Death and Burial: the quotation's closing marks
     p = one('p', '“On October 31st'); em = p.em; em.string = 'In Memory of Edouard Seguin, M.D. Being remarks made by his friends at the funeral service held October 31, 1880'; em.insert_after('’.”')
     entry('“On October 31st'); p['class'] = [c for c in p['class'] if c != 'mm-rt'] ; p['class'] = ['mm-pdfend', 'mm-just']
     # ---- books
-    for st in ('Idiocy: And Its', 'New Facts and Remarks'):
-        p = [x for x in sec('Edouard Séguin').select('p') if T(x).startswith(st)][0]; y = re.search(r'(18\d\d)', T(p))[1]; u = p.select_one('a.pdf')['href']; ti = T(p.em); ti = re.sub(r'\s*18\d\d$', '', ti)
+    for st, y in (('Idiocy: And Its', '1866'), ('New Facts and Remarks', '1870')):   # the dates: his answer of 28 Dec 19:06
+        p = [x for x in sec('Edouard Séguin').select('p') if T(x).startswith(st)][0]; u = p.select_one('a.pdf')['href']; ti = T(p.em); ti = re.sub(r'\s*18\d\d$', '', ti)
         fill(p, '<em>%s</em>. (%s)<a href="%s">PDF</a>' % (ti, y, u)); entry(st, sec('Edouard Séguin'))
     p = one('p', 'Origin Of The Treatment'); a = p.a.extract(); fill(p, ''); p.append(a); p.append('. (1856)'); p['class'] = ['mm-rt']
     for st in ('The Life of Edouard', 'Edouard Seguin: His Life'): one('p', st)['class'] = ['mm-rt']
