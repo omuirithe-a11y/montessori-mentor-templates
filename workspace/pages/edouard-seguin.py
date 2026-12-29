@@ -26,6 +26,7 @@ FIX = [
 ]
 def LINK(u):
     if u.startswith('H'): return 'https://commons.wikimedia.org/wiki/File:H%C3%B4pital_Royal_de_Bic%C3%AAtre,_Paris;_panoramic_view_with_gardens_Wellcome_L0003004.jpg'   # Word held the title of the file in place of its address
+    if 'themontessorian.com.au/theorists' in u: return 'https://web.archive.org/web/20260209212619/https://themontessorian.com.au/theorists-that-influenced-montessoris-work/'   # 29 Dec 09:49 "link that entry to the Internet Archive copy": the blog's site is suspended
     return u
 
 
