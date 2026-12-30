@@ -14,3 +14,5 @@
 - 30 Dec 19:30 "a range of abilities are present" is now "is present". "don't change this": his own words stay, "are present" (build b9).
 - 30 Dec 19:30 "Small images: show me them in preview": picture sent of the four in their places (page images 001, 077, 078, 079).
 - 30 Dec 19:30 "Are the blurred faces approved - yes": both faces sheets approved. The faces only, not the page.
+- 30 Dec 19:41 his larger copies of the four small images: DSCN2145 (recycling, 1326efe2), P1080716 (mat, 2129b4af), IMG_8713 (Pink Tower and Brown Stair, 188b7714), New_classroom_1 (two classrooms, 940 x 623, cf6e703a). Page images 078, 077, 079, 001. Seven faces blurred (set magadd). Build b10, PREVIEW PASSED, preview updated 19:5x. When the original images are sent, send these four in place of Word's.
+- Open: "More than 75 years after her death" -> "Almost 75 years": asked 19:37, not answered yet.

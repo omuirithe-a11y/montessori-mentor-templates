@@ -15,3 +15,7 @@ for f in os.listdir(M+'/media'):
     a,c=Image.open(D+'/'+f).size,Image.open(M+'/media/'+f).size
     if a!=c: print('size differs',f,a,c)
 shutil.copyfile('/home/claude/mm/blur2/m_maghero/images/image1.jpg','/home/claude/ma/src/hero/hero.jpg'); print(n,'blurred',t,'turned back',len(os.listdir(D)),'files')
+# 30 Dec 19:41: his larger copies of four images (Word's were 28 to 160 KB), under the names the Word file uses; the three with children blurred (set magadd)
+A='/home/claude/mm/blur2/m_magadd/images/'
+for src,name in ((A+'image77.jpg','image77.png'),(A+'image79.jpg','image79.png'),(A+'image80.jpg','image80.jpeg'),('/mnt/user-data/uploads/c4898423-image.jpg','image1.jpeg')):
+    i=Image.open(src).convert('RGB'); i.save(D+'/'+name,'PNG' if name.endswith('.png') else 'JPEG',**({} if name.endswith('.png') else {'quality':95})); print('his larger copy',name,i.size)
