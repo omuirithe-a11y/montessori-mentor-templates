@@ -13,3 +13,5 @@ python3 tools/build_page.py --docx $D/src/2.4.1.docx --pdf $D/src/2.4.1.pdf --te
   --menu-from $D/menu-ref.html --hero $D/src/hero/hero.jpg --hero-pos "center 100%" --section-href /essential-elements/ $F \
   --settings pages/$P.py --out $D/build/$B > $D/build/$B.log 2>&1 || { tail -25 $D/build/$B.log; exit 1; }
 grep -v "Warning\|warn" $D/build/$B.log | cut -c1-260 | tail -150
+# his picture of the contents, 30 Dec 19:58
+python3 pages/mixed-age-groups-contents.py $D/build/$B/preview/index.html

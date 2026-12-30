@@ -17,7 +17,7 @@ footer-size | 15 | 15 | 15 | footer | 29 Oct
 weight | 400 | 400 | 400 | all text not marked bold | 12 Nov
 lines | 22 | 22 | 22 | between lines of text | 27 Dec 10:02 "use 22 everywhere"
 paragraphs | 30 | 30 | 30 | between two paragraphs (80 letters or more each) | 27 Dec 10:02 "and 30 between paragraphs"
-quote-lines | 20 | 20 | 20 | between lines of a quotation | 12 Nov
+quote-lines | 22 | 22 | 22 | between lines of a quotation | 30 Dec 19:55 "make it 22 everywhere"; 20 until then
 quote-above | 30 | 30 | 30 | above a quotation | 28 Dec 08:27; 40 until then
 quote-below | 30 | 30 | 30 | below a quotation, before text | 28 Dec 08:27; 40 until then
 row-above | 40 | 40 | 40 | above a row of images | 11 Nov

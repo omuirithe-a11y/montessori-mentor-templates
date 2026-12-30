@@ -17,3 +17,8 @@
 - 30 Dec 19:41 his larger copies of the four small images: DSCN2145 (recycling, 1326efe2), P1080716 (mat, 2129b4af), IMG_8713 (Pink Tower and Brown Stair, 188b7714), New_classroom_1 (two classrooms, 940 x 623, cf6e703a). Page images 078, 077, 079, 001. Seven faces blurred (set magadd). Build b10, PREVIEW PASSED, preview updated 19:5x. When the original images are sent, send these four in place of Word's.
 - 30 Dec 19:50 "Shall I change "More than" to "Almost"? yes" - done, in the built page b10 itself and in the settings.
 - 30 Dec 19:49 four images took eight minutes because the whole page was rebuilt and re-measured: a small change touches only what changes; the full check runs once, when his edits are finished.
+- 30 Dec 19:53 "add a blue line under each of the ways of learning sections" - done under the five numbered headings, 16 and 30 as the red ones, in the built page.
+- 30 Dec 19:54 "approximate the layout of the PDF" (row: Pink Tower, balance beam, plait, coat) - done: two pairs with the wide space between them, as on PDF page 6.
+- 30 Dec 19:55 "make it 22 everywhere. on this page, on all templates and on all pages of my site" (between the lines of quotations) - done here, in the three templates (style mm-quote22) and tools/numbers.txt; the live pages are in QUEUE-quotations-30.md.
+- 30 Dec 19:58 "have the table of contents look like this" (picture: twelve lines; Ways of Learning, 1 to 5 on the left, five sections on the right, "Research" for Research on Mixed-Age Groups) - done with pages/mixed-age-groups-contents.py on the built page; every line 36 from the next. The sections no longer listed stay on the page.
+- 30 Dec 19:58 "no furtehr edits. omce those changes have been applied, prepare for hostinger".

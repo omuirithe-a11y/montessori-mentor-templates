@@ -82,6 +82,11 @@ def POST_MAIN(main, s, report):
     x.replace_with(B('<strong><em>heterogeneity</em></strong>'))
     # the green heading takes the red ones' line and spacing (16 above its line, 30 under it), in green
     h = one('h2', 'Research on Mixed-Age Groups'); h['class'] = ['mm-hc-EE0000', 'mm-hc-00B050', 'mm-green']
+    # owner 30 Dec 19:53 "add a blue line under each of the ways of learning sections": the five numbered headings, 16 above the line and 30 under it, as the red ones
+    w = [h_ for h_ in main.find_all('h2') if re.match(r'Ways of Learning \d', T(h_))]; assert len(w) == 5
+    for h_ in w: h_['class'] = ['mm-hc-EE0000', 'mm-hc-0432FF', 'mm-blueline']
+    # owner 30 Dec 19:54 "approximate the layout of the PDF": the row Pink Tower, balance beam, plait, coat: two pairs apart
+    r = main.find_all('div', class_='mm-row')[10]; assert len(r.find_all('img')) == 4; r['class'] = r['class'] + ['mm-pairs']
     # his list a) b) c)
     o = one('ol', 'socialization with a younger child'); o['class'] = ['mm-abc']
     n = 0
@@ -111,10 +116,10 @@ def POST_MAIN(main, s, report):
 # red and green lines under the section headings: the numbers' "red-line" (letters 16 above their line), as on 2.5.1
 CSS = ('html body main cite span.mm-nb{white-space:nowrap}@media (max-width:640px){html:not(#mm-1):not(#mm-2) body main .mm-row[data-level="10"]{gap:10px !important}}'
        'html body main sup.mm-th{font-size:.65em !important;line-height:0 !important;vertical-align:super}/* a leftover rule of the template gives the page\'s tenth group of rows half the space between images: as the other rows */@media (min-width:831px){html:not(#mm-1):not(#mm-2) body main .mm-row[data-level="10"]{gap:38.4px !important}}'
-       'html body main section > h2.mm-hc-EE0000,html body main section > h2.mm-hc-00B050{border-bottom:1px solid currentColor !important}html:not(#mm-q):not(#mm-r) body main section > h2.mm-green{color:#00B050 !important}'
+       'html body main section > h2.mm-hc-EE0000,html body main section > h2.mm-hc-00B050{border-bottom:1px solid currentColor !important}html:not(#mm-q):not(#mm-r) body main section > h2.mm-green{color:#00B050 !important}html:not(#mm-q):not(#mm-r) body main section > h2.mm-blueline{color:#0432FF !important}/* 30 Dec 19:54: the row as in the PDF, two pairs apart */@media (min-width:641px){html:not(#a1):not(#a2):not(#a3):not(#a4) body main#content .mm-row.mm-pairs figure.ph.ph.ph:nth-of-type(3){margin-left:max(0px,min(23.4%,100% - 660px)) !important}}@media (min-width:831px){html:not(#a1):not(#a2):not(#a3):not(#a4) body main#content .mm-row.mm-pairs figure.ph.ph.ph:nth-of-type(3){margin-left:max(0px,min(23.4%,100% - 725px)) !important}}'
        '/* images beside text 120 high, tablets too */@media (min-width:641px) and (max-width:1023px){html:not(#mm-1):not(#mm-2) body main .mm-float .pim.pim{height:120px !important}}@media (min-width:641px) and (max-width:830px){html:not(#mm-1) body main .mm-float{margin-top:-9px !important}}'
        'html body main .mm-row{clear:both}html body main .mm-float{position:relative;z-index:1}'
-       '/* 12 Nov: the gap between lines of quotations 20 */html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr{line-height:32px !important}'
+       '/* 30 Dec 19:55: 22 between lines of quotations, as the text */html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr{line-height:34px !important}@media (max-width:640px){html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr{line-height:33px !important}}'
        '/* 12 Nov: no line under a Table of contents entry */html:not(#mm-q) body .toc a,html:not(#mm-q) body .toc a:hover{border-bottom:0 !important}'
        '/* 27 Dec: lists: numbered text 30 from the margin, dash lists 24, dash, 54 */@media (min-width:641px){html:not(#mm-u):not(#mm-v) body main ol>li{padding-left:30px !important}html:not(#mm-u):not(#mm-v) body main section > ul{padding-left:54px !important}html:not(#mm-u):not(#mm-v) body main section > ul li::before{left:-30px !important}}'
        'html:not(#mm-q) body main ol.mm-abc>li::before{content:counter(mmn,lower-alpha) ")" !important}'
