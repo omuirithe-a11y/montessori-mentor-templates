@@ -1,0 +1,7 @@
+PASS
+Second check, 2026-12-30T18:57:14+07:00.
+(1) 27-e, 31-c, 44-d, 49-d, 52-a, 69-d, 82-d, 95-b, 116-c seen at 560 px: no eye, nose or mouth sharp; neighbours not spoilt. Acceptable: 27-e also softens a patch of floor in front of the face; 69-d softens some leaves; 82-d a little of the white jacket.
+(2) Exactly nine main images differ from /home/claude/ma/before (27, 31, 44, 49, 52, 69, 82, 95, 116); the changes lie at the corrected faces. /home/claude/ma/before is identical to what I saw in the first check. It holds no hero image; the hero folder is identical to my own checksums from the first check.
+(3) Main sheet: 416 blurred, 43 left, 559 embedded images (416 crops, 137 whole, 6 left off), all byte-identical to the present files, none missing. Hero sheet: 16 and 2, 17 embedded, all identical.
+Still open from the first report, not faults: optional blurs in 130 and 23; the blindfolded child in 17 is not listed in by_rule.json; the owner should decide on the named wall photographs in 38 and 108.
+Not looked at: the other faces again (their images are unchanged), the blend masks, the sheets as a reader sees them. Both sheets still carry the header "NOT CHECKED YET", to be removed by the release step.

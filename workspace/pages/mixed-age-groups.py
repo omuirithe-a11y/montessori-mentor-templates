@@ -5,6 +5,7 @@ GREYS_TO_INK = True
 KEEP_SPELLING = ['socialization with a younger', 'socialization with an age', 'The socialization sessions', 'Same-Age Socialization', 'more organizing statements']   # quoted words and a published title
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
 TEXT_EDITS = [
+ ('a range of abilities are present', 'a range of abilities is present'),
  ('or it also doesn’t factor in the many', 'nor does it factor in the many'),
  ('less than 100m2', 'less than 100m²'),
  ('with 2 and 3 teachers is becoming', 'with 2 and 3 teachers are becoming'),
@@ -87,13 +88,25 @@ def POST_MAIN(main, s, report):
         if l['href'].startswith('https://www.google.com/search?num=10'): l['href'] = KATZ; n += 1   # the same search, without the tracking codes
         if 'lkmag95.html' in l['href']: l['href'] = 'https://eric.ed.gov/?id=ED382411'; n += 1   # the site does not answer (503): the same article on ERIC, which holds the words quoted
     assert n == 4, ('links', n)
+    # source lines: "p." upright and never parted from its number; no comma before a year in brackets; 20th raised as in Word
+    n = 0
+    for c in main.find_all('cite'):
+        for e in c.find_all('em'):
+            x = [z for z in e.find_all(string=True)][-1]; m_ = re.search(r'\s*(?:p|Pg)\.\s*$', x)
+            if m_: x.replace_with(NavigableString(x[:m_.start()])); e.insert_after(' p. '); n += 1
+        c.smooth()
+        for x in list(c.find_all(string=True)): x.replace_with(NavigableString(re.sub(r'\b(?:p|Pg)\.\s*(?=\d)', 'p.\u00a0', x)))
+    assert n == 2, ('p.', n)
+    c = one('cite', '- Lilian Katz, The Case for'); x = [z for z in c.find_all(string=True)][-1]; assert x == ', (1990)', repr(x); x.replace_with(NavigableString(' (1990)'))
+    x = main.find(string=lambda t: 'In the 20th century' in t); a_, b_ = x.split('20th', 1); k = NavigableString(a_ + '20'); x.replace_with(k); u = B('<sup class="mm-th">th</sup>'); k.insert_after(u); u.insert_after(NavigableString(b_))
     main.smooth()
     j = open('/home/claude/mm/pages/mixed-age-groups-r150.js', encoding='utf-8').read()   # the finished essay pages' script: rows 150 high; at 641 to 830 a row shrinks to fit (11 Nov)
     main.append(B('<style id="mm-r150-css"></style>')); main.append(B('<script id="mm-r150"></script>')); main.find('script', id='mm-r150').string = j
 
 
 # red and green lines under the section headings: the numbers' "red-line" (letters 16 above their line), as on 2.5.1
-CSS = ('html body main section > h2.mm-hc-EE0000,html body main section > h2.mm-hc-00B050{border-bottom:1px solid currentColor !important}html:not(#mm-q):not(#mm-r) body main section > h2.mm-green{color:#00B050 !important}'
+CSS = ('html body main sup.mm-th{font-size:.65em !important;line-height:0 !important;vertical-align:super}/* a leftover rule of the template gives the page\'s tenth group of rows half the space between images: as the other rows */@media (min-width:831px){html:not(#mm-1):not(#mm-2) body main .mm-row[data-level="10"]{gap:38.4px !important}}'
+       'html body main section > h2.mm-hc-EE0000,html body main section > h2.mm-hc-00B050{border-bottom:1px solid currentColor !important}html:not(#mm-q):not(#mm-r) body main section > h2.mm-green{color:#00B050 !important}'
        '/* images beside text 120 high, tablets too */@media (min-width:641px) and (max-width:1023px){html:not(#mm-1):not(#mm-2) body main .mm-float .pim.pim{height:120px !important}}@media (min-width:641px) and (max-width:830px){html:not(#mm-1) body main .mm-float{margin-top:-9px !important}}'
        'html body main .mm-row{clear:both}html body main .mm-float{position:relative;z-index:1}'
        '/* 12 Nov: the gap between lines of quotations 20 */html:not(#mm-q):not(#mm-r) body main blockquote,html:not(#mm-q):not(#mm-r) body main blockquote p,html:not(#mm-q):not(#mm-r) body main blockquote cite,html:not(#mm-q):not(#mm-r) body main blockquote span.mm-attr{line-height:32px !important}'

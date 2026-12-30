@@ -13244,6 +13244,37 @@
      ]
     ],
     "lm_by_hand": true
+   },
+   {
+    "box": [
+     940.4761904761904,
+     273.8095238095238,
+     986.1111111111111,
+     376.984126984127
+    ],
+    "lm": [
+     [
+      974.2063492063492,
+      306.3492063492063
+     ],
+     [
+      977.7777777777777,
+      306.3492063492063
+     ],
+     [
+      983.3333333333333,
+      325.39682539682536
+     ],
+     [
+      973.015873015873,
+      349.20634920634916
+     ],
+     [
+      976.9841269841269,
+      349.20634920634916
+     ]
+    ],
+    "lm_by_hand": true
    }
   ],
   "110": [
@@ -13340,6 +13371,39 @@
      [
       1205,
       398
+     ]
+    ],
+    "lm_by_hand": true
+   }
+  ],
+  "69": [
+   {
+    "box": [
+     1024.2970242970243,
+     373.46437346437347,
+     1081.081081081081,
+     432.4324324324324
+    ],
+    "lm": [
+     [
+      1050.5050505050506,
+      403.16680316680316
+     ],
+     [
+      1059.2410592410592,
+      403.16680316680316
+     ],
+     [
+      1067.977067977068,
+      412.77641277641277
+     ],
+     [
+      1062.2986622986623,
+      422.8228228228228
+     ],
+     [
+      1069.2874692874693,
+      421.5124215124215
      ]
     ],
     "lm_by_hand": true
@@ -16819,6 +16883,107 @@
      ]
     ],
     "note": "check 30 Dec (by Claude, before the sheet was made): the glasses hid the eyes and brow from the skin finder, so that part of the face was added"
+   },
+   "27-e": {
+    "add": [
+     [
+      1112.8,
+      407.4,
+      1218.0,
+      538.9
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the blur sat on the cheek and ear, that part added by hand"
+   },
+   "52-a": {
+    "add": [
+     [
+      566.5,
+      304.2,
+      652.4,
+      445.2
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the left half of the face was not covered, that part added by hand"
+   },
+   "49-d": {
+    "add": [
+     [
+      246.2,
+      401.3,
+      330.5,
+      502.4
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the left part of the face was not covered, that part added by hand"
+   },
+   "116-c": {
+    "add": [
+     [
+      415.9,
+      21.7,
+      446.2,
+      65.0
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the eye on the right was not covered, that part added by hand"
+   },
+   "82-d": {
+    "add": [
+     [
+      390.4,
+      281.3,
+      431.7,
+      325.0
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the brow and eye corner were not covered, that part added by hand"
+   },
+   "31-c": {
+    "add": [
+     [
+      1079.6,
+      474.1,
+      1122.2,
+      559.3
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the front of the profile was not covered, that part added by hand"
+   },
+   "95-b": {
+    "add": [
+     [
+      471.1,
+      196.7,
+      494.0,
+      228.7
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): the far eyelash still showed, that part added by hand"
+   },
+   "44-d": {
+    "oval_only": true,
+    "add": [
+     [
+      950.4,
+      289.7,
+      984.1,
+      365.1
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): face not found by the finders, added by hand"
+   },
+   "69-d": {
+    "oval_only": true,
+    "add": [
+     [
+      1035.2,
+      384.4,
+      1074.5,
+      423.7
+     ]
+    ],
+    "note": "check 30 Dec (separate agent): face not found by the finders, added by hand"
    }
   },
   "candidates_ok": [

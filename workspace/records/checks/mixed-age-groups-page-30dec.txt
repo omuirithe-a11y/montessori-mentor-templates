@@ -1,0 +1,14 @@
+PASSED
+No real fault left. Two things are still open; both are tiny:
+1. all widths | "p." joined to its number | joined | NOT done: still an ordinary space in all 14 sources. Parted at 390: p. 226, p. 204 (three times), p. 206; at 768: p. 155, p. 65.
+2. 390 | space between images in the swiped row 69-73 (Ways of Learning 4) | 10, as in every other row | 19. The correction starts at 831 px, so the template's leftover rule still works on phones. It was so in b7 too and I missed it then.
+Also: 1024 | same row | the other single rows have 32 | 38, as you set it; not noticeable.
+
+RIGHT
+Text b8 against b7: only "is present", raised th, upright "p." in two sources, comma before (1990) gone. Links and image order the same.
+Row 69-73: 38 at 1440 and 1024, images 150 high. 20th-century paragraph: line spacing even (34 at 1440 and 1024, 33 at 390).
+Page scrolled once at 1440, 1024, 390: nothing broken, 143 images load, no sideways scroll.
+Exactly nine images changed, and they are the nine named. Word image > page file: 27>031, 31>027, 44>047, 49>053, 52>050, 69>069, 82>082, 95>092, 116>116. All show normally.
+
+NOT LOOKED AT
+641; 768 only measured (row spaces, "p."). Menu, albums and swiping not tried again. Whether the faces are blurred enough was not judged.

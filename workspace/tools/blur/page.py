@@ -73,6 +73,10 @@ def run(args, what):
 def cmd_new(argv):
     if not argv: die('page.py new <name> --docx <Word file> [--faces <dir>] [--out <dir>] [--media <dir>] [--prev <faces.json>] [--data <faces-data.json>]')
     name = argv[0]; opt = {}
+    # 30 Dec 2026 (owner 18:49): no faces work before the questions that can stop the page have been asked
+    if '--page' not in argv: die('name the page: --page <address>. First run python3 tools/start_check.py <address> --children yes')
+    _pg = argv[argv.index('--page') + 1]; _ok = os.path.join(os.path.dirname(HERE), 'records', 'starts', _pg + '.ok')
+    if not os.path.exists(_ok) and not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(HERE)), 'records', 'starts', _pg + '.ok')): die('no START OK for %s: run python3 tools/start_check.py %s --children yes, and ask him what it prints' % (_pg, _pg))
     k = 1
     while k < len(argv):
         if not argv[k].startswith('--') or k + 1 >= len(argv): die('bad argument: ' + argv[k])

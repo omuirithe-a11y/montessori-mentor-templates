@@ -251,6 +251,11 @@ def word_turns(docx):   # how Word turns each image on the page (a:xfrm rot) -> 
         if m and r: out[os.path.basename(R.get(m.group(1), ''))] = round(int(r.group(1)) / 5400000) % 4
     return out
 
+def image_key(S, no, name, md, faces, BY, KEEP, ANS):
+    """Everything one image's result depends on (30 Dec 2026)."""
+    st = os.stat(md); mine = {t: v for t, v in ANS.items() if t.split('-')[0] == no}
+    return hashlib.sha256(json.dumps([faces, BY.get(no), KEEP.get(no), mine, st.st_size, S['_turns'].get(name, 0), hashlib.sha256(open(os.path.abspath(__file__), 'rb').read()).hexdigest()], sort_keys=True, default=str).encode()).hexdigest()
+
 def cmd_blur(S):
     out = S['out']; [os.makedirs(os.path.join(out, d), exist_ok=True) for d in ('images', 'crops', 'whole', 'whole-sheet', 'masks')]
     S['_turns'] = word_turns(S['docx']) if S.get('docx') and os.path.exists(S['docx']) else {}
@@ -264,14 +269,21 @@ def cmd_blur(S):
     json.dump({'method': 'BLUR-METHOD-26-oct.md v12', 'answers': ANS, 'source': S.get('answers_source', '')}, open(be, 'w'), indent=1)
     lmk = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=mpp.BaseOptions(model_asset_path=LMK_MODEL), num_faces=1, min_face_detection_confidence=0.2))
     seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=mpp.BaseOptions(model_asset_path=SEG_MODEL), output_category_mask=True))
-    res = {}; t0 = time.time(); n = 0; refused = []
-    for d in ('crops', 'masks'):
-        for p in os.listdir(os.path.join(out, d)): os.remove(os.path.join(out, d, p))   # no stale files from an earlier run
+    res = {}; t0 = time.time(); n = 0; refused = []; reused = 0
+    # 30 Dec 2026 (owner 18:50, after 143 images were blurred again and again to change one face): only the images whose faces, rules, answers or original
+    # changed are blurred again. The key holds everything the result depends on, this file included; all else is kept as it is, pixel for pixel.
+    cf = os.path.join(out, 'blur-cache.json'); CACHE = jl(cf, {}); OLD = jl(os.path.join(out, 'faces.json'), {})
     for name, rec in sorted(det.items(), key=lambda kv: int(kv[1].get('no', 0))):
         no = str(rec.get('no')); wk = os.path.join(S['work'], name); md = os.path.join(S['media'], name)
         if not os.path.exists(md): raise SystemExit('STOP: full-size original missing: ' + md)
         faces = load_faces(S, name, rec, rfj.get(name), prev)
         if not faces: res[name] = {'no': no, 'faces': [], 'left_off': 'no face found'}; continue
+        key = image_key(S, no, name, md, faces, BY, KEEP, ANS); have = OLD.get(name, {}); jp = name.rsplit('.', 1)[0] + '.jpg'
+        if CACHE.get(name) == key and have.get('faces') and all(os.path.exists(os.path.join(out, d, jp)) for d in ('images', 'whole', 'whole-sheet')) and all('skipped' in r or os.path.exists(os.path.join(out, 'crops', r['tag'] + '.jpg')) for r in have['faces']):
+            res[name] = have; reused += 1; continue
+        for d in ('crops', 'masks'):
+            for p in os.listdir(os.path.join(out, d)):
+                if p.startswith(no + '-'): os.remove(os.path.join(out, d, p))   # no stale files of this image from an earlier run
         wkim = Image.open(wk); full = cv2.imread(md)
         if full is None: raise SystemExit('STOP: cannot read ' + md)
         K = full.shape[1] / wkim.width; Hf, Wf = full.shape[:2]
@@ -329,10 +341,10 @@ def cmd_blur(S):
         if sh.shape[1] > 900: sh = cv2.resize(sh, (900, int(sh.shape[0] * 900 / sh.shape[1])), interpolation=cv2.INTER_AREA)
         cv2.imwrite(os.path.join(out, 'whole-sheet', name.rsplit('.', 1)[0] + '.jpg'), sh, [cv2.IMWRITE_JPEG_QUALITY, 75])
         res[name] = {'no': no, 'faces': rows, 'scale': K}; n += 1
-        json.dump(res, open(os.path.join(out, 'faces.json'), 'w'), indent=1)
+        CACHE[name] = key
         print('%3d %-14s faces %2d blurred %2d  %.0fs' % (n, name, len(rows), sum(1 for r_ in rows if 'skipped' not in r_), time.time() - t0), flush=True)
-    json.dump(res, open(os.path.join(out, 'faces.json'), 'w'), indent=1)
-    print('blur done', n, 'images; refused (no points):', refused)
+    json.dump(res, open(os.path.join(out, 'faces.json'), 'w'), indent=1); json.dump(CACHE, open(cf, 'w'), indent=0)
+    print('blur done', n, 'images blurred,', reused, 'unchanged and kept; refused (no points):', refused)
 
 def cmd_candidates(S):
     """A sheet of the 0.5-0.9 RetinaFace candidates not overlapping a known face, for Claude to judge by eye (item 5)."""

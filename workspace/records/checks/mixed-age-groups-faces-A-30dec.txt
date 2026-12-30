@@ -1,0 +1,42 @@
+FAULTS
+Checked 30 Dec 2026. Boxes are x0,y0,x1,y1 in the finished image's own pixels, read by eye and test-drawn on the finished image. Must-fix: 8 faces in the main set, none in the hero.
+
+MUST FIX
+27-e   The blur sits on the cheek and ear; the boy's eye, nose and mouth are sharp. (No mesh, cover 0.40; the two detectors disagree by 0.74 w.) Add 2540,930,2780,1230.
+44     Not detected and not in by_rule: foreground girl, long dark hair, white top with red dots. Her open eye (about 2461,772) and nose are sharp in profile. Blur 2370,690,2485,950.
+52-a   Left half of the face not covered: sharp closed eye with lashes, about 1375,820. Add 1285,690,1480,1010.
+49-d   Left part of the face not covered: sharp closed eye with lashes, about 420,672. Add 365,595,490,745.
+116-c  Eye and brow on the right side of the face not covered (face small and soft, but the eye is plain), about 1519,122. Add 1440,75,1545,225.
+82-d   Blur sits too low, partly on the white jacket; brow/eye corner about 830,628 still shows. Add 805,580,890,670.
+31-c   Front of the profile not covered: nose outline sharp, far eyelash visible at 2939,1357. Add 2915,1280,3030,1510.
+69     Not detected and not in by_rule: curly-haired child behind the plant; one eye visible between the leaves, about 2417,923. Blur 2345,855,2475,990.
+
+ACCEPTABLE (optional improvements)
+95-b   Far eyelash still shows at the face edge, about 1052,457. Optional add 1030,430,1080,500.
+130    Not detected: child in the grey dragon hood; nose and open mouth in profile, no eye seen. Optional blur 2838,1258,2880,1350.
+23     Left off as "no face found", but a girl at the easel is turned away with lashes just showing at 928,704. Same case as 92-b, which was left by rule. Optional blur 890,560,1000,890.
+17-a, 26-a, 33-b, 57-b, 120-a, 134-a, 142-g   Faint soft trace of the far eye, lashes or profile at the face edge; no sharp feature.
+65-b   One corner of the glasses is still sharp; the eyes are covered.
+78-c, 40-e   Partly covered, but the face is already unsharp in the original.
+124-f  A grey-haired person, apparently an adult, is blurred. Harmless.
+17     Blindfolded child in front (about 3150,1720) was not detected and is not listed in by_rule. The rule allows it unblurred; add it to the list for the record.
+
+BY_RULE REASONS: all 43 + 2 agree with what I see. Adults look adult. No open eye in the turned heads (lashes only in 92-b; 28-d is cut by the top edge and unsharp; 68-c and 130-b are at the limit, no clear eye).
+FOR THE OWNER TO DECIDE (allowed by item 7, so not a fault): the wall photographs in 38 (a, c, and at least two more not detected, about x 1500-1830, y 250) and 108 (a, c) are recognisable portraits of children, with name labels beside them.
+
+(a) COUNTS
+Main: 414 blurred, not 413 (faces.json, crops and check-measure.json all say 414); 43 left; 137 images with faces + 6 left off = 143. by_rule.json matches faces.json exactly. Correct the figure 413 wherever it is written.
+Main sheet: 557 embedded = 414 crops + 137 whole images + 6 left-off images, every one byte-identical to a file. The 6 that "match no file" are m_mag/left-off/ (images 1, 23, 32, 43, 86, 109); the measuring script evidently does not look in that folder. Not a fault.
+Hero: 16 blurred, 2 left, 17 embedded, all byte-identical. The third adult under the leaves (about 3490,1710) is an adult. One girl (about 2076,1800) has her face hidden by hair; nothing to blur.
+
+(b) "FAILS" LISTS
+Low share of changed pixels: 9-c, 10-b, 16-e, 17-a, 17-b, 17-c, 19-c, 26-a, 29-b, 29-c, 35-a, 51-b, 58-d, 65-b, 69-c, 87-c, 118-c, 136-d and hero 1-l compared with the originals: all are blurred, smooth or already soft skin. No fault.
+Pixels beyond the reach (images 9, 18, 19, 22, 77, 79, 80, 115, 124, 128, 136, 143): more than 0.4 of the face width outside the face boxes no pixel differs by more than 7 of 255 from a q92 recompression. JPEG noise. No fault. The other main images show no difference above 10 there either.
+The measure did not flag any of the 8 must-fix faces: it cannot see a blur in the wrong place or a missed face.
+
+(c) All 414 + 16 blurred faces were looked at on contact sheets, about 80 enlarged. Apart from the faces above, no sharp eye, nose or mouth, and nothing else badly spoilt.
+(d) All 143 main images and the hero were looked at whole; about 170 undetected heads and doubtful spots enlarged.
+
+NOT LOOKED AT
+The two HTML sheets as a reader sees them (only their embedded images, by script); their labels and text. The blend masks and the 50% line. The .wdp files in media. The contents of images.docx and for-docx. Most faces only at about 200 px, not full size. Tiny unsharp background figures (e.g. behind the fence in 129) were not judged one by one.
+The m_mag and m_maghero folders and the HTML sheets are unchanged by this check (checksums before and after are the same).
