@@ -174,6 +174,9 @@ def main():
     ap.add_argument('--no-blur', help='record file (JSON) of the owner\'s own words that this page needs no blurring (30 Oct 2026)')
     ap.add_argument('--faces-preview', help='record file (JSON) of the owner\'s words allowing a PREVIEW build from blurred images before her last faces answer; never an upload zip (3 Nov 2026)')
     a = ap.parse_args()
+    # 30 Dec 2026 (owner 19:50): once the preview is with him, a small change is made in the built page (tools/small_edit.py), never by building everything again
+    _lk = os.path.join(WS, 'records', 'starts', a.folder + '.preview.json')
+    if os.path.exists(_lk): sys.exit('REFUSED: the preview of %s is with him. Make the edit with tools/small_edit.py (seconds). A whole rebuild needs his own word: only when he sends a new Word file, delete %s' % (a.folder, _lk))
     # 20 Dec 2026: the build guard (tools/build_guard.sh, added 6-7 Nov) is retired on the owner's word ("retired. it made the
     # work extremely slow/borderling impossible"). The builder no longer runs it; build_guard.sh is kept for history only.
     # 3 Nov 2026 (owner 09:25, "B" - for 8.2 Books of Interest: "a preview build from the round 1 blurred images, with no upload zip,

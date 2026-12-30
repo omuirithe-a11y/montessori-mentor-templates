@@ -5,6 +5,7 @@ GREYS_TO_INK = True
 KEEP_SPELLING = ['socialization with a younger', 'socialization with an age', 'The socialization sessions', 'Same-Age Socialization', 'more organizing statements']   # quoted words and a published title
 # typos corrected (owner 27 Oct: correct all typos; listed for him)
 TEXT_EDITS = [
+ ('More than 75 years after her death', 'Almost 75 years after her death'),   # his yes, 30 Dec 19:50 (she died 6 May 1952)
  # owner 30 Dec 19:30: "a range of abilities are present" stays as he wrote it ("don't change this")
  ('or it also doesn’t factor in the many', 'nor does it factor in the many'),
  ('less than 100m2', 'less than 100m²'),
