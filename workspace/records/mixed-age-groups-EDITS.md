@@ -11,3 +11,6 @@
 - 30 Dec 19:06 build b8: PREVIEW PASSED, separate page check PASSED, separate faces check PASS (416 blurred, 43 left; hero 16 and 2). Preview https://claude.ai/artifact/TEBTuA7iFR67xax4uT1rDB . Both faces sheets sent. Waiting for his answer on the faces and his edits.
 - To correct with his first edits (tiny): "p." parted from its number at line ends on phones (14 sources); the first row of Ways of Learning 4 has 19 between its images on phones, the others 10 (template rule data-level="10").
 - To rebuild in a new chat: faces choices from faces-data/2.4.1-faces-30dec.json and 2.4.1-hero-30dec.json (their "set" holds the hand fixes).
+- 30 Dec 19:30 "a range of abilities are present" is now "is present". "don't change this": his own words stay, "are present" (build b9).
+- 30 Dec 19:30 "Small images: show me them in preview": picture sent of the four in their places (page images 001, 077, 078, 079).
+- 30 Dec 19:30 "Are the blurred faces approved - yes": both faces sheets approved. The faces only, not the page.
