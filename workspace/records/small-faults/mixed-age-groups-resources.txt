@@ -1,0 +1,8 @@
+# mixed-age-groups-resources, b4: small faults, they stop nothing; fix in the template between pages
+link did not answer (403), test it when the page is live: https://digitalcommons.hamline.edu/cgi/viewcontent.cgi?article=5546&context=hse_all
+link did not answer (403), test it when the page is live: https://digitalcommons.lmu.edu/cgi/viewcontent.cgi?article=1732&context=ce
+link did not answer (403), test it when the page is live: https://edwinpratt.ssd412.org/about-us/mixed-age-classrooms
+link did not answer (403), test it when the page is live: https://ro.ecu.edu.au/cgi/viewcontent.cgi?article=3968&context=ajte
+link did not answer (000), test it when the page is live: https://www.amle.org/wp-content/uploads/2021/01/Multiage_Grouping.pdf
+link did not answer (403), test it when the page is live: https://www.qcaa.qld.edu.au/downloads/aciqv9/general-resources/planning/ac_multi-age_ed_teach_learn_assess.pdf
+link did not answer (502), test it when the page is live: https://www.richtmann.org/journal/index.php/jesr/article/view/6588/6311

@@ -1,0 +1,2 @@
+PASSED
+No faults at 1440, 1024, 768, 641 or 390. Words compared one by one with the Word file; 40 links compared; menu opened at five widths.
