@@ -13,4 +13,4 @@
 - **Order:** START-HERE sections 1a and 2. Small edits: tools/small_edit.py. Upload, only on his words: tools/preview_gate.py, tools/preview_zip.py (write NO FACES and why into BUILD_DIR/faces-final-check.txt), tools/make_upload.py.
 
 ## His answer about the covers
-(none recorded)
+2 Jan 2027 05:01, asked whether the three covers can stay unblurred: "Unnecessary question". His rule already settles it: published covers are not blurred. Recorded in pages/mixed-age-groups-resources-noblur.json. Don't ask again; nothing stops the page.

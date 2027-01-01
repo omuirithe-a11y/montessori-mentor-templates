@@ -1,0 +1,8 @@
+{
+ "page": "mixed-age-groups-resources",
+ "words": "Unnecessary question",
+ "question": "Can these three book covers stay as they are, with no faces blurred?",
+ "said": "2 Jan 2027 05:01 Asia/Saigon",
+ "basis": "His reply, word for word; not a literal yes. Read with his standing rule (claude/preferences.md, Faces, 21-25 Oct): only children photographed in the classroom are blurred, never freely-online images, objects or printed photos.",
+ "docx_sha256": "97e8629504c21820b4d5bd6acab2f11a3ca0b7a388f425e5c17ef5c2ad4ecd0b"
+}
