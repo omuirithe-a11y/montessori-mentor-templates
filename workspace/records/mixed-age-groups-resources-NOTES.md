@@ -5,7 +5,7 @@
 - **Menu:** pages/mixed-age-groups-resources-menu-ref.html.gz, ready: 2.4.1 and 2.4.2 both linked. gunzip it and give it to --menu-from.
 - **Hero:** heroes/mixed-age-groups-hero-blurred.jpg, faces already blurred and approved by him (30 Dec 19:30), the same as 2.4.1, position "center 100%". Nothing to blur, nothing to ask.
 - **Images in Word:** three book covers and a thin grey line (image2.gif, 623 x 2, in the Play section above Dennis M. Mulcahy). Covers, all at the right edge beside their entry, about 190 x 260: image1 "The Case for Mixed-Age Grouping" (section 1), image3 "Children at the Center" (Research), image4 "Multi-Age and More" (Research, last titles). They show children in printed photographs.
-- **Faces:** his word is needed for this page (pages/mixed-age-groups-resources-noblur.json, as the-montessori-materials-resources-noblur.json). ASKED 2 Jan 2027 at the end of the 2.4.1 chat: see the last line of this file for his answer. No answer there: ask it in the first reply. Then start_check.py with --children no.
+- **Faces:** his word is needed for this page (pages/mixed-age-groups-resources-noblur.json, as the-montessori-materials-resources-noblur.json). NOT SETTLED when this was written (2 Jan 2027, 04:45). If the last section of this file holds no answer of his, ask it in the first reply. Then start_check.py with --children no.
 - **Layout in the PDF:** green section headings Articles, Play, Research; red names; blue titles with "PDF" after them; numbered 1, 2, 3 at the top (three texts), with a numbered list 1-6 inside the first; italic lists of articles; dash lists at the end (Edwin Pratt Early Learning Center).
 - **Links tested 2 Jan:** 33 answer. Google search for Lilian Katz: strip the tracking codes (as on 2.4.1). Did not answer the program, each to be confirmed in a browser, then with WebSearch extended: qcaa.qld.edu.au (403), ro.ecu.edu.au (403), digitalcommons.hamline.edu (403), digitalcommons.lmu.edu (403), edwinpratt.ssd412.org (403), richtmann.org (502), amle.org Multiage_Grouping.pdf (no answer). Where the others land has not been looked at yet: do it.
 - **To look at:** "Effects of a Nontraditional Multi-Age Learning Environment" has two PDF links to the same address (on purpose or a mistake in Word? keep one unless the second has its own address). "Professor Grey" -> Gray (Peter Gray). A PDF label stands beside the title "Articles about Multi-age Education" and opens arobi77.wordpress.com.
@@ -13,4 +13,4 @@
 - **Order:** START-HERE sections 1a and 2. Small edits: tools/small_edit.py. Upload, only on his words: tools/preview_gate.py, tools/preview_zip.py (write NO FACES and why into BUILD_DIR/faces-final-check.txt), tools/make_upload.py.
 
 ## His answer about the covers
-(not given yet)
+(none recorded)
