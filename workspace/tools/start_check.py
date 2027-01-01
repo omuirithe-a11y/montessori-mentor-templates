@@ -6,6 +6,12 @@ tools/blur/page.py new refuses a page that has no START OK (records/starts/PAGE.
 import sys, os, json
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); page = sys.argv[1]; kids = sys.argv[sys.argv.index('--children') + 1] if '--children' in sys.argv else None
 if kids not in ('yes', 'no'): sys.exit('Say whether the page has images of children: --children yes|no (look at the PDF first)')
+# 2 Jan 2027 (owner 05:03: a rule in the project files doesn't help if it isn't checked): his settled answers are printed here, at the start of every page
+SETTLED = ['Covers of published books: never blurred ("Unnecessary question", 2 Jan 2027)', 'Adults, blindfolded children, historical or freely-online images, drawings, objects: never blurred (21-25 Oct)',
+           'Education pages: no faces blurred, no table of contents (27 and 29 Dec)', 'Quotations: no questions about them (28 Dec)', 'Typos and dead links: correct them, don\'t ask (27 Oct, 23 Dec)']
+print('ALREADY SETTLED BY HIM - never ask about these:'); [print(' - ' + x) for x in SETTLED]
+nb = os.path.join(R, 'pages', page + '-noblur.json')
+if os.path.exists(nb): print(' - This page: blurring is answered, in ' + nb)
 ask = []; os.makedirs(os.path.join(R, 'records', 'starts'), exist_ok=True); ok = os.path.join(R, 'records', 'starts', page + '.ok')
 if kids == 'yes':
     f = os.path.join(R, 'pages', page + '-faces-preview.json'); r = json.load(open(f)) if os.path.exists(f) else {}
