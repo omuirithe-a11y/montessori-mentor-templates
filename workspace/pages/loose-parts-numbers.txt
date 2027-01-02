@@ -1,0 +1,9 @@
+# 4.3 Loose Parts: where every size and space in its settings comes from
+364px | HIS | the tall chart, his "yes" of 2 Jan 2027 19:07
+24px | HIS | 24 between a title and its label, numbers.txt "pdf"; the same between two titles on one line (a tab of Word)
+8px | HIS | 30 between lines set apart (22 + 8), 27 Dec 10:02; Word sets this list wider apart
+228px | WORD | the list of three: the text starts 108 of 540 points from the margin in his PDF, as on 4.2
+40 (data-gap) | HIS | 40 above a blue title, 28 Dec 10:34 "always"
+22 (data-gap) | HIS | 22 between lines of text, 27 Dec 10:02
+19.5px | TEMPLATE | the template's 24 for a tab of Word (4.5 is the space's own width), as on 4.2.1
+18px | HIS | 40 above every blue title (22 + 18), 28 Dec 10:34

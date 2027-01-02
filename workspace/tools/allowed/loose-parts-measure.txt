@@ -1,0 +1,4 @@
+# 4.3 Loose Parts
+blue-above | 50 | his words, 28 Dec 2026 11:36: "make it 50 in all resources sections without dividers" (entries that open with a blue title)
+blue-above | -12 | his Word file: "Loose Parts Play - A Toolkit" and "Resource List" are two titles on one line
+beside | 364 | his "yes", 2 Jan 2027 19:07: the tall chart 364 high

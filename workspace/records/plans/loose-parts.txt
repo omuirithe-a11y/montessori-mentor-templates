@@ -1,0 +1,27 @@
+# plan of loose-parts (tools/plan_gate.py explains each line)
+READ | START-HERE.md | plan before build, one build, five widths, all faults in one go, agent last; rows, side images and label columns copied from finished pages; links settled before the build
+READ | preferences.md | the numbers of 2 Jan; no dividers of Claude's own; faces by BLUR-METHOD items 7 and 8 and his rule of 2 Jan 18:55
+READ | to-do.md | 4.3 is the next page; 4.2 waits for his upload; menus of other pages go with the next menu update
+READ | site-facts.md | menu name Loose Parts (Play panel), plain text until now
+READ | play-plan.md or education-plan.md | Word and PDF ids; Play heroes turn; 4.2 is an Essay page with the Resources layout for lists
+READ | BLUR-METHOD-26-oct.md | items 7 and 8: who is blurred; freely-online images are left; his rule of 18:55 added
+READ | numbers.txt | essays column: 22 lines, 30 paragraphs, 40 above blue, 50 above red and green, rows 150, beside text 150, PDF 24
+READ | preview_gate.py | stops on missing image, covered or cut text, dead link, wrong number, uneven dividers
+READ | check_pages.py | pictures at 1440, 1024, 768, 641 to be looked at; 390 is pictured separately
+READ | check_numbers.py | run with the family "essay"; exceptions need a line with his words in tools/allowed/loose-parts-measure.txt
+READ | row_space.py | 40 above and below image rows, 30 to a divider; a row all one height
+READ | word_check.py | one sheet for each of the 7 PDF pages, each looked at
+READ | own_numbers.py | every size in the page's settings needs HIS, TEMPLATE or WORD in pages/loose-parts-numbers.txt
+READ | AGENTS-BRIEF.md | the agent gets the folder, PDF, numbers and his edits, five widths; the page does not change meanwhile
+READ | EDITS record | 4.2.1 and 4.2: copy rows and columns, phones with images loading normally, footer gap on phones, side image rule of 200
+TEMPLATE | essay | an essay followed by lists under green headings, as 4.2
+SECTIONS | essay; Play KX; Resources; Loose Parts Ideas + Materials for Teachers + Playworkers; Books
+LINKS | 49 in Word. Replaced: IPA PDF (dead), Systems in Play (a file on his Mac), Loose Parts Play (incomplete address). Added: Hall of Fame. Seen open in the cloud browser: open.ac.uk, creativestar, mbkgroup, pkc.gov.uk, tudublin, brucecounty
+CHILDREN | yes | ten images of outdoor play; none blurred: online images (18:56, 19:11)
+NOT COVERED | the tall chart beside Resources | his "yes" of 19:07: 364 high, right margin, level with the first line under Resources
+NOT COVERED | three names with descriptions (Natural materials...) | 4.2, Key Characteristics, mm-labs; Word's tab
+NOT COVERED | Toolkit and Resource List, two titles with PDF on one line | Word; 4.2.1
+PLAN SHOWN | 19:10 | in the chat
+QUESTION | Shall I make the chart 364 high? | yes | 19:07
+QUESTION | Change "architect Simon Nicholson" to "the British artist and designer Simon Nicholson" and start building? | yes | 19:11
+GO | yes | 19:11
