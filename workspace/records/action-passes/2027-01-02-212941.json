@@ -1,0 +1,9 @@
+{
+ "files": {
+  "pages/loose-parts.py": "75c5f46d1dc4f412d7ac930ad93bd0a1a9be8c6d7235417a9fdc3e4b7832f450",
+  "pages/loose-parts-post.py": "9b9fbdc7e77af5fb758c49ed828ee0a76633115446f7ff66fbe683354d6a21f6",
+  "pages/loose-parts.build.sh": "afff086ab6d0f71f4fda3a7215452642a8d676a2c5446d809b42fe37d8c3ac79",
+  "records/loose-parts-EDITS.md": "cdd4586edd38d34ea1f4eea4f522b5300fc21af786945a71174d58013e4c0d86"
+ },
+ "report": "PASSED\nHis edits of 2 Jan 2027, 21:07-21:13, page sha256 1850bfb1: all six done exactly, measured at five widths; the only text changed is the title; 50 links and 15 images the same; the settings give the same page byte for byte; the new lines of the record and the edits of three project documents are true. Not checked: a real phone, a browser other than Chromium."
+}

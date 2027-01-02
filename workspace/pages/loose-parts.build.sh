@@ -14,4 +14,5 @@ python3 tools/build_page.py --docx $D/src/4.3.docx --pdf $D/src/4.3.pdf --templa
   --menu-from $D/menu-ref.html --hero heroes/play/hero.jpg --section-href /play/ --no-blur pages/$P-noblur.json \
   --settings pages/$P.py --out $D/build/$B > $D/build/$B.log 2>&1 || { tail -25 $D/build/$B.log; exit 1; }
 python3 pages/outdoor-play-varieties-hero.py $D/build/$B/preview
+python3 pages/loose-parts-post.py $D/build/$B/preview
 tail -5 $D/build/$B.log

@@ -13,3 +13,10 @@
 - Links: 50, to 49 addresses. 38 answer an automatic request; the other 11 were seen open in the cloud browser on 2 Jan (tudublin, open.ac.uk, pkc.gov.uk, creativestar, Out to Play, The Empowered Educator, the World Forum PDF, The Putney School, three of Learning Landscapes).
 - Not checked: a real phone, a browser other than Chromium.
 - Edits from here: tools/small_edit.py (locked on b3), each checked by an agent before the preview changes. The preview waits for his edits; no upload file until he says "prepare for hostinger".
+- **His edits, 2 Jan 2027, 21:07-21:13** (the preview's index.html after them: sha256 1850bfb1; same links; checks: NUMBERS OK, ROW SPACE OK, PREVIEW PASSED):
+  - 21:07 "Play KX - remove the red line": done; 22 from the title to the text (Claude's choice, from 7.6 Pestalozzi, where the same was done on 28 Dec, 07:59).
+  - 21:08 "move this to here" (two screenshots: the tall chart; the list under "Loose Parts Ideas + Materials for Teachers + Playworkers"): the chart stands at the right of that list, its top level with the first line, 364 high as before. The six images from there on have new numbers, in the order of the page. In Resources the PDF labels of the two Nicholson articles stand in one column from 641 wide (until then from 900, because of the chart).
+  - 21:09 "in Resources, add a divider before every red heading": 8 dividers, 30 above and below.
+  - 21:11 "Loose Parts Ideas + Materials for Teachers + Playworkers rename: Ideas and Materials for Teachers and Playworkers": done.
+  - 21:12 "in that section, ad a divider before every red heading. exclude [Playvolution HQ](https://playvolutionhq.com/5-sources-for-amazing-loose-parts/)": 6 dividers, none at Playvolution HQ.
+  - 21:13 "no further edits".
