@@ -24,3 +24,7 @@
 - Waiting for "prepare for hostinger". Make no upload file before, don't ask.
 - 11:06 "the first photo of the little girl, make it 140": 140 high at every width.
 - 11:08 screenshot of two dividers, one thicker; 11:09 "setting a few dividers should be a simple task: same size, colour, thickness". Cause: a box 2 high, rounded differently by the browser when zoomed. Now border-top 2px: all 18 equal at nine zooms, 67-200% (tools/line_thickness.py, LINES OK). index.html 7f6145a1, all checks passed, preview updated, same link.
+- 11:25, 11:26 "stack those pdfs" / "stack those too": Creating Environments + Best Play + Play and its Role; Best Play (Playlink) + The Powerful Role. 641 and wider. "I'm finding ... every place on this page where it applies. don't do this": only the groups he shows.
+- 11:29 "... free to download, including the following:"; a divider above that line and one below "... adventurous play in schools."
+- 11:30 "remove those dividers": the two round the Johan Huizinga quotation; the template's footer space is back. 18 dividers now.
+- 11:31 "no further edits". Full check on the final version (index.html 47dc0581): NUMBERS OK, ROW SPACE OK, check_pages clean, PREVIEW PASSED, dividers equal at every zoom. Preview updated, same link. Waiting for "prepare for hostinger": no upload file before, don't ask.
