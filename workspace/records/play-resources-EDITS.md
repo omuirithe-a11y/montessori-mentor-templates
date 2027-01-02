@@ -14,3 +14,11 @@
 - 2 Jan 10:02-10:41: full run of check_numbers found 20 or so PDF labels 27-28 from their words (now 24) and two side images 4 too high (now level); the agent found a label at 27.6 and a stretched line at 1024 (corrected). Final index.html 870c33fc: NUMBERS OK, ROW SPACE OK, check_pages clean, PREVIEW PASSED, agent PASSED. 
 - 10:41 preview sent: https://claude.ai/artifact/KtiCzJhgPM2WC7MYPhcTan (slug 98fcd29a-d0d0-4fe1-9fb3-286ab144aac7, version 1798861259-bf01). Waiting: the blur on the girl's face, his edits.
 - His words: "work smarter, not faster"; "before taking an action, analyse it"; "check the rules"; "check the precedents".
+- 2 Jan 10:51 "blurring on that girl's face is approved" (image 001 as in the preview of 10:41).
+- 2 Jan 10:50 "I've updated the files in Drive to reflect changes to both of those references" (the two places without a link).
+- Drive files of 2 Jan 10:50: Word bc949da2, PDF 910a341d (same ids). Two changes: LEGO sentence now "including 16 Different Types of Play for Kids [lego.com/en-ie/preschool/guides/16-types-play] and advice such as"; "(summarised in this 30-minute video)" removed.
+- 10:52/10:55 "add dividers before and after all of the centred quotations by educators/etc. except where the quotation comes before a green line/heading: no lower line in that instance": 18 dividers, 30/30.
+- 10:54 "stack those pdf" (World Forum Foundation, three countries): one column, 24 after the longest title.
+- 10:56 "move that image so it's centred on that space" (five covers, beside Reading Lists; below 740 wide it stays under the text); "the images on the right margin: make them 180 high" (seven images, 641 and wider; 001-480.jpg made larger from the blurred image so it stays sharp).
+- 10:56 "no further edits". Full check once on the final version (index.html 6faa4921): NUMBERS OK, ROW SPACE OK (398, 0 wrong), check_pages clean, PREVIEW PASSED, five widths looked at. Preview updated, same link. All made by pages/play-resources-edits-2jan.py on play-resources-before-edits-2jan.html.gz.
+- Waiting for "prepare for hostinger". Make no upload file before, don't ask.
