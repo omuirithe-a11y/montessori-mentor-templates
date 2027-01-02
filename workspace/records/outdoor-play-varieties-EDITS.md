@@ -16,3 +16,6 @@
 - 2 Jan 15:45 "Approved", to "Is the blur on those three faces approved?" (image 028, as in the preview of 15:17). The faces only, not the page. Waiting: his edits.
 - 2 Jan 15:45 "No edits. Publish": the page is approved as in the preview of 15:17 (b7); upload file made.
 - 15:46 upload file sent: outdoor-play-varieties-UPLOAD.zip, sha 84bf4121, page bf907453. Live folder answered 404 before (new page). Waiting: his word that it is uploaded, then live_same.py, then image 028 original.
+- 15:47 "I'll upload it later and let you know them. In the interim Prepare the handover." Original images sent with the handover (38, 32 MB, 028 unblurred). WHEN HE SAYS IT IS UPLOADED, in any chat, no zip needed:
+  python3 tools/live_same.py outdoor-play-varieties records/checks/outdoor-play-varieties-UPLOAD-index.html.gz records/checks/outdoor-play-varieties-UPLOAD-files.txt
+  It must say "index.html identical" and "81 images, 0 do not answer" (tried 2 Jan before the upload: it runs, and answers 404). Look at the live page and the links that did not answer. Then mark it done in to-do.md, play-plan.md and START-HERE.
