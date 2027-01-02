@@ -1,5 +1,5 @@
 # outdoor-play-spaces-and-resources, b2: small faults, they stop nothing; fix in the template between pages
-link did not answer (403), test it when the page is live: https://natureexplore.org/outdoor-classroom-design/portfolio/
+link did not answer (403), test it when the page is live: https://naturalearning.org/blog/category/projects/
 link did not answer (403), test it when the page is live: https://timberplay.com/case-studies-worldwide
 link did not answer (403), test it when the page is live: https://timberplay.com/ideas-and-insights
 link did not answer (503), test it when the page is live: https://www.solihull.gov.uk/sites/default/files/migrated/Portals_0_StrategiesPlansPolicies%252FLandscapeandEcology%252FDesign_for_Play_Free_Play_Network_presentation.pdf
