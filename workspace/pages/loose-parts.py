@@ -1,6 +1,7 @@
 # 4.3 Loose Parts - page settings (2 Jan 2027), Essay template with the Resources lists, as 4.2
 # Word: Drive 1mQ-JMWRYa_3XZk7FNgfOwex04zoStIOk (d3c22b1e); PDF 1KUOCDiqntq_FTJIAzrCsxMqNCltX0FHJ (bc14f6c9), both of 1 Jan
-# His answers, 2 Jan 2027: no faces blurred; the chart 364 high (19:07); "the British artist and designer Simon Nicholson" (19:11)
+# No faces blurred: the plan he said yes to at 19:11 says so; he was not asked separately, and Claude had told him none needed it (18:56)
+# His answers, 2 Jan 2027: the chart 364 high (19:07); "the British artist and designer Simon Nicholson" (19:11)
 import re
 GREYS_TO_INK = True
 NO_TOC = True   # Word has no contents list
@@ -13,7 +14,6 @@ ESSAY = [
  ('ropes, crates, tires, and hardware', 'ropes, crates, tyres, and hardware'),
  ('fabric scraps, tires, and tools', 'fabric scraps, tyres, and tools'),
  ('equipment\u2014a fixed slide or a climbing frame\u2014offers', 'equipment - a fixed slide or a climbing frame - offers'),
- ('loose parts -by definition- cannot', 'loose parts - by definition - cannot'),
  ('a design heuristics shifting', 'a design heuristic, shifting'),
 ]
 PENNY = 'https://theinternationale.com/pennywilson/'
@@ -113,7 +113,7 @@ def POST_MAIN(main, s, report):
       E(H('Playful Transformation'), D('Miriam Beloglovsky has written a number of %s on Loose Parts, and \u201cfounded %s with the mission to weave together play, collaboration, public policy, education, critical reflection, inquiry, creativity, and innovation. Play is central to human transformation, building community, and enhancing education, leading to authentic equity and civil society.\u201d' % (A('mb1', 'books'), A('mb2', 'Playful Transformation'))),
         I('The Theory of Loose Parts Revealed: A Comprehensive Guide for Educators'), D('%s how the Theory of Loose Parts play can transform your play ecosystem into a culture of creativity and inquiry. Understand its meaning and application to effectively use unscripted materials in early childhood education.' % A('mb3', 'Discover')),
         I('Wondering what to do with Loose Parts?'), D('An %s about \u201chow the understanding of Loose Parts has deviated from the original concept [and] misconceptions and misunderstandings that keep emerging.\u201d' % A('mb4', 'article')),
-        I('Checklist Infographic', 'mb5', ink=' - Loose Parts for children with diverse abilities')),
+        I('Checklist Infographic', 'mb5', ink=' - Loose Parts for children with diverse abilities.')),
       E(H('Dr. Carla Gull'), D('Dr. Gull teaches at the University of Phoenix, hosts the podcast <em>Loose Parts Nature Play</em>, leads nature programming in her local area, facilitates professional development in early childhood, and shares insights on %s on social media.' % A('gull', '<em>Loose Parts Play</em>')),
         I('Picture Books in which children use Loose Parts', 'gullpb'), D('\u201cThese books look at children using loose parts in some way, often in a natural context.\u201d'), D('More %s and <em>Loose Parts Professional Development Books</em> %s.' % (A('gull2', 'here'), A('gull3', 'here')))),
       ROW(3, 'image12', 'image11', 'image10', 'image9', 'image8'))
@@ -131,9 +131,9 @@ def POST_MAIN(main, s, report):
         I('Math Play with Loose Parts', ink=', a post by %s which contains many useful ideas and photos.' % A('cp3', 'Dorie Ranheim'))),
       E(H('The Putney School'), D('A %s in Putney, Vermont. <span class="mm-blue">\u2018The Theory of Loose Parts: Putney is a Loose Parts</span> <span class="mm-keep"><span class="mm-blue">School.\u2019</span> %s</span>' % (A('putney', 'school'), PDF('putney2')))),
       E(I('The Role of Materials, Relationships, Space, and Time in Children\u2019s Loose Parts Play', 'ajp'),
-        D('\u2018The authors review the historical foundations of loose parts play, focusing on influential individuals and theories, and compare the prominent materials used in each approach to the current application of loose parts in early learning environments. They discuss loose parts - pipe cleaners, acorns, fabric, stones, and so forth - as versatile materials not originally intended for children\u2019s play that they can manipulate, modify, and use in their play activities, elaborate four key factors in play that influence children\u2019s participation, and they highlight some developmental benefits.\u2019')),
+        D('\u2018The authors review the historical foundations of loose parts play, focusing on influential individuals and theories, and compare the prominent materials used in each approach to the current application of loose parts in early learning environments. They discuss loose parts -pipe cleaners, acorns, fabric, stones, and so forth- as versatile materials not originally intended for children\u2019s play that they can manipulate, modify, and use in their play activities, elaborate four key factors in play that influence children\u2019s participation, and they highlight some developmental benefits.\u2019')),
       ROW(4, 'image15', 'image16', 'image14', 'image13'))
-    books = S('Books', E(I('Loose Parts: Inspiring Play in Young Children'), D('Miriam Beloglovsky and Lisa Daly')), E(I('Playing it Up with Loose Parts, Playpods, and Adventure Playgrounds', 'almon'), D('Joan Almon, The Alliance for Childhood')), E(I('Beautiful Stuff: Learning with Found Materials'), D('Cathy Weisman Topal and Lella Gandini')))
+    books = S('Books', E(I('Loose Parts: Inspiring Play in Young Children'), D('Miriam Beloglovsky and Lisa Daly')), E(I('Playing it Up with Loose Parts, Playpods, and Adventure Playgrounds', 'almon'), D('Joan Almon, The Alliance for Childhood.')), E(I('Beautiful Stuff: Learning with Found Materials'), D('Cathy Weisman Topal and Lella Gandini')))
     for x in (res, ideas, books): main.append(B(x))
     for x in main.select('.res-item[data-pdf-group="a"]'): x['data-pg'] = ''   # tablets: title, label and number of pages on lines of even length beside the chart
     z = s.new_tag('script') if hasattr(s, 'new_tag') else B('<script></script>'); z.string = PG; main.append(z)
@@ -150,5 +150,5 @@ CSS = ('html body main .mm-labs p{margin:0 !important;padding-top:0 !important;p
        'html body main .mm-pair{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px}'
        'html body main .res-item.mm-pdf-inline a.pdf[href*="playvolutionhq.com/wp-content"]{margin-right:19.5px}@media (max-width:640px){html body main .res-item a.pdf[href*="playvolutionhq.com/wp-content"]{margin-right:19.5px}}'   # the number of pages 24 after the label
        '@media (min-width:641px){html body main .mm-twos{display:grid;grid-template-columns:max-content 1fr;column-gap:24px}html body main .mm-twos > *{grid-column:1/-1}html body main .mm-twos > .mm-two{display:grid !important;grid-template-columns:subgrid}}')
-CSS += '@media (min-width:641px) and (max-width:899px){html body main .res-item[data-pg]{display:block !important}}@media (max-width:899px){html body main .res-item[data-pg]{white-space:nowrap}html body main .res-item[data-pg] .res-title{white-space:normal}}html body main .res-item .res-title a:has(.mm-redlink),html body main .res-item .mm-redlink{color:#EE0000 !important}@media (max-width:640px){html body main .mm-two > span + span{margin-left:24px}html body main .mm-pair > .res-item + .res-item{margin-top:18px !important}}'
-PG = "(function(){var g=document.querySelectorAll('main .res-item[data-pg]');function f(){[].forEach.call(g,function(e){if(innerWidth<900)e.removeAttribute('data-pdf-group');else e.setAttribute('data-pdf-group','a')})}f();addEventListener('resize',f)})();"
+CSS += '@media (min-width:641px) and (max-width:899px){html body main .res-item[data-pg]{display:block !important}}@media (max-width:899px){html body main .res-item[data-pg]{white-space:nowrap}html body main .res-item[data-pg] .res-title{white-space:normal}}html body main .res-item .res-title a:has(.mm-redlink),html body main .res-item .mm-redlink{color:#EE0000 !important}@media (max-width:640px){html body main .mm-two > span + span{margin-left:20.4px}html body main .mm-pair > .res-item + .res-item{margin-top:18px !important}}'
+PG = "(function(){var g=document.querySelectorAll('main .res-item[data-pg]');function f(){[].forEach.call(g,function(e){if(innerWidth<900)e.removeAttribute('data-pdf-group');else e.setAttribute('data-pdf-group','a')})}f();addEventListener('resize',f);var d=document.querySelector('main .mm-tall'),p=d&&d.nextElementSibling;function k(){if(innerWidth<=640)p.setAttribute('data-gap','40');else p.removeAttribute('data-gap')}if(p){k();addEventListener('resize',k)}})();"

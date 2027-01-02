@@ -51,7 +51,7 @@ Tested 21 Oct 2026: blur_image gives the same pixels as the Drive pack's blur_fa
 Tested 23 Oct 2026 (15:4x) on 5.3 Classroom Management: detect gives the same boxes as the 22 Oct record (0.0px); sheet,
 blurfull, after, save and restore run on its saved choices (see claude/workspace/faces-data/5.3-faces.json).
 
-Who is blurred (26-28 Sept): only children photographed in the classroom or on school activities. Never adults, blindfolded children, historical
+Who is blurred (26-28 Sept): only children photographed in the classroom. Never adults, blindfolded children, historical
 photos, photos freely available online (printed pictures on cards and charts count), drawings, or "faces" on objects.
 Each face a rule leaves is entered in <out>/by_rule.json ({"<image no>": {"<letter>": "<reason>"}, "_checked": true})
 after checking EVERY face by eye on the whole photo; such faces are not put to the user.

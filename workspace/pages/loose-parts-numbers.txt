@@ -7,3 +7,5 @@
 22 (data-gap) | HIS | 22 between lines of text, 27 Dec 10:02
 19.5px | TEMPLATE | the template's 24 for a tab of Word (4.5 is the space's own width), as on 4.2.1
 18px | HIS | 40 above every blue title (22 + 18), 28 Dec 10:34
+20.4px | TEMPLATE | phones: the template's 24 before a label (.mm-keep > a.pdf), the space's own width taken off
+40 (phones, set by the script) | HIS | 40 below an image before text, 11 Nov, as under the Play KX image

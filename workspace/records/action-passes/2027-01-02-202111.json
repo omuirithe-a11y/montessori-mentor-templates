@@ -1,0 +1,21 @@
+{
+ "files": {
+  "checks-list/REQUIRED-CHECKS-draft.jsonl": "ce2b756f869dfa2078a2697b8ce98cf2ae013a14a844c2536a62066a63af4d05",
+  "checks-list/REQUIRED-CHECKS-draft.txt": "879bf398cd3c8f14faa7a5eeb94961fa6ce1749b31a99320d542f49cbaf6c8f7",
+  "checks-list/rows-prefs.jsonl": "534b0d770dc29de295227a397eb6b6dabcefe52ff8f648f81483f888f3445263",
+  "checks-list/rows-prefs.v.jsonl": "fe0ef70957b71d91b678eb3c29d57f220545f7570fe8f3001b443152f5f0b8c3",
+  "pages/loose-parts-noblur.json": "8da144e7021a6e6b1bb016a1a0a6fa3be2e5e7f487410aa767e7015291045a53",
+  "pages/loose-parts-numbers.txt": "ef42ca1c235576350175f014b2e8eb1fde2ba7eb4c4fd21c5e5fdc1a1a2bdf5d",
+  "pages/loose-parts.py": "93768082b01f9e8a787e47b395161646db7a4a463260731e96d2cf3bade18077",
+  "records/loose-parts-EDITS.md": "7c62692b30e5261f9c826c423598ed6fc89b4851318a554cbfdcab6bdfee5d33",
+  "records/plans/loose-parts.txt": "0a7deb2e1c8e7430afa11236a0e6564c78d61499bb674cffafb99d4104e81831",
+  "tools/REQUIRED-CHECKS.json": "4285eea94b6d72a622edc27e74126a19a14767e4acbf29aeac629db5b724e6a1",
+  "tools/REQUIRED-CHECKS.txt": "9a8638dc458aa8c76ad44018ef820c251570ae671f411277d85d5391cc7e6fb1",
+  "tools/action_pass.py": "d8483544bdfe497f9b23e053a16de20e08835531427f3b84dcc7e7673164a9c9",
+  "tools/commit_push.sh": "c18fb704bb90389e3eeeaa973f103e50db9ac9dcb9e3ca4e3843f19a10485b78",
+  "tools/faces.py": "395ce7918e6ba331fdd291bc72b4ada2560b020971cbf5244917c8eb982d7102",
+  "tools/start_check.py": "7d0298a1742395fd9659ac3ef2c3898cd81101b4289dd772d5810307cea10b7b",
+  "rm:pages/loose-parts-faces-preview.json": "deleted"
+ },
+ "report": "PASSED\nThird check, 2 Jan 2027, about 20:20, by an agent that did not make the changes; the first two reports were FAULTS (16, then 4), all corrected. Its report: the corrections in start_check.py, commit_push.sh and the project documents are right; the rest of the files unchanged since its second check; saved together with the deletion of pages/loose-parts-faces-preview.json in a scratch clone: PUSHED AND READ BACK. Not covered: the real b3, which is not built."
+}

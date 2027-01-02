@@ -892,8 +892,8 @@
   "topic": "Faces and images of children"
  },
  {
-  "item": "Only children photographed in the classroom or on school activities are blurred",
-  "quote": "only children photographed in the classroom or on school activities are blurred (never adults, blindfolded children, historical or freely-online photos, drawings, objects)",
+  "item": "Only children photographed in the classroom are blurred",
+  "quote": "only children photographed in the classroom are blurred (never adults, blindfolded children, historical or freely-online photos, drawings, objects)",
   "source": "/projects/01a0ec78-fb6e-7351-8ff0-4a763339a1b0/preferences.md line 87",
   "date": "21 Oct 2026",
   "applies_to": "all",
