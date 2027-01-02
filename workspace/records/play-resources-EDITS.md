@@ -22,3 +22,5 @@
 - 10:56 "move that image so it's centred on that space" (five covers, beside Reading Lists; below 740 wide it stays under the text); "the images on the right margin: make them 180 high" (seven images, 641 and wider; 001-480.jpg made larger from the blurred image so it stays sharp).
 - 10:56 "no further edits". Full check once on the final version (index.html 6faa4921): NUMBERS OK, ROW SPACE OK (398, 0 wrong), check_pages clean, PREVIEW PASSED, five widths looked at. Preview updated, same link. All made by pages/play-resources-edits-2jan.py on play-resources-before-edits-2jan.html.gz.
 - Waiting for "prepare for hostinger". Make no upload file before, don't ask.
+- 11:06 "the first photo of the little girl, make it 140": 140 high at every width.
+- 11:08 screenshot of two dividers, one thicker; 11:09 "setting a few dividers should be a simple task: same size, colour, thickness". Cause: a box 2 high, rounded differently by the browser when zoomed. Now border-top 2px: all 18 equal at nine zooms, 67-200% (tools/line_thickness.py, LINES OK). index.html 7f6145a1, all checks passed, preview updated, same link.

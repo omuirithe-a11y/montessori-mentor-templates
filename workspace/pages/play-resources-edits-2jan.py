@@ -13,6 +13,8 @@ c='html body main .mm-tc{white-space:nowrap}';assert h.count(c)==1
 h=h.replace(c,c+'''@media (min-width:740px){html body main .mm-trio > .mm-tc:last-child > .mm-blue{display:inline-block;min-width:262.4px}}
 @media (max-width:640px){html:not(#mm-q) body .mc-band{border-top:21.8px solid BGCOL !important}}
 @media (min-width:641px){html:not(#mm-q) body main .mm-float .pim{height:180px !important;max-height:none !important}}
+html:not(#mm-q):not(#mm-r) body main .mm-asked{height:0 !important;background:none !important;border:0 !important;border-top:2px solid #D9C9AB !important}
+html:not(#mm-q):not(#mm-r) body main .mm-float .pim:has(img[src*="001-480"]){height:140px !important;width:auto !important}
 @media (min-width:740px){html body main .res-entry:has(> .mm-rowleft){position:relative;padding-bottom:0 !important;margin-bottom:0 !important}html:not(#mm-q) body main .res-entry > .mm-rowleft{position:absolute !important;margin:0 !important;width:243px !important;left:calc((397px + 100%)/2 - 121.5px);bottom:50px}}
 @media (min-width:900px){html:not(#mm-q) body main .res-entry > .mm-rowleft{width:309px !important;left:calc((397px + 100%)/2 - 154.5px);bottom:34px}}''')
 h=h.replace('BGCOL','rgb(245, 238, 227)')
