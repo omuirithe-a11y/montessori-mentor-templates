@@ -37,8 +37,8 @@ with sync_playwright() as p:
                 if (a == 'row' and v < -20) or (c == 'row' and i + 1 < len(G) and G[i + 1][2] < -20): continue   # images standing beside their text, not a row
                 if a in T and c == 'row': hold(w, 'text>row', v, 40, x)
                 elif a == 'row' and c in T: hold(w, 'row>text', v, 40, y)
-                elif a == 'row' and c == 'divider': hold(w, 'row>divider', v, 40 if res else 30, x)
-                elif a.startswith('h2-green') and c in T: hold(w, 'green>text', v, 31 if res else 36, y)
+                elif a == 'row' and c == 'divider': hold(w, 'row>divider', v, 30, x)   # 28 Dec 10:47, every line 30 above and under; was 40 on Resources until 2 Jan 2027
+                elif a.startswith('h2-green') and c in T: hold(w, 'green>text', v, 30, y)   # 28 Dec 10:47; was 31 and 36 until 2 Jan 2027
                 elif a in ('title', 'h2-blue', 'head-blue') and c == 'text': hold(w, 'blue>text', v, LG, x)   # his rule, 27 Dec 08:36: the same as between lines of text
                 elif a == 'hero' and c == 'text' and not res: hold(w, 'hero>text', v, 40, y)
             for side in (0, 1):

@@ -1,0 +1,32 @@
+{
+ "page": "play-resources",
+ "docx_sha256": "9505ab763af6212c6f06bfc80b1a426007868da7fa856ad3f358c9245a1c2561",
+ "blurred": "image1.jpg face a only (his words, 2 Jan 2027 09:14)",
+ "by_rule": {
+  "2": {
+   "a": "adult (Dr. Stuart Brown)"
+  },
+  "6": {
+   "a": "tiny figure on a playground, image freely online"
+  },
+  "8": {
+   "a": "cover of a published book",
+   "b": "cover of a published book"
+  },
+  "9": {
+   "a": "cover of a published book (painting)",
+   "b": "cover of a published book (painting)"
+  },
+  "_checked": true
+ },
+ "set": {
+  "src": "/home/claude/mm/blur2/m_play/faces",
+  "work": "/home/claude/mm/blur2/m_play/faces/work",
+  "media": "/home/claude/mm/blur2/m_play/media",
+  "out": "/home/claude/mm/blur2/m_play",
+  "docx": "/home/claude/pr/src/4.1.1.docx",
+  "answers": {},
+  "candidates_ok": [],
+  "made": "26 Oct 2026 or later, by page.py new - the agreed method version 22"
+ }
+}
