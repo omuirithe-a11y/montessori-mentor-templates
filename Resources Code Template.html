@@ -1582,7 +1582,7 @@ var b=document.getElementById(dx<0?'lb-next':'lb-prev');if(b&&b.style.display!==
   while((n=w.nextNode())){var s=n.nodeValue;if(!s.trim())continue;var e=n.parentElement;if(!e||e.closest('nav,script,style')||getComputedStyle(e).display==='none')continue;
    var cs=getComputedStyle(e);cv.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var fm=cv.measureText('Hg'),fa=fm.fontBoundingBoxAscent,fd=fm.fontBoundingBoxDescent;
    for(var i=s.length-1;i>=0;i--){if(!s[i].trim())continue;r.setStart(n,i);r.setEnd(n,i+1);var q=r.getClientRects()[0];if(!q||!q.width)continue;
-    if(q.bottom<b-40)break;var base=q.top+(q.height-(fa+fd))/2+fa;b=Math.max(b,base+cv.measureText(s[i]).actualBoundingBoxDescent);}}
+    if(q.bottom<b-40)break;var base=q.top+(q.height-(fa+fd))/2+fa;b=Math.max(b,base);}}
   [].forEach.call(m.querySelectorAll('img, a.pdf, .pim'),function(p){var q=p.getBoundingClientRect();if(q.height)b=Math.max(b,q.bottom);});return b;}   /* 20 Oct 22:0x: a photo's reserved box (.pim) counts while its picture is still loading */
  function half(el){var cs=getComputedStyle(el);
   var c=document.createElement('canvas').getContext('2d');
@@ -1597,7 +1597,8 @@ var b=document.getElementById(dx<0?'lb-next':'lb-prev');if(b&&b.style.display!==
   [].forEach.call(m.querySelectorAll('img, .pim'),function(i){var r=i.getBoundingClientRect();if(r.height)b=Math.max(b,r.bottom);});
   return b;}
  function run(){var bd=document.querySelector('.mc-band'),m=document.querySelector('main');if(!bd||!m)return;
-  var ph=window.innerWidth<=640,G=ph?40:60;if(ph&&document.getElementById('mm-phone-gaps-js'))return;   /* 20 Oct 22:1x: the page's own phone gaps (5.4) */
+  var ph=window.innerWidth<=640,G=40;   /* 2 Jan 2027 (owner 13:51): 40 above the footer in every template, from the line itself; was 60 from the tails */
+if(ph&&document.getElementById('mm-phone-gaps-js'))return;   /* 20 Oct 22:1x: the page's own phone gaps (5.4) */
   for(var k=0;k<6;k++){var lb=ph?low(m):inkLow(m);if(lb<-1e8)return;
    var d=G-(bd.getBoundingClientRect().top-lb);if(Math.abs(d)<0.3)break;
    var mt=parseFloat(getComputedStyle(bd).marginTop)||0;
@@ -1625,7 +1626,7 @@ var b=document.getElementById(dx<0?'lb-next':'lb-prev');if(b&&b.style.display!==
     main.style.removeProperty('padding-top');if(window.innerWidth<=640)return;
     var n=firstText(main);if(!n)return;var top=inkTop(n);if(top==null)return;
     var gap=top-hero.getBoundingClientRect().bottom,pt=parseFloat(getComputedStyle(main).paddingTop)||0;
-    main.style.setProperty('padding-top',Math.max(0,pt+60.5-gap).toFixed(2)+'px','important');}
+    main.style.setProperty('padding-top',Math.max(0,pt+40-gap).toFixed(2)+'px','important');}
   window.addEventListener('load',function(){run();setTimeout(run,400);setTimeout(run,1200);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
   window.addEventListener('resize',function(){clearTimeout(run.t);run.t=setTimeout(run,150);});
@@ -1987,7 +1988,8 @@ var off=(parseFloat(f.style.paddingTop)||0)+(parseFloat(f.style.marginTop)||0)+t
     /* 27 Dec 2026 (owner 09:33: "in both templates, set the number as 40 above and 40 below"): the contents box 40 under the top image, and 40 from its last entry to the next thing - a divider or the text (was 66) */
     if(n){fit(n,hb,40);var dv=[].filter.call(document.querySelectorAll('.beige-rule,.mm-org-rule'),function(r){return r.getClientRects().length&&getComputedStyle(r).visibility!=='hidden'&&(n.compareDocumentPosition(r)&4)&&(r.compareDocumentPosition(x)&4);})[0];
       if(dv){for(var q=0;q<4;q++){var lb=lastBase(n);if(lb===null)break;var dd=30-(dv.getBoundingClientRect().top-lb);if(Math.abs(dd)<0.05)break;dv.style.setProperty('margin-top',((parseFloat(getComputedStyle(dv).marginTop)||0)+dd).toFixed(2)+'px','important');}}
-      else fit(x,function(){return lastBase(n);},40);}else fit(x,hb);
+      else fit(x,function(){return lastBase(n);},40);}else fit(x,hb,40);   /* 2 Jan 2027 (owner 13:51): 40 below the hero in every template; was 66 */
+
     /* 3 Nov 2026 (owner 21:03, "40" - live preview of 30 / 40): a row of images straight under text (no divider between) stands 40 below the baseline of the text's last line */
     [].forEach.call(m.querySelectorAll('.mm-row'),function(r){var host=(r.parentElement&&r.parentElement.classList.contains('res-entry')&&r.parentElement.firstElementChild===r)?r.parentElement:r;
       var pv=host.previousElementSibling;if(!pv&&host.parentElement&&host.parentElement.tagName==='SECTION'&&host.parentElement.previousElementSibling)pv=host.parentElement.previousElementSibling.lastElementChild;

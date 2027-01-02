@@ -2,7 +2,7 @@
 # id | Resources | essays | Education | what it is | his words or the record. "-" = no number for that kind of page. check_numbers.py reads the numbers from here: change one here and every page is held to it.
 # A page's own exception: allowed/<page>-measure.txt, "id | number | his words". Widths: 1440, 1024, 768 unless the line says otherwise. Each may be 2 out.
 hero-size | 40 | 40 | 40 | hero title | 29 Oct
-hero-under | 66 | 40 | 40 | hero to the first line or "Table of contents" | Resources 3 Nov 19:50 "x = 66"; others 8 Nov; with a table of contents 40 (27 Dec 09:33)
+hero-under | 40 | 40 | 40 | hero to the first line or "Table of contents" | 2 Jan 2027 13:51 "Every template should have 40 below the gero and 40 above the footer"; Resources 66 until then
 toc-label | 20 | 18 | - | "Table of contents" | 22 Dec 20:17; essays 24 Dec 16:59 "no"
 toc-entry | 18 | 18 | - | contents entries | 12 Nov
 toc-under | 40 | 40 | - | contents box to the next thing (divider, image or text) | 27 Dec 09:33, "always 40"
@@ -31,7 +31,7 @@ red-above | 50 | 50 | 50 | above a red heading or name, after text | 4 Nov 07:46
 blue-above | 40 | 40 | 40 | above every blue title or sub-heading, always, after a quotation too | 25 Dec 07:40; 28 Dec 10:34 "make that space 40 always"
 blue-under | 22 | 22 | 22 | under a blue sub-heading: as between lines of text | 27 Dec 08:36, 10:02
 red-line | 12.6 | 16 | 16 | red or green heading's letters to its line | 8 Nov 16; Resources: the template's own
-footer-above | 66 | 40 | 40 | last line to the blue footer | Resources 20 Oct (60 from the tails); others 8 Nov
+footer-above | 40 | 40 | 40 | last line to the blue footer | 2 Jan 2027 13:51, the same words; Resources 66 until then
 row-height | 150 | 150 | 150 | images in a row, unless the row fills the width | 7 Nov
 beside | 120 | 120 | 150 | images beside text | 7 Nov; Education 25 Dec 21:30
 beside-level | 0 | 0 | 0 | top of an image beside text to the capitals of the line beside it | 20 Oct
