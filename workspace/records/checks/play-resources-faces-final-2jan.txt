@@ -1,0 +1,1 @@
+PASSED by the separate agent (2 Jan 2027, 10:27-10:40, reports on f37fb095 and 870c33fc: no eyes, nose or mouth in 001.jpg, 001-480.jpg and the enlarged view). Checked 11:46: every image is byte for byte the one it passed, except 001-480.jpg, which is the passed 001.jpg made smaller and nothing else. The owner approved the blur, 10:51.

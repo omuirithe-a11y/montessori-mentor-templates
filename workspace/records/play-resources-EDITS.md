@@ -28,3 +28,5 @@
 - 11:29 "... free to download, including the following:"; a divider above that line and one below "... adventurous play in schools."
 - 11:30 "remove those dividers": the two round the Johan Huizinga quotation; the template's footer space is back. 18 dividers now.
 - 11:31 "no further edits". Full check on the final version (index.html 47dc0581): NUMBERS OK, ROW SPACE OK, check_pages clean, PREVIEW PASSED, dividers equal at every zoom. Preview updated, same link. Waiting for "prepare for hostinger": no upload file before, don't ask.
+- 11:45 "looks good. finally. ready for hostinger": approved; upload file made.
+- 2 Jan 11:46 play-resources-UPLOAD.zip sent, sha256 b687d10b, 6.7 MB, identical to the approved preview (47dc0581) with copy protection. When he says it is uploaded: tools/live_same.py play-resources ZIP, look at the live page, then send the original images (build/b6/play-resources-originals.zip, with the unblurred original of 001).
