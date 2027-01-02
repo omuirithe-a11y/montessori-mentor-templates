@@ -83,7 +83,7 @@ def POST_MAIN(main, s, report):
             entry = ['<h3 class="material-name res-src">%s</h3>' % t]; continue
         if i in TITLES:
             nt += 1
-            if i in OPENS: close(); entry = []
+            if i in OPENS: close(); secs[-1] += ['<div class="beige-rule mm-org-rule"></div>'] * (i in (15, 27)); entry = []   # dividers before texts 2 and 3: owner 2 Jan 08:41
             hs = {x[3] for x in body if x[3]}; t = _esc(ws(''.join(x[0] for x in body)).rstrip('.')); assert len(hs) <= 1 and not (pdf and hs), i
             if hs: t = A(hs.pop(), t)
             if i in NUMS: t = '<span class="mm-n">%d.</span>%s' % (NUMS[i], t)
@@ -92,7 +92,7 @@ def POST_MAIN(main, s, report):
         if i == 6: entry.append('<p class="mm-ul"><u>%s</u></p>' % _pieces_html(pcs).strip()); continue   # underlined in Word
         h = re.sub(r'  +', ' ', _pieces_html(body)).strip()
         for u in byh: h = h.replace('href="%s"' % _esc(u), 'href="%s"' % _esc(U(u)))
-        if pdf: w = h.rsplit(' ', 1); h = '%s <span class="mm-keep">%s %s</span>' % (w[0], w[1], A(pdf[0], 'PDF', ' class="pdf"'))   # the badge stays with its last word
+        if pdf: w = h.rsplit(' ', 1); h = '%s <span class="mm-keep">%s %s</span>' % (w[0], w[1], A(pdf[0], 'PDF', ' class="pdf mm-stack"' if i == 4 else ' class="pdf"'))   # the badge stays with its last word
         if entry is None: secs[-1].append('<p>%s</p>' % h); continue   # the opening sentence
         entry.append('<p class="res-desc"%s>%s</p>' % (' data-gap="%d"' % GAP[i] if i in GAP else '', h))
     flush(); close(); assert nt == len(TITLES) and not fl, (nt, fl)
@@ -106,6 +106,8 @@ def POST_MAIN(main, s, report):
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style: %d lines, %d entries, %d links' % (n, len(main.select('.res-entry')), len(hr)), ''))
 
 
-CSS = ('@media (min-width:641px){html body main .mm-float .pim:has(img[src*="001"],img[src*="002"]){position:relative;top:4px}}'   # level with its first line's capitals: the template measured the quotation mark
+CSS = ('@media (min-width:641px){html body main .mm-float .mm-imgs .pim:has(img[src*="001"]){height:180px !important;width:auto !important}}'   # owner 2 Jan 08:40 "make it 180 high": Katz's cover
+       '@media (min-width:820px){html body main a.pdf.mm-stack{margin-left:50px !important}}'   # owner 2 Jan 08:40 "stack those pdfs": the digest's label under the title's
+       '@media (min-width:641px){html body main .mm-float .pim:has(img[src*="001"],img[src*="002"]){position:relative;top:4px}}'   # level with its first line's capitals: the template measured the quotation mark
        '@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'   # owner 7 Nov: images beside text 120 high, every page
        'html body main .res-item.mm-numt{position:relative;padding-left:30px !important}html body main .mm-numt .mm-n{position:absolute;left:0}')   # numbers at the margin, text 30 from it (20, 22 Oct)

@@ -6,3 +6,8 @@
 - "One Can Never Hear It Too Often": its PDF badge opens a web page; kept as in Word.
 - Resources template: green headings 18 (his number, 27 Dec 08:39) was missing, added (style mm-green18).
 - 05:26 build b4: PREVIEW PASSED, separate check PASSED. Preview https://claude.ai/artifact/VnP4BQ12vJSLF48uxxR6ZY sent. Locked: edits with tools/small_edit.py on the built page (saved in pages/final-2jan/mixed-age-groups-resources.html.gz; a new chat rebuilds the images with pages/mixed-age-groups-resources.build.sh). Waiting for his edits.
+- 2 Jan 08:40 "stack those pdfs": the digest's PDF label stands exactly under the title's (820 and wider; narrower the lines break differently). Done in the built page and the settings.
+- 2 Jan 08:40 "make it 180 high": the cover of The Case for Mixed-Age Grouping (image 001), 180 instead of 120, 641 and wider. Done in the built page and the settings.
+- 2 Jan 08:41 dividers after text 1 ("...Britain and Sweden).") and after text 2 ("...qcaa.qld.edu.au/copyright"). Done in the built page and the settings.
+- 2 Jan 08:43 "no further edits"; the checks left out before were run on the final version (index.html d1ffd109): preview_gate PASSED; row_space OK, 176 measured, 0 wrong; check_pages and all five widths looked at; word_check, 8 sheets; the served preview files equal the checked ones; ecu, lmu, qcaa open in the cloud browser. richtmann.org does not answer the cloud browser: test again when the page is live.
+- With the two dividers the first title stands 40 under the opening sentence (50 before): the template's own number.
