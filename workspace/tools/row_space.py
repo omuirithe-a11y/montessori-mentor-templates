@@ -40,6 +40,9 @@ with sync_playwright() as p:
                 elif a == 'row' and c == 'divider': hold(w, 'row>divider', v, 30, x)   # 28 Dec 10:47, every line 30 above and under; was 40 on Resources until 2 Jan 2027
                 elif a.startswith('h2-green') and c in T: hold(w, 'green>text', v, 30, y)   # 28 Dec 10:47; was 31 and 36 until 2 Jan 2027
                 elif a in ('title', 'h2-blue', 'head-blue') and c == 'text': hold(w, 'blue>text', v, LG, x)   # his rule, 27 Dec 08:36: the same as between lines of text
+                elif a in ('text', 'title', 'list') and c == 'quote': hold(w, 'text>quote', v, 30, y)   # 2 Jan 2027: quotations were not measured; a review agent found 46 on 4.1.1 (28 Dec 08:27: 30/30)
+                elif a == 'quote' and c == 'head-red' and res: hold(w, 'quote>red', v, 50, y)
+                elif a == 'quote' and c in ('title', 'head-blue'): hold(w, 'quote>blue', v, 40, y)
                 elif a == 'hero' and c == 'text' and not res: hold(w, 'hero>text', v, 40, y)
             for side in (0, 1):
                 V = [(r[2], r[4] or r[3]) for r in G if r[side] == 'divider' and r[1 - side] in T]

@@ -11,3 +11,6 @@
 - Real Play Coalition's old address opens a gambling page; fairplayforchildren.org sells toy cars (the charity is at fairplay31.online).
 - Hero: the five turning images of 4.1 (pages/play-resources-hero.py).
 - Known and right: left-aligned text at 830 and narrower (his agreement of 2 Nov).
+- 2 Jan 10:02-10:41: full run of check_numbers found 20 or so PDF labels 27-28 from their words (now 24) and two side images 4 too high (now level); the agent found a label at 27.6 and a stretched line at 1024 (corrected). Final index.html 870c33fc: NUMBERS OK, ROW SPACE OK, check_pages clean, PREVIEW PASSED, agent PASSED. 
+- 10:41 preview sent: https://claude.ai/artifact/KtiCzJhgPM2WC7MYPhcTan (slug 98fcd29a-d0d0-4fe1-9fb3-286ab144aac7, version 1798861259-bf01). Waiting: the blur on the girl's face, his edits.
+- His words: "work smarter, not faster"; "before taking an action, analyse it"; "check the rules"; "check the precedents".

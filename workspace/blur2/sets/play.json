@@ -1,0 +1,23 @@
+{
+ "src": "/home/claude/mm/blur2/m_play/faces",
+ "work": "/home/claude/mm/blur2/m_play/faces/work",
+ "media": "/home/claude/mm/blur2/m_play/media",
+ "out": "/home/claude/mm/blur2/m_play",
+ "docx": "/home/claude/pr/src/4.1.1.docx",
+ "answers": {
+  "1-a": {
+   "sigma": 0.2,
+   "add": [
+    [
+     1300,
+     598,
+     1385,
+     640
+    ]
+   ],
+   "note": "check 2 Jan 2027: a faint crease of the lower eye left at the edge of the area, in the enlarged image"
+  }
+ },
+ "candidates_ok": [],
+ "made": "26 Oct 2026 or later, by page.py new - the agreed method version 22"
+}

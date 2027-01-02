@@ -51,7 +51,7 @@ OPENP = {323, 328}   # a line that opens an entry with a red name inside it
 QUOTES = {13: (13,), 45: (45,), 62: (62, 63), 103: (103,), 130: (130,), 160: (160, 161), 187: (187,), 236: (236,), 295: (295,), 363: (363,), 410: (410, 411), 419: (419, 420)}
 FLOATS = {3: 'image1', 54: 'image2', 59: 'image3', 61: 'image4', 228: 'image7', 414: 'image9', 417: 'image10'}   # beside the first line of text, never the title (20 Oct)
 ORGS, REPLAY, FACTS, BOOKS = range(69, 99), range(111, 129), range(171, 185), range(387, 398)
-GAP = {29: 22, 30: 22, 31: 30, 32: 30, 35: 30, 37: 40, 222: 22, 400: 22, 401: 30, 402: 30}
+GAP = {29: 40, 30: 40, 31: 30, 32: 30, 35: 30, 37: 40, 222: 22, 400: 22, 401: 30, 402: 30}
 
 
 def POST_MAIN(main, s, report):
@@ -142,7 +142,7 @@ def POST_MAIN(main, s, report):
     for i in range(1, len(P)):
         if i in QUOTES:
             close(); ls = [re.sub(r'\s+', ' ', ''.join(x[0] for x in pieces(k))).strip() for k in QUOTES[i]]; c = re.sub(r'\s+', ' ', ''.join(x[0] for x in pieces(QUOTES[i][-1] + 1))).strip()
-            secs[-1].append('<blockquote class="pullquote mm-centred"><p>%s</p><cite>%s</cite></blockquote>' % (' <br class="mm-wb"/>'.join(_esc(x) for x in ls), _esc(c))); n += 1; continue
+            secs[-1].append('<blockquote class="pullquote mm-centred"%s><p>%s</p><cite>%s</cite></blockquote>' % ({410: '', 130: ' data-mm-side'}.get(i, ' data-gap="40"'), ' <br class="mm-wb"/>'.join(_esc(x) for x in ls), _esc(c))); n += 1; continue
         if i in skip: continue
         if i == 406: entry.append('<div class="mm-row mm-rowleft"><div class="mm-imgs">%s</div></div>' % fl.pop('image8')); continue
         pcs = pieces(i)
@@ -195,6 +195,7 @@ def POST_MAIN(main, s, report):
         pdf, body = split(pcs); h = re.sub(r'([,.])</a>', r'</a>\1', inline(body))   # a comma or full stop stands outside its link
         if i == 2: assert '>Project Zero</a>' in h; h = h.replace('>Project Zero</a>', '><span class="mm-hc-EE0000">Project Zero</span></a>')   # red in Word
         if i == 323: assert '>Jaak Panksepp</a>' in h; h = h.replace('>Jaak Panksepp</a>', '><span class="mm-hc-EE0000">Jaak Panksepp</span></a>', 1)
+        if i == 31: o = '<span class="mm-blue">Playful Learning and Joyful Parenting.</span>'; assert h.endswith(o); h = h[:-len(o)] + '<span class="mm-blue">Playful Learning and Joyful</span> <span class="mm-keep"><span class="mm-blue">Parenting.</span>%s</span>' % B(pdf); pdf = []
         if i == 273: assert '.\u201d <a' in h; h = h.replace('.\u201d <a', '.\u201d\u2003<a')   # Word: a tab, then the link, on the same line
         if i == 35: assert 'aged 3 - 6' in h; h = h.replace('aged 3 - 6', 'aged <span class="mm-keep">3 - 6</span>')
         if pdf: w = h.rsplit(' ', 1); w1 = w[1]; h = '%s <span class="mm-keep">%s%s</span>' % (w[0], w1, B(pdf)) if '<' not in w1 else h + B(pdf)
@@ -210,16 +211,20 @@ def POST_MAIN(main, s, report):
     src = open(os.path.join(_D, 'english-resources-4.py'), encoding='utf-8').read(); k = src.index('<style id="mm-twopdf-css">'); css2 = src[k:src.index('</style>', k) + 8].replace('margin-left:10px', 'margin-left:24px'); k = src.index('<script id="mm-twopdf-js">'); js2 = src[k:src.index('</script>', k) + 9]
     it = next(x for x in main.select('div.res-item') if x.get_text().startswith('Project Tools')); bs = it.find_all('a', class_='pdf'); w = BeautifulSoup('<span class="mm-twopdf"></span>', 'html.parser').span; bs[0].insert_before(w); w.append(bs[0].extract()); w.append(' '); w.append(bs[1].extract())
     for z in (css2, js2): main.append(BeautifulSoup(z, 'html.parser'))
+    q = main.select_one('blockquote[data-mm-side]'); del q['data-mm-side']; q['class'] = q['class'] + ['mm-afterside']   # its space by the page's style: on phones the two images stand above it
+    for q in main.select('blockquote + .res-entry'):   # after a quotation: a red name 50, a blue title 40 (the agent's review, 2 Jan)
+        x = next(c for c in q.children if getattr(c, 'name', None)); x['data-gap'] = '50' if x.name == 'h3' else '40'
     hr = [l['href'] for l in main.find_all('a', href=True)]
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style: %d lines, %d entries, %d links' % (n, len(main.select('.res-entry')), len(hr)), ''))
 
 
 CSS = ('@media (min-width:641px){html body main .mm-float .pim,html body main .mm-side .pim{height:120px !important;width:auto !important}}'   # owner 7 Nov: images beside text 120 high, every page
-       'html body main .res-title .mm-ink{color:#000 !important}'
+       'html body main .res-title .mm-ink{color:#000 !important}@media (min-width:641px){html body main .mm-float .pim:has(img[src*="007-480"],img[src*="009-480"]){position:relative;top:4px}}'
+       'html:not(#mm-q):not(#mm-r) body main .mm-afterside{margin-top:-4px !important}@media (max-width:640px){html:not(#mm-q):not(#mm-r) body main .mm-afterside{margin-top:24px !important}}'
        'html body main .mm-ci{display:block}html body main .mm-ci + .mm-ci{margin-top:8px}'   # 30 between the lines of the link lists, which Word sets apart (22 is the line's own)
        '@media (min-width:641px){html body main .mm-cols,html body main .mm-beside{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;text-align:left !important}html body main .mm-side{display:flex;flex-direction:column;gap:34px;padding-top:50px;align-items:flex-start}'
        'html body main .mm-book{display:grid;grid-template-columns:200px 1fr;column-gap:24px;text-align:left !important}'
-       '}@media (min-width:740px){html body main .mm-fact .mm-keep > a.pdf{position:absolute;margin-left:0 !important;margin-top:7px !important}html body main .mm-fact{position:relative}html body main .mm-f1 .mm-keep > a.pdf{left:330px}html body main .mm-f2 .mm-keep > a.pdf{left:606px}}'   # Word: the PDFs in two columns, 24 after the longest title of each group
+       '}@media (min-width:740px){html body main .mm-fact .mm-keep > a.pdf{position:absolute;margin-left:0 !important;margin-top:7px !important}html body main .mm-fact{position:relative}html body main .mm-f1 .mm-keep > a.pdf{left:326px}html body main .mm-f2 .mm-keep > a.pdf{left:602px}}@media (max-width:640px){html body main .res-item > a.pdf[href*="Creating_Environments_For_Children"]{margin-left:20.4px !important}}html body main .mm-twopdf > a.pdf[href*="CE-Final-1.8"]{margin-left:20.4px !important}@media (min-width:831px) and (max-width:1179px){html body main p.res-desc:has(a[href*="m2ppe2u4"]){text-align:left !important}}'   # Word: the PDFs in two columns, 24 after the longest title of each group
        '@media (min-width:1180px){html body main .mm-trio{display:grid;grid-template-columns:minmax(0,404px) 260px 1fr;column-gap:24px;text-align:left !important}}'
        '@media (min-width:768px) and (max-width:1179px){html body main .mm-trio{display:grid;grid-template-columns:260px 1fr;column-gap:24px;text-align:left !important}html body main .mm-trio > span:first-child{grid-column:1/-1}}'
        '@media (max-width:767px){html body main p.mm-trio{display:block !important}html body main .mm-trio > span{display:block}}@media (max-width:1179px){br.mm-wb{display:none}}'
@@ -227,4 +232,4 @@ CSS = ('@media (min-width:641px){html body main .mm-float .pim,html body main .m
        'html:not(#mm-q):not(#mm-r):not(#mm-s):not(#mm-t):not(#mm-u):not(#mm-v) body main blockquote.mm-centred cite{padding-left:0 !important;text-indent:0 !important;text-align:center !important}'   # the source centred under its quotation, as in Word
        'html body main .res-entry:has(> .mm-rowleft){padding-bottom:5px !important}@media (min-width:641px){html body main .res-entry:has(> .mm-rowleft){margin-bottom:-20px !important}}'   # 40 from the covers to the quotation (35 by the template)
        '@media (max-width:640px){html body main .mm-side .pim{height:150px !important;width:auto !important}html body main .mm-rowleft .pim{height:auto !important;width:100% !important;max-width:342px}html body main .res-item > .meta{margin-left:20px}}'
-       'html body main .mm-tc > a.pdf,html body main .mm-keep > a.pdf{margin-left:24px !important}html body main .mm-tc{white-space:nowrap}')
+       'html body main .mm-tc > a.pdf,html body main .mm-keep > a.pdf{margin-left:20.4px !important}html body main .mm-tc{white-space:nowrap}')

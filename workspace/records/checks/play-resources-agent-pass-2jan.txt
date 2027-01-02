@@ -1,0 +1,6 @@
+PASSED
+No faults. index.html sha256 begins 870c33fc; the old copy is f37fb095. The image files are identical.
+1. "Project Tools": 24 between its two labels at 1440, 1024, 768, 641; 23.8 at 390.
+2. "Along with Charlotte Wright...": no longer stretched at 1024 or 900; label 24 after "Parenting." on the same line at every width.
+3. Nothing else has moved at all five widths, 1100 and 900.
+Not looked at: whether the links open; the lists under the other menu headings; other browsers or a real phone. Menu, enlarged images, hero images and the girl's face were right in f37fb095 and not tried again.

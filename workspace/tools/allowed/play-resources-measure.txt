@@ -1,3 +1,5 @@
 # kind>kind | value | his words. These lines are not the text of the blue title above them: they are new lines that Word and the PDF set apart
 blue>text | 30 | owner 3 Nov 19:31, rule of 4 Nov: "lines the Word file and PDF set apart inside an entry keep their gap" (Community Evaluation Toolkit > Along with ...; Fact Sheets > its list)
 blue>text | 40 | the same rule ("... and research such as the following selection of white papers", between two blue titles)
+
+blue-above | 50 | 28 Dec 2026, 11:36: "make it 50 in all resources sections without dividers" (between entries)
