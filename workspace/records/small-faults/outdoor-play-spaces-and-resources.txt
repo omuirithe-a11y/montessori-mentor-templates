@@ -2,7 +2,4 @@
 link did not answer (403), test it when the page is live: https://natureexplore.org/outdoor-classroom-design/portfolio/
 link did not answer (403), test it when the page is live: https://timberplay.com/case-studies-worldwide
 link did not answer (403), test it when the page is live: https://timberplay.com/ideas-and-insights
-link did not answer (000), test it when the page is live: https://web.archive.org/web/20190917084913/https://www.californialandscapedesign.org/designing-outdoor-play-spaces-for-children
-link did not answer (000), test it when the page is live: https://web.archive.org/web/20251216204100/https://www.accessibleplayground.net/maras-publications/
-link did not answer (000), test it when the page is live: https://web.archive.org/web/20261124042629/https://www.accessibleplayground.net/wp-content/uploads/2016/05/Inclusive-Play-Design-Guide-LowRes-2.pdf
 link did not answer (503), test it when the page is live: https://www.solihull.gov.uk/sites/default/files/migrated/Portals_0_StrategiesPlansPolicies%252FLandscapeandEcology%252FDesign_for_Play_Free_Play_Network_presentation.pdf
