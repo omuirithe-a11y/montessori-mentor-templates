@@ -1,0 +1,8 @@
+{
+ "files": {
+  "pages/loose-parts.py": "7bf0cd8d0a8933e19f567b77f4f4b4b2f417e3dccba02b514c06a3fc47911eb0",
+  "pages/loose-parts-numbers.txt": "5ac2d63ed205afffd230880d5486a2d95b92b44c137ceff104cb72e0eb6c0f74",
+  "records/plans/loose-parts-builds.json": "4ad5be11553c98571458e11db12cc1d2fd1f31461a61987243e4288355c8a708"
+ },
+ "report": "PASSED\nb3 after both corrections, sha256 870c3cf8df02b72a475be1ada1e9991d4bdfc10d2bb0282c4a094817997707ef. Text the same letter for letter; nothing else moved; the settings give the same page byte for byte. Not checked: a real phone, a browser other than Chromium, 11 sites that refuse an automatic request."
+}

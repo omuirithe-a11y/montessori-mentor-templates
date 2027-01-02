@@ -119,7 +119,7 @@ def POST_MAIN(main, s, report):
       ROW(3, 'image12', 'image11', 'image10', 'image9', 'image8'))
     ideas = S('Loose Parts Ideas + Materials for Teachers + Playworkers',
       E(I('Open-Ended Materials and Loose Parts', 'psu', 'd'), I('Getting Started with Loose Parts', 'learn71', 'd'), I('A Guide &amp; Inventory Of Loose Parts', 'childdev', 'd'), I('Loose Parts Fact-Sheet 1', 'fact1', 'd'), I('Loose Parts Fact-Sheet 2', 'fact2', 'd'),
-        I('5 Sources for Amazing Loose Parts,', ink=' from ' + A('pv5', '<span class="mm-redlink">Playvolution HQ</span>')), I(A('eil1', 'Materials For Loose Parts Play - At Least 100 Ideas')),
+        I('5 Sources for Amazing Loose Parts', ink=', from ' + A('pv5', '<span class="mm-redlink">Playvolution HQ</span>')), I(A('eil1', 'Materials For Loose Parts Play - At Least 100 Ideas')),
         I('Using Open Ended Materials in Outdoor Play'), D('A detailed blog post from %s' % A('emp', 'The Empowered Educator')), I('Loose Parts and Intelligent Playthings Categorized By Schema', 'schema'),
         I('Integrating Loose Parts Play in a Preschool Program'), D('Children use pine cones, old toys, and more in %s, but it\u2019s important that they also get a chance to play with bigger aspects of their learning environment and shape it according to their own vision.' % A('edutopia', 'loose parts play'))),
       E(H('Out to Play Forest and Nature School'), I('When a Junkyard Becomes Beautiful: What it\u2019s like to %s with big loose parts' % A('outto', 'play and teach'))),
@@ -139,16 +139,19 @@ def POST_MAIN(main, s, report):
     z = s.new_tag('script') if hasattr(s, 'new_tag') else B('<script></script>'); z.string = PG; main.append(z)
     for x in main.find_all('span', style=re.compile('0F1115')): del x['style']   # text black, 2 Jan 2027
     assert not keep, list(keep); main.smooth()
+    for w in ('-by', '-pipe'):   # his dash stays on the line of the word after it (phones), 2 Jan 2027
+        t = [x for x in main.find_all(string=re.compile(' %s ' % w))]; assert len(t) == 1, (w, len(t))
+        t[0].replace_with(BeautifulSoup(str(t[0]).replace('&', '&amp;').replace(' %s ' % w, ' <span class="mm-nb">%s</span> ' % w), 'html.parser'))
     n = [a['href'] for a in main.find_all('a', href=True)]; assert len(n) == 50, len(n); assert len(main.find_all('img')) == 15
     lost = [k for k, u in U.items() if u not in n]; assert not lost, lost
     report.append(('settings', 'lists rebuilt from Word: %d links, 15 images' % len(n), ''))
 
 
-CSS = ('html body main .mm-labs p{margin:0 !important;padding-top:0 !important;padding-bottom:0 !important}html body main .mm-labs.mm-wide p + p{margin-top:8px !important}'
+CSS = ('html body main .mm-nb{white-space:nowrap}html body main .mm-labs p{margin:0 !important;padding-top:0 !important;padding-bottom:0 !important}html body main .mm-labs.mm-wide p + p{margin-top:8px !important}'
        'html body main p.res-desc .mm-blue{display:inline !important}'
        'html:not(#mm-u):not(#mm-v) body main .mm-tall .pim{height:364px !important;width:auto !important;max-height:none !important}'
        'html body main .mm-pair{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px}'
        'html body main .res-item.mm-pdf-inline a.pdf[href*="playvolutionhq.com/wp-content"]{margin-right:19.5px}@media (max-width:640px){html body main .res-item a.pdf[href*="playvolutionhq.com/wp-content"]{margin-right:19.5px}}'   # the number of pages 24 after the label
        '@media (min-width:641px){html body main .mm-twos{display:grid;grid-template-columns:max-content 1fr;column-gap:24px}html body main .mm-twos > *{grid-column:1/-1}html body main .mm-twos > .mm-two{display:grid !important;grid-template-columns:subgrid}}')
-CSS += '@media (min-width:641px) and (max-width:899px){html body main .res-item[data-pg]{display:block !important}}@media (max-width:899px){html body main .res-item[data-pg]{white-space:nowrap}html body main .res-item[data-pg] .res-title{white-space:normal}}html body main .res-item .res-title a:has(.mm-redlink),html body main .res-item .mm-redlink{color:#EE0000 !important}@media (max-width:640px){html body main .mm-two > span + span{margin-left:20.4px}html body main .mm-pair > .res-item + .res-item{margin-top:18px !important}}'
+CSS += '@media (min-width:641px) and (max-width:899px){html body main .res-item[data-pg]{display:block !important}}@media (max-width:899px){html body main .res-item[data-pg]{white-space:nowrap}html body main .res-item[data-pg] .res-title{white-space:normal}}html body main .res-item .res-title a:has(.mm-redlink),html body main .res-item .mm-redlink{color:#EE0000 !important}@media (max-width:640px){html body main .mm-two > span + span{margin-left:20.4px}html body main .mm-pair > .res-item + .res-item{margin-top:12px !important}}'
 PG = "(function(){var g=document.querySelectorAll('main .res-item[data-pg]');function f(){[].forEach.call(g,function(e){if(innerWidth<900)e.removeAttribute('data-pdf-group');else e.setAttribute('data-pdf-group','a')})}f();addEventListener('resize',f);var d=document.querySelector('main .mm-tall'),p=d&&d.nextElementSibling;function k(){if(innerWidth<=640)p.setAttribute('data-gap','40');else p.removeAttribute('data-gap')}if(p){k();addEventListener('resize',k)}})();"
