@@ -1,0 +1,8 @@
+{
+ "files": {
+  "records/loose-parts-EDITS.md": "a6a0a73dd4ff5e38aa52cd458d3be986080cbba620f0c53def6cb74af1487763",
+  "records/plans/loose-parts-agent.json": "f0627ddc41863d5edf2d7f5a56a2b35d7b2ea1d40b9fca3da0694280d6d48428",
+  "records/starts/loose-parts.preview.json": "6a0b5d96dccdff7ce0456afcbcdc6ca19472b08165960ceb65a8a52fd142eaa3"
+ },
+ "report": "PASSED\nRecords of Loose Parts after the preview, checked 2 Jan 2027 by an agent that did not write them: the new lines are true as far as it can see. It could not check: the first report on b2, the preview address, the 11 links opened in the cloud browser, the sending time."
+}
