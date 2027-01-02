@@ -8,7 +8,6 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); page = sys.argv
 if kids not in ('yes', 'no'): sys.exit('Say whether the page has images of children: --children yes|no (look at the PDF first)')
 # 2 Jan 2027 (owner 05:03: a rule in the project files doesn't help if it isn't checked): his settled answers are printed here, at the start of every page
 SETTLED = ['Covers of published books: never blurred ("Unnecessary question", 2 Jan 2027)', 'ALWAYS BLURRED: the children in images he took, of classes he has worked in, or that he is in (2 Jan 2027, 18:55)',
-           'Children in the classroom OR ON SCHOOL ACTIVITIES are blurred; a face that cannot be decided is blurred and named on the sheet (BLUR-METHOD-26-oct.md, items 7 and 8)',
            'Adults, blindfolded children, historical or freely-online images, drawings, objects: never blurred (21-25 Oct)',
            'Education pages: no faces blurred, no table of contents (27 and 29 Dec)', 'Quotations: no questions about them (28 Dec)', 'Typos and dead links: correct them, don\'t ask (27 Oct, 23 Dec)']
 print('ALREADY SETTLED BY HIM - never ask about these:'); [print(' - ' + x) for x in SETTLED]
