@@ -14,3 +14,5 @@
 - Agent, b4/b5: FAULTS (641: text beside the chalkboard narrower than 200, his rule of 6 Nov: the image stands on its own up to 675; 1024: the line above "Play Resources" stretched by the wide space: an ordinary space). b7: PASSED. The two images beside the five titles stand at the middle of their height as in his PDF.
 - 15:17 preview sent: https://claude.ai/artifact/F5ANL8MpfT1viesfvef9FD (slug 71f4b07c-c4bc-4e66-8249-96f881178938, version 1798877819-b89d), build b7, locked: edits with tools/small_edit.py in the built page (copy: pages/outdoor-play-varieties-b7.html.gz). Waiting: the blur on the three faces, his edits. No upload file before "prepare for hostinger".
 - 2 Jan 15:45 "Approved", to "Is the blur on those three faces approved?" (image 028, as in the preview of 15:17). The faces only, not the page. Waiting: his edits.
+- 2 Jan 15:45 "No edits. Publish": the page is approved as in the preview of 15:17 (b7); upload file made.
+- 15:46 upload file sent: outdoor-play-varieties-UPLOAD.zip, sha 84bf4121, page bf907453. Live folder answered 404 before (new page). Waiting: his word that it is uploaded, then live_same.py, then image 028 original.
