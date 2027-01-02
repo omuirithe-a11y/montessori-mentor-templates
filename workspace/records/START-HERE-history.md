@@ -260,3 +260,4 @@ Started 09:10, first preview 10:41, live 11:53. What cost the time: six builds, 
 
 ## 2 Jan 2027: 4.2 Outdoor Play - Varieties
 Started 12:28, preview 15:17, approved without edits 15:45, upload file 15:46 (84bf4121). In the same chat the three templates were made alike (records/TEMPLATE-CHANGES.md). Lost time: questions first only about starting, not about the build; spaces of Claude's own put in and removed again (now stopped by tools/own_numbers.py); the page built seven times; the agent's first run on a version that still had two faults.
+- 15:51 he asked what the next chat can do to avoid these mistakes, and said "Yes" to a check: tools/plan_gate.py (no build before the plan has been shown to him and his answers and go are recorded; no 3rd build without its reason; builds and agent reports are counted and go to him with the first link). Tried on a copy of 4.2: refused without a plan, half filled, without his go and at the 3rd build; built when complete.

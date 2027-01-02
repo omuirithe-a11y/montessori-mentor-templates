@@ -177,6 +177,8 @@ def main():
     # 30 Dec 2026 (owner 19:50): once the preview is with him, a small change is made in the built page (tools/small_edit.py), never by building everything again
     _lk = os.path.join(WS, 'records', 'starts', a.folder + '.preview.json')
     if os.path.exists(_lk): sys.exit('REFUSED: the preview of %s is with him. Make the edit with tools/small_edit.py (seconds). A whole rebuild needs his own word: only when he sends a new Word file, delete %s' % (a.folder, _lk))
+    _g = subprocess.run([sys.executable, os.path.join(WS, 'tools', 'plan_gate.py'), a.folder, 'check'], capture_output=True, text=True)   # 2 Jan 2027 (owner 15:51 "Yes"): no build before the plan and his answers are recorded; no 3rd build without its reason
+    if _g.returncode: sys.exit(_g.stdout + _g.stderr)
     # 20 Dec 2026: the build guard (tools/build_guard.sh, added 6-7 Nov) is retired on the owner's word ("retired. it made the
     # work extremely slow/borderling impossible"). The builder no longer runs it; build_guard.sh is kept for history only.
     # 3 Nov 2026 (owner 09:25, "B" - for 8.2 Books of Interest: "a preview build from the round 1 blurred images, with no upload zip,
@@ -253,6 +255,7 @@ def main():
     if os.path.exists(os.path.join(WS, 'records', 'starts', a.folder + '.ok')) and not os.path.exists(os.path.join(WS, 'records', 'starts', a.folder + '.preview.json')):   # 2 Jan 2027 (owner 14:53 "you have numbers"): no number of Claude's own
         _o = subprocess.run([sys.executable, os.path.join(T, 'own_numbers.py'), a.folder], capture_output=True, text=True)
         if _o.returncode: sys.exit(_o.stdout + _o.stderr)
+    subprocess.run([sys.executable, os.path.join(WS, 'tools', 'plan_gate.py'), a.folder, 'count', a.out or ''])   # counted here: the build really starts
     if a.template == 'education':   # 25 Dec 2026 (owner 22:18 "yes"): the Education template is the Essay template plus tools/education; built by the Essay template's rules, with the section's own defaults
         a.edu = True; a.template = 'essay'; TEMPLATES['essay'] = os.path.join(WS, 'templates', 'Education Code Template.html')
         S.setdefault('NO_TOC', True)   # 25 Dec 15:21 "no page in the education section is to have a table of contents"
