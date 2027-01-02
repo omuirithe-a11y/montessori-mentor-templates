@@ -1,0 +1,6 @@
+{
+ "files": {
+  "records/loose-parts-EDITS.md": "882ea7f59d3d93d170f108d3ba5a3ce1e42a9632bbca7fa6122ed081e13de01f"
+ },
+ "report": "PASSED\nLoose Parts live: index.html identical, 35 images answer, opened at 1440 and 390; original images checked byte for byte; the new line of the record and the edits of four project documents are true. Not checked by the agent: 1024, 768 and 641 on the live page; the four refusing links in a real browser."
+}
