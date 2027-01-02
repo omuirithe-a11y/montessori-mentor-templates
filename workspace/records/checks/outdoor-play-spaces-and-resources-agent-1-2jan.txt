@@ -1,0 +1,19 @@
+FAULTS
+width | what | should be | is | first words
+390 (also 430 and 600) | last row of images lies over the blue footer and hides its quotation | 50 from row to footer | footer starts 6 below the TOP of the row (row 30389-30569, footer from 30395); same after scrolling slowly and waiting | "I obtained most surprising results"
+641 | five playscape columns run into each other | a clear gap (32 at 768) | 0 between "Dotting the Green" and "Dream Path", 0 between "Green Schoolyard" and "Sensory Wonderland"; second line too ("Bar | MNELjubljana") | Cubes, Dotting the Green
+768 | link alone on a line | beside its text or its partner | "Part 2" alone under "Part 1" | A two-part article
+768, 390 | link alone on a line | after its text | "Articles" alone; at 768 the line above is also stretched and stops 24 short of the margin | Assists communities
+768 | stretched line | normal word gaps | very wide gaps, before the long web address | Basel. She has documented
+641 | stretched line | normal word gaps | very wide gaps, before the link | A guide for the community
+all | line set apart in Word like "They have written" (30 on the page) | 30 | 22 (line step 34, the other 42) | Reviews here, here
+
+SMALL, HIS OR YOUR DECISION (not in numbers.txt)
+390 | row to the next heading is uneven | one distance | green headings 17 closer than red ones (34 against 51, top of the text box) | Design, Architecture / PlayCore
+641 | line begins with a 24 indent after the colon | at the margin | 24 in | "Everyone agrees
+all | first book: cover starts beside the description; in the PDF it is level with the title | his PDF or the page's rule for covers | level with the description | Designing Outdoor Environments
+all | quotation opened and never closed, also so in Word | closing mark | none | "In order to answer
+
+RIGHT: all words (only the listed corrections differ), colours, 45 images and their order, every link address against the .docx, his four answers (no blur, title, slide image 900 on the right, sandpit once) and Play England with one label; album opens and moves on, Play menu at 1440 (click) and 390, swipe at 390.
+LINKS TESTED: 14. 11 open and fit their words, timberplay.com refused (403, bot check); no answer here from npshistory.com (New Concepts PDF: 403) and the web.archive.org copy of the Inclusive Play Design Guide: open these three by hand.
+NOT LOOKED AT: the other links live (addresses only compared), hero images 2-5, albums other than the first row, other menus, other browsers.

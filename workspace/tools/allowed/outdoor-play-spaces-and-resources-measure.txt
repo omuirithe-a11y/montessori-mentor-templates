@@ -1,0 +1,12 @@
+# 4.2.1 Outdoor Play - Spaces and Resources
+blue-above | 50 | his words, 28 Dec 2026 11:36: "make it 50 in all resources sections without dividers" (entries that open with a blue title)
+blue-above | 22 | 2 Jan 2027 16:20, Play England: the sub-title directly under its title, one report with one label
+beside | 900 | his "Yes", 2 Jan 2027 16:17: the tall slide image 900 high
+text>row | -253 | his PDF, page 3: the two images stand in the middle of the height of the ten points, as on 4.2
+text>row | -340 | the same place at 768
+row>text | 159 | the same place: the list is longer than the images
+row>text | 72 | the same place at 768
+hero-size | 40 | his "Follow the precedent", 2 Jan 2027 16:16: the title on two lines, smaller only where its first line does not fit
+hero-size | 28 | the same at 1024
+blue-above | 62 | AGENTS-BRIEF, known and right: larger because the cover beside the text above reaches lower (768, The Design of Childhood)
+text>row | 44 | the same at 768: the cover reaches 4 lower than its text

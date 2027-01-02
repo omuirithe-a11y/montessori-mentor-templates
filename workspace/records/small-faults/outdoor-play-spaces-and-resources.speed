@@ -1,0 +1,4 @@
+4f5731a3e4c2d70b901544776ae9d616067d07c28ba18dedd8c4ffff98b0c4d3
+1440 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"010.jpg": 0.78, "019.jpg": 0.77, "028.jpg": 0.78, "037.jpg": 0.77} (limit 1.0 s)
+390 ok  longest busy stretch 0 ms (limit 50), busy stretches 0, total 0 ms | clicks {"010.jpg": 0.78, "019.jpg": 0.77, "028.jpg": 0.78, "037.jpg": 0.75} (limit 1.0 s)
+SPEED OK

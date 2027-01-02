@@ -1,0 +1,17 @@
+# 4.2.1 Outdoor Play - Spaces and Resources: where every size and space in its settings comes from
+900px | HIS | the tall slide image, his "Yes" of 2 Jan 2027 16:17
+24px | HIS | 24 after the longest title, numbers.txt "pdf"; 24 between lines of wrapped images as the template
+38.4px | TEMPLATE | the space between the images of a row
+150px | HIS | images in a row and beside text, 7 Nov and 2 Jan 2027 14:07
+29px | HIS | 40 above images (11 is the line's own), 11 Nov
+8px | HIS | 30 between lines set apart (22 + 8), 27 Dec 10:02
+30 (data-gap) | HIS | 30 between paragraphs, 27 Dec 10:02
+40 (data-gap) | HIS | 40 above a blue title, 28 Dec 10:34 "always"
+22 (data-gap) | HIS | 22 between lines of text, 27 Dec 10:02
+28px | HIS | 50 between entries (22 is the line's own), 28 Dec 11:36; the cover that reaches lower has 40 below it
+18px | HIS | 40 above every blue title (22 + 18), 28 Dec 10:34
+40px | HIS | 40 above a row of images, 11 Nov, where the cover above it reaches lower than its words
+50 (data-gap) | HIS | 50 above a red name, 4 Nov 07:46; 12 Nov
+4px | HIS | the cover level with the first line of its text, 20 Oct (measured: it stood 4 too high), as on 4.1.1
+19.5px | TEMPLATE | the template's 24 for a tab of Word (4.5 is the space's own width)
+15px | HIS | phones: 40 below a row of images, 11 Nov (14 are the dots, 11 the line's own), the same under red and green headings

@@ -1,0 +1,8 @@
+w01-w02: same as Word; labels in one column; the image row stands under its section
+w03-w04: same as Word; green line under the heading as the template; lists and images as in the PDF
+w05: same as Word; the sandpit image removed from the second row at his word
+w06-w07: same as Word; tall image at 900, his word
+w08-w10: same as Word; five columns as in the PDF
+w11: empty page
+w12-w13: same as Word; Play England one label, his word
+w14-w15: same as Word; covers level with the first line of text

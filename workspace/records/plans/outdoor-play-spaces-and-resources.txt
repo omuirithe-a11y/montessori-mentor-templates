@@ -1,0 +1,33 @@
+# plan of outdoor-play-spaces-and-resources (tools/plan_gate.py explains each line)
+READ | START-HERE.md | plan seen and answered before the build; one build, five widths, all faults in one go, agent last; PDF labels in one column
+READ | preferences.md | the newest numbers of 2 Jan; no dividers of Claude's own; no style decision without asking; images left to right as in his PDF
+READ | to-do.md | 4.2.1 is the next page; 4.2 waits for his upload; links in the other menus go with the next menu update
+READ | site-facts.md | menu name "Outdoor Play: Spaces and Resources" (Play panel), plain text until now
+READ | play-plan.md or education-plan.md | Word and PDF ids; Play heroes turn; Play is not Education, so classroom faces would be blurred
+READ | BLUR-METHOD-26-oct.md | item 7: only children in the classroom or on school activities; historical and freely-online images left; no blur needed here (his Yes, 16:14)
+READ | numbers.txt | Resources column: 22 lines, 30 paragraphs, 40 above blue, 50 above red and green, rows 150, beside text 150, PDF 24
+READ | preview_gate.py | stops on missing image, covered or cut text, dead link, wrong number, uneven dividers; a refusing site is only listed
+READ | check_pages.py | makes the pictures at 1440, 1024, 768, 641 to be looked at; 390 is measured but not pictured, so picture it separately
+READ | check_numbers.py | run with the family "resources"; exceptions need a line with his words in tools/allowed/PAGE-measure.txt
+READ | row_space.py | 40 above and below each of the image rows, 30 to a divider; a row all one height
+READ | word_check.py | one sheet for each of the 15 PDF pages, each looked at; PDF pages 2, 11 and 13 are partly or wholly empty
+READ | own_numbers.py | every size in the page's settings needs HIS, TEMPLATE or WORD in pages/PAGE-numbers.txt
+READ | AGENTS-BRIEF.md | the agent gets the folder, PDF, numbers and his edits, five widths, and the page does not change meanwhile
+READ | EDITS record | 4.2 (newest finished): questions about the build first, no number of Claude's own; 4.1.1 (same template): labels stacked, no contents list
+TEMPLATE | resources | lists of links under green, red and blue headings throughout, as 4.1.1 Play Resources
+SECTIONS | The History of Playgrounds; Design, Architecture and Construction; Urban Play; Inclusion and Accessibility; Books
+LINKS | 137 tested. Two files on his Mac: studioludo.org/features and playingout.net/files/po-manual-june-2024.pdf. Dead: planetearthplayscapes.com (rustykeeler.com). Kukulski's article opens a magazine page. merl.reading.ac.uk: expired certificate. Ten refuse checks: solihull, ntu, natureexplore, timberplay (2), youtube, accessibleplayground (3), washingtonpost
+CHILDREN | yes | public playgrounds, streets and events, historical images and book covers; none blurred (his Yes, 16:14)
+NOT COVERED | no contents list and no dividers | Word has neither; 4.1.1 and his rule of 28 Dec 21:54
+NOT COVERED | the page title, one long line in Word | ASKED
+NOT COVERED | the tall slide image on PDF page 7, 103 x 475 points beside the text | ASKED
+NOT COVERED | the sandpit image stands in two rows, PDF pages 2 and 5 | ASKED
+NOT COVERED | Play England, two titles with PDF and no link, one report | ASKED
+NOT COVERED | five Re:Play places in five columns | Word and his PDF, page 9
+PLAN SHOWN | before 16:14 | in the chat, with the picture of twelve images
+QUESTION | Shall I leave all the faces on this page unblurred, including F? | Yes | 16:14
+QUESTION | The title on two lines: Nature Play Spaces, Natural Landscapes, Playscapes and Playgrounds / Resources? | Follow the precedent | 16:16
+QUESTION | The tall slide image 900 high on computers, on the right beside Nature Grounds and Studio Ludo? | Yes | 16:17
+QUESTION | Remove the repeated sandpit image from the row under Natural Playgrounds (kept in the history row)? | Yes | 16:18
+QUESTION | Play England's two titles as one report with one PDF label, the second line its sub-title? | No point in having two links pointing to one page | 16:20
+GO | "Don't build yet ... Build only after I've answered." (his last answer came at 16:20) | 15:53

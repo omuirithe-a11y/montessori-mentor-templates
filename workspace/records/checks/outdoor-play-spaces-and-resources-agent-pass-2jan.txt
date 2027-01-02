@@ -1,0 +1,4 @@
+PASSED
+Places 1-9 and their neighbours looked at, at 1440, 1024, 768, 641 and 390; the last row and footer also at 430 and 600. Images loaded normally while scrolling.
+Measured: last row to footer 50 at all seven widths, nothing on the quotation. Rows to the heading below: 40 at 641 and wider; on 390, 430 and 600 green 40, red 39. "Reviews" 30 above, all widths. Five playscapes: at least 32 apart at 768 and wider, three columns with clear gaps at 641, a list at 390. "Part 2" and "Articles" are never alone on a line. No stretched lines in "Gabriela Burkhalter" and "A guide for the community". "Everyone agrees" has no indent where it starts a line.
+Not looked at: the rest of the page, albums, menus, swiping and links in this version.
