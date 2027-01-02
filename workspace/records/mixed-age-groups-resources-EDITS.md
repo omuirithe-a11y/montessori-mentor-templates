@@ -11,3 +11,7 @@
 - 2 Jan 08:41 dividers after text 1 ("...Britain and Sweden).") and after text 2 ("...qcaa.qld.edu.au/copyright"). Done in the built page and the settings.
 - 2 Jan 08:43 "no further edits"; the checks left out before were run on the final version (index.html d1ffd109): preview_gate PASSED; row_space OK, 176 measured, 0 wrong; check_pages and all five widths looked at; word_check, 8 sheets; the served preview files equal the checked ones; ecu, lmu, qcaa open in the cloud browser. richtmann.org does not answer the cloud browser: test again when the page is live.
 - With the two dividers the first title stands 40 under the opening sentence (50 before): the template's own number.
+- 2 Jan 08:56 the Katz cover moved down, level with "Mixed-age grouping of young children in schools...". Done in the built page and the settings.
+- 2 Jan 08:57 more space above "Professor Gray has also written three letters": 40 instead of 30, as above the blue titles round it (the same in Word).
+- 2 Jan 08:58 Dennis M. Mulcahy: "Dr. Mulcahy is a member..." and "The primary focus..." in one paragraph. Done in the built page and the settings.
+- 2 Jan 08:59 "no furtehr edits". Full check run once on the final version (index.html 84948d71): PREVIEW PASSED, ROW SPACE OK (176, 0 wrong), all five widths looked at. Preview updated 08:59.

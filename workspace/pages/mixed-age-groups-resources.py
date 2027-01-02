@@ -28,8 +28,8 @@ GREENS = {55, 124, 147}
 NUMS = {3: 1, 15: 2, 27: 3}   # the three texts
 TITLES = {3, 15, 27, 57, 61, 79, 83, 88, 92, 96, 99, 127, 130, 132, 134, 136, 141, 142, 148, 152, 155, 158, 161, 164, 167, 170, 172, 175, 178}   # a work's title on its own line
 OPENS = {3, 15, 27, 99, 148, 152, 155, 158, 161, 164, 167, 170, 172, 175, 178}   # titles that open an entry (no red name above them)
-FLOATS = {4: 'image1', 153: 'image3', 179: 'image4'}   # beside the first line of text, never the title (20 Oct)
-GAP = {67: 40, 72: 40, 5: 30, 183: 30, 191: 30, 196: 30}   # the other two newsletters, and short lines Word sets apart as paragraphs
+FLOATS = {7: 'image1', 153: 'image3', 179: 'image4'}   # beside the first line of text, never the title (20 Oct)
+GAP = {129: 40, 67: 40, 72: 40, 5: 30, 183: 30, 191: 30, 196: 30}   # the other two newsletters, and short lines Word sets apart as paragraphs
 
 
 def POST_MAIN(main, s, report):
@@ -94,6 +94,8 @@ def POST_MAIN(main, s, report):
         for u in byh: h = h.replace('href="%s"' % _esc(u), 'href="%s"' % _esc(U(u)))
         if pdf: w = h.rsplit(' ', 1); h = '%s <span class="mm-keep">%s %s</span>' % (w[0], w[1], A(pdf[0], 'PDF', ' class="pdf mm-stack"' if i == 4 else ' class="pdf"'))   # the badge stays with its last word
         if entry is None: secs[-1].append('<p>%s</p>' % h); continue   # the opening sentence
+        if i == 129: entry.append('<div class="mm-brk" hidden></div>')   # owner 2 Jan 08:57: 40 above this paragraph; without the break the template keeps long paragraphs at 30
+        if h.startswith('\u201cThe primary focus'): entry[-1] = entry[-1][:-4] + ' ' + h + '</p>'; continue   # owner 2 Jan 08:58: one paragraph with the line above
         entry.append('<p class="res-desc"%s>%s</p>' % (' data-gap="%d"' % GAP[i] if i in GAP else '', h))
     flush(); close(); assert nt == len(TITLES) and not fl, (nt, fl)
     main.clear()
@@ -106,8 +108,8 @@ def POST_MAIN(main, s, report):
     report.append(('settings', 'text area rebuilt from Word in the template\'s entry style: %d lines, %d entries, %d links' % (n, len(main.select('.res-entry')), len(hr)), ''))
 
 
-CSS = ('@media (min-width:641px){html body main .mm-float .mm-imgs .pim:has(img[src*="001"]){height:180px !important;width:auto !important}}'   # owner 2 Jan 08:40 "make it 180 high": Katz's cover
-       '@media (min-width:820px){html body main a.pdf.mm-stack{margin-left:50px !important}}'   # owner 2 Jan 08:40 "stack those pdfs": the digest's label under the title's
+CSS = ('@media (min-width:641px){html body main .mm-float .mm-imgs .pim:has(img[src*="001"]){height:180px !important;width:auto !important;top:8px !important}}'   # owner 2 Jan 08:40 "make it 180 high": Katz's cover
+       '@media (min-width:641px){html body main a.pdf.mm-stack{margin-left:50px !important}}'   # owner 2 Jan 08:40 "stack those pdfs": the digest's label under the title's
        '@media (min-width:641px){html body main .mm-float .pim:has(img[src*="001"],img[src*="002"]){position:relative;top:4px}}'   # level with its first line's capitals: the template measured the quotation mark
        '@media (min-width:641px){html body main .mm-float .pim{height:120px !important;width:auto !important}}'   # owner 7 Nov: images beside text 120 high, every page
        'html body main .res-item.mm-numt{position:relative;padding-left:30px !important}html body main .mm-numt .mm-n{position:absolute;left:0}')   # numbers at the margin, text 30 from it (20, 22 Oct)
