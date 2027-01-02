@@ -16,5 +16,5 @@ His words, 28 Dec 2026 08:27: "change it to 30/30 on this page and make that cha
 - 19:55 "make it 22 everywhere. on this page, on all templates and on all pages of my site": 22 between the lines of a quotation (was 20) on EVERY live page with quotations, not only the 24 above. The style block to add before </head>: tools/quote22.css.html (id mm-quote22; 34 px at 641 and wider, 33 px on phones). Done: the three templates, 2.4.1. Measure on 2 pages first; Education pages may already be 22.
 - Mixed-Age Groups (/mixed-age-groups/): link it in the menu.
 
-## Added to the same queue, 2 Jan 2027
-- 13:51 "Every template should have 40 below the gero and 40 above the footer": done in the Resources template (Essay and Education had it) and tools/numbers.txt. The finished Resources pages still have 66 below the hero (those without a table of contents) and 66 above the footer. He has not said whether they change too: ask, then tools/fix_ends_2jan.py with the next menu update. Tried on copies of play-resources, the-three-hour-cycle-resources and the-outdoor-environment: 40 and 40, no other number moved.
+## 2 Jan 2027: not in the queue
+The template changes of 2 Jan (records/TEMPLATE-CHANGES.md: 50 below the hero and above the footer, 150 beside text and the rest) are for future pages. He decides case by case when he reviews the finished ones (14:07).

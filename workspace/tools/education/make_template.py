@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.join(R, 'workspace', 'tools'))
 b = rd(os.path.join(R, 'workspace', 'tools', 'build_page.py'))
 badge = ''.join(eval('(' + re.search(r"css_ = \(('html body main p\.mm-pdfline.*?)\)\n", b, re.S).group(1) + ')'))
 turn = rd(os.path.join(D, 'turn.html')).strip()
-i = t.rindex('</head>'); t = t[:i] + '<style id="mm-pdfline">' + badge + '</style></head>' + t[i + 7:]
-end = turn + '<style id="mm-education">\n' + rd(os.path.join(D, 'look.css')) + '</style><script id="mm-one-spacing">\n' + rd(os.path.join(D, 'spacing.js')) + '</script><script id="mm-title-fit">\n' + rd(os.path.join(D, 'title.js')) + '</script>' + '<style id="mm-r150-css"></style><script id="mm-r150">\n' + rd(os.path.join(D, 'rows.js')) + '</script>' + rd(os.path.join(R, 'workspace', 'tools', 'pages', 'pdf-column.html')).strip()
+i = t.rindex('</head>'); t = t if 'id="mm-pdfline"' in t else t[:i] + '<style id="mm-pdfline">' + badge + '</style></head>' + t[i + 7:]
+end = turn + '<style id="mm-education">\n' + rd(os.path.join(D, 'look.css')) + '</style><script id="mm-one-spacing">\n' + rd(os.path.join(D, 'spacing.js')) + '</script><script id="mm-title-fit">\n' + rd(os.path.join(D, 'title.js')) + '</script>'   # 2 Jan 2027: rows.js and the PDF column are in the Essay template
 t = re.sub(r'<script id="mm-one-spacing">.*?</script>\n?', '', t, flags=re.S)   # 27 Dec 2026: the essay template has its own spacing script now; Education keeps its own below
 # 28 Dec 2026 (owner 08:23, 7.6): an image centred between the first and last lines beside it (mm-vmid, spacing.js) is not levelled with the first line
 one("      if(f.closest('blockquote')||getComputedStyle(f).cssFloat==='none')return;\n      var nx=f.nextElementSibling;while(nx&&(nx.classList.contains('mm-gl')||nx.classList.contains('mm-fspacer')||nx.classList.contains('mm-float')))", "      if(f.closest('blockquote')||f.matches('.mm-vmid')||getComputedStyle(f).cssFloat==='none')return;\n      var nx=f.nextElementSibling;while(nx&&(nx.classList.contains('mm-gl')||nx.classList.contains('mm-fspacer')||nx.classList.contains('mm-float')))")

@@ -2,11 +2,11 @@
 # id | Resources | essays | Education | what it is | his words or the record. "-" = no number for that kind of page. check_numbers.py reads the numbers from here: change one here and every page is held to it.
 # A page's own exception: allowed/<page>-measure.txt, "id | number | his words". Widths: 1440, 1024, 768 unless the line says otherwise. Each may be 2 out.
 hero-size | 40 | 40 | 40 | hero title | 29 Oct
-hero-under | 40 | 40 | 40 | hero to the first line or "Table of contents" | 2 Jan 2027 13:51 "Every template should have 40 below the gero and 40 above the footer"; Resources 66 until then
-toc-label | 20 | 18 | - | "Table of contents" | 22 Dec 20:17; essays 24 Dec 16:59 "no"
+hero-under | 50 | 50 | 50 | hero to the first line or "Table of contents" | 2 Jan 2027 14:12 "make it 50, not 40"
+toc-label | 20 | 20 | - | "Table of contents" | 2 Jan 2027 14:05 "make them both 20"
 toc-entry | 18 | 18 | - | contents entries | 12 Nov
 toc-under | 40 | 40 | - | contents box to the next thing (divider, image or text) | 27 Dec 09:33, "always 40"
-toc-above | 40 | 40 | - | hero to "Table of contents" | 27 Dec 09:33
+toc-above | 50 | 50 | - | hero to "Table of contents" | 2 Jan 2027 14:12 "the number under the hero ... make it 50, not 40"
 no-toc | - | - | 0 | no table of contents | 25 Dec 15:21
 heading-size | 18 | 18 | 18 | every heading | 29 Oct; green ones too, 27 Dec 08:39
 text-size | 18 | 18 | 18 | paragraphs and lists | 29 Oct
@@ -26,14 +26,14 @@ row-divider | 30 | 30 | 30 | a row of images to a divider | 28 Dec 10:47 "no exc
 divider-above | 30 | 30 | 30 | text to a divider | 28 Dec 10:47 "no exceptions. 30 above/under every line"
 divider-below | 30 | 30 | 30 | a divider to text | 28 Dec 10:47 "no exceptions. 30 above/under every line"
 green-under | 30 | 30 | 30 | under the line of a red or green heading, a red heading under it too | 28 Dec 10:47 "no exceptions. 30 above/under every line"
-green-above | 60 | - | 50 | above a green heading, after text | 4 Nov 07:51; Education template
+green-above | 50 | 50 | 50 | above a green heading, after text | 2 Jan 2027 14:06 "always 50"
 red-above | 50 | 50 | 50 | above a red heading or name, after text | 4 Nov 07:46; 12 Nov
 blue-above | 40 | 40 | 40 | above every blue title or sub-heading, always, after a quotation too | 25 Dec 07:40; 28 Dec 10:34 "make that space 40 always"
 blue-under | 22 | 22 | 22 | under a blue sub-heading: as between lines of text | 27 Dec 08:36, 10:02
-red-line | 12.6 | 16 | 16 | red or green heading's letters to its line | 8 Nov 16; Resources: the template's own
-footer-above | 40 | 40 | 40 | last line to the blue footer | 2 Jan 2027 13:51, the same words; Resources 66 until then
+red-line | 16 | 16 | 16 | red or green heading's letters to its line | 8 Nov, 28 Dec; Resources 12.6 until 2 Jan 2027
+footer-above | 50 | 50 | 50 | last line to the blue footer | 2 Jan 2027 14:12 "make it 50, not 40"
 row-height | 150 | 150 | 150 | images in a row, unless the row fills the width | 7 Nov
-beside | 120 | 120 | 150 | images beside text | 7 Nov; Education 25 Dec 21:30
+beside | 150 | 150 | 150 | images beside text | 2 Jan 2027 14:07 "that number for all future pages"; his named exceptions stay
 beside-level | 0 | 0 | 0 | top of an image beside text to the capitals of the line beside it | 20 Oct
 numbered | 30 | 30 | 30 | numbered lists: text from the margin | 20, 22 Oct
 dash | 54 | 54 | 54 | dash lists: word from the margin | 21 Oct

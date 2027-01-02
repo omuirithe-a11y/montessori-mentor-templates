@@ -1424,7 +1424,7 @@ def main():
     for f_ in S.get('BODY_END', []):   # 21 Oct 2026 (5.3 on the Essay template): a page part from the Resources template (e.g. tools/pages/pdf-column.html) added before </body>
         h_ = open(os.path.join(T, 'pages', f_), encoding='utf-8').read()
         if h_.strip() and h_.strip()[:40] not in t: t = t.replace('</body>', h_ + '</body>', 1); report.append(('settings', 'page part added', f_))
-    if a.template == 'essay' and not a.edu and 'mm-pdfline' in t:   # 22 Oct 2026 (2.1.2): the badges' look (5.3's) and the column rule, once each
+    if a.template == 'essay' and not a.edu and 'mm-pdfline' in t and 'id="mm-pdfline"' not in t:   # 22 Oct 2026 (2.1.2): the badges' look (5.3's) and the column rule, once each
         css_ = ('html body main p.mm-pdfline{text-align:left !important}'
                 'html body main p.mm-pdfline a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;letter-spacing:.06em;line-height:1;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important}'
                 'html body main p.mm-pdfline a.pdf:hover{background:#0563C1;color:#fff !important}')

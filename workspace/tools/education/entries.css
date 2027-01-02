@@ -1,0 +1,21 @@
+/* 2 Jan 2027, 14:12, his "yes": the lists under a green heading use the Resources layout in all three templates - red name, blue title, description, PDF label 24 after the title */
+html body main .res-entry{margin:0 !important;padding:0 !important;border:0 !important}
+html body main .res-entry h3.material-name{color:#EE0000 !important;font-family:var(--serif) !important;font-style:normal !important;margin:0 !important;padding:0 !important;border:0 !important}
+html body main .res-entry h3.material-name::before{display:none !important}
+html body main .res-entry h3.material-name a:not(.mm-link):not(.pdf){color:#EE0000 !important}
+html body main .res-entry h3.material-name .mm-ink{color:#000 !important}
+html body main .res-entry h3.material-name a.mm-link,html body main .res-entry h3.material-name a.mm-link *{color:#0432FF !important}
+html body main .res-entry .res-item{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px;row-gap:0;margin:0;padding:0;color:#000;font-size:18px !important}
+html body main .res-entry .res-item .res-title{display:inline;color:#0432FF;font-style:normal;font-size:inherit !important}
+html body main .res-entry .res-item .res-title a{color:#0432FF}
+html body main .res-entry .res-item .res-title .mm-ink{color:#000 !important}
+html body main .res-entry .res-item > .meta{display:inline !important;color:#000;font-style:normal;font-size:inherit !important}
+html body main .res-entry .mm-keep{white-space:nowrap}
+html body main .res-entry a.pdf{display:inline-block;vertical-align:.12em;font-family:var(--sans,sans-serif);font-size:11px;font-weight:400;font-style:normal;letter-spacing:.06em;line-height:1 !important;padding:4px 6px;border:1.5px solid #0563C1;border-radius:2px;color:#0563C1 !important;text-decoration:none !important;text-indent:0}
+html body main .res-entry a.pdf:hover{background:#0563C1;color:#fff !important}
+html body main .res-entry h3 > a.pdf{margin-left:24px}
+html body main .res-entry .mm-keep > a.pdf{margin-left:20.4px}
+@media (max-width:640px){html body main .res-entry .res-item{font-size:17px !important}}
+html:not(#mm-u):not(#mm-v) body main .res-entry :is(ol,ul) > li{margin-bottom:0 !important}
+html:not(#mm-u):not(#mm-v) body main .res-entry ol > li{padding-left:30px !important}
+html body main .mm-blue{color:#0432FF !important}
