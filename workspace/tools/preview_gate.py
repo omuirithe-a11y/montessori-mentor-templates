@@ -67,6 +67,16 @@ def main():
         c = '200' if u in hand else L.get(u, '000')
         if u.startswith('file:') or c[:3] in ('404', '410') or c.endswith('x'): stop.append('dead link (%s) %s' % (c, u))
         elif c[0] not in '23': small.append('link did not answer (%s), test it when the page is live: %s' % (c, u))
+    # 2 Jan 2027: every number of his, and dividers equally thick at every zoom; until then these two checks had to be remembered, and were not (46 above quotations; lines of 1 and 2)
+    import tempfile; td = tempfile.mkdtemp(); lk = os.path.join(td, page); os.symlink(os.path.abspath(pv), lk)
+    if '--old-page' not in sys.argv:   # --old-page: a finished page built before 2 Jan
+        runs = [(['check_numbers.py', lk], 'NUMBERS OK')] + [(['line_thickness.py', lk, z], 'LINES OK') for z in ('.75', '.9', '1.1', '1.25')]
+        def run(a):
+            try: return subprocess.run([sys.executable, os.path.join(T, a[0])] + a[1:], capture_output=True, text=True, timeout=200).stdout.strip().split('\n')
+            except Exception: return ['']
+        with ThreadPoolExecutor(5) as ex: res = list(ex.map(lambda q: run(q[0]), runs))
+        for (a, good), r in zip(runs, res):
+            if r[-1].strip() != good: stop += [a[0] + ': ' + x.strip()[:200] for x in r if 'FAULT' in x and not x.startswith('LINES')] or [a[0] + ' did not finish: run it again']
     json.dump({u: L[u] for u in U if u in L}, open(lf, 'w'), indent=0)
     ok = os.path.join(bd, 'preview-gate.ok')
     if os.path.exists(ok): os.remove(ok)
