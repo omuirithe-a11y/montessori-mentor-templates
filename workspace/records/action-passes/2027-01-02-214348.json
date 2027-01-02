@@ -1,0 +1,8 @@
+{
+ "files": {
+  "records/loose-parts-EDITS.md": "e2e7677f2621bd6b990246c162e1247f59ac6d4c6f095b053417b6d0632b8c14",
+  "records/checks/loose-parts-UPLOAD-index.html.gz": "b2fc2b7d9dccfb744618b7a8c9be9fe36de9ec090e05505139d6d45af20bdd9c",
+  "records/checks/loose-parts-UPLOAD-files.txt": "5583a43e8db4769b6291fb245d21be14ef3155508252cb11d1831be170246e2d"
+ },
+ "report": "PASSED\nUpload file of Loose Parts (sha256 ea60bc50), its two check files, the new lines of the record and the edits of the project documents, 2 Jan 2027. Not covered: whether his question meant the upload file (Claude read it so)."
+}

@@ -21,3 +21,7 @@
   - 21:12 "in that section, ad a divider before every red heading. exclude [Playvolution HQ](https://playvolutionhq.com/5-sources-for-amazing-loose-parts/)": 6 dividers, none at Playvolution HQ.
   - 21:13 "no further edits".
 - 21:38 "approved" (the preview version 1798900186-1bfd, index.html sha256 1850bfb1). No upload file until he says "prepare for hostinger".
+- 21:39 "next", and then "are you forgetting something?": Claude had gone on to the next page without the upload file. Taken as the word for it (Claude's reading; he didn't say "prepare for hostinger").
+- Upload file loose-parts-UPLOAD.zip made from the approved preview (1850bfb1) with copy protection: sha256 ea60bc50, 14.1 MB, 35 images. https://montessorimentor.co.uk/loose-parts/ answered 404 before (new page). When he says it is uploaded, in any chat, from /home/claude/mm:
+  python3 tools/live_same.py loose-parts records/checks/loose-parts-UPLOAD-index.html.gz records/checks/loose-parts-UPLOAD-files.txt
+  It must say "index.html identical" and "35 images, 0 do not answer". Look at the live page, then send the original images and mark it done in to-do, play-plan and START-HERE.
