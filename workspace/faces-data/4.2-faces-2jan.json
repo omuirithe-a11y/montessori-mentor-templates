@@ -1,0 +1,19 @@
+{
+ "page": "outdoor-play-varieties",
+ "blurred": "image31.JPG (page image 028), faces a, b, c: the girl and the two children in profile behind her",
+ "by_rule": {
+  "_checked": true
+ },
+ "set": {
+  "src": "/home/claude/mm/blur2/m_op/faces",
+  "work": "/home/claude/mm/blur2/m_op/faces/work",
+  "media": "/home/claude/mm/blur2/m_op/media",
+  "out": "/home/claude/mm/blur2/m_op",
+  "docx": "/home/claude/mm/blur2/m_op/images.docx",
+  "answers": {},
+  "candidates_ok": [],
+  "made": "26 Oct 2026 or later, by page.py new - the agreed method version 22",
+  "match": "/home/claude/op/match.json",
+  "places": "/home/claude/mm/blur2/m_op/places.json"
+ }
+}

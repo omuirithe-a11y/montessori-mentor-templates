@@ -250,6 +250,9 @@ def main():
             if not _ok: sys.exit('Refused: the faces round 2 sheet (%s) has no answer from the user recorded after it was made (review2.json: "sheet": "round2.html", "words": the answer). Send the sheet and wait for the answer.' % _r2)
     import runpy
     S = runpy.run_path(a.settings) if a.settings else {}
+    if os.path.exists(os.path.join(WS, 'records', 'starts', a.folder + '.ok')) and not os.path.exists(os.path.join(WS, 'records', 'starts', a.folder + '.preview.json')):   # 2 Jan 2027 (owner 14:53 "you have numbers"): no number of Claude's own
+        _o = subprocess.run([sys.executable, os.path.join(T, 'own_numbers.py'), a.folder], capture_output=True, text=True)
+        if _o.returncode: sys.exit(_o.stdout + _o.stderr)
     if a.template == 'education':   # 25 Dec 2026 (owner 22:18 "yes"): the Education template is the Essay template plus tools/education; built by the Essay template's rules, with the section's own defaults
         a.edu = True; a.template = 'essay'; TEMPLATES['essay'] = os.path.join(WS, 'templates', 'Education Code Template.html')
         S.setdefault('NO_TOC', True)   # 25 Dec 15:21 "no page in the education section is to have a table of contents"

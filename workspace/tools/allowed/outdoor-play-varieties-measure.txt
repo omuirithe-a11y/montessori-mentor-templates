@@ -1,0 +1,4 @@
+# 4.2 Outdoor Play - Varieties
+blue-above | 50 | his words, 28 Dec 2026 11:36: "make it 50 in all resources sections without dividers" (between the entries of Research, which open with a blue title)
+hero-size | 36 | his "yes", 2 Jan 2027 14:14: the title on two lines; at 768 the second line fits at 36 (the Education pages' title script)
+beside-level | -17 | his PDF, page 6: the two images stand in the middle of the height of the five titles

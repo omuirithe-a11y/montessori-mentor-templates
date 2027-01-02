@@ -19,3 +19,4 @@ html body main .res-entry .mm-keep > a.pdf{margin-left:20.4px}
 html:not(#mm-u):not(#mm-v) body main .res-entry :is(ol,ul) > li{margin-bottom:0 !important}
 html:not(#mm-u):not(#mm-v) body main .res-entry ol > li{padding-left:30px !important}
 html body main .mm-blue{color:#0432FF !important}
+html:not(#mm-u) body main .res-entry h3.material-name{line-height:34px !important}@media (max-width:640px){html:not(#mm-u) body main .res-entry h3.material-name{line-height:33px !important}}

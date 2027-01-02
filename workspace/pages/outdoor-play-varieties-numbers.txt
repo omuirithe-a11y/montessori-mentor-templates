@@ -1,0 +1,12 @@
+# 4.2 Outdoor Play - Varieties: where every size and space in its settings comes from
+24px | HIS | PDF label 24 after its title, numbers.txt "pdf"; 24 between lines of wrapped images as the template
+8px | HIS | 30 between paragraphs (22 + 8), 27 Dec 10:02; the third list stands wider apart than the other two in Word
+18px | HIS | 40 above every blue title (22 + 18), 28 Dec 10:34 "always"
+29px | HIS | 40 below a row of images (11 is the line's own), 11 Nov
+38.4px | TEMPLATE | the space between the images of a row
+150px | HIS | images in a row and beside text, 7 Nov and 2 Jan 2027 14:07
+228px | WORD | the second and third list: the text starts 108 of 540 points from the margin in his PDF
+153px | WORD | the first list: 72 of 537 points
+-153px | WORD | the same column, the label drawn back to the margin
+40 (data-gap) | HIS | 40 above a blue title and above images, 28 Dec and 11 Nov
+30px | HIS | 30 between an image that stands above its text and the text, 29 Oct 12:12

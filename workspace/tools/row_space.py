@@ -43,7 +43,7 @@ with sync_playwright() as p:
                 elif a in ('text', 'title', 'list') and c == 'quote': hold(w, 'text>quote', v, 30, y)   # 2 Jan 2027: quotations were not measured; a review agent found 46 on 4.1.1 (28 Dec 08:27: 30/30)
                 elif a == 'quote' and c == 'head-red' and res: hold(w, 'quote>red', v, 50, y)
                 elif a == 'quote' and c in ('title', 'head-blue'): hold(w, 'quote>blue', v, 40, y)
-                elif a == 'hero' and c == 'text' and not res: hold(w, 'hero>text', v, 40, y)
+                elif a == 'hero' and c == 'text' and not res: hold(w, 'hero>text', v, 50, y)   # 2 Jan 2027 14:12; 40 until then
             for side in (0, 1):
                 V = [(r[2], r[4] or r[3]) for r in G if r[side] == 'divider' and r[1 - side] in T]
                 if V:
