@@ -20,3 +20,4 @@
   - 21:11 "Loose Parts Ideas + Materials for Teachers + Playworkers rename: Ideas and Materials for Teachers and Playworkers": done.
   - 21:12 "in that section, ad a divider before every red heading. exclude [Playvolution HQ](https://playvolutionhq.com/5-sources-for-amazing-loose-parts/)": 6 dividers, none at Playvolution HQ.
   - 21:13 "no further edits".
+- 21:38 "approved" (the preview version 1798900186-1bfd, index.html sha256 1850bfb1). No upload file until he says "prepare for hostinger".
