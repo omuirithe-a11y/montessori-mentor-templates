@@ -15,3 +15,4 @@
 - 2 Jan 08:57 more space above "Professor Gray has also written three letters": 40 instead of 30, as above the blue titles round it (the same in Word).
 - 2 Jan 08:58 Dennis M. Mulcahy: "Dr. Mulcahy is a member..." and "The primary focus..." in one paragraph. Done in the built page and the settings.
 - 2 Jan 08:59 "no furtehr edits". Full check run once on the final version (index.html 84948d71): PREVIEW PASSED, ROW SPACE OK (176, 0 wrong), all five widths looked at. Preview updated 08:59.
+- 2 Jan 09:04 "looks good . prepare for hostinger": mixed-age-groups-resources-UPLOAD.zip sent 09:06, sha256 215739b2, 2.2 MB, identical to the approved preview (84948d71) with copy protection. When he says it is uploaded: tools/live_same.py, test the links that did not answer again (richtmann.org above all), then send the original images (three covers and the hero).
